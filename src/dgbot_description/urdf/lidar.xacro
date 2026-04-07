@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <material name="lidar_black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+    </material>
+
+    <joint name="laser_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="laser_frame"/>
+        <origin xyz="0.15 0.0 0.12" rpy="0 0 0"/>
+    </joint>
+
+    <link name="laser_frame">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.035" length="0.025"/>
+            </geometry>
+            <material name="lidar_black"/>
+        </visual>
+        
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.035" length="0.025"/>
+            </geometry>
+        </collision>
+        
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.15"/>
+            <inertia ixx="1.5e-5" ixy="0.0" ixz="0.0" 
+                     iyy="1.5e-5" iyz="0.0" 
+                     izz="2.0e-5"/>
+        </inertial>
+    </link>
+
+   <gazebo reference="laser_frame">
+        <material>Gazebo/Black</material>
+        
+        <sensor name="lidar" type="gpu_lidar">
+            <pose> 0 0 0 0 0 0 </pose>
+            <topic>/scan</topic>
+            <update_rate>10.0</update_rate>
+            
+            <gz_frame_id>laser_frame</gz_frame_id>
+            
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.15</min>
+                    <max>12.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+        </sensor>
+    </gazebo>
+
+</robot>
