@@ -1,4 +1,17 @@
-# Pastas de compilação do colcon (NUNCA commitar)
+# Pastas de compilação do colcon
+build/
+install/
+log/
+
+# Arquivos temporários e de sistema
+*.swp
+*~
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc# Pastas de compilação do colcon (NUNCA commitar)
 build/
 install/
 log/

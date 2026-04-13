@@ -36,6 +36,10 @@
         <origin xyz="0 0 0.36" rpy="0 0 0"/>
     </joint>
 
+    <gazebo reference="laser_joint">
+        <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
     <gazebo reference="laser_frame">
         <material>Gazebo/Black</material>
         
@@ -43,7 +47,9 @@
             <pose> 0 0 0 0 0 0 </pose>
             <topic>/scan</topic>
             <update_rate>15.0</update_rate> 
+            
             <gz_frame_id>laser_frame</gz_frame_id>
+            
             <always_on>true</always_on>
             <visualize>true</visualize>
             
