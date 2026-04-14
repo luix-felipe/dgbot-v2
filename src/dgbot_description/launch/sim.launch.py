@@ -27,10 +27,18 @@ def generate_launch_description():
     )
 
     # 4. Inicialização do Motor do Gazebo Harmonic
+    world_path = os.path.join(
+        get_package_share_directory('dgbot_description'),
+        'worlds',
+        'dgbot_world.sdf'
+    ) 
+
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(ros_gz_sim_pkg, 'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': 'empty.sdf -r'}.items() 
+        launch_arguments={'gz_args': f'-r {world_path}'}.items()
     )
+
+    
 
     # 5. Injeção do Modelo Físico no Gazebo
     spawn_entity = Node(
