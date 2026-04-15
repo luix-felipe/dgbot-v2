@@ -41,4 +41,13 @@ install(DIRECTORY
   worlds
   DESTINATION share/${PROJECT_NAME}
 )
+install(DIRECTORY
+  launch
+  urdf
+  meshes
+  worlds
+  rviz
+  config
+  DESTINATION share/${PROJECT_NAME}
+)
 ament_package()

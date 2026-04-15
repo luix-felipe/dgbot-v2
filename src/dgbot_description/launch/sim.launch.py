@@ -4,6 +4,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
+from launch.substitutions import LaunchConfiguration
 import xacro
 
 def generate_launch_description():
@@ -38,9 +39,8 @@ def generate_launch_description():
         launch_arguments={'gz_args': f'-r {world_path}'}.items()
     )
 
-    
-
     # 5. Injeção do Modelo Físico no Gazebo
+    # Nota: A posição Z=0.1 previne que as rodas "nasçam" dentro do chão antes do motor de física ligar
     spawn_entity = Node(
         package='ros_gz_sim',
         executable='create',
@@ -49,6 +49,7 @@ def generate_launch_description():
     )
 
     # 6. Ponte de Rede (Gazebo <-> ROS 2)
+    # RIGOR TÉCNICO: Adição das rotas de percepção da Sprint 2
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -58,32 +59,36 @@ def generate_launch_description():
             '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
-            '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V'
+            '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
+            # --- Adições da Sprint 2 ---
+            '/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU',
+            '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'
         ],
         output='screen'
     )
 
     # 7. Filtro Cinemático de Inércia (Velocity Smoother)
-    node_velocity_smoother = Node(
-        package='nav2_velocity_smoother',
-        executable='velocity_smoother',
-        name='velocity_smoother',
-        parameters=[{
-            'smoothing_frequency': 20.0,
-            'max_velocity': [0.5, 0.5, 1.0],
-            'min_velocity': [-0.5, -0.5, -1.0],
-            'max_accel': [0.2, 0.2, 0.5],
-            'max_decel': [0.6, 0.6, 0.8],
-            'odom_topic': 'odom',
-            'feedback': 'OPEN_LOOP',
-            'use_sim_time': True
-        }],
-        remappings=[
-            ('cmd_vel', '/cmd_vel_raw'),
-            ('smoothed', '/cmd_vel')
-        ],
-        output='screen'
-    )
+    #node_velocity_smoother = Node(
+        #package='nav2_velocity_smoother',
+        #executable='velocity_smoother',
+        #name='velocity_smoother',
+        #parameters=[{
+        #    'smoothing_frequency': 20.0,
+        #   'max_velocity': [0.5, 0.5, 1.0],
+        #    'min_velocity': [-0.5, -0.5, -1.0],
+        #    'max_accel': [0.2, 0.2, 0.5],
+        #    'max_decel': [0.6, 0.6, 0.8],
+        #    'odom_topic': 'odom',
+        #    'feedback': 'OPEN_LOOP',
+        #    'use_sim_time': True
+        #}],
+        #remappings=[
+        #    ('cmd_vel', '/cmd_vel_raw'),
+        #    ('smoothed', '/cmd_vel')
+        #],
+        #output='screen'
+    #)
 
     # 8. Interface Visual (RViz2)
     node_rviz = Node(
@@ -93,12 +98,25 @@ def generate_launch_description():
         parameters=[{'use_sim_time': True}]
     )
 
+    # 9. Filtro de Kalman Estendido (Fusão Odom + IMU)
+    ekf_config_path = os.path.join(pkg_path, 'config', 'ekf.yaml')
+    
+    node_ekf = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[ekf_config_path, {'use_sim_time': True}],
+        remappings=[('odometry/filtered', '/odometry/filtered')]
+    )
+
     # Retorno limpo e desduplicado da Árvore de Execução
     return LaunchDescription([
         gazebo,
         node_robot_state_publisher,
         spawn_entity,
         bridge,
-        node_velocity_smoother,
+        node_ekf,
+        #node_velocity_smoother,
         node_rviz
     ])
