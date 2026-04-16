@@ -30,11 +30,19 @@
         </inertial>
     </link>
 
-    <joint name="laser_joint" type="fixed">
+   <joint name="laser_joint" type="fixed">
         <parent link="base_link"/>
         <child link="laser_frame"/>
-        <origin xyz="0.320 0 0.230" rpy="${pi} 0 0"/>
+        <origin xyz="0.276 0 0.230" rpy="${pi} 0 0"/>
     </joint>
+    
+    <link name="laser_optical_link"/>
+    <joint name="laser_optical_joint" type="fixed">
+        <parent link="laser_frame"/>
+        <child link="laser_optical_link"/>
+        <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+    </joint>
+    
 
     <gazebo reference="laser_joint">
         <preserveFixedJoint>true</preserveFixedJoint>
