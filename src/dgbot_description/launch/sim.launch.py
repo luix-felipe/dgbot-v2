@@ -101,7 +101,9 @@ def generate_launch_description():
     )
 
     # 9. Filtro de Kalman Estendido (Fusão Odom + IMU)
-    ekf_config_path = os.path.join(pkg_path, 'config', 'ekf.yaml')
+    ekf_config_path = os.path.join(
+        get_package_share_directory('dgbot_localization'), 'config', 'ekf.yaml'
+    )
     
     node_ekf = Node(
         package='robot_localization',
