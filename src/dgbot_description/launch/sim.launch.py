@@ -4,6 +4,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import LaunchConfiguration
 import xacro
 
@@ -44,12 +45,11 @@ def generate_launch_description():
     spawn_entity = Node(
         package='ros_gz_sim',
         executable='create',
-        arguments=['-topic', 'robot_description', '-name', 'dgbot', '-z', '0.1'],
+        arguments=['-topic', 'robot_description', '-name', 'dgbot', '-x', '1.5', '-y', '1.5', '-z', '0.1'],
         output='screen'
     )
 
     # 6. Ponte de Rede (Gazebo <-> ROS 2)
-    # RIGOR TÉCNICO: Adição das rotas de percepção da Sprint 2
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -114,6 +114,22 @@ def generate_launch_description():
         remappings=[('odometry/filtered', '/odometry/filtered')]
     )
 
+    # 10. SLAM Toolbox (mapeamento 2D assíncrono online)
+    slam_params_path = os.path.join(
+        get_package_share_directory('dgbot_localization'), 'config', 'slam_params.yaml'
+    )
+
+    slam = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([
+            FindPackageShare('slam_toolbox'),
+            '/launch/online_async_launch.py'
+        ]),
+        launch_arguments={
+            'slam_params_file': slam_params_path,
+            'use_sim_time': 'true'
+        }.items()
+    )
+
     # Retorno limpo e desduplicado da Árvore de Execução
     return LaunchDescription([
         gazebo,
@@ -121,6 +137,7 @@ def generate_launch_description():
         spawn_entity,
         bridge,
         node_ekf,
+        slam,
         #node_velocity_smoother,
         node_rviz
     ])
