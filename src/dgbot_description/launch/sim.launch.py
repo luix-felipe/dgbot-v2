@@ -130,6 +130,16 @@ def generate_launch_description():
         }.items()
     )
 
+    # 11. Navigation 2 (Planner, Controller, BT Navigator, etc.)
+    nav2 = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(
+            get_package_share_directory('dgbot_navigation'), 
+            'launch', 
+            'navigation.launch.py'
+        )),
+        launch_arguments={'use_sim_time': 'true'}.items()
+    )
+
     # Retorno limpo e desduplicado da Árvore de Execução
     return LaunchDescription([
         gazebo,
@@ -138,6 +148,7 @@ def generate_launch_description():
         bridge,
         node_ekf,
         slam,
+        nav2,
         #node_velocity_smoother,
         node_rviz
     ])
