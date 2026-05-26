@@ -3,11 +3,23 @@
 <package format="3">
   <name>dgbot_bringup</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="lfelipe@todo.todo">lfelipe</maintainer>
+  <description>Bringup launch and mode-specific configuration for DGBOT</description>
+  <maintainer email="luix.felipe008@gmail.com">dgbot</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>dgbot_description</exec_depend>
+  <exec_depend>dgbot_hardware</exec_depend>
+  <exec_depend>dgbot_localization</exec_depend>
+  <exec_depend>dgbot_navigation</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>xacro</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

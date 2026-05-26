@@ -1,3 +1,5 @@
+# LiDAR Travado em Range Minimo com Gazebo Harmonic
+
 Em um URDF, cada link tem três geometrias separadas:
 <visual> — o que você vê no Gazebo e RViz. Não interage com a física.
 

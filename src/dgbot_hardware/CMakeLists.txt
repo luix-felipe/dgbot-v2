@@ -39,6 +39,10 @@ install(DIRECTORY include/
   DESTINATION include
 )
 
+install(DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_export_include_directories(include)
 ament_export_libraries(dgbot_system)
 ament_export_dependencies(rclcpp hardware_interface pluginlib rclcpp_lifecycle)

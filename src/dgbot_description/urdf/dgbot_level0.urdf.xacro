@@ -11,7 +11,7 @@
     <xacro:property name="clearance" value="0.150"/>
     <xacro:property name="chassis_z" value="0.670"/>
 
-    <xacro:property name="hw_props" value="${xacro.load_yaml('$(find dgbot_bringup)/config/hardware_params.yaml')}" />
+    <xacro:property name="hw_props" value="${xacro.load_yaml('$(find dgbot_hardware)/config/hardware_params.yaml')}" />
     <xacro:property name="gear_ratio" value="${hw_props['actuators']['gearbox']['ratio']}" />
     <xacro:property name="motor_rpm" value="${hw_props['actuators']['traction_motor']['max_rpm']}" />
     <xacro:property name="motor_torque" value="${hw_props['actuators']['traction_motor']['nominal_torque_nm']}" />

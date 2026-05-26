@@ -23,31 +23,11 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
-find_package(ament_cmake REQUIRED)
-
-# REGRA OBRIGATÓRIA: Instala a geometria e os scripts de inicialização
-install(DIRECTORY urdf launch
-  DESTINATION share/${PROJECT_NAME}
-)
-  install(DIRECTORY urdf launch rviz
-  DESTINATION share/${PROJECT_NAME}
-)
-install(DIRECTORY urdf launch rviz config
-  DESTINATION share/${PROJECT_NAME}
-)  
 install(DIRECTORY
-  urdf
-  launch
-  worlds
-  DESTINATION share/${PROJECT_NAME}
-)
-install(DIRECTORY
-  launch
   urdf
   meshes
   worlds
   rviz
-  config
   DESTINATION share/${PROJECT_NAME}
 )
 ament_package()

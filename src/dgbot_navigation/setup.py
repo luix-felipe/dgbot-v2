@@ -1,3 +1,5 @@
+from glob import glob
+
 from setuptools import find_packages, setup
 
 package_name = 'dgbot_navigation'
@@ -10,7 +12,9 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/config', ['config/nav2_params.yaml']),
+        ('share/' + package_name + '/config/sim', glob('config/sim/*.yaml')),
+        ('share/' + package_name + '/config/real', glob('config/real/*.yaml')),
+        ('share/' + package_name + '/config/hybrid', glob('config/hybrid/*.yaml')),
         ('share/' + package_name + '/launch', ['launch/navigation.launch.py']),
     ],
     install_requires=['setuptools'],

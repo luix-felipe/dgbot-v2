@@ -5,16 +5,17 @@ from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-from launch.substitutions import LaunchConfiguration
 import xacro
 
 def generate_launch_description():
     # 1. Resolução dos caminhos dos pacotes
-    pkg_path = get_package_share_directory('dgbot_description')
+    pkg_description = get_package_share_directory('dgbot_description')
+    pkg_localization = get_package_share_directory('dgbot_localization')
+    pkg_navigation = get_package_share_directory('dgbot_navigation')
     ros_gz_sim_pkg = get_package_share_directory('ros_gz_sim')
     
     # 2. Processamento do arquivo XACRO para XML puro
-    xacro_file = os.path.join(pkg_path, 'urdf', 'dgbot_level0.urdf.xacro')
+    xacro_file = os.path.join(pkg_description, 'urdf', 'dgbot_level0.urdf.xacro')
     robot_description_raw = xacro.process_file(xacro_file).toxml()
 
     # 3. Publicador de Estado do Robô (com Sim Time ativado)
@@ -30,7 +31,7 @@ def generate_launch_description():
 
     # 4. Inicialização do Motor do Gazebo Harmonic
     world_path = os.path.join(
-        get_package_share_directory('dgbot_description'),
+        pkg_description,
         'worlds',
         'dgbot_world.sdf'
     ) 
@@ -96,13 +97,13 @@ def generate_launch_description():
     node_rviz = Node(
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', os.path.join(pkg_path, 'rviz', 'view_robot.rviz')],
+        arguments=['-d', os.path.join(pkg_description, 'rviz', 'base_link.rviz')],
         parameters=[{'use_sim_time': True}]
     )
 
     # 9. Filtro de Kalman Estendido (Fusão Odom + IMU)
     ekf_config_path = os.path.join(
-        get_package_share_directory('dgbot_localization'), 'config', 'ekf.yaml'
+        pkg_localization, 'config', 'sim', 'ekf.yaml'
     )
     
     node_ekf = Node(
@@ -116,7 +117,7 @@ def generate_launch_description():
 
     # 10. SLAM Toolbox (mapeamento 2D assíncrono online)
     slam_params_path = os.path.join(
-        get_package_share_directory('dgbot_localization'), 'config', 'slam_params.yaml'
+        pkg_localization, 'config', 'sim', 'slam_params.yaml'
     )
 
     slam = IncludeLaunchDescription(
@@ -133,7 +134,7 @@ def generate_launch_description():
     # 11. Navigation 2 (Planner, Controller, BT Navigator, etc.)
     nav2 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
-            get_package_share_directory('dgbot_navigation'), 
+            pkg_navigation, 
             'launch', 
             'navigation.launch.py'
         )),

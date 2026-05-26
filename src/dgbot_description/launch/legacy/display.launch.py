@@ -8,11 +8,16 @@ def generate_launch_description():
     pkg_path = get_package_share_directory('dgbot_description')
     
     # Processamento da Cinemática
-    xacro_file = os.path.join(pkg_path, 'urdf', 'dgbot.urdf.xacro')
+    xacro_file = os.path.join(pkg_path, 'urdf', 'dgbot_level0.urdf.xacro')
     robot_description_raw = xacro.process_file(xacro_file).toxml()
     
-    rviz_config_path = os.path.join(pkg_path, 'rviz', 'view_robot.rviz')
-    controller_params_file = os.path.join(pkg_path, 'config', 'controllers.yaml')
+    rviz_config_path = os.path.join(pkg_path, 'rviz', 'base_link.rviz')
+    controller_params_file = os.path.join(
+        get_package_share_directory('dgbot_bringup'),
+        'config',
+        'sim',
+        'controllers.yaml'
+    )
 
     # NÓ 1: Publicador de Estado da Árvore TF
     node_robot_state_publisher = Node(

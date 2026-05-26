@@ -1,3 +1,5 @@
+from glob import glob
+
 from setuptools import find_packages, setup
 
 package_name = 'dgbot_localization'
@@ -10,7 +12,9 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/config', ['config/ekf.yaml', 'config/slam_params.yaml']),
+        ('share/' + package_name + '/config/sim', glob('config/sim/*.yaml')),
+        ('share/' + package_name + '/config/real', glob('config/real/*.yaml')),
+        ('share/' + package_name + '/config/hybrid', glob('config/hybrid/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
