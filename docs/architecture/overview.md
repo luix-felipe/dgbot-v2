@@ -11,7 +11,7 @@ Separar claramente tres modos de operacao:
 - `real`: robo fisico com drivers reais.
 - `hybrid`: combinacoes controladas entre sensores reais e fisica/sistema simulado.
 
-A meta e evitar que configuracoes de simulacao, hardware real e testes hibridos
+A meta e evitar que configuracoes de simulação, hardware real e testes hibridos
 fiquem misturadas nos mesmos arquivos sem intencao clara.
 
 ## Matriz de Modos

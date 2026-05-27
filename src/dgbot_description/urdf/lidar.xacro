@@ -7,18 +7,18 @@
 
     <link name="laser_frame">
         <visual>
-            <origin xyz="0 0 0.050" rpy="0 0 0"/>
+            <origin xyz="0 0 0.0425" rpy="0 0 0"/>
             <geometry>
-                <cylinder radius="0.03" length="0.086"/>
+                <box size="0.060 0.060 0.085"/>
             </geometry>
             <material name="lidar_black"/>
         </visual>
         <inertial>
-            <origin xyz="0 0 0.050" rpy="0 0 0"/>
-            <mass value="0.250"/>
-            <inertia ixx="0.000210" ixy="0.0" ixz="0.0" 
-                     iyy="0.000210" iyz="0.0" 
-                     izz="0.000113"/>
+            <origin xyz="0 0 0.0425" rpy="0 0 0"/>
+            <mass value="0.450"/>
+            <inertia ixx="0.000406" ixy="0.0" ixz="0.0" 
+                     iyy="0.000406" iyz="0.0" 
+                     izz="0.000270"/>
         </inertial>
     </link>
 
@@ -56,21 +56,21 @@
             <ray>
                 <scan>
                     <horizontal>
-                        <samples>819</samples>
+                        <samples>1201</samples>
                         <resolution>1</resolution>
                         <min_angle>-2.35619</min_angle>
                         <max_angle>2.35619</max_angle>
                     </horizontal>
                 </scan>
                 <range>
-                    <min>0.05</min>
+                    <min>0.2</min>
                     <max>25.0</max>
-                    <resolution>0.01</resolution>
+                    <resolution>0.001</resolution>
                 </range>
                 <noise>
                     <type>gaussian</type>
                     <mean>0.0</mean>
-                    <stddev>0.01</stddev>
+                    <stddev>0.02</stddev>
                 </noise>
             </ray>
         </sensor>
