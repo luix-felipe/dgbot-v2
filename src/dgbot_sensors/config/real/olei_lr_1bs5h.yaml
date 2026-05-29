@@ -1,0 +1,17 @@
+olei_lr_1bs5h_driver:
+  ros__parameters:
+    udp_ip: "0.0.0.0"
+    udp_port: 2368
+    output_topic: "/scan"
+    frame_id: "laser_frame"
+
+    raw_fov_min_deg: 45.0
+    raw_fov_max_deg: 315.0
+    ros_angle_min_deg: -135.0
+    ros_angle_max_deg: 135.0
+    angle_increment_deg: 0.225
+
+    range_min_m: 0.2
+    range_max_m: 25.0
+    expected_packet_size: 1240
+    publish_invalid_as_inf: true

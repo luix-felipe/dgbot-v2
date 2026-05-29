@@ -82,6 +82,13 @@ src/
     include/
     config/
 
+  dgbot_sensors/
+    launch/
+    config/
+      sim/
+      real/
+      hybrid/
+
   dgbot_safety/
   dgbot_interfaces/
 ```
@@ -117,10 +124,18 @@ Este pacote deve ser o ponto de entrada principal para operar o DGBOT.
 Responsavel por interfaces de hardware:
 
 - fake/mock hardware para desenvolvimento.
-- drivers reais.
 - integracao Modbus.
 - integracao CANopen.
 - interfaces `ros2_control`.
+
+### `dgbot_sensors`
+
+Responsavel por drivers e launches de sensores:
+
+- LiDAR real.
+- Camera real.
+- parametros por modo de execucao.
+- publicacao de topicos como `/scan`, `/camera/*` e equivalentes hibridos.
 
 ### `dgbot_localization`
 
