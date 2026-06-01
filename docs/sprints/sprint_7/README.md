@@ -6,7 +6,7 @@ Integrar sensores fisicos ao robo.
 
 ## Estado
 
-Planejada.
+Em andamento.
 
 ## Sensores
 
@@ -22,7 +22,7 @@ Planejada.
 
 ## Entregas
 
-- `/scan` real.
+- `/scan` real. Concluido para o OLEI LR-1BS5H.
 - RGB/depth.
 - TF calibrada.
 
@@ -36,3 +36,18 @@ Planejada.
 
 - LiDAR invertido continua valido.
 - Manter `laser_frame`.
+
+## Progresso Atual
+
+- Driver ROS 2 do OLEI LR-1BS5H criado em `dgbot_sensors`.
+- Pacotes UDP na porta `2368` decodificados para `sensor_msgs/LaserScan`.
+- `real_sensors.launch.py` criado em `dgbot_bringup` para subir chassi/TF,
+  LiDAR real e RViz sem Gazebo.
+- Bringup real de sensores validado.
+
+## Pendencias
+
+- Integrar camera real.
+- Calibrar TF fisico da camera.
+- Validar RGB, depth e point cloud.
+- Definir criterio de sincronizacao temporal para sensores reais.

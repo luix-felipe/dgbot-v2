@@ -218,3 +218,12 @@ Validado em teste temporario:
 - publicacao temporaria em `/olei/scan` validada a 10 Hz.
 
 Driver oficial do workspace criado para publicar `/scan` no modo real.
+
+Validado tambem via bringup real:
+
+```bash
+ros2 launch dgbot_bringup real_sensors.launch.py
+```
+
+Esse launch sobe `robot_state_publisher`, driver OLEI e RViz sem iniciar
+Gazebo ou `ros_gz_bridge`.

@@ -9,3 +9,5 @@ equivalentes simulados.
 
 - [OLEI LR-1BS5H](olei_lr_1bs5h_driver.md): driver ROS 2 via UDP 2368 para
   publicacao de `sensor_msgs/LaserScan`.
+- [Bringup de sensores reais](../commissioning/real_sensors_bringup.md):
+  procedimento para validar chassi/TF, LiDAR real e RViz sem Gazebo.
