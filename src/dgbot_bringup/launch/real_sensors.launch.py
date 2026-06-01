@@ -38,6 +38,14 @@ def generate_launch_description():
         ))
     )
 
+    realsense_camera = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(
+            pkg_sensors,
+            'launch',
+            'realsense_d455.launch.py'
+        ))
+    )
+
     rviz = Node(
         package='rviz2',
         executable='rviz2',
@@ -58,5 +66,6 @@ def generate_launch_description():
     return LaunchDescription([
         robot_state_publisher,
         olei_lidar,
+        realsense_camera,
         rviz,
     ])

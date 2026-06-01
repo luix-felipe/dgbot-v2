@@ -6,7 +6,7 @@ Separar arquitetura de simulacao e hardware real.
 
 ## Estado
 
-Planejada.
+Parcial.
 
 ## Escopo Tecnico
 
@@ -43,3 +43,16 @@ Planejada.
 
 - Mesma API ROS nos 3 modos.
 - Troca de modo sem alterar Nav2/SLAM.
+
+## Progresso Atual
+
+- Pastas `sim`, `real` e `hybrid` ja existem em pacotes principais.
+- `sim.launch.py` foi centralizado em `dgbot_bringup`.
+- `real_sensors.launch.py` foi criado para sensores reais sem Gazebo.
+
+## Pendencias
+
+- Criar `real.launch.py` completo.
+- Criar `hybrid.launch.py` por cenario.
+- Separar parametros reais de localizacao, navegacao e hardware.
+- Garantir a mesma API ROS entre `sim`, `real` e `hybrid`.

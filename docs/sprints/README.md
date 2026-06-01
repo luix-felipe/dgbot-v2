@@ -13,13 +13,13 @@ Metodologia: SITL -> HIL -> Hardware Real
 | [Sprint 1](sprint_1/README.md) | Cinematica Mecanum + ros2_control | Concluida |
 | [Sprint 2](sprint_2/README.md) | Sensores Simulados + EKF | Concluida |
 | [Sprint 3](sprint_3/README.md) | SLAM 2D + Nav2 Base | Em validacao final |
-| [Sprint 4](sprint_4/README.md) | Arquitetura Hibrida SIM/REAL | Planejada |
+| [Sprint 4](sprint_4/README.md) | Arquitetura Hibrida SIM/REAL | Parcial |
 | [Sprint 5](sprint_5/README.md) | Comunicacao Industrial | Planejada |
 | [Sprint 6](sprint_6/README.md) | Tracao Real | Planejada |
-| [Sprint 7](sprint_7/README.md) | Sensores Reais | Planejada |
+| [Sprint 7](sprint_7/README.md) | Sensores Reais | Em validacao final, bloqueada por mecanica |
 | [Sprint 8](sprint_8/README.md) | Localizacao Real | Planejada |
 | [Sprint 9](sprint_9/README.md) | Navegacao Autonoma Real | Planejada |
-| [Sprint 10](sprint_10/README.md) | Seguranca Industrial | Planejada |
+| [Sprint 10](sprint_10/README.md) | Seguranca Industrial | Prototipo inicial |
 | [Sprint 11](sprint_11/README.md) | Cloud + Telemetria | Planejada |
 | [Sprint 12](sprint_12/README.md) | Comissionamento Final | Planejada |
 
@@ -27,4 +27,8 @@ Metodologia: SITL -> HIL -> Hardware Real
 
 - `Concluida`: entregas principais aceitas.
 - `Em validacao final`: funcionalidade implementada, ainda em teste/ajuste.
+- `Parcial`: parte da arquitetura ou infraestrutura ja existe, mas o criterio
+  de aceite completo ainda nao foi atingido.
+- `Prototipo inicial`: existe implementacao preliminar, ainda sem validacao
+  industrial.
 - `Planejada`: escopo definido, ainda nao executado.

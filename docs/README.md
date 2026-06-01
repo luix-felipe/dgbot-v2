@@ -3,6 +3,10 @@
 Este diretorio separa a documentacao por dominio para facilitar a evolucao do
 AMR entre simulacao, testes hibridos e robo real.
 
+## Status Atual
+
+- [Status geral do projeto em 2026-06-01](project_status_2026-06-01.md)
+
 ## Estrutura
 
 - `architecture/`: arquitetura do workspace, pacotes e modos de execucao.

@@ -10,7 +10,8 @@ Este procedimento valida a primeira camada do modo real:
 ```text
 URDF/XACRO -> robot_state_publisher -> TF do chassi
 LiDAR OLEI -> dgbot_sensors -> /scan
-RViz -> visualizacao do robo e do LaserScan
+RealSense D455 -> RGB, depth e point cloud
+RViz -> visualizacao do robo e dos sensores
 ```
 
 ## Launch Usado
@@ -25,7 +26,8 @@ Nos iniciados:
 
 - `robot_state_publisher`: publica a arvore TF fixa do robo a partir do URDF.
 - `olei_lr_1bs5h_driver`: le pacotes UDP do LiDAR OLEI e publica `/scan`.
-- `rviz2`: visualiza modelo, frames e LaserScan.
+- `realsense2_camera`: publica RGB, depth, point cloud e frames da D455.
+- `rviz2`: visualiza modelo, frames, LaserScan, imagens e point cloud.
 
 O parametro `use_sim_time` fica `False`, porque este launch nao usa relogio de
 simulacao vindo do Gazebo.
@@ -36,6 +38,7 @@ simulacao vindo do Gazebo.
 - Cabo Ethernet conectado ao NUC.
 - Interface Ethernet correta identificada, atualmente `enp87s0`.
 - Pacotes UDP chegando na porta `2368`.
+- RealSense D455 conectada via USB 3.
 - Workspace buildado com `dgbot_sensors` e `dgbot_bringup`.
 
 ## Build
@@ -87,6 +90,7 @@ Resultado esperado:
 - O modelo do chassi aparece.
 - O `laser_frame` existe na arvore TF.
 - O topico `/scan` publica dados reais do OLEI.
+- A RealSense publica RGB, depth e point cloud.
 
 ## Validacao
 
@@ -132,6 +136,28 @@ Como funciona:
 - `tf2_echo`: imprime a transformacao entre dois frames.
 - `base_footprint laser_frame`: origem e destino da transformacao.
 
+Validar topicos da camera:
+
+```bash
+ros2 topic list | grep -E "camera|depth|color|points"
+```
+
+Medir frequencias:
+
+```bash
+ros2 topic hz /camera/camera/color/image_raw
+ros2 topic hz /camera/camera/depth/image_rect_raw
+ros2 topic hz /camera/camera/depth/color/points
+```
+
+Resultado observado:
+
+```text
+RGB: aproximadamente 10 Hz
+depth: aproximadamente 10 Hz
+point cloud: aproximadamente 10 Hz
+```
+
 ## Escopo Fora Deste Launch
 
 Este launch nao sobe:
@@ -152,15 +178,15 @@ Essas camadas entram depois que sensores reais e TF estiverem estaveis.
 Validado:
 
 - `dgbot_bringup` depende de `dgbot_sensors`.
-- `real_sensors.launch.py` sobe chassi/TF, driver OLEI e RViz.
+- `real_sensors.launch.py` sobe chassi/TF, driver OLEI, RealSense D455 e RViz.
 - `/scan` real foi observado funcionando.
+- RGB, depth e point cloud da RealSense foram observados funcionando.
 - O bringup real ficou separado do `sim.launch.py`.
 
 ## Proximos Passos
 
-- Integrar a camera real no mesmo padrao.
+- Fazer validacao visual de bancada com LiDAR, RGB, depth e point cloud.
 - Adicionar TF fisico calibrado da camera.
-- Criar validacao de imagem, profundidade e point cloud.
 - Evoluir para `real_localization.launch.py` com EKF/SLAM/AMCL.
 - Criar `hybrid.launch.py` somente depois de definir regras de tempo entre
   sensores reais e Gazebo.
