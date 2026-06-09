@@ -204,6 +204,14 @@ Conclusao: o erro de `observation_sources` foi resolvido.
 
 ## Estado Atual do Nav2
 
+Atualizacao em 2026-06-09: este bloqueador foi resolvido. Ver tambem:
+
+```text
+docs/troubleshooting/nav2_jazzy_bt_docking.md
+```
+
+O texto abaixo fica como historico do diagnostico.
+
 O lifecycle manager avancou ate o `bt_navigator`.
 
 Sequencia observada:
@@ -248,7 +256,7 @@ ID [ComputePathToPose] already registered
 
 ## Proxima Acao ao Retomar Nav2
 
-Nao aplicar antes de novo comparativo.
+Resolvida em 2026-06-09.
 
 1. Comparar o bloco `bt_navigator` oficial do Jazzy com o do DGBOT.
 2. Remover a lista manual `plugin_lib_names` ou substitui-la por lista vazia.
@@ -259,6 +267,32 @@ error_code_names:
   - compute_path_error_code
   - follow_path_error_code
 ```
+
+## Resolucao Aplicada em 2026-06-09
+
+O bloco `bt_navigator` foi alinhado ao padrao do Nav2 Jazzy:
+
+- remocao de `plugin_lib_names`;
+- adicao de `navigators`;
+- adicao de `NavigateToPoseNavigator`;
+- adicao de `NavigateThroughPosesNavigator`;
+- adicao de `error_code_names`.
+
+Depois disso, o `bt_navigator` configurou corretamente, mas o lifecycle avancou
+ate outro bloqueador:
+
+```text
+[docking_server]: Charging dock plugins not given!
+```
+
+Foi adicionado o bloco `docking_server` com
+`opennav_docking::SimpleChargingDock`, conforme o exemplo oficial do Jazzy em:
+
+```text
+/opt/ros/jazzy/share/nav2_bringup/params/nav2_params.yaml
+```
+
+Resultado final: os nos Nav2 chegaram a `active [3]`.
 
 4. Validar YAML.
 5. Rebuild do pacote `dgbot_navigation`.

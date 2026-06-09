@@ -1,8 +1,9 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 import xacro
@@ -30,15 +31,22 @@ def generate_launch_description():
     )
 
     # 4. Inicialização do Motor do Gazebo Harmonic
-    world_path = os.path.join(
+    default_world_path = os.path.join(
         pkg_description,
         'worlds',
-        'dgbot_world.sdf'
-    ) 
+        'factory_floor.sdf'
+    )
+
+    world = LaunchConfiguration('world')
+    declare_world = DeclareLaunchArgument(
+        'world',
+        default_value=default_world_path,
+        description='Full path to the Gazebo Harmonic world SDF'
+    )
 
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(ros_gz_sim_pkg, 'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': f'-r {world_path}'}.items()
+        launch_arguments={'gz_args': ['-r ', world]}.items()
     )
 
     # 5. Injeção do Modelo Físico no Gazebo
@@ -46,7 +54,7 @@ def generate_launch_description():
     spawn_entity = Node(
         package='ros_gz_sim',
         executable='create',
-        arguments=['-topic', 'robot_description', '-name', 'dgbot', '-x', '1.5', '-y', '1.5', '-z', '0.1'],
+        arguments=['-topic', 'robot_description', '-name', 'dgbot', '-x', '-6.5', '-y', '-4.5', '-z', '0.1'],
         output='screen'
     )
 
@@ -143,6 +151,7 @@ def generate_launch_description():
 
     # Retorno limpo e desduplicado da Árvore de Execução
     return LaunchDescription([
+        declare_world,
         gazebo,
         node_robot_state_publisher,
         spawn_entity,

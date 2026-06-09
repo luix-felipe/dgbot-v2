@@ -1,0 +1,274 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="factory_floor">
+
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+
+    <plugin
+      filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.95 0.95 0.9 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.45 0.15 -0.88</direction>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>18 14</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>18 14</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.28 0.29 0.30 1</ambient>
+            <diffuse>0.30 0.31 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Perimeter walls. The spawn zone remains open near x=1.5, y=1.5. -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -6 0.85 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>16 0.18 1.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>16 0.18 1.7</size></box></geometry>
+          <material>
+            <ambient>0.55 0.56 0.57 1</ambient>
+            <diffuse>0.62 0.63 0.64 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 6 0.85 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>16 0.18 1.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>16 0.18 1.7</size></box></geometry>
+          <material>
+            <ambient>0.55 0.56 0.57 1</ambient>
+            <diffuse>0.62 0.63 0.64 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-8 0 0.85 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.18 12 1.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.18 12 1.7</size></box></geometry>
+          <material>
+            <ambient>0.55 0.56 0.57 1</ambient>
+            <diffuse>0.62 0.63 0.64 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>8 0 0.85 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.18 12 1.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.18 12 1.7</size></box></geometry>
+          <material>
+            <ambient>0.55 0.56 0.57 1</ambient>
+            <diffuse>0.62 0.63 0.64 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rack rows form aisles for SLAM and navigation. -->
+    <model name="rack_row_a">
+      <static>true</static>
+      <pose>-4.0 -2.0 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+          <material>
+            <ambient>0.28 0.34 0.42 1</ambient>
+            <diffuse>0.32 0.40 0.50 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_row_b">
+      <static>true</static>
+      <pose>-4.0 1.2 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+          <material>
+            <ambient>0.28 0.34 0.42 1</ambient>
+            <diffuse>0.32 0.40 0.50 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_row_c">
+      <static>true</static>
+      <pose>1.3 -2.0 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+          <material>
+            <ambient>0.28 0.34 0.42 1</ambient>
+            <diffuse>0.32 0.40 0.50 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rack_row_d">
+      <static>true</static>
+      <pose>1.3 1.2 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.2 0.45 1.8</size></box></geometry>
+          <material>
+            <ambient>0.28 0.34 0.42 1</ambient>
+            <diffuse>0.32 0.40 0.50 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Low pallets and columns create non-rectangular scan returns. -->
+    <model name="pallet_stack_01">
+      <static>true</static>
+      <pose>4.9 -3.5 0.35 0 0 0.15</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.1 0.8 0.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.1 0.8 0.7</size></box></geometry>
+          <material>
+            <ambient>0.50 0.38 0.23 1</ambient>
+            <diffuse>0.58 0.43 0.27 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pallet_stack_02">
+      <static>true</static>
+      <pose>5.2 3.3 0.45 0 0 -0.25</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.3 0.9 0.9</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.3 0.9 0.9</size></box></geometry>
+          <material>
+            <ambient>0.50 0.38 0.23 1</ambient>
+            <diffuse>0.58 0.43 0.27 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="support_column_01">
+      <static>true</static>
+      <pose>-1.4 3.8 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.45 0.45 1.6</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.45 0.45 1.6</size></box></geometry>
+          <material>
+            <ambient>0.74 0.70 0.48 1</ambient>
+            <diffuse>0.84 0.78 0.52 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="dock_marker">
+      <static>true</static>
+      <pose>-5.8 4.3 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.12 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.12 0.1</size></box></geometry>
+          <material>
+            <ambient>0.90 0.90 0.15 1</ambient>
+            <diffuse>0.95 0.95 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

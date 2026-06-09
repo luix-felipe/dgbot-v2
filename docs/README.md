@@ -7,6 +7,10 @@ AMR entre simulacao, testes hibridos e robo real.
 
 - [Status geral do projeto em 2026-06-01](project_status_2026-06-01.md)
 
+## Referencias
+
+- [Referencias ROS 2 usadas no DGBOT](references.md)
+
 ## Estrutura
 
 - `architecture/`: arquitetura do workspace, pacotes e modos de execucao.
