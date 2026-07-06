@@ -12,7 +12,7 @@ Metodologia: SITL -> HIL -> Hardware Real
 | [Sprint 0](sprint_0/README.md) | Infraestrutura Base | Concluida |
 | [Sprint 1](sprint_1/README.md) | Cinematica Mecanum + ros2_control | Concluida |
 | [Sprint 2](sprint_2/README.md) | Sensores Simulados + EKF | Concluida |
-| [Sprint 3](sprint_3/README.md) | SLAM 2D + Nav2 Base | Em validacao final |
+| [Sprint 3](sprint_3/README.md) | SLAM 2D + Nav2 Base | Concluida com pendencias controladas |
 | [Sprint 4](sprint_4/README.md) | Arquitetura Hibrida SIM/REAL | Parcial |
 | [Sprint 5](sprint_5/README.md) | Comunicacao Industrial | Planejada |
 | [Sprint 6](sprint_6/README.md) | Tracao Real | Planejada |

@@ -1,5 +1,31 @@
 # Status Geral do Projeto — 2026-06-01
 
+## Atualizacao — 2026-06-23
+
+A Sprint 3 foi fechada como concluida com pendencias controladas.
+
+Evidencias novas:
+
+- SLAM publica `/map`.
+- LiDAR simulado publica `/scan` com ranges validos.
+- Mapa inicial salvo em `maps/factory_floor.yaml` e `maps/factory_floor.pgm`.
+- Nav2 Jazzy destravado com `bt_navigator` e `docking_server`.
+- `/navigate_to_pose` possui servidor em `/bt_navigator`.
+- Goal A -> B enviado pelo RViz foi executado e o robo se moveu.
+
+Pendencias movidas para Sprint 4:
+
+- validacao automatica e precisa da base mecanum;
+- investigacao da possivel parede invisivel nos costmaps;
+- refinamento do mapa `factory_floor`;
+- testes de controle fino antes de confiar no Nav2 para trajetorias maiores.
+
+Estado atualizado da Sprint 3:
+
+```text
+Sprint 3 — Concluida com pendencias controladas
+```
+
 ## Resumo Executivo
 
 O DGBOT saiu da fase puramente simulada e ja possui a primeira camada real de
