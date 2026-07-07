@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import math
+
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -23,6 +25,9 @@ class MecanumMotionValidator(Node):
 
         self.latest_odom = None
         self.odom_received = False
+        self.current_x = None
+        self.current_y = None
+        self.current_yaw = None
 
         self.odom_sub = self.create_subscription(
             Odometry,
@@ -43,21 +48,40 @@ class MecanumMotionValidator(Node):
     def odom_callback(self, message):
         self.latest_odom = message
 
+        self.current_x = message.pose.pose.position.x
+        self.current_y = message.pose.pose.position.y
+
+        orientation = message.pose.pose.orientation
+        self.current_yaw = self.quaternion_to_yaw(orientation)
+
         if not self.odom_received:
-            x = message.pose.pose.position.x
-            y = message.pose.pose.position.y
+            yaw_degrees = math.degrees(self.current_yaw)
 
             self.get_logger().info(
-                f'First odometry received: x={x: .3f}, y={y: .3f}'
+                'First odometry received: '
+                f'x={self.current_x:.3f}, '
+                f'y={self.current_y:.3f}, '
+                f'yaw={self.current_yaw:.3f} rad '
+                f'({yaw_degrees:.1f} deg)'
             )
 
-            self.odom_received = True
+        self.odom_received = True
 
+    def quaternion_to_yaw(self, orientation):
+        sin_yaw = 2.0 * (
+            orientation.w * orientation.z + orientation.x * orientation.y
+        )
 
-    def main (args=None):
-        rclpy.init(args=args)
+        cos_yaw = 1.0 - 2.0 * (
+            orientation.y ** 2 + orientation.z ** 2
+        )
 
-        node = MecanumMotionValidator()
+        return math.atan2(sin_yaw, cos_yaw)
+    
+def main(args=None):
+    rclpy.init(args=args)
+
+    node = MecanumMotionValidator()
 
     try:
         rclpy.spin(node)
