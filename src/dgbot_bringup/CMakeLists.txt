@@ -30,4 +30,10 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/
 )
 
+install(PROGRAMS
+  dgbot_bringup/mecanum_motion_validator.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME mecanum_motion_validator
+)
+
 ament_package()

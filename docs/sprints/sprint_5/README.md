@@ -12,6 +12,12 @@ Planejada.
 
 Manual Modbus TCP <-> CANopen AS228T.
 
+Orientacao funcional mais recente:
+
+```text
+docs/hardware/professor_clp_motion_guidance_2026-07-08.md
+```
+
 ## Escopo Tecnico
 
 - Modbus TCP.

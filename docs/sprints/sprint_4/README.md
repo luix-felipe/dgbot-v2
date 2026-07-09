@@ -49,6 +49,10 @@ Parcial.
 - Pastas `sim`, `real` e `hybrid` ja existem em pacotes principais.
 - `sim.launch.py` foi centralizado em `dgbot_bringup`.
 - `real_sensors.launch.py` foi criado para sensores reais sem Gazebo.
+- `mecanum_motion_validator` criado em `dgbot_bringup` para validar comandos
+  basicos em `/cmd_vel` contra a resposta em `/odom`.
+- Baseline de validacao mecanum registrado em
+  `docs/validation/mecanum_motion_validator_2026-07-09.md`.
 
 ## Pendencias
 
@@ -56,3 +60,5 @@ Parcial.
 - Criar `hybrid.launch.py` por cenario.
 - Separar parametros reais de localizacao, navegacao e hardware.
 - Garantir a mesma API ROS entre `sim`, `real` e `hybrid`.
+- Preparar camada ROS 2 de traducao de comandos para CLP/Modbus mantendo a API
+  interna baseada em `/cmd_vel`.
