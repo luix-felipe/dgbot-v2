@@ -1,5 +1,10 @@
 # Arquitetura de Execucao do DGBOT
 
+Para uma leitura visual de pacotes, nos, topicos e protocolos, consulte o
+[mapa macro da arquitetura do AMR](amr_architecture_map.md).
+Para nomes, produtores, consumidores e decisões abertas, consulte os
+[contratos de interfaces](interface_contracts.md).
+
 Este documento organiza os perfis de execucao do DGBOT para separar simulacao,
 robo real e cenarios hibridos de teste.
 
@@ -234,23 +239,37 @@ Em 2026-05-26, o workspace foi reorganizado para aproximar a estrutura real da
 matriz `sim` / `real` / `hybrid`:
 
 - `src/dgbot_bringup/launch/sim.launch.py`: ponto de entrada principal do modo `sim`.
-- `src/dgbot_bringup/config/sim/controllers.yaml`: controladores usados no perfil simulado.
+- `src/dgbot_bringup/config/sim/controllers.yaml`: configuração preservada
+  fora do `sim.launch.py` atual para avaliação posterior.
 - `src/dgbot_bringup/config/real/ros2_control.yaml`: configuracao reservada para o perfil real.
 - `src/dgbot_hardware/config/hardware_params.yaml`: parametros fisicos/de hardware usados pelo XACRO.
 - `src/dgbot_localization/config/sim/ekf.yaml`: EKF do modo simulado.
 - `src/dgbot_localization/config/sim/slam_params.yaml`: SLAM Toolbox do modo simulado.
 - `src/dgbot_navigation/config/sim/nav2_params.yaml`: Nav2 do modo simulado.
+- `src/dgbot_navigation/launch/navigation.launch.py`: composicao generica do Nav2;
+  exige que `use_sim_time` e `params_file` sejam informados pelo perfil chamador,
+  para nao selecionar configuracao de simulacao implicitamente.
 - `docs/validation/`: arquivos de validacao, como snapshots de TF.
-- `src/dgbot_description/launch/legacy/`: launches antigos mantidos fora do fluxo principal.
-- `src/dgbot_description/urdf/legacy/`: XACROs antigos/CAD mantidos como referencia.
+- Launch e Xacro legados quebrados foram removidos do workspace ativo; o
+  histórico permanece recuperável pelo Git.
 
 O pacote `dgbot_description` ficou responsavel por URDF/XACRO, meshes, worlds e
 RViz. Ele nao deve voltar a ser o orquestrador principal do sistema.
 
 ## Proximos Passos
 
-1. Corrigir plugins de Nav2 para ROS 2 Jazzy.
-2. Revisar EKF para nao confiar yaw de odometria Mecanum.
-3. Criar `real.launch.py` apenas quando os drivers reais estiverem definidos.
-4. Criar `hybrid.launch.py` por cenario, evitando um hibrido generico demais.
-5. Documentar a origem dos topicos reais de LiDAR, IMU, camera, odometria e safety.
+1. Revalidar na branch atual as correções Jazzy do Nav2 já comprovadas
+   historicamente, depois de resolver as dependências deste host.
+2. Separar fontes de comando, arbitragem, safety e backend; criar também um
+   perfil de simulação sem Nav2 para ensaios Mecanum isolados.
+3. Consolidar uma autoridade de `odom -> base_footprint` e a fonte de
+   odometria consumida pelo Nav2.
+4. Medir geometria Mecanum e revisar covariâncias/IMU antes de qualquer uso em
+   hardware real.
+5. Criar `real.launch.py` apenas quando drivers, safety e critérios de bancada
+   estiverem definidos.
+6. Criar `hybrid.launch.py` por cenário, evitando um híbrido genérico demais.
+7. Documentar a origem dos tópicos reais de LiDAR, IMU, câmera, odometria e
+   safety.
+
+A ordem completa e os critérios de saída estão no [roadmap vivo](../roadmap.md).

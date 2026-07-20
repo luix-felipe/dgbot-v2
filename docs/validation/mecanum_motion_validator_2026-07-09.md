@@ -1,5 +1,11 @@
 # Validacao Mecanum em Simulacao - 2026-07-09
 
+> **Evidência histórica; não execute o comando abaixo no perfil atual.** O
+> `sim.launch.py` também inicia Nav2/collision monitor, criando produtores
+> concorrentes em `/cmd_vel`. O ensaio só poderá ser repetido com segurança
+> depois de existir um perfil simulado `base-only` ou uma opção que desative
+> todos os demais produtores de velocidade.
+
 ## Contexto
 
 Validacao da resposta mecanum do DGBOT em simulacao antes de avancar para a
@@ -14,6 +20,8 @@ O teste usa o no `mecanum_motion_validator`, instalado pelo pacote
 - `src/dgbot_bringup/dgbot_bringup/mecanum_motion_validator.py`
 
 ## Comando
+
+Comando registrado no ensaio de 2026-07-09, preservado para rastreabilidade:
 
 ```bash
 ros2 run dgbot_bringup mecanum_motion_validator --ros-args -p linear_speed:=0.20 -p motion_duration:=4.0
@@ -65,9 +73,16 @@ A resposta mecanum em simulacao esta coerente:
 O resultado permite avancar a Sprint 4 para a etapa de interface de comandos e
 preparacao da camada ROS 2 que futuramente traduzira comandos para CLP/Modbus.
 
+Essa conclusão vale para o escopo histórico daquele ensaio. Ela não libera
+hardware real nem substitui uma revalidação da branch atual.
+
 ## Observacoes
 
 - O teste publica diretamente em `/cmd_vel`; nao rodar junto com teleop ou Nav2.
+- O único `sim.launch.py` atual sobe Nav2; portanto o procedimento não é hoje
+  reproduzível sem refatorar o perfil de execução.
+- O nó calcula e registra erro, mas ainda não aplica tolerâncias, não retorna
+  sucesso/falha como teste automatizado e precisa de encerramento manual.
 - O validador ainda deve ser mantido como ferramenta de bancada/simulacao para
   comparar respostas antes e depois de ajustes no controlador, fisica ou
   integracao industrial.
@@ -79,6 +94,7 @@ preparacao da camada ROS 2 que futuramente traduzira comandos para CLP/Modbus.
 
 - Corrigir pequeno detalhe visual no log: adicionar espaco entre `m,` e
   `measured` quando o valor esperado e zero.
-- Registrar o validador como ferramenta de aceite da Sprint 4.
+- Criar um perfil `base-only` e transformar limites/resultado em teste
+  automatizado antes de usar o validador como gate de aceite.
 - Usar os resultados como baseline antes de iniciar a camada de traducao
   ROS 2 -> Modbus.

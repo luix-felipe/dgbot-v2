@@ -1,0 +1,269 @@
+digraph dgbot_amr_architecture {
+  graph [
+    rankdir=LR,
+    bgcolor="#F8FAFC",
+    pad="0.35",
+    nodesep="0.55",
+    ranksep="0.95",
+    splines=ortho,
+    compound=true,
+    newrank=true,
+    fontname="DejaVu Sans",
+    fontsize=24,
+    label="DGBOT-V2 — MAPA-MÃE DA ARQUITETURA DO AMR\npacotes • nós • tópicos • protocolos | estado do repositório em 2026-07-18",
+    labelloc=t,
+    labeljust=l
+  ];
+
+  node [
+    shape=plain,
+    fontname="DejaVu Sans",
+    fontsize=11
+  ];
+
+  edge [
+    color="#2563EB",
+    fontcolor="#1E3A8A",
+    fontname="DejaVu Sans",
+    fontsize=9,
+    arrowsize=0.75,
+    penwidth=1.7
+  ];
+
+  // -----------------------------------------------------------------------
+  // Coluna 1 — entrada, composição e fontes externas
+  // -----------------------------------------------------------------------
+  bringup [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#0284C7" BGCOLOR="#E0F2FE">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_bringup</B></FONT><BR/><FONT COLOR="#075985">entrada e composição dos perfis</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>ATIVO</B>  sim.launch.py<BR/>Gazebo + bridge + EKF + SLAM + Nav2 + RViz</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>ATIVO</B>  real_sensors.launch.py<BR/>TF + OLEI + D455 + RViz; sem tração</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>MANUAL</B>  mecanum_motion_validator<BR/>PUB /cmd_vel • SUB /odom</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B"><B>PENDENTE</B>  real.launch.py completo<BR/><B>PENDENTE</B>  hybrid.launch.py por cenário</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  operator [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#7C3AED" BGCOLOR="#F3E8FF">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>Operador / missão</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>rviz2</B><BR/>visualização • TF • mapa • sensores • goal</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B">teleop / supervisor / cloud<BR/>ainda sem cadeia integrada</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  physical_sensors [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#334155" BGCOLOR="#F1F5F9">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>Sensores físicos</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7">OLEI LR-1BS5H<BR/><B>Ethernet • UDP/IPv4 • porta 2368</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7">Intel RealSense D455<BR/><B>USB 3 • librealsense</B></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B">IMU real: modelo e protocolo indefinidos</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  simulation [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9333EA" BGCOLOR="#FAE8FF">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>Gazebo Harmonic</B></FONT><BR/><FONT COLOR="#6B21A8">backend simulado</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7">GPU LiDAR • IMU • câmera RGBD</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>MecanumDrive system</B><BR/>SUB /cmd_vel • PUB /odom + /tf</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>JointStatePublisher system</B><BR/>PUB /joint_states</TD></TR>
+    </TABLE>
+  >];
+
+  {rank=same; bringup; operator; physical_sensors; simulation;}
+
+  // -----------------------------------------------------------------------
+  // Coluna 2 — adaptadores de mundo para ROS 2
+  // -----------------------------------------------------------------------
+  description [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#475569" BGCOLOR="#E2E8F0">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_description</B></FONT><BR/><FONT COLOR="#334155">corpo, juntas e frames</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>dgbot_level0.urdf.xacro</B><BR/>base + 4 rodas Mecanum + LiDAR + câmera + IMU</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>robot_state_publisher</B><BR/>PUB /tf + /tf_static • SUB /joint_states</TD></TR>
+    </TABLE>
+  >];
+
+  sensors_pkg [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#0891B2" BGCOLOR="#CFFAFE">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_sensors</B></FONT><BR/><FONT COLOR="#155E75">drivers do mundo físico</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>olei_lr_1bs5h_driver</B><BR/>pacote UDP 1240 B → sensor_msgs/LaserScan</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>realsense2_camera</B> (externo)<BR/>RGB + depth + PointCloud2 + TF</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B">driver de IMU real ainda não definido</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  gz_bridge [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9333EA" BGCOLOR="#FAE8FF">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>ros_gz_bridge</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>parameter_bridge</B><BR/>Gazebo Transport ↔ mensagens ROS 2</TD></TR>
+    </TABLE>
+  >];
+
+  {rank=same; description; sensors_pkg; gz_bridge;}
+
+  // -----------------------------------------------------------------------
+  // Coluna 3 — plano de dados e estimação
+  // -----------------------------------------------------------------------
+  perception_topics [label=<
+    <TABLE BORDER="2" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#2563EB" BGCOLOR="#EFF6FF">
+      <TR><TD COLSPAN="2" BGCOLOR="#DBEAFE"><FONT POINT-SIZE="15"><B>Percepção — ROS 2 / DDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/scan</B></TD><TD ALIGN="LEFT">sensor_msgs/LaserScan</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/imu/data</B></TD><TD ALIGN="LEFT">sensor_msgs/Imu</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>camera/*</B></TD><TD ALIGN="LEFT">Image • CameraInfo • PointCloud2<BR/><FONT COLOR="#B45309">nomes diferem em sim e real</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  state_topics [label=<
+    <TABLE BORDER="2" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#2563EB" BGCOLOR="#EFF6FF">
+      <TR><TD COLSPAN="2" BGCOLOR="#DBEAFE"><FONT POINT-SIZE="15"><B>Estado espacial — ROS 2 / DDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/odom</B></TD><TD ALIGN="LEFT">nav_msgs/Odometry</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/odometry/filtered</B></TD><TD ALIGN="LEFT">saída do EKF</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/map</B></TD><TD ALIGN="LEFT">nav_msgs/OccupancyGrid</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/tf • /tf_static</B></TD><TD ALIGN="LEFT">árvore de frames</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/joint_states</B></TD><TD ALIGN="LEFT">estado das juntas</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/clock</B></TD><TD ALIGN="LEFT">tempo do Gazebo em use_sim_time</TD></TR>
+    </TABLE>
+  >];
+
+  localization [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#0F766E" BGCOLOR="#CCFBF1">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_localization</B></FONT><BR/><FONT COLOR="#115E59">onde o robô está</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>ekf_filter_node</B> • robot_localization<BR/>SUB /odom + /imu/data<BR/>PUB /odometry/filtered + TF odom→base</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>slam_toolbox</B> • online_async<BR/>SUB /scan + TF<BR/>PUB /map + TF map→odom</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B">perfil de localização real ainda não existe</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  {rank=same; perception_topics; localization; state_topics;}
+
+  // -----------------------------------------------------------------------
+  // Coluna 4 — autonomia
+  // -----------------------------------------------------------------------
+  navigation [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#7C3AED" BGCOLOR="#F3E8FF">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_navigation</B></FONT><BR/><FONT COLOR="#6B21A8">wrapper/config; nós executados por pacotes nav2_*</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>bt_navigator</B><BR/>actions /navigate_to_pose • /navigate_through_poses</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7"><B>planner_server</B> • NavfnPlanner<BR/><B>controller_server</B> • RotationShim + RPP</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#DCFCE7">local/global <B>costmap</B><BR/><B>behavior_server</B> • spin • backup • wait</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>velocity_smoother</B> via launch upstream<BR/><B>AMCL</B> parametrizado, mas dormente no modo mapping</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>collision_monitor</B> e <B>docking_server</B><BR/>parametrizados; integração precisa de validação</TD></TR>
+    </TABLE>
+  >];
+
+  command_topics [label=<
+    <TABLE BORDER="2" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#2563EB" BGCOLOR="#EFF6FF">
+      <TR><TD COLSPAN="2" BGCOLOR="#DBEAFE"><FONT POINT-SIZE="15"><B>Missão e comando — ROS 2 / DDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/navigate_to_pose</B></TD><TD ALIGN="LEFT">action</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/cmd_vel_nav</B></TD><TD ALIGN="LEFT">saída de controle observada</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/cmd_vel_smoothed</B></TD><TD ALIGN="LEFT">entrada do collision monitor</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEE2E2"><B>/cmd_vel</B></TD><TD ALIGN="LEFT" BGCOLOR="#FEE2E2">Twist; múltiplos produtores</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>/emergency_stop</B></TD><TD ALIGN="LEFT">Bool; sem consumidor final</TD></TR>
+    </TABLE>
+  >];
+
+  {rank=same; navigation; command_topics;}
+
+  // -----------------------------------------------------------------------
+  // Coluna 5 — safety, controle e contratos próprios
+  // -----------------------------------------------------------------------
+  safety [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#DC2626" BGCOLOR="#FEE2E2">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_safety</B></FONT><BR/><FONT COLOR="#991B1B">protótipo fora dos launches atuais</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>safety_watchdog</B><BR/>SUB /cmd_vel • timeout 500 ms<BR/>PUB zero no mesmo /cmd_vel + /emergency_stop</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEE2E2"><FONT COLOR="#991B1B"><B>RISCO</B> realimentação no mesmo tópico</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B"><B>ALVO</B> Nav2 → árbitro/safety → hardware<BR/>+ E-stop físico + fail-safe no CLP</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  hardware [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#EA580C" BGCOLOR="#FFEDD5">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>dgbot_hardware</B></FONT><BR/><FONT COLOR="#9A3412">controle e integração industrial</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>DgbotSystemHardware</B><BR/>ros2_control SystemInterface mock/loopback</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEF3C7"><B>mecanum_drive_controller</B><BR/>YAML sim/real existe; fora do sim.launch atual</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#F1F5F9"><FONT COLOR="#64748B"><B>PENDENTE</B> dgbot_modbus_driver<BR/>registradores • heartbeat • watchdog • estado dos eixos</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  interfaces [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#64748B" BGCOLOR="#F1F5F9">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="14"><B>dgbot_interfaces</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#64748B">msg/ • srv/ • action/<BR/>estrutura criada, ainda vazia</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  {rank=same; safety; hardware; interfaces;}
+
+  // -----------------------------------------------------------------------
+  // Coluna 6 — planta de tração alvo
+  // -----------------------------------------------------------------------
+  physical_drive [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#64748B" BGCOLOR="#F1F5F9">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="15"><B>Cadeia física de tração — ALVO</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Intel NUC / nó ROS 2</TD></TR>
+      <TR><TD ALIGN="CENTER" BGCOLOR="#FFEDD5"><B>Ethernet • Modbus TCP</B><BR/>mapa de registradores ainda não consolidado</TD></TR>
+      <TR><TD ALIGN="LEFT">CLP Delta AS228T</TD></TR>
+      <TR><TD ALIGN="CENTER" BGCOLOR="#FFEDD5"><B>CANopen • CiA 402</B><BR/>modo e objetos ainda dependem do manual aprovado</TD></TR>
+      <TR><TD ALIGN="LEFT">4 drives ↔ encoders ↔ 4 motores<BR/>42AIM30H e redutor 25:1 configurados, não validados fisicamente</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#FEE2E2"><FONT COLOR="#991B1B"><B>Não existe cadeia executável no workspace atual</B></FONT></TD></TR>
+    </TABLE>
+  >];
+
+  // -----------------------------------------------------------------------
+  // Fluxos principais. Linhas sólidas = implementado; tracejadas = alvo.
+  // -----------------------------------------------------------------------
+  physical_sensors -> sensors_pkg [label="UDP 2368 / USB 3", color="#EA580C", fontcolor="#9A3412", penwidth=2.2];
+  simulation -> gz_bridge [dir=both, label="Gazebo Transport", color="#9333EA", fontcolor="#6B21A8", penwidth=2.2];
+
+  sensors_pkg -> perception_topics [label="PUB"];
+  gz_bridge -> perception_topics [label="GZ → ROS"];
+  description -> state_topics [label="TF estático / juntas"];
+  gz_bridge -> state_topics [label="GZ → ROS"];
+
+  perception_topics -> localization [label="/scan + /imu/data"];
+  localization -> state_topics [label="/map + filtered + TF"];
+  perception_topics -> navigation [label="/scan"];
+  state_topics -> navigation [label="/odom + /map + TF"];
+  state_topics -> operator [label="visualização", constraint=false];
+  perception_topics -> operator [label="visualização", constraint=false];
+
+  operator -> navigation [label="navigate_to_pose"];
+  navigation -> command_topics [label="path → Twist"];
+  command_topics -> gz_bridge [label="/cmd_vel", constraint=false];
+  command_topics -> safety [label="watchdog atual", color="#B45309", fontcolor="#92400E"];
+  safety -> command_topics [label="zero + E-stop\nmesmo tópico", color="#B91C1C", fontcolor="#991B1B", constraint=false];
+  safety -> hardware [label="cadeia segura futura", style=dashed, color="#64748B", fontcolor="#475569"];
+  hardware -> physical_drive [label="Modbus TCP → CANopen", style=dashed, color="#EA580C", fontcolor="#9A3412", penwidth=2.2];
+  interfaces -> hardware [label="contratos futuros", style=dashed, color="#64748B", fontcolor="#475569"];
+
+  bringup -> description [label="carrega", color="#0284C7", fontcolor="#075985"];
+  bringup -> sensors_pkg [label="perfil real_sensors", color="#0284C7", fontcolor="#075985"];
+  bringup -> gz_bridge [label="perfil sim", color="#0284C7", fontcolor="#075985"];
+  bringup -> localization [label="perfil sim", color="#0284C7", fontcolor="#075985"];
+  bringup -> navigation [label="perfil sim", color="#0284C7", fontcolor="#075985"];
+
+  // Notas de síntese
+  warnings [label=<
+    <TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#B91C1C" BGCOLOR="#FEE2E2">
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="14"><B>Decisões abertas que o mapa revela</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">1. Definir um único árbitro para /cmd_vel.</TD></TR>
+      <TR><TD ALIGN="LEFT">2. Eliminar disputa de TF odom → base_footprint entre Gazebo e EKF.</TD></TR>
+      <TR><TD ALIGN="LEFT">3. Decidir se Nav2 consome /odom ou /odometry/filtered.</TD></TR>
+      <TR><TD ALIGN="LEFT">4. Fechar perfis real/hybrid e a cadeia safety → CLP.</TD></TR>
+      <TR><TD ALIGN="LEFT">5. Validar divergência geométrica do controlador Mecanum.</TD></TR>
+    </TABLE>
+  >];
+
+  physical_drive -> warnings [style=invis];
+
+  legend [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#CBD5E1" BGCOLOR="#FFFFFF">
+      <TR><TD BGCOLOR="#DCFCE7"><B>verde</B></TD><TD ALIGN="LEFT">implementado e ligado em algum launch</TD></TR>
+      <TR><TD BGCOLOR="#FEF3C7"><B>amarelo</B></TD><TD ALIGN="LEFT">código/config existe; integração parcial</TD></TR>
+      <TR><TD BGCOLOR="#F1F5F9"><B>cinza</B></TD><TD ALIGN="LEFT">planejado, placeholder ou indefinido</TD></TR>
+      <TR><TD BGCOLOR="#FEE2E2"><B>vermelho</B></TD><TD ALIGN="LEFT">risco ou decisão arquitetural aberta</TD></TR>
+      <TR><TD><FONT COLOR="#2563EB"><B>azul</B></FONT></TD><TD ALIGN="LEFT">mensagens/actions ROS 2 sobre RMW/DDS</TD></TR>
+      <TR><TD><FONT COLOR="#EA580C"><B>laranja</B></FONT></TD><TD ALIGN="LEFT">protocolo de hardware/rede</TD></TR>
+    </TABLE>
+  >];
+
+  warnings -> legend [style=invis];
+}

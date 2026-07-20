@@ -1,5 +1,10 @@
 # Sprint 6 — Tracao Real
 
+> **Planejamento histórico, não procedimento de movimento.** Modo PV, objeto
+> `60FFh`, escala e sequência CiA 402 precisam ser confirmados nos manuais exatos
+> do CLP e dos drives. Safety, fail-safe e testes sem torque são gates anteriores
+> a qualquer comando real.
+
 ## Objetivo
 
 Mover o robo fisico usando ROS 2.

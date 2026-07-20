@@ -87,6 +87,12 @@ CLP -> retorno Modbus -> odometria/estado ROS -> validador
 O validador nao deve conhecer enderecos Modbus. Isso permite reutilizar o mesmo
 teste nos modos `sim`, `real` e `hybrid`.
 
+Esse é o desenho alvo. O executável atual publica diretamente em `/cmd_vel`,
+não possui resultado pass/fail e não pode ser executado com Nav2 ativo. Ele só
+poderá participar de HIL/real depois de receber um perfil isolado, passar pela
+cadeia de safety e ter critérios automáticos; até lá permanece somente como
+evidência histórica de simulação.
+
 ## Informacoes Ainda Necessarias
 
 Antes da implementacao real, confirmar:
@@ -105,7 +111,7 @@ Antes da implementacao real, confirmar:
 
 ## Sequencia Segura Recomendada
 
-1. Finalizar o validador Mecanum apenas em simulacao.
+1. Criar perfil `base-only` e finalizar o validador apenas em simulacao.
 2. Auditar o mapa de registradores e o programa do CLP.
 3. Implementar leitura Modbus sem movimento.
 4. Validar heartbeat, estados e falhas.

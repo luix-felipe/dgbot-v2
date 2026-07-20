@@ -2,16 +2,17 @@
 
 import math
 
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
+
 
 class MecanumMotionValidator(Node):
     def __init__(self):
         super().__init__('mecanum_motion_validator')
-        
+
         self.cmd_pub = self.create_publisher(
             Twist,
             '/cmd_vel',
@@ -151,6 +152,7 @@ class MecanumMotionValidator(Node):
 
     def start_current_test(self):
         test = self.tests[self.current_test_index]
+        test_name = test['name']
 
         self.start_x = self.current_x
         self.start_y = self.current_y
@@ -159,12 +161,13 @@ class MecanumMotionValidator(Node):
         self.state_start_time = self.get_clock().now()
 
         self.get_logger().info(
-            f"Starting test {self.current_test_index + 1}/{len(self.tests)}: "
-            f"{test['name']}"
+            f'Starting test {self.current_test_index + 1}/{len(self.tests)}: '
+            f'{test_name}'
         )
 
     def finish_current_test(self):
         test = self.tests[self.current_test_index]
+        test_name = test['name']
         self.publish_stop()
 
         delta_x = self.current_x - self.start_x
@@ -176,20 +179,20 @@ class MecanumMotionValidator(Node):
         expected_yaw = test['angular_z'] * self.motion_duration
 
         self.get_logger().info(
-            f"Finished test '{test['name']}': "
-            f"dx={delta_x:.3f} m, "
-            f"dy={delta_y:.3f} m, "
-            f"dyaw={delta_yaw:.3f} rad "
-            f"({math.degrees(delta_yaw):.1f} deg)"
+            f'Finished test {test_name!r}: '
+            f'dx={delta_x:.3f} m, '
+            f'dy={delta_y:.3f} m, '
+            f'dyaw={delta_yaw:.3f} rad '
+            f'({math.degrees(delta_yaw):.1f} deg)'
         )
 
         self.get_logger().info(
             'Expected vs measured: '
-            f"{self.format_axis_result('x', delta_x, expected_x, 'm')}; "
-            f"{self.format_axis_result('y', delta_y, expected_y, 'm')}; "
-            f"{self.format_axis_result('yaw', delta_yaw, expected_yaw, 'rad')}"
+            f'{self.format_axis_result("x", delta_x, expected_x, "m")}; '
+            f'{self.format_axis_result("y", delta_y, expected_y, "m")}; '
+            f'{self.format_axis_result("yaw", delta_yaw, expected_yaw, "rad")}'
         )
-            
+
         self.state = 'pausing'
         self.state_start_time = self.get_clock().now()
 
@@ -210,11 +213,11 @@ class MecanumMotionValidator(Node):
 
     def format_axis_result(self, name, measured, expected, unit):
         if abs(expected) < 1e-9:
-            return(
+            return (
                 f'{name}: expected=0.000 {unit},'
                 f'measured={measured:+.3f} {unit}'
             )
-        
+
         signed_error = measured - expected
         magnitude_error = abs(measured) - abs(expected)
         magnitude_error_percent = magnitude_error / abs(expected) * 100.0
@@ -267,7 +270,8 @@ class MecanumMotionValidator(Node):
             angle += 2.0 * math.pi
 
         return angle
-    
+
+
 def main(args=None):
     rclpy.init(args=args)
 

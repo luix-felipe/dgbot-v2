@@ -9,7 +9,9 @@ namespace dgbot_hardware
 hardware_interface::CallbackReturn DgbotSystemHardware::on_init(
   const hardware_interface::HardwareInfo & info)
 {
-  if (hardware_interface::SystemInterface::on_init(info) != hardware_interface::CallbackReturn::SUCCESS) {
+  if (hardware_interface::SystemInterface::on_init(info) !=
+    hardware_interface::CallbackReturn::SUCCESS)
+  {
     return hardware_interface::CallbackReturn::ERROR;
   }
 
@@ -54,7 +56,7 @@ hardware_interface::return_type DgbotSystemHardware::read(
   for (uint i = 0; i < hw_commands_.size(); i++) {
     // A velocidade lida do encoder virtual se iguala ao comando enviado
     hw_velocities_[i] = hw_commands_[i];
-    
+
     // Integração de Euler: Posição Atual = Posição Anterior + (Velocidade * Tempo)
     hw_positions_[i] = hw_positions_[i] + (hw_velocities_[i] * dt);
   }
@@ -64,7 +66,7 @@ hardware_interface::return_type DgbotSystemHardware::read(
 hardware_interface::return_type DgbotSystemHardware::write(
   const rclcpp::Time & /*time*/, const rclcpp::Duration & /*period*/)
 {
-  // MOCK HARDWARE: Em hardware físico real (como ESP32/Motores Passo), 
+  // MOCK HARDWARE: Em hardware físico real (como ESP32/Motores Passo),
   // aqui você transmitiria os dados de hw_commands_ via Serial (UART, SPI, CAN).
   // No mock, não há nada a fazer, o comando é lido diretamente na função read().
   return hardware_interface::return_type::OK;

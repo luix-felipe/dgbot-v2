@@ -15,7 +15,11 @@ setup(
         ('share/' + package_name + '/config/sim', glob('config/sim/*.yaml')),
         ('share/' + package_name + '/config/real', glob('config/real/*.yaml')),
         ('share/' + package_name + '/config/hybrid', glob('config/hybrid/*.yaml')),
-        ('share/' + package_name + '/launch', ['launch/navigation.launch.py']),
+        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
+        ('share/' + package_name + '/behavior_trees', (
+            glob('behavior_trees/*.xml')
+        )),
+        ('share/' + package_name + '/waypoints', glob('waypoints/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

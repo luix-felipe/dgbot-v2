@@ -15,6 +15,9 @@ setup(
         ('share/' + package_name + '/config/sim', glob('config/sim/*.yaml')),
         ('share/' + package_name + '/config/real', glob('config/real/*.yaml')),
         ('share/' + package_name + '/config/hybrid', glob('config/hybrid/*.yaml')),
+        ('share/' + package_name + '/maps', (
+            glob('maps/*.yaml') + glob('maps/*.pgm')
+        )),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

@@ -1,26 +1,28 @@
-# Pastas de compilação do colcon
-build/
-install/
-log/
+# Colcon build artifacts
+/build/
+/install/
+/log/
 
-# Arquivos temporários e de sistema
+# Local runtime evidence (bags, TF reports, maps, and debug logs)
+/artifacts/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
 *.swp
 *~
-.vscode/
 .DS_Store
 
-# Python
-__pycache__/
-*.pyc# Pastas de compilação do colcon (NUNCA commitar)
-build/
-install/
-log/
-
-# Arquivos temporários do Linux/Python
-*.swp
-*~
-__pycache__/
-*.pyc
-
-# Arquivos do VSCode
-.vscode/
+# Local environment files
+.env
+.env.*
+!.env.example

@@ -1,5 +1,9 @@
 # Status Geral do Projeto — 2026-06-01
 
+> **Snapshot de 2026-06-01.** Este relato foi preservado como evidência e pode
+> conter bloqueios superados ou decisões revistas. Para operação e planejamento
+> use o [status vivo](status.md) e o [roadmap atual](roadmap.md).
+
 ## Atualizacao — 2026-06-23
 
 A Sprint 3 foi fechada como concluida com pendencias controladas.

@@ -13,19 +13,23 @@ LiDAR real -> UDP 2368 -> dgbot_sensors -> /scan
 ## Evidencias de Comunicacao
 
 O LiDAR foi detectado na interface Ethernet `enp87s0`.
+Esta é uma evidência de bancada histórica; descubra a interface do host atual e
+repita a captura antes de concluir que a rede continua igual.
 
 Captura bruta:
 
 ```bash
-sudo tcpdump -i enp87s0 udp port 2368
+sudo tcpdump -ni enp87s0 udp port 2368 -c 20
 ```
 
 Como funciona:
 
 - `sudo`: executa com permissao de administrador.
 - `tcpdump`: captura pacotes de rede.
-- `-i enp87s0`: escolhe a interface Ethernet.
+- `-n`: evita resolução de nomes durante o diagnóstico.
+- `-i enp87s0`: escolhe a interface Ethernet registrada naquele teste.
 - `udp port 2368`: filtra apenas pacotes UDP na porta 2368.
+- `-c 20`: encerra depois de 20 pacotes.
 
 Resultado esperado:
 
@@ -126,6 +130,9 @@ Compilar:
 colcon build --symlink-install --packages-select dgbot_sensors
 ```
 
+Esse é um build incremental. Em uma instalação nova, faça primeiro
+`./tools/ws.bash build` para compilar todas as dependências locais.
+
 Como funciona:
 
 - `colcon build`: compila/instala pacotes ROS 2.
@@ -135,6 +142,7 @@ Como funciona:
 Carregar o ambiente:
 
 ```bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -172,14 +180,14 @@ Como funciona:
 Listar topicos:
 
 ```bash
-ros2 topic list | grep scan
+ros2 topic list -t | rg 'scan'
 ```
 
 Como funciona:
 
-- `ros2 topic list`: lista topicos ROS.
+- `ros2 topic list -t`: lista topicos ROS e seus tipos.
 - `|`: envia a saida do comando anterior para o proximo.
-- `grep scan`: filtra linhas que contem `scan`.
+- `rg 'scan'`: filtra linhas que contem `scan`.
 
 Ler uma mensagem:
 
@@ -199,7 +207,7 @@ Medir frequencia:
 ros2 topic hz /scan
 ```
 
-Resultado esperado com motor em 600 RPM:
+Resultado esperado com o rotor do LiDAR em 600 RPM:
 
 ```text
 average rate: 10.0

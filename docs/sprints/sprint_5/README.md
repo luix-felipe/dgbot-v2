@@ -1,5 +1,10 @@
 # Sprint 5 — Comunicacao Industrial
 
+> **Planejamento histórico, não contrato de I/O.** Endereços `D*`, heartbeat,
+> escalas, word order e permissões abaixo são hipóteses ainda não confirmadas
+> por manual/versionamento do CLP. Nenhum deles deve orientar escrita até haver
+> uma tabela de registradores revisada e validada somente em leitura.
+
 ## Objetivo
 
 Integrar NUC <-> CLP <-> CANopen.

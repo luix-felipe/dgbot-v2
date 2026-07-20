@@ -44,15 +44,18 @@ simulacao vindo do Gazebo.
 ## Build
 
 ```bash
-colcon build --symlink-install --packages-select dgbot_sensors dgbot_bringup
+./tools/ws.bash build
 ```
 
 Como funciona:
 
-- `colcon build`: compila/instala pacotes ROS 2 do workspace.
-- `--symlink-install`: instala usando links simbolicos, melhor para desenvolvimento.
-- `--packages-select`: limita o build aos pacotes listados.
-- `dgbot_sensors dgbot_bringup`: pacotes afetados por este bringup.
+- `ws.bash build`: carrega ROS e executa `colcon build --symlink-install`.
+- o build completo garante que bringup, description, sensores e dependências
+  locais usadas pelo Xacro estejam no mesmo overlay.
+
+`--packages-select dgbot_sensors dgbot_bringup` só é adequado como build
+incremental depois de um baseline completo; ele não constrói dependências
+locais ausentes.
 
 Depois:
 
@@ -139,7 +142,7 @@ Como funciona:
 Validar topicos da camera:
 
 ```bash
-ros2 topic list | grep -E "camera|depth|color|points"
+ros2 topic list -t | rg 'camera|depth|color|points'
 ```
 
 Medir frequencias:
@@ -185,7 +188,8 @@ Validado:
 
 ## Proximos Passos
 
-- Fazer validacao visual de bancada com LiDAR, RGB, depth e point cloud.
+- Repetir a [validacao visual de bancada](../validation/real_sensors_bench_visual.md)
+  na branch/commit corrente e registrar a evidência.
 - Adicionar TF fisico calibrado da camera.
 - Evoluir para `real_localization.launch.py` com EKF/SLAM/AMCL.
 - Criar `hybrid.launch.py` somente depois de definir regras de tempo entre

@@ -10,7 +10,8 @@ Objetivo:
 - evitar depender apenas de memoria ou logs antigos;
 - separar fonte oficial, arquivo local instalado e anotacao de projeto.
 
-Data de consolidacao: 2026-06-09.
+Data de consolidacao inicial: 2026-06-09. Índice interno revisado em
+2026-07-18.
 
 ## Convencao
 
@@ -143,6 +144,10 @@ do pacote Jazzy e do guia de odometria do Nav2.
 | Arquivo | Assunto |
 | --- | --- |
 | `docs/architecture/overview.md` | Estrutura sim/real/hybrid e arquitetura dos pacotes. |
+| `docs/architecture/amr_architecture_map.md` | Visão macro de pacotes, nós, tópicos e protocolos. |
+| `docs/architecture/interface_contracts.md` | Contratos atuais, alvos e decisões abertas. |
+| `docs/development/terminal_reference.md` | Comandos de teste e diagnóstico por nível de risco. |
+| `docs/roadmap.md` | Gates vivos entre SITL, bancada e hardware real. |
 | `docs/navigation/nav2_pause_report_2026-05-27.md` | Historico do gargalo Nav2 apos reorganizacao. |
 | `docs/troubleshooting/nav2_jazzy_bt_docking.md` | Correcao do `bt_navigator` e `docking_server`. |
 | `docs/troubleshooting/lidar_range_min_ogre2.md` | Diagnostico do LiDAR simulado e render engine. |

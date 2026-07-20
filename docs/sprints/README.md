@@ -1,5 +1,11 @@
 # DGBOT — Planejamento das Sprints
 
+> **Snapshot histórico.** Os estados abaixo registram o fechamento de cada
+> sprint à época e não equivalem à prontidão da branch atual. Consulte o
+> [status vivo](../status.md) e o [roadmap por gates](../roadmap.md). Safety é
+> um gate transversal antes de qualquer tração real, independentemente de sua
+> numeração histórica como Sprint 10.
+
 Projeto: DGBOT — Autonomous Mobile Robot Industrial  
 Stack principal: ROS 2 Jazzy + Gazebo Harmonic + Ubuntu 24.04  
 Arquitetura alvo: Intel NUC + CLP Delta AS228T + CANopen + LiDAR OLEI LR-1BS5H  

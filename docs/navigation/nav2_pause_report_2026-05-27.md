@@ -1,5 +1,10 @@
 # Relatorio de Pausa — Nav2 Pos-Reorganizacao
 
+> **Relato histórico encerrado.** A correção Jazzy descrita neste arquivo foi
+> validada posteriormente. Referências a "bloqueador atual" registram o momento
+> da investigação; a branch de refatoração ainda precisa ser revalidada em um
+> host com as dependências completas. Consulte o [status vivo](../status.md).
+
 Data: 2026-05-27
 
 ## Objetivo

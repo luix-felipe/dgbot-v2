@@ -14,6 +14,11 @@ robot_state_publisher -> TF do chassi
 RViz -> visualizacao
 ```
 
+Os resultados abaixo registram uma observação de bancada anterior, mas o
+documento original não fixou branch/commit. Para liberar a camada atual, repita
+o procedimento e registre o contexto mínimo descrito no
+[índice de validação](README.md).
+
 ## Pre-condicoes
 
 - LiDAR OLEI LR-1BS5H energizado e conectado via Ethernet.
@@ -25,6 +30,7 @@ RViz -> visualizacao
 ## Bringup
 
 ```bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -48,15 +54,14 @@ Como funciona:
 Listar topicos principais:
 
 ```bash
-ros2 topic list | grep -E "scan|camera|depth|color|points"
+ros2 topic list -t | rg 'scan|camera|depth|color|points'
 ```
 
 Como funciona:
 
-- `ros2 topic list`: lista todos os topicos ROS 2 ativos.
+- `ros2 topic list -t`: lista topicos ROS 2 ativos e seus tipos.
 - `|`: envia a saida do primeiro comando para o segundo.
-- `grep -E`: filtra usando uma expressao com alternativas.
-- `"scan|camera|depth|color|points"`: mostra apenas linhas com esses termos.
+- `rg`: filtra as linhas pelos nomes de sensores relevantes.
 
 Medir frequencia do LiDAR:
 
