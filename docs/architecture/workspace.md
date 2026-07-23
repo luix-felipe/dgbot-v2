@@ -1,0 +1,42 @@
+# Arquitetura do Workspace
+
+## Domínios
+
+```text
+robot      descrição física, sensores e acesso ao hardware
+system     contratos, segurança, inicialização e integrações externas
+autonomy   estimação de estado, localização, SLAM e navegação
+```
+
+## Pacotes planejados
+
+| Caminho | Pacote ROS 2 | Responsabilidade |
+|---|---|---|
+| `src/robot/description` | `dgbot_description` | Modelo, malhas, TF e recursos de simulação |
+| `src/robot/sensors` | `dgbot_sensors` | Sensores simulados e físicos |
+| `src/robot/hardware` | `dgbot_hardware` | `ros2_control`, fake hardware e hardware real |
+| `src/system/interfaces` | `dgbot_interfaces` | Mensagens, serviços e actions próprias |
+| `src/system/bringup` | `dgbot_bringup` | Entradas de execução e configurações integradas |
+| `src/system/safety` | `dgbot_safety` | Watchdogs, intertravamentos e parada segura |
+| `src/system/cloud` | `dgbot_cloud` | Telemetria e integrações externas |
+| `src/autonomy/localization` | `dgbot_localization` | EKF, localização e SLAM |
+| `src/autonomy/navigation` | `dgbot_navigation` | Nav2 e missões |
+
+`colcon` descobre pacotes recursivamente, portanto os agrupamentos intermediários
+não alteram os nomes nem o uso dos pacotes ROS 2.
+
+## Dependências
+
+O fluxo principal planejado é:
+
+```text
+description → simulation/hardware → sensors → localization → navigation
+                         ↓
+                      safety
+                         ↓
+                       bringup
+```
+
+Interfaces próprias só serão criadas quando uma interface padrão do ROS 2 não
+representar corretamente o contrato necessário.
+

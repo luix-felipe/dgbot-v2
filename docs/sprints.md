@@ -1,0 +1,476 @@
+# Planejamento das Sprints
+
+Este é o backlog executável da nova implementação do DGBOT-V2, iniciada em
+23 de julho de 2026. Ele substitui a antiga estrutura com um diretório e um
+`README.md` para cada sprint.
+
+Resultados da implementação anterior são tratados como aprendizado técnico.
+Depois do reset, nenhuma funcionalidade antiga é considerada pronta sem nova
+implementação e nova evidência.
+
+## Fluxo de entrega
+
+```text
+SITL ──> simulação integrada ──> bancada/HIL ──> hardware real ──> operação
+              │                       │                │
+              └──────── safety e evidências em todas as transições ────────┘
+```
+
+## Estados
+
+| Estado | Significado |
+|---|---|
+| `Concluída` | Critérios de saída atendidos e evidências registradas |
+| `Em andamento` | Trabalho ativo dentro do escopo da sprint |
+| `Bloqueada` | Existe uma dependência externa identificada |
+| `Planejada` | Escopo definido, execução ainda não iniciada |
+
+Uma sprint antiga marcada como concluída não transfere esse estado para a base
+nova.
+
+## Definição de pronto
+
+Toda sprint deve:
+
+1. compilar em workspace limpo;
+2. possuir testes automatizados proporcionais ao risco;
+3. documentar entradas, saídas, parâmetros, tópicos e frames afetados;
+4. definir métricas e tolerâncias antes do ensaio de aceite;
+5. registrar comandos, versões e evidências suficientes para reprodução;
+6. não introduzir publicação concorrente de TF ou comandos;
+7. atualizar o estado e as pendências neste arquivo.
+
+Falha de rede, processo, sensor ou comando deve ter comportamento explícito.
+Funcionalidade real só avança depois de passar pelos gates de segurança
+aplicáveis.
+
+## Visão geral
+
+| Sprint | Resultado principal | Dependência | Estado |
+|---:|---|---|---|
+| 0 | Infraestrutura reproduzível | — | Concluída |
+| 1 | Contratos e interfaces definidos | 0 | Planejada |
+| 2 | Descrição do robô validada | 1 | Planejada |
+| 3 | Robô estável e parado no Gazebo | 2 | Planejada |
+| 4 | Rodas expostas por `ros2_control` | 3 | Planejada |
+| 5 | Movimento Mecanum e odometria validados | 4 | Planejada |
+| 6 | Sensores simulados e bridges estáveis | 3 | Planejada |
+| 7 | Odometria fundida pelo EKF | 5, 6 | Planejada |
+| 8 | Mapeamento 2D reproduzível | 7 | Planejada |
+| 9 | Missão simulada A → B → A | 8 | Planejada |
+| 10 | Cadeia de comando segura | 5 | Planejada |
+| 11 | Bringup explícito para cada perfil | 7, 9, 10 | Planejada |
+| 12 | Comunicação industrial somente leitura | 10, 11 | Planejada |
+| 13 | Tração real controlada | 12 | Planejada |
+| 14 | Sensores físicos calibrados | 11 | Planejada |
+| 15 | Localização e navegação reais | 13, 14 | Planejada |
+| 16 | Cloud e telemetria desacopladas | 11 | Planejada |
+| 17 | Comissionamento operacional | 15, 16 | Planejada |
+
+## Sprint 0 — Infraestrutura reproduzível
+
+**Objetivo:** estabelecer a base do repositório e do workspace ROS 2.
+
+**Entregas**
+
+- árvore por domínios `robot`, `system` e `autonomy`;
+- README, índice de documentação, convenções e `.gitignore`;
+- pacote mínimo `dgbot_description`;
+- build isolado do workspace.
+
+**Critério de saída**
+
+- `colcon list` encontra somente os pacotes realmente implementados;
+- `colcon build --symlink-install` termina sem falha;
+- arquivos gerados não aparecem no Git;
+- estrutura e comandos básicos estão documentados.
+
+**Estado:** Concluída.
+
+## Sprint 1 — Contratos e interfaces
+
+**Objetivo:** definir APIs ROS 2 antes de criar dependências entre pacotes.
+
+**Entregas**
+
+- inventário de tópicos, serviços, actions e frames;
+- contrato da cadeia de comando, odometria, estado e diagnóstico;
+- decisão documentada entre interfaces padrão e customizadas;
+- `dgbot_interfaces` somente se houver necessidade comprovada.
+
+**Critério de saída**
+
+- cada interface possui produtor, consumidor, QoS, unidade e frame definidos;
+- nenhuma mensagem própria duplica `geometry_msgs`, `nav_msgs`,
+  `sensor_msgs`, `std_srvs` ou `diagnostic_msgs`;
+- alterações incompatíveis ficam identificadas antes de haver consumidores.
+
+**Estado:** Planejada.
+
+## Sprint 2 — Descrição do robô
+
+**Objetivo:** obter um modelo geométrico e dinâmico independente de hardware.
+
+**Entregas**
+
+- revisão do XACRO e remoção da dependência antiga de `dgbot_hardware`;
+- uso de URIs `package://` para recursos instalados;
+- links, joints, limites, colisões e inércias revisados;
+- frames básicos de chassi, rodas e sensores;
+- launch de inspeção com `robot_state_publisher` e RViz.
+
+**Critério de saída**
+
+- XACRO expande sem dependência de pacote ainda não implementado;
+- `check_urdf` não reporta erro;
+- árvore TF é conectada e não possui autoridades duplicadas;
+- colisões e inércias passam verificações numéricas e inspeção visual.
+
+**Estado:** Planejada. URDF/XACRO e malhas anteriores foram preservados, mas
+ainda não foram revalidados.
+
+## Sprint 3 — Simulação mínima
+
+**Objetivo:** fazer o robô permanecer estável e parado no Gazebo Harmonic.
+
+**Entregas**
+
+- mundo mínimo versionado;
+- spawn determinístico;
+- parâmetros de física documentados;
+- bridge apenas para `/clock` quando necessário.
+
+**Critério de saída**
+
+- o robô não cai, salta ou intersecta o solo;
+- não há `NaN`, explosão de juntas ou movimento sem comando;
+- pose e uso de recursos são medidos durante ensaio com duração definida;
+- reiniciar o cenário produz o mesmo estado inicial.
+
+**Estado:** Planejada.
+
+## Sprint 4 — Controle das rodas
+
+**Objetivo:** expor as quatro rodas pela API de `ros2_control`.
+
+**Entregas**
+
+- `dgbot_hardware` com backend simulado ou fake;
+- interfaces de comando e estado das juntas;
+- `joint_state_broadcaster`;
+- controlador Mecanum e `controllers.yaml`;
+- limites coerentes com o modelo.
+
+**Critério de saída**
+
+- controladores configuram, ativam e desativam deterministicamente;
+- estados das quatro juntas são publicados com nomes e sinais corretos;
+- perda ou desativação do controlador envia saída neutra;
+- testes verificam ordem e mapeamento das rodas.
+
+**Estado:** Planejada.
+
+## Sprint 5 — Movimento básico
+
+**Objetivo:** validar `/cmd_vel` → rodas → `/odom` antes de adicionar autonomia.
+
+**Entregas**
+
+- ensaios separados de frente/trás, lateralidade e rotação;
+- odometria e TF `odom -> base_footprint`;
+- validador automático com término pass/fail;
+- covariâncias iniciais justificadas.
+
+**Critério de saída**
+
+- sinais e sentidos das quatro rodas passam em todos os movimentos;
+- erro de distância, ângulo, acoplamento e repetibilidade é medido contra
+  tolerâncias definidas antes do teste;
+- existe uma única autoridade para `odom -> base_footprint`;
+- comando zero resulta em parada dentro do limite definido.
+
+**Estado:** Planejada.
+
+## Sprint 6 — Sensores simulados
+
+**Objetivo:** disponibilizar LiDAR, IMU e câmera simulados com tempo e TF
+coerentes.
+
+**Entregas**
+
+- sensores no modelo;
+- bridges `ros_gz` mínimos;
+- `/scan`, `/imu` e streams de câmera;
+- QoS, frequências, timestamps e frames documentados.
+
+**Critério de saída**
+
+- tópicos mantêm frequência e latência dentro das tolerâncias definidas;
+- mensagens usam frames existentes e tempo simulado;
+- o LiDAR produz ranges válidos sem auto-interseção;
+- reinício de bridges não duplica publishers ou TF.
+
+**Estado:** Planejada.
+
+## Sprint 7 — Localização e EKF
+
+**Objetivo:** fundir odometria e IMU sem superestimar o yaw Mecanum.
+
+**Entregas**
+
+- configuração do `robot_localization`;
+- contrato para `/odom`, `/odometry/filtered` e TF;
+- covariâncias e variáveis fundidas documentadas;
+- testes de sensor ausente, atraso e reinício.
+
+**Critério de saída**
+
+- apenas uma fonte publica `odom -> base_footprint`;
+- não existem loops ou saltos de TF;
+- yaw, velocidade lateral e covariância são avaliados em trajetórias conhecidas;
+- perda de IMU ou odometria tem comportamento observável e seguro.
+
+**Estado:** Planejada.
+
+## Sprint 8 — SLAM 2D
+
+**Objetivo:** criar e salvar mapas 2D reproduzíveis.
+
+**Entregas**
+
+- perfil de mapeamento do SLAM Toolbox;
+- contrato `map -> odom`;
+- procedimento de exploração e salvamento;
+- diretório de artefatos separado dos mapas aprovados.
+
+**Critério de saída**
+
+- `/scan`, `/map` e `/tf` permanecem consistentes;
+- fechamento de loop é avaliado com métricas definidas;
+- mapa salvo pode ser carregado em uma execução limpa;
+- origem, resolução, versão e ambiente do mapa ficam registrados.
+
+**Estado:** Planejada.
+
+## Sprint 9 — Navegação simulada
+
+**Objetivo:** executar missão repetível A → B → A em simulação.
+
+**Entregas**
+
+- Nav2, costmaps, footprint, planner e controller;
+- behavior tree e recovery behaviors;
+- waypoints versionados;
+- cenário automático de missão.
+
+**Critério de saída**
+
+- lifecycle sobe sem intervenção manual;
+- metas A → B → A terminam dentro das tolerâncias definidas;
+- cancelamento, obstáculo, perda de scan e timeout levam a comportamento seguro;
+- costmaps são inspecionados contra obstáculos fantasmas e footprint incorreto.
+
+**Estado:** Planejada.
+
+## Sprint 10 — Segurança e autoridade de comando
+
+**Objetivo:** garantir que somente comandos autorizados cheguem ao backend.
+
+**Entregas**
+
+- entradas distintas para Nav2, teleop e testes;
+- arbitragem com prioridade, validade e timeout;
+- saída exclusiva aprovada pelo safety;
+- E-stop lógico latched com reset explícito;
+- modelo para integração futura com relé e CLP conforme NR-12.
+
+**Critério de saída**
+
+- nenhum produtor publica diretamente no backend;
+- watchdog nunca assina e publica no mesmo tópico;
+- comando ausente, inválido ou vencido resulta deterministicamente em zero;
+- reinício de nó, perda de rede e E-stop são cobertos por testes.
+
+**Estado:** Planejada. Esta sprint é gate obrigatório antes de qualquer escrita
+em hardware industrial.
+
+## Sprint 11 — Bringup e perfis
+
+**Objetivo:** oferecer entradas de execução reproduzíveis e sem configuração
+implícita.
+
+**Entregas**
+
+- launches pequenos para `description`, `base`, `sim`, `slam`,
+  `localization` e `navigation`;
+- perfis explícitos `sim`, `real` e `hybrid` quando existirem;
+- parâmetros separados por backend;
+- diagnóstico inicial dos componentes.
+
+**Critério de saída**
+
+- cada launch declara entradas e dependências;
+- perfil real não carrega configuração simulada implicitamente;
+- trocar backend preserva as APIs ROS aprovadas;
+- desligamento encerra controladores e processos em ordem segura.
+
+**Estado:** Planejada.
+
+## Sprint 12 — Comunicação industrial
+
+**Objetivo:** integrar NUC e CLP inicialmente sem autoridade de movimento.
+
+**Entregas**
+
+- mapa oficial e versionado de registradores;
+- unidades, escalas, endianness, permissões e timeouts;
+- cliente somente leitura;
+- diagnóstico de CLP, rede e quatro drives;
+- simulador ou mock para testes de falha.
+
+**Critério de saída**
+
+- leitura é repetível e não habilita torque;
+- desconexão, valor fora de faixa e reconexão são testados;
+- nenhum endereço ou objeto CANopen é usado com base apenas em hipótese;
+- revisão conjunta de software, elétrica, CLP e safety libera a escrita.
+
+**Estado:** Planejada.
+
+## Sprint 13 — Tração real controlada
+
+**Objetivo:** mover o robô físico com progressão segura e feedback dos eixos.
+
+**Entregas**
+
+- backend real de `dgbot_hardware`;
+- estados CANopen/CiA 402 confirmados nos manuais;
+- encoder e falhas dos quatro drives;
+- enable, timeout, E-stop físico e parada do CLP;
+- ensaios graduais: sem torque, rodas suspensas e área isolada.
+
+**Critério de saída**
+
+- sinais, escalas e sentidos passam com rodas suspensas;
+- falhas de NUC, rede, CLP, drive e comando levam ao estado seguro;
+- sobrevelocidade e inversão instantânea são impedidas;
+- o robô só toca o chão após aprovação formal dos gates anteriores.
+
+**Estado:** Planejada.
+
+## Sprint 14 — Sensores físicos
+
+**Objetivo:** integrar e calibrar a percepção usada no robô real.
+
+**Entregas**
+
+- seleção confirmada do LiDAR e driver compatível;
+- `sick_scan_xd` quando o modelo físico for suportado;
+- `realsense2_camera`;
+- fonte de IMU real;
+- TF extrínseca, rede, USB e sincronização temporal caracterizadas.
+
+**Critério de saída**
+
+- frequências, latências, perdas e largura de banda são medidas em mais de um
+  ensaio;
+- frames refletem a montagem mecânica final;
+- bags permitem desenvolvimento offline;
+- falha ou degradação de cada sensor é diagnosticada.
+
+**Estado:** Planejada.
+
+## Sprint 15 — Localização e navegação reais
+
+**Objetivo:** mapear, localizar e navegar no ambiente físico com segurança.
+
+**Entregas**
+
+- EKF e parâmetros reais;
+- mapa aprovado e perfil de localização;
+- footprint e costmaps medidos;
+- AMCL ou solução de localização escolhida;
+- missão A → B → A e procedimentos de recuperação.
+
+**Critério de saída**
+
+- repetibilidade de pose e metas atende tolerâncias definidas;
+- obstáculo, perda de localização e perda de sensor levam à parada ou
+  recuperação aprovada;
+- não existe bypass da cadeia de safety;
+- ensaio é repetido em condições operacionais representativas.
+
+**Estado:** Planejada.
+
+## Sprint 16 — Cloud e telemetria
+
+**Objetivo:** disponibilizar observabilidade remota sem controlar diretamente
+o movimento.
+
+**Entregas**
+
+- diagnósticos e estado do sistema;
+- logs estruturados e política de retenção;
+- transporte autenticado e configuração por ambiente;
+- operação offline e reconexão.
+
+**Critério de saída**
+
+- perda da cloud não afeta controle ou safety;
+- segredos não são versionados;
+- largura de banda, persistência e reconexão são testadas;
+- comandos remotos, se futuramente necessários, exigem contrato e análise de
+  risco próprios.
+
+**Estado:** Planejada.
+
+## Sprint 17 — Comissionamento
+
+**Objetivo:** liberar o DGBOT como plataforma operacional reproduzível.
+
+**Entregas**
+
+- checklists de energização, operação e desligamento;
+- versões e parâmetros aprovados;
+- backup, restauração e instalação limpa;
+- manutenção, rollback e coleta de evidências;
+- treinamento e demonstração da missão.
+
+**Critério de saída**
+
+- missão é repetível em operação prolongada;
+- falhas previstas possuem resposta e recuperação aprovadas;
+- safety físico e lógico é validado pelos responsáveis;
+- instalação limpa reproduz software, configuração e mapa liberados.
+
+**Estado:** Planejada.
+
+## Lições recuperadas da implementação anterior
+
+Estas observações orientam novos testes, mas não comprovam o estado atual:
+
+- o LiDAR simulado exigiu atenção a auto-interseção, pose e renderização OGRE2;
+- Nav2 Jazzy apresentou conflito ao registrar plugins BT internos novamente;
+- `docking_server` exigiu configuração explícita compatível com a versão usada;
+- costmaps chegaram a apresentar obstáculos aparentemente invisíveis;
+- um validador Mecanum manual ajudou a detectar sinal, escala e acoplamento,
+  mas precisa virar teste automático;
+- o watchdog antigo assinava e publicava no mesmo `/cmd_vel`, arquitetura que
+  não será repetida;
+- LiDAR e RealSense funcionaram em bancada, porém a calibração final dependia
+  da montagem mecânica;
+- endereços Modbus, objetos CANopen, escalas e word order antigos eram
+  hipóteses, não contratos aprovados.
+
+## Decisões abertas
+
+| Decisão | Deve estar resolvida até |
+|---|---:|
+| Licença do workspace | Sprint 1 |
+| Interfaces customizadas realmente necessárias | Sprint 1 |
+| Massa, geometria e limites físicos aprovados | Sprint 2 |
+| Autoridade de odometria e TF | Sprint 5 |
+| Nomes da cadeia de comando e prioridades | Sprint 10 |
+| Modelo exato do LiDAR físico | Sprint 14 |
+| Mapa oficial do CLP e backend industrial | Sprint 12 |
+| Tolerâncias quantitativas de cada ensaio | Antes do aceite da sprint correspondente |

@@ -1,12 +1,16 @@
-# Colcon build artifacts
+# ROS 2 / colcon
 /build/
 /install/
 /log/
 
-# Local runtime evidence (bags, TF reports, maps, and debug logs)
+# Runtime artifacts
 /artifacts/
+*.bag
+*.bag.active
+*.db3
+*.mcap
 
-# Python caches and test artifacts
+# Python and test caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -15,14 +19,22 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Editors and operating systems
-.vscode/
-.idea/
-*.swp
-*~
-.DS_Store
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+compile_commands.json
 
-# Local environment files
+# Local environments and secrets
 .env
 .env.*
 !.env.example
+.venv/
+venv/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
