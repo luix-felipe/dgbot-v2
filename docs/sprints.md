@@ -49,7 +49,7 @@ aplicáveis.
 | Sprint | Resultado principal | Dependência | Estado |
 |---:|---|---|---|
 | 0 | Infraestrutura reproduzível | — | Concluída |
-| 1 | Contratos e interfaces definidos | 0 | Planejada |
+| 1 | Contratos e interfaces definidos | 0 | Concluída |
 | 2 | Descrição do robô validada | 1 | Planejada |
 | 3 | Robô estável e parado no Gazebo | 2 | Planejada |
 | 4 | Rodas expostas por `ros2_control` | 3 | Planejada |
@@ -91,6 +91,8 @@ aplicáveis.
 
 **Objetivo:** definir APIs ROS 2 antes de criar dependências entre pacotes.
 
+**Contrato aprovado:** [Contratos de Arquitetura ROS 2](contracts.md).
+
 **Entregas**
 
 - inventário de tópicos, serviços, actions e frames;
@@ -105,7 +107,8 @@ aplicáveis.
   `sensor_msgs`, `std_srvs` ou `diagnostic_msgs`;
 - alterações incompatíveis ficam identificadas antes de haver consumidores.
 
-**Estado:** Planejada.
+**Estado:** Concluída. O diretório `src/system/interfaces` permanece reservado;
+não há necessidade comprovada de criar `dgbot_interfaces` nesta etapa.
 
 ## Sprint 2 — Descrição do robô
 
@@ -320,6 +323,9 @@ implícita.
 
 **Objetivo:** integrar NUC e CLP inicialmente sem autoridade de movimento.
 
+O inventário, as evidências históricas e as decisões que limitam esta sprint
+estão em [Hardware físico do AMR](hardware.md).
+
 **Entregas**
 
 - mapa oficial e versionado de registradores;
@@ -361,6 +367,9 @@ implícita.
 ## Sprint 14 — Sensores físicos
 
 **Objetivo:** integrar e calibrar a percepção usada no robô real.
+
+O histórico documenta uma bancada com OLEI LR-1BS5H e D455, mas a seleção do
+LiDAR a integrar precisa ser confirmada no AMR antes de escolher o driver.
 
 **Entregas**
 

@@ -38,5 +38,5 @@ description → simulation/hardware → sensors → localization → navigation
 ```
 
 Interfaces próprias só serão criadas quando uma interface padrão do ROS 2 não
-representar corretamente o contrato necessário.
-
+representar corretamente o contrato necessário. Os contratos aprovados estão
+em [Contratos de Arquitetura ROS 2](../contracts.md).

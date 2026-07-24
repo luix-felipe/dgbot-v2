@@ -1,0 +1,162 @@
+# Hardware Físico do AMR
+
+Este documento resgata o que estava registrado antes do reinício do workspace.
+Ele é a referência documental para o hardware físico nesta nova base; não
+restaura drivers, parâmetros ou autorização para movimentar o AMR.
+
+As informações abaixo foram consolidadas do commit histórico `faa4ae8`. Cada
+item é classificado pelo nível de evidência para evitar que uma configuração
+antiga vire especificação aprovada por acidente.
+
+## Estado resumido
+
+| Área | Situação herdada | Estado na base atual |
+|---|---|---|
+| Chassi e rodas Mecanum | Modelo e malhas existiam | Precisam de medição e validação |
+| Motores e redutores | Parâmetros configurados no XACRO/YAML | Não validados fisicamente |
+| CLP Delta AS228T | Arquitetura alvo documentada | Sem integração ROS 2 |
+| Drives e encoders | Quatro eixos previstos via CANopen/CiA 402 | Modelo, objetos e feedback a confirmar |
+| E-stop e cadeia de potência | Obrigatórios no desenho | Circuito e testes não documentados |
+| LiDAR OLEI LR-1BS5H | Observado em bancada | Revalidação necessária |
+| RealSense D455 | Observada em bancada | Montagem e TF final pendentes |
+| IMU física | Nenhuma fonte confirmada | Pendente de seleção e integração |
+
+Não havia, no histórico, driver Modbus TCP, mapa de registradores confirmado,
+comunicação ROS 2 com o CLP, leitura real de encoders, escrita CANopen nem
+bringup de tração real. Esses itens permanecem não implementados.
+
+## Inventário físico resgatado
+
+### Base móvel e tração
+
+| Item | Informação registrada | Evidência | Situação |
+|---|---|---|---|
+| Locomoção | Quatro rodas Mecanum | URDF/XACRO e malhas | Geometria física precisa ser medida |
+| Motor de tração | `42AIM30H`, 3.000 rpm, 0,48 N·m nominal | YAML antigo | Dados de catálogo/configuração; confirmar modelo e placa do motor |
+| Redutor | Relação 25:1, eficiência 0,85 | YAML antigo | Confirmar relação e eficiência efetiva |
+| Saída calculada | 12,57 rad/s e 10,20 N·m por conjunto | Derivada dos parâmetros acima | Não é limite aprovado de operação |
+| Raio da roda | 0,0465 m | XACRO preservado | Medir roda real sob carga |
+| Largura da roda | 0,05188 m | XACRO preservado | Medir e confirmar |
+| Wheelbase | 0,453 m | XACRO preservado | Medir entre eixos reais |
+| Bitola | 0,496 m | XACRO preservado | Medir entre centros de contato reais |
+| Massa do chassi | 45,2 kg | XACRO preservado | Pesar o AMR montado |
+
+As dimensões acima são candidatos para a Sprint 2. Elas não devem migrar para
+controladores, limites de velocidade ou cálculos de segurança antes de uma
+medição registrada.
+
+### Controle industrial e potência
+
+| Item | Informação registrada | Situação |
+|---|---|---|
+| Computador | Intel NUC como host ROS 2 | Modelo, sistema de alimentação e interfaces ainda não inventariados |
+| CLP | Delta AS228T | Arquitetura alvo confirmada documentalmente; programa e mapa de I/O não recuperados |
+| NUC → CLP | Ethernet / Modbus TCP | Planejado; sem driver e sem mapa de registradores validado |
+| CLP → drives | CANopen / CiA 402 | Planejado; modelos dos drives e objetos a confirmar nos manuais aprovados |
+| Eixos | Quatro drives, quatro motores e encoders | Feedback, resolução, escala, sentido e falhas ainda não confirmados |
+| Segurança física | E-stop, parada do CLP e cadeia de potência | Obrigatórios antes da tração; circuito, categoria e testes não documentados |
+
+O desenho de referência é:
+
+```text
+ROS 2 no NUC → Modbus TCP → CLP Delta AS228T → CANopen/CiA 402 → 4 drives → rodas
+                         ← estado, encoder, falhas e permissões ←
+```
+
+Isso descreve uma arquitetura pretendida, não uma interface industrial já
+aprovada. Em especial, ainda não está decidido se a cinemática Mecanum será
+calculada no ROS 2, no CLP ou em uma divisão explicitamente especificada entre
+ambos.
+
+### Sensores físicos
+
+| Item | Evidência histórica | Situação atual |
+|---|---|---|
+| LiDAR OLEI LR-1BS5H | Driver próprio recebia UDP na porta 2368; `/scan` foi observado perto de 10 Hz em bancada | Revalidar no commit atual; IP, interface e montagem não são configuração reutilizável |
+| Intel RealSense D455 | RGB, depth e point cloud foram observados perto de 10 Hz em USB 3 | Revalidar; posição mecânica e TF extrínseca final estão pendentes |
+| IMU | Existia apenas sensor simulado | Selecionar sensor físico, driver, frame e política de timestamp |
+| LiDAR via `sick_scan_xd` | Não há evidência histórica de equipamento SICK | Só integrar após confirmar o modelo físico compatível |
+
+O registro histórico do OLEI não decide a compra ou a integração futura. Ele
+apenas confirma que havia uma unidade OLEI em bancada. A Sprint 14 deve iniciar
+com a identificação do LiDAR efetivamente instalado e então escolher o driver
+compatível.
+
+## O que já estava encaminhado
+
+### Bancada de sensores
+
+Havia um bringup de bancada separado da simulação que iniciava modelo/TF,
+LiDAR OLEI, D455 e RViz, sem Gazebo, `ros2_control`, Modbus, CANopen ou
+tração. As observações registradas foram:
+
+- `/scan` no frame `laser_frame`, com taxa próxima de 10 Hz;
+- RGB, depth e point cloud da D455, também próximos de 10 Hz;
+- visualização conjunta no RViz;
+- separação explícita entre a bancada real de sensores e a simulação.
+
+Esse resultado é evidência histórica de bancada, não aceite da base atual:
+o documento de então não fixou commit para a observação e a montagem final da
+câmera ainda não estava definida.
+
+### Simulação Mecanum
+
+Um ensaio de 9 de julho de 2026 encontrou, em simulação, erro de escala entre
+aproximadamente 2,8% e 5,5%, baixo acoplamento entre eixos e sinais coerentes
+para avanço, recuo, lateralidade e rotação. O validador ainda publicava direto
+em `/cmd_vel`, não tinha resultado pass/fail automático e não deve ser usado
+como evidência para tração física.
+
+### Estrutura de software que existia
+
+Havia um mock de `ros2_control` que fazia loopback de comando e estado. Ele
+não acessava CLP, drive ou encoder e foi removido junto com a base anterior.
+Também existia um watchdog experimental que assinava e publicava no mesmo
+`/cmd_vel`; ele foi classificado como inseguro e não será reaproveitado.
+
+## Decisões documentadas para a nova base
+
+| Decisão | Motivo | Consequência |
+|---|---|---|
+| Nenhum parâmetro herdado é calibração aprovada | Geometria, motor e redução nunca foram medidos no AMR operado | A Sprint 2 mede e consolida os valores antes do controle |
+| O primeiro I/O industrial será somente leitura | Não há mapa de registradores ou lógica do CLP validados | Sprint 12 não habilita torque, escrita ou movimento |
+| Safety é independente do ROS | NUC, DDS ou rede podem falhar | E-stop e parada do CLP devem funcionar sem o NUC |
+| A saída segura de comando será exclusiva | O watchdog anterior podia consumir seu próprio comando zero | Nav2, teleop e testes não poderão chegar diretamente ao backend |
+| OLEI e D455 são evidências de bancada, não integrações correntes | Código e configuração foram removidos no reset | A Sprint 14 revalida ambos antes de reutilizá-los |
+| `sick_scan_xd` não será implementado por suposição | O histórico aponta OLEI, não um LiDAR SICK | Confirmar o modelo instalado antes de criar driver/configuração |
+
+## Gates para começar a tração real
+
+1. Inventário físico assinado: motores, drives, encoders, redutores, fonte,
+   fusíveis, E-stop, CLP e sensores.
+2. Medições registradas de raio, wheelbase, bitola, massa, sentido dos eixos e
+   limites mecânicos.
+3. Manuais aprovados e tabela de registradores com endereço, tipo, acesso,
+   unidade, escala, sinal, endianness, faixa e timeout.
+4. Leitura Modbus repetível de heartbeat, permissões, estado e falhas, sem
+   habilitar torque.
+5. Cadeia de safety testada: E-stop físico, parada do CLP, timeout de processo,
+   timeout de rede, reset explícito e saída de comando zero.
+6. Ensaio com rodas suspensas, velocidade/energia limitadas, área isolada,
+   observador e rollback independente do ROS.
+7. Só então, ensaio de baixa velocidade no piso controlado.
+
+## Informações a obter antes da Sprint 12
+
+| Informação | Fonte necessária |
+|---|---|
+| Modelo e manual dos quatro drives | Documentação do fabricante e inspeção do painel |
+| Programa, versão e mapa do CLP | Responsável pelo CLP/automação |
+| Endereços Modbus e objetos CANopen | Tabela oficial revisada |
+| Encoder, relação e limites de cada eixo | Datasheet e ensaio sem torque |
+| Diagrama de potência, E-stop e permissões | Projeto elétrico aprovado |
+| Modelo físico final do LiDAR e da IMU | Inspeção do AMR e nota técnica |
+| Montagem final da D455 | Desenho mecânico e medição da extrínseca |
+
+## Rastreabilidade
+
+Fontes históricas consolidadas: `docs/hardware/README.md`, orientação de CLP
+de 2026-07-08, documentos de safety e commissioning, contratos de interface,
+validação Mecanum de 2026-07-09 e validação de sensores em bancada. Todos
+pertencem ao commit `faa4ae8` e devem ser consultados como registro histórico,
+não como configuração operacional.

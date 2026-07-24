@@ -7,6 +7,8 @@ e configurações da implementação anterior não fazem parte desta base.
 
 - [Arquitetura do workspace](architecture/workspace.md)
 - [Convenções de desenvolvimento](development/conventions.md)
+- [Contratos de arquitetura ROS 2](contracts.md)
+- [Hardware físico do AMR](hardware.md)
 - [Planejamento das sprints](sprints.md)
 
 Documentos novos devem registrar o estado efetivamente validado. Hipóteses,

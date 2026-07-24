@@ -1,0 +1,193 @@
+# Contratos de Arquitetura ROS 2
+
+**Versão:** 0.1  
+**Estado:** aprovado para a implementação inicial da Sprint 1.
+
+Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
+implementação de simulação, controle ou hardware real. Ele especifica a API
+alvo; a sua existência não significa que os tópicos ou serviços já estejam em
+execução.
+
+Todos os nomes são relativos ao namespace do robô. Em uma instalação de robô
+único, `cmd_vel/safe`, por exemplo, resolve para `/cmd_vel/safe`; uma futura
+instalação multi-robô poderá usar o namespace `/<robot_name>` sem renomear a
+API interna.
+
+## Princípios obrigatórios
+
+- Uma transformação dinâmica possui uma única autoridade em cada perfil.
+- Um backend de movimento possui uma única entrada: `cmd_vel/safe`.
+- Nenhum produtor de intenção — Nav2, teleop ou teste — publica no backend.
+- Simulação, hardware e perfis híbridos preservam o significado da API; muda
+  apenas o produtor físico e a configuração declarada pelo bringup.
+- Valores sem timestamp, frame, unidade ou política de falha definida não são
+  contratos válidos.
+- A ausência de comando ou de estado necessário resulta em parada segura no
+  backend aplicável; nenhum consumidor deve reutilizar o último comando sem
+  limite temporal.
+
+## Perfis e tempo
+
+| Perfil | `use_sim_time` | Fonte de tempo | Atuadores | Situação |
+|---|---:|---|---|---|
+| `description` | `false` | relógio do sistema | nenhum | Sprint 2 |
+| `sim` | `true` | `/clock` do Gazebo | simulação/fake hardware | Sprint 3+ |
+| `real_sensors` | `false` | relógio do sistema | nenhum | Sprint 14 |
+| `real` | `false` | relógio do sistema | backend industrial | Sprint 13+ |
+| `hybrid` | declarado pelo launch | documentada por cenário | declarado pelo launch | posterior |
+
+Um launch híbrido só é válido se declarar explicitamente fontes de `/clock`,
+`scan`, `imu/data`, odometria, TF e comando. Não se misturam timestamps de
+simulação e de relógio do sistema no mesmo grafo de estimação.
+
+## Grafo de comando
+
+```text
+cmd_vel/nav ----\
+cmd_vel/teleop ---+--> command_mux --> cmd_vel/selected --> safety --> cmd_vel/safe
+cmd_vel/test ----/                              ^                    |
+                    estado do hardware + E-stop + timeout -----------+-->
+                                                   dgbot_hardware / simulador
+```
+
+A lógica de colisão, quando existir, integra a política do `dgbot_safety` ou é
+encadeada internamente a ele; ela não cria um caminho que contorne o safety.
+Em uma fase sem mapa/costmap, ela não é ativada, mas `command_mux` e `safety`
+continuam obrigatórios. A Sprint 10 implementará esta cadeia; os nomes ficam
+reservados desde já.
+
+| Interface | Tipo | Produtor autorizado | Consumidor | QoS | Unidade/frame | Regra de validade |
+|---|---|---|---|---|---|---|
+| `cmd_vel/nav` | `geometry_msgs/msg/TwistStamped` | `dgbot_navigation` | `command_mux` | confiável, depth 10 | m/s, rad/s; `header.frame_id=base_link` | expira no timeout da fonte |
+| `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | expira no timeout da fonte |
+| `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | proibido fora do perfil de teste |
+| `cmd_vel/selected` | `geometry_msgs/msg/TwistStamped` | `command_mux` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_link` | possui fonte e timeout rastreáveis |
+| `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `dgbot_hardware` ou adaptador simulado | confiável, depth 10 | m/s, rad/s; `base_link` | única entrada do backend; zero em falha |
+
+O `header.stamp` é obrigatório em todos os comandos. `header.frame_id` é
+`base_link`; vetores lineares usam eixo `x` para frente, `y` para a esquerda e
+vetor angular `z` positivo no sentido anti-horário. Os demais componentes de
+`Twist` são zero nesta plataforma planar.
+
+O timeout, a prioridade entre fontes e os limites de velocidade/aceleração são
+parâmetros do `command_mux` e do `dgbot_safety`, a serem aprovados na Sprint
+10. Esta Sprint não define valores físicos porque eles dependem da medição e da
+cadeia de segurança do AMR.
+
+## Estado de movimento e juntas
+
+| Interface | Tipo | Produtor autorizado | Consumidores | QoS | Frame/unidade |
+|---|---|---|---|---|---|
+| `joint_states` | `sensor_msgs/msg/JointState` | `dgbot_hardware` ou simulador | `robot_state_publisher`, diagnóstico | confiável, depth 10 | rad, rad/s, N·m; nomes do URDF |
+| `odom/raw` | `nav_msgs/msg/Odometry` | backend de rodas/simulador | `dgbot_localization`, testes | confiável, depth 10 | `odom` → `base_footprint`; m, m/s, rad/s |
+| `odometry/filtered` | `nav_msgs/msg/Odometry` | EKF | Nav2, diagnóstico | confiável, depth 10 | `odom` → `base_footprint`; m, m/s, rad/s |
+| `drive/status` | `diagnostic_msgs/msg/DiagnosticArray` | `dgbot_hardware` | safety, cloud, RViz/CLI | confiável, depth 10 | sem frame; chaves, níveis e texto padronizados |
+
+`odom/raw` é a odometria de rodas, sem fusão. Depois da Sprint 7, Nav2 consome
+`odometry/filtered`; antes disso, o perfil de movimento básico pode consumir
+somente `odom/raw`. O bringup deve declarar essa escolha, nunca remapear um
+dos tópicos silenciosamente para o outro.
+
+## Sensores
+
+| Interface | Tipo | Produtor autorizado | Consumidores | QoS | Frame/unidade |
+|---|---|---|---|---|---|
+| `scan` | `sensor_msgs/msg/LaserScan` | `dgbot_sensors` ou bridge simulado | SLAM, Nav2, RViz | `sensor_data`, depth 5 | `laser_frame`; rad, m, s |
+| `imu/data` | `sensor_msgs/msg/Imu` | `dgbot_sensors` ou bridge simulado | EKF | `sensor_data`, depth 5 | `imu_link`; m/s², rad/s, orientação |
+| `camera/color/image_raw` | `sensor_msgs/msg/Image` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/depth/image_rect_raw` | `sensor_msgs/msg/Image` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/depth/points` | `sensor_msgs/msg/PointCloud2` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/color/camera_info` | `sensor_msgs/msg/CameraInfo` | driver de câmera | percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+
+Nomes de câmera podem ser remapeados dentro do launch do driver, mas o
+contrato exposto pelo DGBOT deve manter esses nomes. A implantação física só
+fixará frequência, resolução, QoS final e autoridade TF após medição e
+calibração na Sprint 14.
+
+## TF e modelo
+
+```text
+map → odom → base_footprint → base_link
+                                  ├── laser_frame
+                                  ├── imu_link
+                                  ├── camera_link → camera_color_optical_frame
+                                  └── {front,rear}_{left,right}_wheel
+```
+
+| Transformação | Autoridade por perfil | Regra |
+|---|---|---|
+| `map → odom` | SLAM durante mapeamento; localizador durante operação em mapa | SLAM e localizador nunca publicam ao mesmo tempo |
+| `odom → base_footprint` | fonte de rodas até Sprint 6; EKF após Sprint 7 | uma fonte por launch |
+| `base_footprint → base_link` | `robot_state_publisher` | fixa, definida pelo URDF |
+| `base_link →` sensores | `robot_state_publisher` | fixa, após medida física; drivers não podem duplicar |
+| `base_link →` rodas | `robot_state_publisher` a partir de `joint_states` | juntas contínuas das rodas |
+
+`tf` usa a QoS dinâmica padrão do `tf2_ros`; `tf_static` é confiável,
+`transient_local`, depth 1. Todo `header.frame_id`, `child_frame_id` e frame de
+sensor precisa existir nessa árvore durante a execução.
+
+## Autonomia e mapas
+
+| Interface | Tipo | Produtor autorizado | Consumidores | QoS | Frame/unidade |
+|---|---|---|---|---|---|
+| `map` | `nav_msgs/msg/OccupancyGrid` | SLAM ou servidor de mapa | Nav2, RViz | confiável, `transient_local`, depth 1 | `map`; m por célula |
+| `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | cliente de missão/RViz | `bt_navigator` | action padrão | pose no frame `map` |
+| `slam_toolbox/save_map` | serviço do SLAM Toolbox | operador/automação | SLAM Toolbox | serviço padrão | caminho e nome validados pelo launch |
+
+`navigate_to_pose` só está disponível a partir da Sprint 9. Os nomes de ação e
+serviço pertencem aos pacotes externos e não justificam interfaces próprias.
+
+## Segurança, operação e diagnóstico
+
+| Interface | Tipo | Dono | Uso |
+|---|---|---|---|
+| `safety/status` | `diagnostic_msgs/msg/DiagnosticArray` | `dgbot_safety` | estado de armamento, timeout, fonte selecionada, E-stop e motivo da parada |
+| `safety/reset` | `std_srvs/srv/Trigger` | `dgbot_safety` | solicita reset lógico; só tem sucesso em condição física segura |
+| `system/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | agregador de diagnósticos | observabilidade local e cloud |
+| `system/health` | `std_srvs/srv/Trigger` | bringup/diagnóstico | verificação sem efeito em atuadores |
+
+`safety/reset` não substitui reset físico, E-stop nem permissão do CLP. A sua
+implementação permanece para a Sprint 10, com testes de falha e registro de
+auditoria.
+
+## Decisão sobre `dgbot_interfaces`
+
+**Decisão:** não criar o pacote `dgbot_interfaces` nesta sprint.
+
+Os contratos definidos usam mensagens, serviços e actions padronizados do ROS
+2. Criar mensagens próprias agora duplicaria semânticas existentes e congelaria
+uma API antes de confirmar o CLP, os drives e a política de safety.
+
+Uma interface customizada só pode ser proposta se todas as condições abaixo
+forem atendidas:
+
+1. `geometry_msgs`, `nav_msgs`, `sensor_msgs`, `diagnostic_msgs`, `std_srvs`
+   e actions/serviços dos pacotes de domínio não representarem o contrato;
+2. o novo tipo tiver campos, unidade, faixa, versão e política de
+   compatibilidade definidos;
+3. houver pelo menos dois consumidores ou uma necessidade de fronteira estável;
+4. a proposta for adicionada a este documento e revisada antes da criação do
+   pacote.
+
+O diretório `src/system/interfaces` permanece reservado, sem `package.xml`.
+
+## Mudanças de contrato
+
+Uma mudança incompatível inclui renomear tópico/frame, mudar tipo, unidade,
+semântica, autoridade TF ou política de falha. Antes de aplicá-la:
+
+1. atualizar este documento e a sprint afetada;
+2. listar produtores e consumidores impactados;
+3. criar teste ou ensaio de compatibilidade;
+4. remover a API antiga somente depois da migração declarada.
+
+## Aceite da Sprint 1
+
+- Os contratos de comando, movimento, sensores, TF, autonomia e diagnóstico
+  possuem tipo, produtor, consumidor, QoS, frame/unidade e regra de validade.
+- A cadeia de comando tem uma única saída para o backend.
+- Não há necessidade comprovada de interfaces customizadas.
+- `dgbot_interfaces` continua apenas como diretório reservado.
+
+Com estes critérios atendidos, a Sprint 2 pode revisar o URDF contra os nomes
+de frames, juntas e recursos definidos aqui.

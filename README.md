@@ -61,6 +61,8 @@ Não há launch de simulação, controle ou hardware real nesta base inicial.
 - [Índice da documentação](docs/README.md)
 - [Arquitetura do workspace](docs/architecture/workspace.md)
 - [Convenções de desenvolvimento](docs/development/conventions.md)
+- [Contratos de arquitetura ROS 2](docs/contracts.md)
+- [Hardware físico do AMR](docs/hardware.md)
 - [Planejamento das sprints](docs/sprints.md)
 
 ## Segurança
