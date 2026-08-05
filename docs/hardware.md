@@ -35,15 +35,29 @@ bringup de tração real. Esses itens permanecem não implementados.
 | Motor de tração | `42AIM30H`, 3.000 rpm, 0,48 N·m nominal | YAML antigo | Dados de catálogo/configuração; confirmar modelo e placa do motor |
 | Redutor | Relação 25:1, eficiência 0,85 | YAML antigo | Confirmar relação e eficiência efetiva |
 | Saída calculada | 12,57 rad/s e 10,20 N·m por conjunto | Derivada dos parâmetros acima | Não é limite aprovado de operação |
-| Raio da roda | 0,0465 m | XACRO preservado | Medir roda real sob carga |
+| Raio da roda | 0,048 m | Mock alinhado ao envelope da malha CAD | Medir raio efetivo da roda real sob carga |
 | Largura da roda | 0,05188 m | XACRO preservado | Medir e confirmar |
 | Wheelbase | 0,453 m | XACRO preservado | Medir entre eixos reais |
-| Bitola | 0,496 m | XACRO preservado | Medir entre centros de contato reais |
+| Bitola | 0,54812 m | Mock alinhado aos centros das malhas CAD | Medir entre centros de contato reais |
 | Massa do chassi | 45,2 kg | XACRO preservado | Pesar o AMR montado |
 
-As dimensões acima são candidatos para a Sprint 2. Elas não devem migrar para
-controladores, limites de velocidade ou cálculos de segurança antes de uma
-medição registrada.
+As dimensões acima foram consolidadas como baseline do modelo na Sprint 2. Elas
+não são calibração física e não devem virar limites de operação ou cálculos de
+segurança antes de uma medição registrada no AMR.
+
+### Rastreio de torque e damping
+
+O histórico não contém aumento do torque nominal. Desde o primeiro YAML
+encontrado, o motor permaneceu em `0,48 N·m`; o limite `10,2 N·m` foi calculado
+como `0,48 × 25 × 0,85` na saída do redutor. No commit `d9ee51c`, durante a
+integração CAD, quem mudou de `0.0` para `10.0` foi o damping das juntas, junto
+com parâmetros de atrito do Gazebo.
+
+O movimento observado depois disso usava um controlador de velocidade do
+Gazebo, portanto não demonstra que `10,2 N·m` seja torque físico medido nem que
+o damping `10.0` seja válido. A descrição neutra volta a damping zero; atrito,
+damping e resposta dos atuadores serão calibrados no backend `sim`. O valor de
+`10,2 N·m` continua apenas como baseline calculado e não autoriza torque real.
 
 ### Controle industrial e potência
 
@@ -118,7 +132,7 @@ Também existia um watchdog experimental que assinava e publicava no mesmo
 
 | Decisão | Motivo | Consequência |
 |---|---|---|
-| Nenhum parâmetro herdado é calibração aprovada | Geometria, motor e redução nunca foram medidos no AMR operado | A Sprint 2 mede e consolida os valores antes do controle |
+| Nenhum parâmetro herdado é calibração aprovada | Geometria, motor e redução nunca foram medidos no AMR operado | A Sprint 2 consolida o baseline de software; a medição física bloqueia a Sprint 13 |
 | O primeiro I/O industrial será somente leitura | Não há mapa de registradores ou lógica do CLP validados | Sprint 12 não habilita torque, escrita ou movimento |
 | Safety é independente do ROS | NUC, DDS ou rede podem falhar | E-stop e parada do CLP devem funcionar sem o NUC |
 | A saída segura de comando será exclusiva | O watchdog anterior podia consumir seu próprio comando zero | Nav2, teleop e testes não poderão chegar diretamente ao backend |

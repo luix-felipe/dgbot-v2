@@ -50,8 +50,8 @@ aplicáveis.
 |---:|---|---|---|
 | 0 | Infraestrutura reproduzível | — | Concluída |
 | 1 | Contratos e interfaces definidos | 0 | Concluída |
-| 2 | Descrição do robô validada | 1 | Planejada |
-| 3 | Robô estável e parado no Gazebo | 2 | Planejada |
+| 2 | Descrição do robô validada | 1 | Concluída |
+| 3 | Robô estável e parado no Gazebo | 2 | Concluída |
 | 4 | Rodas expostas por `ros2_control` | 3 | Planejada |
 | 5 | Movimento Mecanum e odometria validados | 4 | Planejada |
 | 6 | Sensores simulados e bridges estáveis | 3 | Planejada |
@@ -129,8 +129,24 @@ não há necessidade comprovada de criar `dgbot_interfaces` nesta etapa.
 - árvore TF é conectada e não possui autoridades duplicadas;
 - colisões e inércias passam verificações numéricas e inspeção visual.
 
-**Estado:** Planejada. URDF/XACRO e malhas anteriores foram preservados, mas
-ainda não foram revalidados.
+**Evidências**
+
+- `dgbot.urdf.xacro` expande e passa no `check_urdf`;
+- testes verificam árvore, frames, malhas, colisões, inércias, limites e o
+  envelope geométrico do mock derivado do CAD;
+- o pacote compila e os testes passam em workspace isolado;
+- `view_model.launch.py --show-args` carrega e o bringup headless inicializa
+  `robot_state_publisher` e `joint_state_publisher`;
+- malhas foram inspecionadas com as transformações do modelo e as rodas estão
+  recentralizadas em suas juntas;
+- bitola entre centros, raio, contato com o piso e colisão do chassi foram
+  alinhados ao envelope aproximado das malhas CAD;
+- o damping histórico `10.0` foi retirado da descrição neutra; parâmetros de
+  contato serão responsabilidade do perfil Gazebo.
+
+**Estado:** Concluída para o baseline de software. Medições no AMR físico
+continuam sendo gate obrigatório antes das Sprints 12 e 13; não são inferidas
+a partir do CAD.
 
 ## Sprint 3 — Simulação mínima
 
@@ -150,7 +166,42 @@ ainda não foram revalidados.
 - pose e uso de recursos são medidos durante ensaio com duração definida;
 - reiniciar o cenário produz o mesmo estado inicial.
 
-**Estado:** Planejada.
+**Tolerâncias do ensaio**
+
+- três execuções headless independentes, cada uma observada por pelo menos
+  `30 s` simulados;
+- deriva horizontal máxima de `5 mm`;
+- valor absoluto de roll, pitch e yaw menor que `0,5 deg`;
+- penetração estacionária de contato menor que `1 mm`;
+- velocidade angular residual de cada roda menor que `0,01 rad/s`, estimada
+  por duas amostras de pose separadas por pelo menos `2 s`.
+
+**Evidências — 5 de agosto de 2026**
+
+- ambiente: ROS 2 Jazzy, Gazebo Sim `8.11.0` / Harmonic, passo de física
+  `0,001 s`, fator de tempo real alvo `1,0` e gravidade `-9,80665 m/s²`;
+- `simulation.launch.py` iniciou servidor, `robot_state_publisher`, spawn e o
+  único bridge permitido, `/clock [rosgraph_msgs/msg/Clock]`;
+- o spawn retornou `Entity creation successful` nas três execuções;
+- `colcon test` passou com `13` testes, sem falhas ou testes ignorados.
+
+| Execução | Intervalo amostrado | Deriva XY | RPY final | Penetração de contato | Velocidade residual das rodas |
+|---:|---:|---:|---:|---:|---:|
+| 1 | `169,814–171,984 s` | `3,18e-11 m` | aproximadamente zero | `0,85 µm` | `0 rad/s` |
+| 2 | `35,673–37,903 s` | `3,18e-11 m` | aproximadamente zero | `0,85 µm` | `0 rad/s` |
+| 3 | `39,895–42,129 s` | `3,18e-11 m` | aproximadamente zero | `0,85 µm` | `0 rad/s` |
+
+Uma amostra headless adicional aos `47 s` registrou `63,9%` de um núcleo e
+`231,6 MiB` de RSS combinados para Gazebo, `robot_state_publisher` e bridge de
+clock. Esses números são baseline diagnóstico da máquina de desenvolvimento,
+não um limite portátil de aceite.
+
+Não foram carregados `ros2_control`, sensores ou bridges de movimento. A
+interrupção manual por `Ctrl-C` gera `SIGINT` (`-2`) no processo Gazebo e os nós
+ROS 2 encerram de forma limpa; isso não representa falha do ensaio.
+
+**Estado:** Concluída. O mundo mínimo é o baseline estável para os backends e
+controladores da Sprint 4.
 
 ## Sprint 4 — Controle das rodas
 
@@ -158,10 +209,12 @@ ainda não foram revalidados.
 
 **Entregas**
 
-- `dgbot_hardware` com backend simulado ou fake;
+- perfil `mock` com `mock_components/GenericSystem` para testes sem física;
+- perfil `sim` com `gz_ros2_control/GazeboSimSystem` para o Gazebo Harmonic;
 - interfaces de comando e estado das juntas;
 - `joint_state_broadcaster`;
-- controlador Mecanum e `controllers.yaml`;
+- `mecanum_drive_controller/MecanumDriveController` e `controllers.yaml`;
+- remaps explícitos `cmd_vel/safe -> */reference` e `*/odometry -> odom/raw`;
 - limites coerentes com o modelo.
 
 **Critério de saída**
@@ -170,6 +223,7 @@ ainda não foram revalidados.
 - estados das quatro juntas são publicados com nomes e sinais corretos;
 - perda ou desativação do controlador envia saída neutra;
 - testes verificam ordem e mapeamento das rodas.
+- somente um backend e uma autoridade de odometria ficam ativos por perfil.
 
 **Estado:** Planejada.
 
@@ -180,6 +234,7 @@ ainda não foram revalidados.
 **Entregas**
 
 - ensaios separados de frente/trás, lateralidade e rotação;
+- ensaio de contrato no perfil `mock` e ensaio de física no perfil `sim`;
 - odometria e TF `odom -> base_footprint`;
 - validador automático com término pass/fail;
 - covariâncias iniciais justificadas.
@@ -477,7 +532,7 @@ Estas observações orientam novos testes, mas não comprovam o estado atual:
 |---|---:|
 | Licença do workspace | Sprint 1 |
 | Interfaces customizadas realmente necessárias | Sprint 1 |
-| Massa, geometria e limites físicos aprovados | Sprint 2 |
+| Massa, geometria e limites físicos aprovados | Antes da Sprint 13; baseline de software concluído na Sprint 2 |
 | Autoridade de odometria e TF | Sprint 5 |
 | Nomes da cadeia de comando e prioridades | Sprint 10 |
 | Modelo exato do LiDAR físico | Sprint 14 |

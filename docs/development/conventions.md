@@ -20,6 +20,15 @@ detalhes de fabricante quando isso impedir a troca do backend.
 - Hardware real e simulado devem possuir seleção explícita.
 - Artefatos gerados ficam em `build/`, `install/`, `log/` ou `artifacts/`.
 
+## Linguagens
+
+- Nós, drivers, plugins, safety e ferramentas executadas continuamente são
+  implementados prioritariamente em C++.
+- Launch files são escritos em Python (`*.launch.py`).
+- Python permanece permitido para testes e ferramentas offline quando reduzir
+  complexidade; um nó de runtime em Python exige justificativa documentada.
+- Pacotes com código C++ usam `ament_cmake`, warnings de compilador e testes.
+
 ## Qualidade
 
 Cada etapa deve incluir:
@@ -38,10 +47,16 @@ colcon test
 colcon test-result --verbose
 ```
 
+## Referências externas
+
+Exemplos e tutoriais devem seguir a política de autoridade, compatibilidade e
+licenciamento descrita em [Referências Técnicas](../references.md). Material de
+outra distribuição ROS 2 é aprendizado, não API válida automaticamente no
+Jazzy.
+
 ## Segurança
 
 - Nunca publicar comandos de movimento sem uma autoridade de comando definida.
 - Ausência, atraso ou invalidez de comando deve resultar em estado seguro.
 - Integração real requer limites, timeout, E-stop físico e validação incremental.
 - Segredos, endereços locais e credenciais não entram no Git.
-

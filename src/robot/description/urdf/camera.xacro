@@ -1,63 +1,49 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <link name="camera_link">
-        <visual>
-            <geometry>
-                <box size="0.026 0.124 0.029"/>
-            </geometry>
-            <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
-        </visual>
-        <collision>
-            <geometry>
-                <box size="0.026 0.124 0.029"/>
-            </geometry>
-        </collision>
-        <inertial>
-            <mass value="0.072"/>
-            <origin xyz="0 0 0" rpy="0 0 0"/>
-            <inertia ixx="0.000097" ixy="0.0" ixz="0.0" iyy="0.000009" iyz="0.0" izz="0.000096"/>
-        </inertial>
-    </link>
+  <material name="camera_black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
 
-    <joint name="camera_joint" type="fixed">
-        <parent link="base_link"/>
-        <child link="camera_link"/>
-        <origin xyz="0.276 0 0.380" rpy="0 0 0"/>
-    </joint>
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.026 0.124 0.029"/>
+      </geometry>
+      <material name="camera_black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.026 0.124 0.029"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.072"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="0.000097" ixy="0.0" ixz="0.0"
+        iyy="0.000009" iyz="0.0" izz="0.000096"/>
+    </inertial>
+  </link>
 
-    <link name="camera_optical_link"/>
-    <joint name="camera_optical_joint" type="fixed">
-        <parent link="camera_link"/>
-        <child link="camera_optical_link"/>
-        <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
-    </joint>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.276 0 0.380" rpy="0 0 0"/>
+  </joint>
 
-    <gazebo reference="camera_link">
-        <sensor name="camera_sensor" type="rgbd_camera">
-            <always_on>1</always_on>
-            <update_rate>30.0</update_rate>
-            <visualize>true</visualize>
-            <topic>/camera</topic>
-            <gz_frame_id>camera_link</gz_frame_id>
-            
-            <camera>
-                <horizontal_fov>1.518</horizontal_fov> <image>
-                    <width>640</width>
-                    <height>480</height>
-                    <format>RGB_INT8</format>
-                </image>
-                <clip>
-                    <near>0.1</near>
-                    <far>10.0</far>
-                </clip>
-                <noise>
-                    <type>gaussian</type>
-                    <mean>0.0</mean>
-                    <stddev>0.007</stddev>
-                </noise>
-            </camera>
-        </sensor>
-    </gazebo>
+  <link name="camera_color_frame"/>
+  <joint name="camera_color_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_color_frame"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_color_optical_frame"/>
+  <joint name="camera_color_optical_joint" type="fixed">
+    <parent link="camera_color_frame"/>
+    <child link="camera_color_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi / 2} 0 ${-pi / 2}"/>
+  </joint>
 
 </robot>

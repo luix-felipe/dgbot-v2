@@ -14,7 +14,7 @@ autonomy   estimação de estado, localização, SLAM e navegação
 |---|---|---|
 | `src/robot/description` | `dgbot_description` | Modelo, malhas, TF e recursos de simulação |
 | `src/robot/sensors` | `dgbot_sensors` | Sensores simulados e físicos |
-| `src/robot/hardware` | `dgbot_hardware` | `ros2_control`, fake hardware e hardware real |
+| `src/robot/hardware` | `dgbot_hardware` | backends `ros2_control` mock, Gazebo e hardware real |
 | `src/system/interfaces` | `dgbot_interfaces` | Mensagens, serviços e actions próprias |
 | `src/system/bringup` | `dgbot_bringup` | Entradas de execução e configurações integradas |
 | `src/system/safety` | `dgbot_safety` | Watchdogs, intertravamentos e parada segura |
@@ -40,3 +40,6 @@ description → simulation/hardware → sensors → localization → navigation
 Interfaces próprias só serão criadas quando uma interface padrão do ROS 2 não
 representar corretamente o contrato necessário. Os contratos aprovados estão
 em [Contratos de Arquitetura ROS 2](../contracts.md).
+
+A separação entre controlador e backends está definida em
+[Backends de Movimento e Controlador Mecanum](backends.md).

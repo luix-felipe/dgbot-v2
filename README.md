@@ -37,13 +37,13 @@ continuam usando o prefixo `dgbot_`.
 ## Estado atual
 
 - Infraestrutura inicial do repositório criada.
-- Pacote mínimo `dgbot_description` disponível.
-- URDF/XACRO e malhas anteriores preservados, ainda não revalidados.
+- `dgbot_description` independente de hardware, com XACRO e árvore validados.
+- Launch de inspeção do modelo com `robot_state_publisher`, joint states e RViz.
+- Simulação mínima no Gazebo Harmonic validada sem controle ou sensores ativos.
 - Demais pacotes reservados, mas ainda não implementados.
 
-O XACRO preservado ainda referencia parâmetros do antigo `dgbot_hardware`.
-Essa dependência será removida ou redefinida antes de considerar a descrição do
-robô validada.
+As dimensões e extrínsecas atuais formam um baseline de software derivado do
+CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
 
 ## Uso básico
 
@@ -54,16 +54,25 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Não há launch de simulação, controle ou hardware real nesta base inicial.
+Para iniciar apenas o servidor da simulação mínima:
+
+```bash
+ros2 launch dgbot_description simulation.launch.py headless:=true gui:=false
+```
+
+O perfil atual publica somente a descrição/TF e faz bridge de `/clock`. Ainda
+não há controle, sensores simulados ou integração com hardware real.
 
 ## Documentação
 
 - [Índice da documentação](docs/README.md)
 - [Arquitetura do workspace](docs/architecture/workspace.md)
+- [Backends de movimento e controlador Mecanum](docs/architecture/backends.md)
 - [Convenções de desenvolvimento](docs/development/conventions.md)
 - [Contratos de arquitetura ROS 2](docs/contracts.md)
 - [Hardware físico do AMR](docs/hardware.md)
 - [Planejamento das sprints](docs/sprints.md)
+- [Referências técnicas](docs/references.md)
 
 ## Segurança
 

@@ -1,7 +1,8 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.1  
-**Estado:** aprovado para a implementação inicial da Sprint 1.
+**Versão:** 0.2
+**Estado:** aprovado para a implementação inicial; integração do controlador
+Mecanum revisada após a Sprint 2.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -16,7 +17,10 @@ API interna.
 ## Princípios obrigatórios
 
 - Uma transformação dinâmica possui uma única autoridade em cada perfil.
-- Um backend de movimento possui uma única entrada: `cmd_vel/safe`.
+- A cadeia de movimento possui uma única entrada externa: `cmd_vel/safe`,
+  remapeada para a entrada do controlador selecionado.
+- O backend de hardware recebe somente comandos de juntas do `ros2_control`;
+  não assina tópicos de intenção de movimento.
 - Nenhum produtor de intenção — Nav2, teleop ou teste — publica no backend.
 - Simulação, hardware e perfis híbridos preservam o significado da API; muda
   apenas o produtor físico e a configuração declarada pelo bringup.
@@ -31,7 +35,8 @@ API interna.
 | Perfil | `use_sim_time` | Fonte de tempo | Atuadores | Situação |
 |---|---:|---|---|---|
 | `description` | `false` | relógio do sistema | nenhum | Sprint 2 |
-| `sim` | `true` | `/clock` do Gazebo | simulação/fake hardware | Sprint 3+ |
+| `mock` | `false` | relógio do sistema | loopback `ros2_control`, sem física | Sprint 4+ |
+| `sim` | `true` | `/clock` do Gazebo | `gz_ros2_control`, com física | Sprint 3+ |
 | `real_sensors` | `false` | relógio do sistema | nenhum | Sprint 14 |
 | `real` | `false` | relógio do sistema | backend industrial | Sprint 13+ |
 | `hybrid` | declarado pelo launch | documentada por cenário | declarado pelo launch | posterior |
@@ -46,8 +51,14 @@ simulação e de relógio do sistema no mesmo grafo de estimação.
 cmd_vel/nav ----\
 cmd_vel/teleop ---+--> command_mux --> cmd_vel/selected --> safety --> cmd_vel/safe
 cmd_vel/test ----/                              ^                    |
-                    estado do hardware + E-stop + timeout -----------+-->
-                                                   dgbot_hardware / simulador
+                    estado do hardware + E-stop + timeout -----------+
+                                                                    │ remap
+                                                                    ▼
+                                             mecanum_drive_controller/reference
+                                                                    │
+                                                       interfaces das juntas
+                                                                    ▼
+                                                     backend mock | sim | real
 ```
 
 A lógica de colisão, quando existir, integra a política do `dgbot_safety` ou é
@@ -62,12 +73,19 @@ reservados desde já.
 | `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | expira no timeout da fonte |
 | `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | proibido fora do perfil de teste |
 | `cmd_vel/selected` | `geometry_msgs/msg/TwistStamped` | `command_mux` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_link` | possui fonte e timeout rastreáveis |
-| `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `dgbot_hardware` ou adaptador simulado | confiável, depth 10 | m/s, rad/s; `base_link` | única entrada do backend; zero em falha |
+| `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `mecanum_drive_controller/reference`, por remap explícito | confiável, depth 10 | m/s, rad/s; `base_link` | única entrada externa do controlador; zero em falha |
 
 O `header.stamp` é obrigatório em todos os comandos. `header.frame_id` é
 `base_link`; vetores lineares usam eixo `x` para frente, `y` para a esquerda e
 vetor angular `z` positivo no sentido anti-horário. Os demais componentes de
 `Twist` são zero nesta plataforma planar.
+
+`mecanum_drive_controller` é o nome da instância prevista do tipo
+`mecanum_drive_controller/MecanumDriveController`. O controlador escreve nas
+interfaces `velocity` das quatro juntas; o backend selecionado não recebe
+`cmd_vel`. Sua saída `mecanum_drive_controller/odometry` é remapeada para
+`odom/raw`. A política completa está em
+[Backends de Movimento e Controlador Mecanum](architecture/backends.md).
 
 O timeout, a prioridade entre fontes e os limites de velocidade/aceleração são
 parâmetros do `command_mux` e do `dgbot_safety`, a serem aprovados na Sprint
@@ -103,6 +121,11 @@ Nomes de câmera podem ser remapeados dentro do launch do driver, mas o
 contrato exposto pelo DGBOT deve manter esses nomes. A implantação física só
 fixará frequência, resolução, QoS final e autoridade TF após medição e
 calibração na Sprint 14.
+
+Os frames atuais de LiDAR, IMU e câmera são mantidos como baseline herdado e
+ficam **em observação**. A orientação invertida do LiDAR e a ausência dos frames
+de profundidade não serão alteradas antes da validação dos plugins/drivers nas
+Sprints 6 e 14.
 
 ## TF e modelo
 
