@@ -113,6 +113,19 @@ Esse resultado é evidência histórica de bancada, não aceite da base atual:
 o documento de então não fixou commit para a observação e a montagem final da
 câmera ainda não estava definida.
 
+### Baseline simulado atual
+
+O perfil `dgbot_sensors` não representa aceite do hardware físico. Ele recupera
+do legado um LiDAR de 270°, 819 amostras, alcance de `0,05–25 m` e `15 Hz`, uma
+câmera RGB-D de `640×480`, FOV horizontal `1,518 rad`, alcance de
+`0,10–10 m` e `30 Hz`, além de IMU ideal a `50 Hz`. A carcaça do LiDAR mantém a
+montagem invertida histórica, mas o `laser_frame` de dados foi separado e usa
+eixos REP-103.
+
+Na Sprint 14, modelo exato, extrínsecas, intrínsecas, ruído, taxa, interfaces
+de rede/USB e timestamps devem ser medidos novamente; nenhum desses parâmetros
+simulados deve ser enviado automaticamente a um driver físico.
+
 ### Simulação Mecanum
 
 Um ensaio de 9 de julho de 2026 encontrou, em simulação, erro de escala entre

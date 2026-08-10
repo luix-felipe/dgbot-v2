@@ -1,0 +1,43 @@
+"""Syntax and scope tests for DGBOT wheel-control launches."""
+
+import ast
+from pathlib import Path
+
+
+PACKAGE_ROOT = Path(__file__).parents[1]
+LAUNCH_ROOT = PACKAGE_ROOT / 'launch'
+
+
+def _source(name):
+    source = (LAUNCH_ROOT / name).read_text(encoding='utf-8')
+    ast.parse(source)
+    return source
+
+
+def test_mock_launch_uses_standalone_controller_manager():
+    """Mock runs without Gazebo and owns one controller manager."""
+    source = _source('mock_control.launch.py')
+
+    assert 'ros2_control_node' in source
+    assert 'dgbot_mock.urdf.xacro' in source
+    assert 'gz_ros2_control' not in source
+    assert 'use_sim_time\': False' in source
+
+
+def test_sim_launch_reuses_the_validated_minimal_simulation():
+    """Sim composes the existing world instead of duplicating its launch."""
+    source = _source('sim_control.launch.py')
+
+    assert 'simulation.launch.py' in source
+    assert 'dgbot_sim.urdf.xacro' in source
+    assert 'ros2_control_node' not in source
+    assert 'use_sim_time:=true' in source
+
+
+def test_both_profiles_preserve_the_external_motion_api():
+    """Backend selection must preserve command and odometry names."""
+    for launch_file in ('mock_control.launch.py', 'sim_control.launch.py'):
+        source = _source(launch_file)
+        assert '~/reference:=cmd_vel/safe' in source
+        assert '~/odometry:=odom/raw' in source
+        assert '~/tf_odometry:=/tf' in source

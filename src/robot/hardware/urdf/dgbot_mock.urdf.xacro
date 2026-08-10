@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dgbot">
+
+  <xacro:include filename="$(find dgbot_description)/urdf/dgbot.urdf.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_hardware)/urdf/dgbot_control.ros2_control.xacro"/>
+
+  <xacro:dgbot_ros2_control
+    system_name="DgbotMockSystem"
+    hardware_plugin="mock_components/GenericSystem"/>
+
+</robot>

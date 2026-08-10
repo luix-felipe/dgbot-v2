@@ -28,9 +28,13 @@ de safety de outro robô.
 | [gz_ros2_control Jazzy](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html) | backend de juntas para Gazebo Harmonic |
 | [Nav2](https://docs.nav2.org/) | navegação, lifecycle, costmaps, behavior trees e ações |
 | [Gazebo Harmonic](https://gazebosim.org/docs/harmonic/getstarted/) | SDF, física, sensores, plugins e integração com Gazebo |
+| [Sensores no Gazebo Harmonic](https://gazebosim.org/docs/harmonic/sensors/) | sistemas de mundo, LiDAR e publicação de dados simulados |
+| [ros_gz_bridge Jazzy](https://docs.ros.org/en/jazzy/p/ros_gz_bridge/) | mapeamento de mensagens e bridges ROS ↔ Gazebo |
+| [ros_gz_sim Jazzy](https://docs.ros.org/en/jazzy/p/ros_gz_sim/) | spawn, launches e exportação de caminhos de recursos |
 | [REP-103](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst) | unidades e convenções de eixos/frames |
 | [REP-105](https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst) | frames de plataformas móveis e autoridades TF |
 | [LaserScan Jazzy](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) | semântica angular, frame e unidades do LiDAR 2D |
+| [Image Jazzy](https://docs.ros.org/en/jazzy/p/sensor_msgs/msg/Image.html) | frame óptico, timestamp e representação de imagens |
 | [SLAM Toolbox Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/slam_toolbox/) | mapeamento, localização e serviços de mapa |
 | [robot_localization Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/robot_localization/) | EKF, frames, variáveis fundidas e covariâncias |
 

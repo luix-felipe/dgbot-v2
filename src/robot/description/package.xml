@@ -24,5 +24,7 @@
 
   <export>
     <build_type>ament_cmake</build_type>
+    <!-- Resolve package://dgbot_description/... after URDF-to-SDF conversion. -->
+    <gazebo_ros gazebo_model_path="${prefix}/../"/>
   </export>
 </package>

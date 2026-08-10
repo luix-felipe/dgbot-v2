@@ -1,0 +1,81 @@
+# Modelo e Perfil de Sensores
+
+## Separação de responsabilidades
+
+```text
+dgbot_description   geometria, massas e árvore de frames neutra
+        ↓
+dgbot_hardware      rodas e única autoridade ros2_control/Gazebo
+        ↓
+dgbot_sensors       sensores Gazebo, mundo de ensaio e bridges GZ_TO_ROS
+```
+
+`dgbot_sensors` inclui `dgbot_sim.urdf.xacro`; ele não cria outro controller
+manager, plugin Mecanum ou fonte de odometria. Essa direção de dependência
+permite que a descrição continue utilizável no RViz e que o backend de rodas
+continue testável sem renderização.
+
+## Modelo
+
+- `lidar_mount_link` representa a carcaça na montagem invertida herdada;
+- `laser_frame` cancela essa inversão e fornece X para frente, Y para esquerda
+  e Z para cima;
+- `imu_link` permanece no centro provisório de `base_link` até a escolha e
+  medição do IMU físico;
+- a câmera possui `camera_link`, frames de cor/profundidade e os dois frames
+  ópticos; cor e profundidade são coincidentes somente no baseline simulado.
+
+Os sensores são acrescentados por `dgbot_gazebo_sensors.xacro`. O mundo
+`sensor_world.sdf` carrega explicitamente os sistemas `Sensors` e `Imu` do
+Gazebo e contém um alvo conhecido à frente do AMR.
+
+## Bridges
+
+O arquivo `sim_bridge.yaml` declara seis caminhos somente Gazebo → ROS:
+
+| Gazebo | ROS 2 | Tipo ROS |
+|---|---|---|
+| `/scan` | `/scan` | `LaserScan` |
+| `/imu/data` | `/imu/data` | `Imu` |
+| `/camera/image` | `/camera/color/image_raw` | `Image` |
+| `/camera/camera_info` | `/camera/color/camera_info` | `CameraInfo` |
+| `/camera/depth_image` | `/camera/depth/image_rect_raw` | `Image` |
+| `/camera/points` | `/camera/depth/points` | `PointCloud2` |
+
+Todos usam `SENSOR_DATA`. `/clock` pertence ao launch de simulação, e
+`/joint_states`, `/cmd_vel/safe`, `/odom/raw` e `/tf` pertencem ao backend de
+rodas.
+
+## Execução e inspeção
+
+O procedimento completo de aceite está em
+[Testes e validação do modelo, rodas e sensores](../validation/model-sensors.md).
+
+```bash
+build
+ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
+ros2 topic list -t
+ros2 topic hz /scan
+ros2 topic echo --once /imu/data --field header
+```
+
+O launch aceita substituição de modelo, mundo, pose inicial, GUI e estado
+pausado. Isso permite que o bringup integrado futuro reutilize o perfil sem
+copiar sua orquestração.
+
+No NUC de desenvolvimento, o aceite headless usa ±10% da taxa configurada para
+LiDAR, IMU, RGB e `camera_info`, `25–33 Hz` para depth/points e latência P95
+máxima de `50 ms` contra `/clock`.
+
+## Limites
+
+Os valores simulados são baseline recuperado e reproduzível. A câmera RGB-D do
+Gazebo possui um único frame de saída; por isso todos os seus streams simulados
+usam `camera_color_optical_frame`. Drivers físicos, calibração, covariâncias,
+diagnóstico e recuperação de falhas não estão implementados nesta sprint.
+
+Durante o spawn, `sdformat` avisa que `gz_frame_id` não pertence ao schema SDF;
+essa é uma extensão consumida pelo Gazebo e os frames foram confirmados nas
+mensagens ROS. `gz_ros2_control` também informa que ignorou a IMU por ela não
+estar em `hardware_info`: isso é intencional, pois o IMU é autoridade do sistema
+de sensores + bridge, não uma interface do controlador das rodas.

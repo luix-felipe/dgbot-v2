@@ -112,28 +112,32 @@ dos tópicos silenciosamente para o outro.
 |---|---|---|---|---|---|
 | `scan` | `sensor_msgs/msg/LaserScan` | `dgbot_sensors` ou bridge simulado | SLAM, Nav2, RViz | `sensor_data`, depth 5 | `laser_frame`; rad, m, s |
 | `imu/data` | `sensor_msgs/msg/Imu` | `dgbot_sensors` ou bridge simulado | EKF | `sensor_data`, depth 5 | `imu_link`; m/s², rad/s, orientação |
-| `camera/color/image_raw` | `sensor_msgs/msg/Image` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
-| `camera/depth/image_rect_raw` | `sensor_msgs/msg/Image` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
-| `camera/depth/points` | `sensor_msgs/msg/PointCloud2` | driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
-| `camera/color/camera_info` | `sensor_msgs/msg/CameraInfo` | driver de câmera | percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/color/image_raw` | `sensor_msgs/msg/Image` | `dgbot_sensors` ou driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/depth/image_rect_raw` | `sensor_msgs/msg/Image` | `dgbot_sensors` ou driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/depth/points` | `sensor_msgs/msg/PointCloud2` | `dgbot_sensors` ou driver de câmera | RViz/percepção | `sensor_data`, depth 5 | frame óptico da câmera |
+| `camera/color/camera_info` | `sensor_msgs/msg/CameraInfo` | `dgbot_sensors` ou driver de câmera | percepção | `sensor_data`, depth 5 | frame óptico da câmera |
 
 Nomes de câmera podem ser remapeados dentro do launch do driver, mas o
 contrato exposto pelo DGBOT deve manter esses nomes. A implantação física só
 fixará frequência, resolução, QoS final e autoridade TF após medição e
 calibração na Sprint 14.
 
-Os frames atuais de LiDAR, IMU e câmera são mantidos como baseline herdado e
-ficam **em observação**. A orientação invertida do LiDAR e a ausência dos frames
-de profundidade não serão alteradas antes da validação dos plugins/drivers nas
-Sprints 6 e 14.
+No perfil simulado, a carcaça invertida do LiDAR fica em `lidar_mount_link`,
+enquanto `laser_frame` mantém eixos REP-103. Os frames
+`camera_{color,depth}_optical_frame` existem e são coincidentes no baseline. O
+sensor RGB-D do Gazebo fornece um único frame de saída, portanto os quatro
+streams simulados usam `camera_color_optical_frame`. O driver físico deverá
+publicar os frames calibrados sem duplicar as transformações do URDF.
 
 ## TF e modelo
 
 ```text
 map → odom → base_footprint → base_link
-                                  ├── laser_frame
+                                  ├── lidar_mount_link → laser_frame
                                   ├── imu_link
-                                  ├── camera_link → camera_color_optical_frame
+                                  ├── camera_link
+                                  │     ├── camera_color_frame → camera_color_optical_frame
+                                  │     └── camera_depth_frame → camera_depth_optical_frame
                                   └── {front,rear}_{left,right}_wheel
 ```
 

@@ -52,7 +52,7 @@ aplicáveis.
 | 1 | Contratos e interfaces definidos | 0 | Concluída |
 | 2 | Descrição do robô validada | 1 | Concluída |
 | 3 | Robô estável e parado no Gazebo | 2 | Concluída |
-| 4 | Rodas expostas por `ros2_control` | 3 | Planejada |
+| 4 | Rodas expostas por `ros2_control` | 3 | Concluída |
 | 5 | Movimento Mecanum e odometria validados | 4 | Planejada |
 | 6 | Sensores simulados e bridges estáveis | 3 | Planejada |
 | 7 | Odometria fundida pelo EKF | 5, 6 | Planejada |
@@ -225,7 +225,34 @@ controladores da Sprint 4.
 - testes verificam ordem e mapeamento das rodas.
 - somente um backend e uma autoridade de odometria ficam ativos por perfil.
 
-**Estado:** Planejada.
+**Evidências — 10 de agosto de 2026**
+
+- `dgbot_hardware` fornece sobreposições XACRO separadas para
+  `mock_components/GenericSystem` e `gz_ros2_control/GazeboSimSystem`;
+- os dois XACROs expandem, passam no `check_urdf` e exportam somente
+  `position`/`velocity` de estado e `velocity` de comando nas quatro rodas;
+- `joint_state_broadcaster` e `mecanum_drive_controller` configuraram e
+  ativaram nos dois perfis;
+- o workspace completo passou em `28` resultados de teste, sem falha, erro ou
+  teste ignorado;
+- o mock confirmou os sinais `[+,+,+,+]` no avanço, `[-,+,+,-]` na
+  lateralidade à esquerda e `[-,+,-,+]` na rotação anti-horária;
+- um comando de avanço fora do limite foi saturado de `20,8333 rad/s` para
+  `12,5664 rad/s`, conforme o limite do URDF;
+- após o timeout de `0,5 s`, as quatro velocidades retornaram a zero;
+- no smoke test do Gazebo, `0,05 m/s` resultou em `1,04167 rad/s` nas quatro
+  rodas, odometria `x=0,1225 m` e pose física lida logo depois em
+  `x=0,124987 m`; as amostras não foram sincronizadas e não constituem ainda
+  uma medição de erro de escala.
+
+Os comandos manuais do ensaio usaram timestamp vazio, e o controlador aplicou
+o horário de recepção com aviso. Produtores do DGBOT continuam obrigados pelo
+contrato a preencher `header.stamp`; os ensaios automáticos da Sprint 5 devem
+usar mensagens corretamente temporizadas.
+
+**Estado:** Concluída. Os backends expõem as mesmas interfaces e somente um
+backend e uma autoridade de odometria são carregados por perfil. Métricas de
+movimento, contato Mecanum e covariâncias pertencem à Sprint 5.
 
 ## Sprint 5 — Movimento básico
 
@@ -258,7 +285,7 @@ coerentes.
 
 - sensores no modelo;
 - bridges `ros_gz` mínimos;
-- `/scan`, `/imu` e streams de câmera;
+- `/scan`, `/imu/data` e streams de câmera;
 - QoS, frequências, timestamps e frames documentados.
 
 **Critério de saída**
@@ -268,7 +295,33 @@ coerentes.
 - o LiDAR produz ranges válidos sem auto-interseção;
 - reinício de bridges não duplica publishers ou TF.
 
-**Estado:** Planejada.
+**Evidência de saída — 10 de agosto de 2026**
+
+- `dgbot_sensors` compõe o XACRO neutro, o único backend
+  `gz_ros2_control` e três sensores Gazebo sem reintroduzir o plugin nativo de
+  movimento;
+- seis bridges `GZ_TO_ROS` usam QoS `SENSOR_DATA`; `/clock`, rodas, odometria
+  e TF continuam com seus donos existentes;
+- em Gazebo Harmonic 8.11.0 headless: LiDAR `15,0 Hz`, IMU `49,9 Hz`, cor e
+  `camera_info` `30,2 Hz`, depth/points entre `25,9` e `28,5 Hz` no NUC;
+- todos os headers usaram tempo simulado e frames existentes; cada stream teve
+  um publisher após reinício;
+- a latência P95 medida contra `/clock` ficou entre `1 ms` e `34 ms`, abaixo do
+  teto de `50 ms` adotado para este perfil headless;
+- o scan teve 819 amostras, 123 retornos finitos e alvo central a `1,60 m`,
+  acima do mínimo de `0,05 m`, sem auto-interseção;
+- RGB `640×480 rgb8`, depth `640×480 32FC1` e nuvem organizada `640×480`
+  com campos `x/y/z/rgb` foram recebidos;
+- XACRO, URDF e SDF foram aceitos, as cinco malhas foram resolvidas e a suíte
+  terminou com 44 testes sem erro, falha ou skip.
+
+As bandas de aceite do perfil atual são ±10% da taxa configurada para LiDAR,
+IMU, RGB e `camera_info`, e `25–33 Hz` para depth/points renderizados no NUC.
+Para o ensaio headless local, a latência P95 em tempo simulado deve permanecer
+abaixo de `50 ms`. Extrínsecas e desempenho dos sensores físicos continuam
+pertencendo à Sprint 14.
+
+**Estado:** Concluída para simulação. Hardware físico pendente da Sprint 14.
 
 ## Sprint 7 — Localização e EKF
 

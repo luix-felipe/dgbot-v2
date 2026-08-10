@@ -43,3 +43,5 @@ em [Contratos de Arquitetura ROS 2](../contracts.md).
 
 A separação entre controlador e backends está definida em
 [Backends de Movimento e Controlador Mecanum](backends.md).
+O overlay de sensores e seus bridges está definido em
+[Modelo e perfil de sensores](sensors.md).

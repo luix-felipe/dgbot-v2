@@ -46,4 +46,22 @@
     <origin xyz="0 0 0" rpy="${-pi / 2} 0 ${-pi / 2}"/>
   </joint>
 
+  <!--
+    A baseline simulado considera os centros ópticos de cor e profundidade
+    coincidentes. A transformação real deve vir da calibração da câmera.
+  -->
+  <link name="camera_depth_frame"/>
+  <joint name="camera_depth_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_depth_frame"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_depth_optical_frame"/>
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <parent link="camera_depth_frame"/>
+    <child link="camera_depth_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi / 2} 0 ${-pi / 2}"/>
+  </joint>
+
 </robot>

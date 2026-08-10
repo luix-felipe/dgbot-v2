@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Shared wheel contract. The selected backend provides these interfaces. -->
+  <xacro:macro name="dgbot_wheel_control_interface" params="joint_name">
+    <joint name="${joint_name}">
+      <command_interface name="velocity">
+        <param name="min">${-wheel_joint_max_velocity}</param>
+        <param name="max">${wheel_joint_max_velocity}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="dgbot_ros2_control" params="system_name hardware_plugin">
+    <ros2_control name="${system_name}" type="system">
+      <hardware>
+        <plugin>${hardware_plugin}</plugin>
+      </hardware>
+
+      <xacro:dgbot_wheel_control_interface joint_name="front_left_wheel_joint"/>
+      <xacro:dgbot_wheel_control_interface joint_name="front_right_wheel_joint"/>
+      <xacro:dgbot_wheel_control_interface joint_name="rear_left_wheel_joint"/>
+      <xacro:dgbot_wheel_control_interface joint_name="rear_right_wheel_joint"/>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

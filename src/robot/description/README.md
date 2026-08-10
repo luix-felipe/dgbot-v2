@@ -5,7 +5,7 @@ Descrição cinemática e visual do DGBOT-V2.
 ## Conteúdo
 
 - `urdf/dgbot.urdf.xacro`: modelo principal;
-- `urdf/lidar.xacro` e `urdf/camera.xacro`: sensores e frames;
+- `urdf/lidar.xacro` e `urdf/camera.xacro`: geometria e frames dos sensores;
 - `meshes/`: malhas CAD em milímetros;
 - `rviz/description.rviz`: inspeção do modelo e da árvore TF;
 - `worlds/minimal_world.sdf`: baseline validado da simulação sem sensores ou
@@ -17,6 +17,12 @@ Descrição cinemática e visual do DGBOT-V2.
 
 O modelo base não contém plugins, sensores simulados nem `ros2_control`. Essas
 integrações pertencem às sprints de simulação e controle.
+
+O LiDAR separa `lidar_mount_link`, que preserva a montagem mecânica invertida
+do legado, de `laser_frame`, que mantém eixos canônicos para `LaserScan`. A
+câmera possui frames de cor e profundidade, incluindo seus frames ópticos.
+O pacote exporta também a raiz de recursos para o Gazebo resolver as malhas
+referenciadas por `package://dgbot_description/...`.
 
 ## Inspeção
 

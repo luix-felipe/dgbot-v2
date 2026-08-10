@@ -8,6 +8,7 @@ from pathlib import Path
 PACKAGE_ROOT = Path(__file__).parents[1]
 WORLD_FILE = PACKAGE_ROOT / 'worlds' / 'minimal_world.sdf'
 LAUNCH_FILE = PACKAGE_ROOT / 'launch' / 'simulation.launch.py'
+PACKAGE_FILE = PACKAGE_ROOT / 'package.xml'
 
 
 def test_minimal_world_has_only_required_systems():
@@ -66,3 +67,12 @@ def test_simulation_launch_is_python_and_has_no_control_or_sensors():
 
     assert all(value in source for value in required)
     assert all(value not in source for value in forbidden)
+
+
+def test_package_exports_the_gazebo_mesh_resource_root():
+    """Gazebo must resolve package mesh URIs after URDF-to-SDF conversion."""
+    package = ET.parse(PACKAGE_FILE).getroot()
+    gazebo_export = package.find('export/gazebo_ros')
+
+    assert gazebo_export is not None
+    assert gazebo_export.attrib['gazebo_model_path'] == '${prefix}/../'

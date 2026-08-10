@@ -64,11 +64,14 @@ def test_expected_links_and_tree_contract():
         'front_right_wheel',
         'rear_left_wheel',
         'rear_right_wheel',
+        'lidar_mount_link',
         'laser_frame',
         'imu_link',
         'camera_link',
         'camera_color_frame',
         'camera_color_optical_frame',
+        'camera_depth_frame',
+        'camera_depth_optical_frame',
     }
     assert links == expected_links
 
@@ -114,7 +117,7 @@ def test_collisions_exist_for_massive_body_links():
         'front_right_wheel',
         'rear_left_wheel',
         'rear_right_wheel',
-        'laser_frame',
+        'lidar_mount_link',
         'camera_link',
     }
     links = {link.attrib['name']: link for link in robot.findall('link')}
@@ -179,6 +182,25 @@ def test_mock_geometry_matches_cad_envelope():
     )
     assert collision_origin == (0.0, 0.0, 0.1825)
     assert collision_size == (0.6, 0.6, 0.635)
+
+
+def test_lidar_mount_and_data_frame_have_separate_semantics():
+    """Mechanical inversion must not invert the contracted LaserScan frame."""
+    robot, _ = _expanded_robot()
+    joints = {joint.attrib['name']: joint for joint in robot.findall('joint')}
+
+    mount_rpy = tuple(
+        float(value)
+        for value in joints['lidar_mount_joint'].find('origin').attrib['rpy'].split()
+    )
+    data_rpy = tuple(
+        float(value)
+        for value in joints['laser_joint'].find('origin').attrib['rpy'].split()
+    )
+
+    assert math.isclose(mount_rpy[0], math.pi)
+    assert math.isclose(data_rpy[0], math.pi)
+    assert math.isclose(mount_rpy[0] + data_rpy[0], 2.0 * math.pi)
 
 
 def test_base_description_has_no_simulation_or_control_plugins():

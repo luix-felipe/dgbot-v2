@@ -5,11 +5,8 @@
     <color rgba="0.1 0.1 0.1 1.0"/>
   </material>
 
-  <!--
-    O frame coincide com o centro geométrico provisório do sensor. A rotação
-    de pi em X preserva a montagem invertida registrada na bancada histórica.
-  -->
-  <link name="laser_frame">
+  <!-- A carcaça preserva a montagem invertida registrada no legado. -->
+  <link name="lidar_mount_link">
     <visual>
       <geometry>
         <box size="0.060 0.060 0.085"/>
@@ -30,10 +27,21 @@
     </inertial>
   </link>
 
-  <joint name="laser_joint" type="fixed">
+  <joint name="lidar_mount_joint" type="fixed">
     <parent link="base_link"/>
-    <child link="laser_frame"/>
+    <child link="lidar_mount_link"/>
     <origin xyz="0.276 0 0.720" rpy="${pi} 0 0"/>
+  </joint>
+
+  <!--
+    O frame de dados cancela a inversão mecânica e segue REP-103: X para a
+    frente, Y para a esquerda e Z para cima no robô.
+  -->
+  <link name="laser_frame"/>
+  <joint name="laser_joint" type="fixed">
+    <parent link="lidar_mount_link"/>
+    <child link="laser_frame"/>
+    <origin xyz="0 0 0" rpy="${pi} 0 0"/>
   </joint>
 
 </robot>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dgbot">
+
+  <xacro:include filename="$(find dgbot_hardware)/urdf/dgbot_sim.urdf.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_sensors)/urdf/dgbot_gazebo_sensors.xacro"/>
+
+  <xacro:dgbot_gazebo_sensors/>
+
+</robot>
