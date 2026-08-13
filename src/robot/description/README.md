@@ -10,8 +10,9 @@ Descrição cinemática e visual do DGBOT-V2.
 - `rviz/description.rviz`: inspeção do modelo e da árvore TF;
 - `worlds/minimal_world.sdf`: baseline validado da simulação sem sensores ou
   controle;
-- `worlds/dgbot_world.sdf` e `worlds/factory_floor.sdf`: mundos históricos,
-  preservados como referência e fora do bringup mínimo;
+- `worlds/dgbot_world.sdf`: mundo histórico preservado fora do caminho mínimo;
+- `worlds/factory_floor.sdf`: cenário industrial reutilizado pelo perfil
+  integrado de `dgbot_sensors`;
 - `launch/view_model.launch.py`: inspeção sem Gazebo ou atuadores;
 - `launch/simulation.launch.py`: spawn determinístico no Gazebo Harmonic.
 

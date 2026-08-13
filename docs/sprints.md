@@ -54,7 +54,7 @@ aplicáveis.
 | 3 | Robô estável e parado no Gazebo | 2 | Concluída |
 | 4 | Rodas expostas por `ros2_control` | 3 | Concluída |
 | 5 | Movimento Mecanum e odometria validados | 4 | Planejada |
-| 6 | Sensores simulados e bridges estáveis | 3 | Planejada |
+| 6 | Sensores simulados e bridges estáveis | 3 | Concluída |
 | 7 | Odometria fundida pelo EKF | 5, 6 | Planejada |
 | 8 | Mapeamento 2D reproduzível | 7 | Planejada |
 | 9 | Missão simulada A → B → A | 8 | Planejada |

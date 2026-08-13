@@ -28,6 +28,17 @@ Somente servidor:
 ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
 ```
 
+Perfil integrado no chão de fábrica, com Gazebo e RViz:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py
+```
+
+Esse launch reutiliza o perfil completo acima e acrescenta apenas o RViz. O
+robô nasce em `x=4.0`, `y=0.0`, voltado para as estantes. As duas interfaces
+podem ser controladas independentemente com `gui:=false` e
+`launch_rviz:=false`.
+
 Interfaces esperadas:
 
 - `/scan` a 15 Hz, no `laser_frame`;

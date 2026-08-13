@@ -20,9 +20,10 @@ validação própria.
 
 1. Execute somente um launch de perfil por vez.
 2. `sim_sensors.launch.py` já inclui `sim_control.launch.py`.
-3. Não abra `sim_control.launch.py` e `sim_sensors.launch.py` simultaneamente.
-4. Não publique comandos de movimento durante este ensaio estrutural.
-5. Encerre cada perfil com `Ctrl+C` antes de iniciar o próximo.
+3. `factory_sim.launch.py` já inclui `sim_sensors.launch.py`.
+4. Não abra esses perfis simultaneamente.
+5. Não publique comandos de movimento durante este ensaio estrutural.
+6. Encerre cada perfil com `Ctrl+C` antes de iniciar o próximo.
 
 ## Preparação do terminal
 
@@ -67,6 +68,7 @@ source install/setup.bash
 | Rodas mock | `src/robot/hardware/launch/mock_control.launch.py` | `ros2 launch dgbot_hardware mock_control.launch.py` | interfaces e controladores sem física |
 | Rodas no Gazebo | `src/robot/hardware/launch/sim_control.launch.py` | `ros2 launch dgbot_hardware sim_control.launch.py` | rodas, física e odometria; sem sensores |
 | Modelo completo | `src/robot/sensors/launch/sim_sensors.launch.py` | `ros2 launch dgbot_sensors sim_sensors.launch.py` | rodas, Gazebo, LiDAR, IMU e RGB-D |
+| Fábrica integrada | `src/robot/sensors/launch/factory_sim.launch.py` | `ros2 launch dgbot_sensors factory_sim.launch.py` | modelo completo no chão de fábrica, Gazebo e RViz |
 
 Depois do build, os launches ficam disponíveis também em:
 
@@ -111,7 +113,7 @@ Critério de aprovação:
 0 skipped
 ```
 
-Os 44 testes atuais cobrem:
+Os 49 testes atuais cobrem:
 
 - expansão e aceitação do URDF;
 - árvore, juntas, limites, malhas, colisões, massas e inércias;
@@ -214,6 +216,26 @@ mock valida contratos e loopback, mas não comprova atrito, contato ou distânci
 percorrida.
 
 ## 4. Validação do modelo completo
+
+Para a validação visual integrada, abra Gazebo e RViz com um único comando:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py
+```
+
+O robô nasce em `x=4.0`, `y=0.0`, `yaw=π`, numa área livre do lado leste. O
+Gazebo exibe a fábrica e o RViz abre com `odom` como frame fixo, modelo do
+robô, TF, `/scan`, `/camera/depth/points`, `/camera/color/image_raw` e
+`/odom/raw`. Para um ensaio sem janelas, mas com exatamente a mesma composição:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py \
+  gui:=false headless:=true launch_rviz:=false
+```
+
+Os argumentos `launch_rviz` e `rviz_config` controlam a visualização. Os
+argumentos de modelo, mundo, pose e Gazebo são encaminhados ao perfil completo
+já existente.
 
 O perfil recomendado para o aceite atual é:
 
@@ -463,6 +485,19 @@ atual.
 | Latência P95 contra `/clock` | 1–34 ms; limite 50 ms |
 | Malhas | cinco recursos carregados sem erro |
 | Encerramento do sensor bridge | limpo |
+
+## Resultado da integração de fábrica — 13 de agosto de 2026
+
+| Item | Resultado observado |
+|---|---|
+| Build | 3 pacotes concluídos |
+| Testes | 49; 0 erros, 0 falhas, 0 skips |
+| Mundo `factory_floor` | SDF válido; sistemas Physics, UserCommands, SceneBroadcaster, Sensors e Imu |
+| Interfaces gráficas | Gazebo Sim 8.11.0 e RViz iniciados pelo mesmo launch |
+| Controladores | `joint_state_broadcaster` e `mecanum_drive_controller` ativos |
+| LiDAR no RViz | publisher e subscriber `BEST_EFFORT`; frame `laser_frame` |
+| PointCloud2 no RViz | publisher e subscriber `BEST_EFFORT`; frame `camera_color_optical_frame` |
+| Encerramento | RViz, bridges e `robot_state_publisher` encerrados limpidamente com `Ctrl+C` |
 
 ## Registro de uma nova execução
 

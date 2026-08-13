@@ -17,6 +17,10 @@ if(BUILD_TESTING)
     test_sensor_launch
     test/test_sensor_launch.py
   )
+  ament_add_pytest_test(
+    test_factory_profile
+    test/test_factory_profile.py
+  )
 endif()
 
 install(
@@ -25,7 +29,8 @@ install(
 )
 
 install(
-  DIRECTORY config launch urdf worlds
+  # Runtime resources must be installed for FindPackageShare and ros2 launch.
+  DIRECTORY config launch rviz urdf worlds
   DESTINATION share/${PROJECT_NAME}
 )
 

@@ -76,6 +76,16 @@ ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
 Esse perfil expõe `/scan`, `/imu/data`, streams RGB-D, `/joint_states`,
 `/cmd_vel/safe` e `/odom/raw`. Ele não acessa hardware real.
 
+Para abrir o cenário industrial completo no Gazebo e observar o robô, sensores,
+TF e odometria no RViz:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py
+```
+
+O launch já abre as duas interfaces; não é necessário iniciar outro perfil em
+paralelo.
+
 ## Documentação
 
 - [Índice da documentação](docs/README.md)

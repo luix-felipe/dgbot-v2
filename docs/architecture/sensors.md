@@ -29,6 +29,13 @@ Os sensores são acrescentados por `dgbot_gazebo_sensors.xacro`. O mundo
 `sensor_world.sdf` carrega explicitamente os sistemas `Sensors` e `Imu` do
 Gazebo e contém um alvo conhecido à frente do AMR.
 
+O perfil integrado `factory_sim.launch.py` seleciona o mundo
+`factory_floor.sdf`, inclui `sim_sensors.launch.py` e inicia uma única instância
+do RViz. Assim, Gazebo continua sendo a fonte da física e sensores, o backend
+de rodas continua sendo a única autoridade de controle/odometria e o RViz é
+somente consumidor. O robô nasce na área livre em `x=4.0`, `y=0.0`, com yaw
+igual a π.
+
 ## Bridges
 
 O arquivo `sim_bridge.yaml` declara seis caminhos somente Gazebo → ROS:
@@ -54,6 +61,7 @@ O procedimento completo de aceite está em
 ```bash
 build
 ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
+ros2 launch dgbot_sensors factory_sim.launch.py
 ros2 topic list -t
 ros2 topic hz /scan
 ros2 topic echo --once /imu/data --field header
