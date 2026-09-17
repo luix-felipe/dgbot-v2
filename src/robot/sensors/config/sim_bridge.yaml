@@ -38,7 +38,7 @@
   lazy: false
   qos_profile: "SENSOR_DATA"
 
-- ros_topic_name: "/camera/depth/points"
+- ros_topic_name: "/camera/depth/points_raw"
   gz_topic_name: "/camera/points"
   ros_type_name: "sensor_msgs/msg/PointCloud2"
   gz_type_name: "gz.msgs.PointCloudPacked"

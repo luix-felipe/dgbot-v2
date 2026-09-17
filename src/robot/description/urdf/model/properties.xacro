@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Values extracted from the CAD export received on 2026-08-18. -->
+  <xacro:property name="dgbot_base_link_height" value="0.1644"/>
+  <xacro:property name="dgbot_wheel_center_z" value="-0.1169"/>
+  <xacro:property name="dgbot_wheel_radius" value="0.0475"/>
+  <xacro:property name="dgbot_wheel_width" value="0.05188"/>
+
+  <!--
+    Parametric Mecanum visual. The CAD wheel is only a faceted cylinder, so
+    these values remain easy to tune after counting and measuring the rollers.
+  -->
+  <xacro:property name="dgbot_roller_count" value="9"/>
+  <!-- Roller center plus radius equals the reviewed 47.5 mm wheel radius. -->
+  <xacro:property name="dgbot_roller_ring_radius" value="0.0415"/>
+  <xacro:property name="dgbot_roller_radius" value="0.006"/>
+  <xacro:property name="dgbot_roller_body_length" value="0.056"/>
+  <xacro:property name="dgbot_roller_skew" value="${pi / 4}"/>
+  <xacro:property name="dgbot_wheel_hub_radius" value="0.028"/>
+  <xacro:property name="dgbot_wheel_hub_width" value="0.040"/>
+  <xacro:property name="dgbot_wheel_flange_radius" value="0.034"/>
+  <xacro:property name="dgbot_wheel_flange_width" value="0.003"/>
+  <!-- Gazebo Sim 8 official reduced-order Mecanum contact baseline. -->
+  <xacro:property name="dgbot_mecanum_mu" value="1.0"/>
+
+  <!-- Provisional visual dimensions for the inward-facing motor reducers. -->
+  <xacro:property name="dgbot_motor_shaft_radius" value="0.007"/>
+  <xacro:property name="dgbot_motor_shaft_length" value="0.012"/>
+  <xacro:property name="dgbot_motor_gearbox_size_x" value="0.050"/>
+  <xacro:property name="dgbot_motor_gearbox_size_z" value="0.050"/>
+  <xacro:property name="dgbot_motor_gearbox_length" value="0.035"/>
+  <xacro:property name="dgbot_motor_body_radius" value="0.022"/>
+  <xacro:property name="dgbot_motor_body_length" value="0.065"/>
+  <xacro:property name="dgbot_motor_encoder_radius" value="0.018"/>
+  <xacro:property name="dgbot_motor_encoder_length" value="0.015"/>
+
+  <!-- The CAD opening is 0.480 m; the cover overlaps each frame by 0.030 m. -->
+  <xacro:property name="dgbot_top_cover_size_x" value="0.540"/>
+  <xacro:property name="dgbot_top_cover_size_y" value="0.540"/>
+  <xacro:property name="dgbot_top_cover_thickness" value="0.003"/>
+  <xacro:property name="dgbot_top_cover_center_z" value="0.3015125"/>
+  <xacro:property name="dgbot_top_cover_fastener_offset" value="0.255"/>
+  <xacro:property name="dgbot_top_cover_fastener_radius" value="0.004"/>
+  <xacro:property name="dgbot_top_cover_fastener_height" value="0.002"/>
+  <xacro:property name="dgbot_top_cover_fastener_center_z" value="0.0025"/>
+
+  <xacro:property name="dgbot_base_collision_x" value="0.6000301514"/>
+  <xacro:property name="dgbot_base_collision_y" value="0.6000179443"/>
+  <xacro:property name="dgbot_base_collision_z" value="0.4369125366"/>
+  <xacro:property name="dgbot_base_collision_center_z" value="0.0815562744"/>
+
+  <!--
+    Provisional dynamic baseline restored from the historical hand-authored
+    model. CAD mass properties were rejected because the export treated parts
+    as filled aluminum solids.
+  -->
+  <xacro:property name="dgbot_base_mass" value="45.2"/>
+  <xacro:property
+    name="dgbot_base_inertia_xx"
+    value="${dgbot_base_mass *
+      (dgbot_base_collision_y ** 2 + dgbot_base_collision_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_base_inertia_yy"
+    value="${dgbot_base_mass *
+      (dgbot_base_collision_x ** 2 + dgbot_base_collision_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_base_inertia_zz"
+    value="${dgbot_base_mass *
+      (dgbot_base_collision_x ** 2 + dgbot_base_collision_y ** 2) / 12.0}"/>
+
+  <xacro:property name="dgbot_wheel_mass" value="0.4"/>
+  <xacro:property
+    name="dgbot_wheel_inertia_axial"
+    value="${dgbot_wheel_mass * dgbot_wheel_radius ** 2 / 2.0}"/>
+  <xacro:property
+    name="dgbot_wheel_inertia_radial"
+    value="${dgbot_wheel_mass *
+      (3.0 * dgbot_wheel_radius ** 2 + dgbot_wheel_width ** 2) / 12.0}"/>
+
+  <xacro:property name="dgbot_lidar_mass" value="0.450"/>
+  <xacro:property name="dgbot_lidar_size_x" value="0.060"/>
+  <xacro:property name="dgbot_lidar_size_y" value="0.060"/>
+  <xacro:property name="dgbot_lidar_size_z" value="0.071"/>
+  <xacro:property
+    name="dgbot_lidar_inertia_xx"
+    value="${dgbot_lidar_mass *
+      (dgbot_lidar_size_y ** 2 + dgbot_lidar_size_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_lidar_inertia_yy"
+    value="${dgbot_lidar_mass *
+      (dgbot_lidar_size_x ** 2 + dgbot_lidar_size_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_lidar_inertia_zz"
+    value="${dgbot_lidar_mass *
+      (dgbot_lidar_size_x ** 2 + dgbot_lidar_size_y ** 2) / 12.0}"/>
+
+  <!-- Estimated onboard electronics, centered inside the chassis for now. -->
+  <xacro:property name="dgbot_electronics_mass" value="3.0"/>
+  <xacro:property name="dgbot_electronics_size_x" value="0.300"/>
+  <xacro:property name="dgbot_electronics_size_y" value="0.260"/>
+  <xacro:property name="dgbot_electronics_size_z" value="0.080"/>
+  <xacro:property name="dgbot_electronics_center_z" value="0.080"/>
+  <xacro:property
+    name="dgbot_electronics_inertia_xx"
+    value="${dgbot_electronics_mass *
+      (dgbot_electronics_size_y ** 2 + dgbot_electronics_size_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_electronics_inertia_yy"
+    value="${dgbot_electronics_mass *
+      (dgbot_electronics_size_x ** 2 + dgbot_electronics_size_z ** 2) / 12.0}"/>
+  <xacro:property
+    name="dgbot_electronics_inertia_zz"
+    value="${dgbot_electronics_mass *
+      (dgbot_electronics_size_x ** 2 + dgbot_electronics_size_y ** 2) / 12.0}"/>
+
+  <!-- Generic centered load used only when payload_mass is positive. -->
+  <xacro:property name="dgbot_payload_size_x" value="0.400"/>
+  <xacro:property name="dgbot_payload_size_y" value="0.400"/>
+  <xacro:property name="dgbot_payload_size_z" value="0.200"/>
+  <xacro:property
+    name="dgbot_payload_center_z"
+    value="${dgbot_top_cover_center_z + dgbot_top_cover_thickness / 2.0 +
+      dgbot_payload_size_z / 2.0}"/>
+
+  <!-- Provisional limits inherited from the current software baseline. -->
+  <xacro:property name="wheel_joint_max_velocity" value="12.5663706144"/>
+  <xacro:property name="wheel_joint_max_effort" value="10.2"/>
+
+</robot>

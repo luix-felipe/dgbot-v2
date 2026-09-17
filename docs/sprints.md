@@ -22,6 +22,7 @@ SITL ──> simulação integrada ──> bancada/HIL ──> hardware real ─
 |---|---|
 | `Concluída` | Critérios de saída atendidos e evidências registradas |
 | `Em andamento` | Trabalho ativo dentro do escopo da sprint |
+| `Em validação` | Implementação disponível, mas gate de aceitação ainda não aprovado |
 | `Bloqueada` | Existe uma dependência externa identificada |
 | `Planejada` | Escopo definido, execução ainda não iniciada |
 
@@ -53,9 +54,9 @@ aplicáveis.
 | 2 | Descrição do robô validada | 1 | Concluída |
 | 3 | Robô estável e parado no Gazebo | 2 | Concluída |
 | 4 | Rodas expostas por `ros2_control` | 3 | Concluída |
-| 5 | Movimento Mecanum e odometria validados | 4 | Planejada |
+| 5 | Movimento Mecanum e odometria validados | 4 | Concluída |
 | 6 | Sensores simulados e bridges estáveis | 3 | Concluída |
-| 7 | Odometria fundida pelo EKF | 5, 6 | Planejada |
+| 7 | Odometria fundida pelo EKF | 5, 6 | Concluída |
 | 8 | Mapeamento 2D reproduzível | 7 | Planejada |
 | 9 | Missão simulada A → B → A | 8 | Planejada |
 | 10 | Cadeia de comando segura | 5 | Planejada |
@@ -146,7 +147,8 @@ não há necessidade comprovada de criar `dgbot_interfaces` nesta etapa.
 
 **Estado:** Concluída para o baseline de software. Medições no AMR físico
 continuam sendo gate obrigatório antes das Sprints 12 e 13; não são inferidas
-a partir do CAD.
+a partir do CAD. Em 18 de agosto de 2026, o CAD revisado foi promovido para
+`dgbot.urdf.xacro`; o modelo anterior foi removido após a validação integrada.
 
 ## Sprint 3 — Simulação mínima
 
@@ -252,7 +254,10 @@ usar mensagens corretamente temporizadas.
 
 **Estado:** Concluída. Os backends expõem as mesmas interfaces e somente um
 backend e uma autoridade de odometria são carregados por perfil. Métricas de
-movimento, contato Mecanum e covariâncias pertencem à Sprint 5.
+movimento, contato Mecanum e covariâncias pertencem à Sprint 5. Após a promoção
+do CAD, o controlador foi alinhado ao raio `0,0475 m` e a
+`lx + ly = 0,500551 m`; ambos os controladores voltaram a ativar no ensaio
+integrado.
 
 ## Sprint 5 — Movimento básico
 
@@ -274,7 +279,41 @@ movimento, contato Mecanum e covariâncias pertencem à Sprint 5.
 - existe uma única autoridade para `odom -> base_footprint`;
 - comando zero resulta em parada dentro do limite definido.
 
-**Estado:** Planejada.
+**Tolerâncias declaradas antes do aceite**
+
+- comando linear de `0,10 m/s` por `1,0 s`, erro máximo de `0,03 m`;
+- comando angular de `0,25 rad/s` por `1,0 s`, erro máximo de `0,08 rad`;
+- acoplamento máximo de `0,04 m` e `0,08 rad`;
+- erro de odometria contra ground truth de `0,04 m` e `0,08 rad`;
+- parada em até `0,50 s`;
+- duas repetições, dispersão máxima de `0,02 m` e `0,04 rad`.
+
+**Evidências — 19 de agosto de 2026**
+
+- o validador C++ publicou `TwistStamped` temporizado e executou frente, trás,
+  esquerda, direita, anti-horário e horário, duas vezes cada;
+- o perfil `mock` aprovou os 12 casos com sinais corretos, deslocamentos ideais
+  e parada em `0,050 s`;
+- o primeiro ensaio Gazebo demonstrou que o antigo cilindro de colisão não
+  modelava os roletes; foram implementados 36 roletes passivos somente no
+  perfil de simulação, preservando `0,400 kg` por conjunto de roda;
+- o ensaio final Gazebo aprovou os 12 casos; piores valores: erro primário
+  linear `0,0118 m`, erro primário angular `0,0093 rad`, acoplamento
+  translacional `0,0101 m`, acoplamento angular `0,0005 rad`, erro de posição
+  da odometria `0,0122 m`, erro de yaw `0,0068 rad` e parada `0,050 s`;
+- a dispersão máxima foi `0,0062 m` nas translações e `0,0110 rad` nas
+  rotações;
+- ground truth foi bridged apenas em `/ground_truth/odom`; seu TF permaneceu
+  isolado, deixando o controlador como única autoridade de
+  `odom -> base_footprint`;
+- covariâncias planares iniciais foram declaradas e justificadas; medições do
+  robô físico continuam obrigatórias antes do EKF real.
+
+Relatório reproduzível: [Validação de movimento Mecanum e
+odometria](validation/motion.md).
+
+**Estado:** Concluída para `mock` e Gazebo. Não aprova tração real; o backend
+físico continua condicionado aos gates das Sprints 12 e 13.
 
 ## Sprint 6 — Sensores simulados
 
@@ -322,6 +361,9 @@ abaixo de `50 ms`. Extrínsecas e desempenho dos sensores físicos continuam
 pertencendo à Sprint 14.
 
 **Estado:** Concluída para simulação. Hardware físico pendente da Sprint 14.
+O modelo promovido foi revalidado em 18 de agosto de 2026 com os seis streams
+ROS presentes e frames coerentes; as taxas de referência continuam sendo as
+medidas no ensaio formal de 10 de agosto.
 
 ## Sprint 7 — Localização e EKF
 
@@ -330,7 +372,7 @@ pertencendo à Sprint 14.
 **Entregas**
 
 - configuração do `robot_localization`;
-- contrato para `/odom`, `/odometry/filtered` e TF;
+- contrato para `/odom/raw`, `/odometry/filtered` e TF;
 - covariâncias e variáveis fundidas documentadas;
 - testes de sensor ausente, atraso e reinício.
 
@@ -341,7 +383,20 @@ pertencendo à Sprint 14.
 - yaw, velocidade lateral e covariância são avaliados em trajetórias conhecidas;
 - perda de IMU ou odometria tem comportamento observável e seguro.
 
-**Estado:** Planejada.
+**Estado:** Concluída somente em simulação em 17 de setembro de 2026.
+O contato foi corrigido para o modelo reduzido de atrito direcional do
+exemplo oficial Gazebo Sim 8, preservando visual, raio e massa. A predição
+do EKF recebe comandos `TwistStamped` em `base_footprint`, com timeout
+`0,5 s` igual ao controlador. Nenhuma tolerância de aceite foi relaxada.
+Build aprovado; suíte estrutural: 90 verificações reportadas pelo colcon,
+sem erros/falhas. Dois gates completos aprovados, com `0 kg` e `20 kg` de
+carga simulada: 32 movimentos, perdas/atrasos/entradas inválidas, TF único
+e reinício com origem restaurada. Saúde inválida é observável; a parada
+testada depende de cessar comandos e do watchdog independente, não do EKF.
+Safety continua na Sprint 10, sem autorização de hardware ou capacidade
+nominal de carga. Relatório e evidências históricas em
+`docs/validation/sprint7-report.md`; comandos em
+`docs/validation/localization.md`.
 
 ## Sprint 8 — SLAM 2D
 

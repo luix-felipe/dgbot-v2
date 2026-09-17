@@ -2,7 +2,7 @@
 
 Integração de movimento do DGBOT-V2 com `ros2_control`.
 
-## Escopo da Sprint 4
+## Escopo das Sprints 4 e 5
 
 - perfil `mock` com `mock_components/GenericSystem`;
 - perfil `sim` com `gz_ros2_control/GazeboSimSystem`;
@@ -10,6 +10,9 @@ Integração de movimento do DGBOT-V2 com `ros2_control`.
 - `joint_state_broadcaster`;
 - `mecanum_drive_controller`;
 - testes de interfaces, ordem das rodas e ciclo de vida dos controladores.
+- validador C++ de movimento, odometria, TF, parada e repetibilidade;
+- ground truth isolado e contato físico dos roletes no perfil Gazebo;
+- covariâncias iniciais explícitas para `odom/raw`.
 
 O pacote não contém um driver industrial nesta etapa. O futuro backend real
 será implementado em C++ somente depois dos gates de comunicação e safety.
@@ -18,7 +21,9 @@ será implementado em C++ somente depois dos gates de comunicação e safety.
 
 ```text
 config/  parâmetros do controller manager e dos controladores
+include/ interface C++ do validador de movimento
 launch/  entradas isoladas dos perfis mock e sim
+src/     implementação C++ do validador
 test/    testes estruturais e de integração
 urdf/    sobreposições ros2_control para o modelo neutro
 ```
@@ -52,6 +57,31 @@ Para executar sem cliente gráfico:
 ```bash
 ros2 launch dgbot_hardware sim_control.launch.py headless:=true gui:=false
 ```
+
+Para simular uma carga útil, informe sua massa em quilogramas:
+
+```bash
+ros2 launch dgbot_hardware sim_control.launch.py payload_mass:=20.0
+```
+
+O controlador usa o raio promovido de `0,0475 m` e `lx + ly = 0,500551 m`,
+com a meia bitola média do CAD. O Gazebo usa contato de raio constante e
+atrito direcional Mecanum, baseado no exemplo oficial do Sim 8. Os roletes
+detalhados são visuais, sem 36 juntas passivas adicionais. Esses valores
+ainda precisam de calibração no AMR físico.
+
+## Validação automática
+
+```bash
+ros2 launch dgbot_hardware validate_motion.launch.py backend:=mock
+ros2 launch dgbot_hardware validate_motion.launch.py backend:=sim
+```
+
+O validador executa frente, trás, esquerda, direita e as duas rotações, duas
+vezes cada. Ele exige odometria, estados das juntas e TF; no Gazebo também
+compara com ground truth. A sequência publica `TwistStamped` temporizado,
+termina com comando zero e retorna pass/fail. Limites e resultados estão em
+`docs/validation/motion.md`.
 
 ## Interfaces
 

@@ -35,7 +35,10 @@ def generate_launch_description():
 
     model = LaunchConfiguration('model')
     robot_description = ParameterValue(
-        Command(['xacro', ' ', model]),
+        Command([
+            'xacro', ' ', model,
+            ' payload_mass:=', LaunchConfiguration('payload_mass'),
+        ]),
         value_type=str,
     )
 
@@ -79,7 +82,10 @@ def generate_launch_description():
             'mecanum_drive_controller',
             '--controller-manager', '/controller_manager',
             '--controller-manager-timeout', '30.0',
-            '--controller-ros-args', CONTROLLER_REMAPS,
+            '--controller-ros-args', [
+                CONTROLLER_REMAPS,
+                ' -p enable_odom_tf:=', LaunchConfiguration('enable_odom_tf'),
+            ],
         ],
     )
 
@@ -88,6 +94,19 @@ def generate_launch_description():
             'model',
             default_value=default_model,
             description='Absolute path to the mock-enabled DGBOT XACRO.',
+        ),
+        DeclareLaunchArgument(
+            'payload_mass',
+            default_value='0.0',
+            description='Optional simulated payload mass in kilograms.',
+        ),
+        DeclareLaunchArgument(
+            'enable_odom_tf',
+            default_value='true',
+            description=(
+                'Let the wheel controller publish odom -> base_footprint. '
+                'Set false when an EKF owns this transform.'
+            ),
         ),
         robot_state_publisher,
         controller_manager,

@@ -1,8 +1,8 @@
 """Scope and structure tests for the minimal Sprint 3 simulation."""
 
 import ast
-import xml.etree.ElementTree as ET
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 
 PACKAGE_ROOT = Path(__file__).parents[1]

@@ -1,9 +1,9 @@
 """Structural tests for the DGBOT ros2_control XACRO profiles."""
 
 import math
+from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 
 PACKAGE_ROOT = Path(__file__).parents[1]
@@ -15,10 +15,12 @@ WHEEL_JOINTS = {
 }
 
 
-def _expand(profile):
+def _expand(profile, **mappings):
     xacro_file = PACKAGE_ROOT / 'urdf' / f'dgbot_{profile}.urdf.xacro'
+    command = ['xacro', str(xacro_file)]
+    command.extend(f'{name}:={value}' for name, value in mappings.items())
     result = subprocess.run(
-        ['xacro', str(xacro_file)],
+        command,
         check=True,
         capture_output=True,
         text=True,
@@ -77,13 +79,22 @@ def test_sim_selects_only_gazebo_system_and_plugin():
     robot, xml = _expand('sim')
     hardware_plugin = robot.find('ros2_control/hardware/plugin')
     gazebo_plugins = robot.findall('gazebo/plugin')
+    plugins = {plugin.attrib['name']: plugin for plugin in gazebo_plugins}
 
     assert hardware_plugin.text == 'gz_ros2_control/GazeboSimSystem'
-    assert len(gazebo_plugins) == 1
-    assert gazebo_plugins[0].attrib == {
+    assert len(gazebo_plugins) == 2
+    control_plugin = plugins['gz_ros2_control::GazeboSimROS2ControlPlugin']
+    assert control_plugin.attrib == {
         'filename': 'libgz_ros2_control-system.so',
         'name': 'gz_ros2_control::GazeboSimROS2ControlPlugin',
     }
+    ground_truth = plugins['gz::sim::systems::OdometryPublisher']
+    assert ground_truth.attrib['filename'] == (
+        'gz-sim-odometry-publisher-system'
+    )
+    assert ground_truth.find('odom_topic').text == (
+        '/model/dgbot/ground_truth'
+    )
     assert 'gz::sim::systems::MecanumDrive' not in xml
 
 
@@ -93,3 +104,18 @@ def test_control_joint_names_exist_in_the_kinematic_model():
     urdf_joints = {joint.attrib['name'] for joint in robot.findall('joint')}
 
     assert set(_control_joints(robot)) <= urdf_joints
+
+
+def test_sim_contact_profile_preserves_the_four_actuator_contract():
+    """Directional contact must not add actuators or duplicate roller bodies."""
+    robot, _ = _expand('sim', mecanum_contact='true')
+    roller_joints = [
+        joint for joint in robot.findall('joint')
+        if '_roller_' in joint.attrib['name']
+    ]
+
+    assert not roller_joints
+    assert set(_control_joints(robot)) == WHEEL_JOINTS
+    for wheel in WHEEL_JOINTS:
+        link = robot.find(f"link[@name='{wheel.removesuffix('_joint')}']")
+        assert math.isclose(float(link.find('collision/geometry/sphere').attrib['radius']), 0.0475)

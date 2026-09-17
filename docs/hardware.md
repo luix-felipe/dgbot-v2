@@ -35,10 +35,10 @@ bringup de tração real. Esses itens permanecem não implementados.
 | Motor de tração | `42AIM30H`, 3.000 rpm, 0,48 N·m nominal | YAML antigo | Dados de catálogo/configuração; confirmar modelo e placa do motor |
 | Redutor | Relação 25:1, eficiência 0,85 | YAML antigo | Confirmar relação e eficiência efetiva |
 | Saída calculada | 12,57 rad/s e 10,20 N·m por conjunto | Derivada dos parâmetros acima | Não é limite aprovado de operação |
-| Raio da roda | 0,048 m | Mock alinhado ao envelope da malha CAD | Medir raio efetivo da roda real sob carga |
+| Raio da roda | 0,0475 m | Modelo CAD promovido em 18/08/2026 | Medir raio efetivo da roda real sob carga |
 | Largura da roda | 0,05188 m | XACRO preservado | Medir e confirmar |
 | Wheelbase | 0,453 m | XACRO preservado | Medir entre eixos reais |
-| Bitola | 0,54812 m | Mock alinhado aos centros das malhas CAD | Medir entre centros de contato reais |
+| Bitola | aproximadamente 0,5481 m | Média dos centros do CAD promovido; pequena assimetria preservada | Medir entre centros de contato reais |
 | Massa do chassi | 45,2 kg | XACRO preservado | Pesar o AMR montado |
 
 As dimensões acima foram consolidadas como baseline do modelo na Sprint 2. Elas
@@ -118,9 +118,10 @@ câmera ainda não estava definida.
 O perfil `dgbot_sensors` não representa aceite do hardware físico. Ele recupera
 do legado um LiDAR de 270°, 819 amostras, alcance de `0,05–25 m` e `15 Hz`, uma
 câmera RGB-D de `640×480`, FOV horizontal `1,518 rad`, alcance de
-`0,10–10 m` e `30 Hz`, além de IMU ideal a `50 Hz`. A carcaça do LiDAR mantém a
-montagem invertida histórica, mas o `laser_frame` de dados foi separado e usa
-eixos REP-103.
+`0,10–10 m` e `30 Hz`, além de IMU ideal a `50 Hz`. Após a promoção do CAD em
+18 de agosto, a pose provisória da carcaça do LiDAR acompanha a nova malha e o
+`laser_frame` separado usa eixos REP-103; a montagem física ainda precisa ser
+medida.
 
 Na Sprint 14, modelo exato, extrínsecas, intrínsecas, ruído, taxa, interfaces
 de rede/USB e timestamps devem ser medidos novamente; nenhum desses parâmetros

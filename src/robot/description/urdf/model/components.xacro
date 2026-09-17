@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Unknown fixed CAD parts stay separate until their function is identified. -->
+  <xacro:macro
+    name="dgbot_component"
+    params="name mesh_file joint_x joint_y joint_z size_x size_y size_z">
+    <link name="${name}_link">
+      <visual>
+        <origin xyz="${-joint_x} ${-joint_y} ${-joint_z}" rpy="0 0 ${pi / 2}"/>
+        <geometry>
+          <mesh
+            filename="package://dgbot_description/meshes/model/${mesh_file}"
+            scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="dgbot_silver"/>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="${size_x} ${size_y} ${size_z}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${joint_x} ${joint_y} ${joint_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

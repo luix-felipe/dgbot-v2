@@ -31,7 +31,7 @@ CLP ou CANopen.
 O comando é `geometry_msgs/msg/TwistStamped`:
 
 - `header.stamp`: instante de validade do comando;
-- `header.frame_id`: `base_link`;
+- `header.frame_id`: `base_footprint` (comando planar no frame do corpo);
 - `twist.linear.x`: velocidade para frente/trás em m/s;
 - `twist.linear.y`: velocidade lateral em m/s;
 - `twist.angular.z`: velocidade de rotação em rad/s;
@@ -43,11 +43,16 @@ nas command interfaces `velocity`, lê as state interfaces `velocity` e calcula
 é `lx + ly`, e não dois parâmetros separados:
 
 ```text
-lx = wheelbase / 2 = 0.22650 m
-ly = bitola / 2    = 0.27406 m
-lx + ly            = 0.50056 m
-raio da roda       = 0.04800 m
+lx = wheelbase / 2       = 0.226500 m
+ly = meia bitola média   = 0.274051 m
+lx + ly                  = 0.500551 m
+raio da roda             = 0.047500 m
 ```
+
+Esses valores foram atualizados na promoção do modelo CAD revisado em
+18 de agosto de 2026. A pequena assimetria entre os quatro centros laterais é
+preservada no URDF; como o controlador aceita um único escalar, ele usa a meia
+bitola média.
 
 ## Perfis de backend
 
@@ -60,6 +65,23 @@ raio da roda       = 0.04800 m
 O perfil `mock` usa relógio do sistema e não inicia Gazebo. O perfil `sim` usa
 `/clock` e `use_sim_time=true`. O perfil `real` começa somente leitura e não
 habilita torque até cumprir os gates de commissioning.
+
+No perfil `sim`, `mecanum_contact:=true` troca a colisão cilíndrica neutra por
+uma esfera com raio constante e atrito anisotrópico, seguindo o
+[exemplo oficial do Gazebo Sim 8](https://github.com/gazebosim/gz-sim/blob/gz-sim8/examples/worlds/mecanum_drive.sdf).
+`mu=1` atua na direção de tração e `mu2=0` permite o movimento ao longo do
+eixo equivalente dos roletes. As direções diagonais são expressas em
+`base_footprint`, não nos eixos da roda giratória. Visual Mecanum, quatro
+juntas comandadas e massa de `0,4 kg` por roda permanecem inalterados.
+
+Esse é um modelo de ordem reduzida para testes sistêmicos, não um simulador
+de rolamentos, deformação da borracha ou contato individual de roletes.
+Não usa teletransporte, pose imposta, nem o plugin nativo de drive; o movimento
+continua sendo resolvido pela física a partir das juntas `ros2_control`.
+O contato esférico também não reproduz a largura real dos flancos da roda:
+serve aos ensaios em piso plano, não ao estudo de degraus/obstáculos. Na
+Sprint 9, o footprint/costmap deve considerar o envelope de colisão do
+Gazebo; para o AMR físico, medir o envelope mecânico real separadamente.
 
 O plugin nativo `gz::sim::systems::MecanumDrive` não será carregado junto com
 `gz_ros2_control`: ambos poderiam comandar as mesmas juntas e publicar
@@ -76,6 +98,14 @@ O bringup declara os seguintes remaps, sem alterar a API externa do DGBOT:
 | `mecanum_drive_controller/odometry` | `odom/raw` | odometria de rodas sem EKF |
 | `mecanum_drive_controller/tf_odometry` | `/tf` | somente até o EKF assumir `odom -> base_footprint`; pode ser desabilitada por perfil |
 
+`mock_control.launch.py` e `sim_control.launch.py` expõem
+`enable_odom_tf` com padrão `true`. O perfil `dgbot_localization` passa
+`false` ao controlador e habilita `publish_tf` somente no EKF.
+
 O `reference_timeout` do controlador é uma segunda barreira para perda do
 processo de safety. Ele não substitui `dgbot_safety`, E-stop ou parada do CLP.
 
+As diagonais de covariância de `odom/raw` são explícitas. X recebe maior
+confiança que Y/yaw, enquanto Z/roll/pitch usam variância alta por não serem
+observados pela odometria de rodas. A justificativa e o aceite quantitativo
+estão em [`../validation/motion.md`](../validation/motion.md).

@@ -69,14 +69,14 @@ reservados desde já.
 
 | Interface | Tipo | Produtor autorizado | Consumidor | QoS | Unidade/frame | Regra de validade |
 |---|---|---|---|---|---|---|
-| `cmd_vel/nav` | `geometry_msgs/msg/TwistStamped` | `dgbot_navigation` | `command_mux` | confiável, depth 10 | m/s, rad/s; `header.frame_id=base_link` | expira no timeout da fonte |
-| `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | expira no timeout da fonte |
-| `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_link` | proibido fora do perfil de teste |
-| `cmd_vel/selected` | `geometry_msgs/msg/TwistStamped` | `command_mux` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_link` | possui fonte e timeout rastreáveis |
-| `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `mecanum_drive_controller/reference`, por remap explícito | confiável, depth 10 | m/s, rad/s; `base_link` | única entrada externa do controlador; zero em falha |
+| `cmd_vel/nav` | `geometry_msgs/msg/TwistStamped` | `dgbot_navigation` | `command_mux` | confiável, depth 10 | m/s, rad/s; `header.frame_id=base_footprint` | expira no timeout da fonte |
+| `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_footprint` | expira no timeout da fonte |
+| `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_footprint` | proibido fora do perfil de teste |
+| `cmd_vel/selected` | `geometry_msgs/msg/TwistStamped` | `command_mux` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_footprint` | possui fonte e timeout rastreáveis |
+| `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `mecanum_drive_controller/reference` e entrada de predição do EKF, por remaps explícitos | confiável, depth 10 | m/s, rad/s; `base_footprint` | única entrada externa do controlador; zero em falha |
 
 O `header.stamp` é obrigatório em todos os comandos. `header.frame_id` é
-`base_link`; vetores lineares usam eixo `x` para frente, `y` para a esquerda e
+`base_footprint`; vetores lineares usam eixo `x` para frente, `y` para a esquerda e
 vetor angular `z` positivo no sentido anti-horário. Os demais componentes de
 `Twist` são zero nesta plataforma planar.
 
@@ -99,10 +99,11 @@ cadeia de segurança do AMR.
 | `joint_states` | `sensor_msgs/msg/JointState` | `dgbot_hardware` ou simulador | `robot_state_publisher`, diagnóstico | confiável, depth 10 | rad, rad/s, N·m; nomes do URDF |
 | `odom/raw` | `nav_msgs/msg/Odometry` | backend de rodas/simulador | `dgbot_localization`, testes | confiável, depth 10 | `odom` → `base_footprint`; m, m/s, rad/s |
 | `odometry/filtered` | `nav_msgs/msg/Odometry` | EKF | Nav2, diagnóstico | confiável, depth 10 | `odom` → `base_footprint`; m, m/s, rad/s |
+| `localization/healthy` | `std_msgs/msg/Bool` | `localization_health_monitor` | diagnóstico; futuro safety/Nav2 | confiável, transient-local, depth 1 | false até entradas, saída e TF estarem válidos/recentes e sem autoridades concorrentes |
 | `drive/status` | `diagnostic_msgs/msg/DiagnosticArray` | `dgbot_hardware` | safety, cloud, RViz/CLI | confiável, depth 10 | sem frame; chaves, níveis e texto padronizados |
 
-`odom/raw` é a odometria de rodas, sem fusão. Depois da Sprint 7, Nav2 consome
-`odometry/filtered`; antes disso, o perfil de movimento básico pode consumir
+`odom/raw` é a odometria de rodas, sem fusão. O perfil da Sprint 7 já publica
+`odometry/filtered`, que será a entrada do Nav2; o perfil de movimento básico pode consumir
 somente `odom/raw`. O bringup deve declarar essa escolha, nunca remapear um
 dos tópicos silenciosamente para o outro.
 
@@ -144,7 +145,7 @@ map → odom → base_footprint → base_link
 | Transformação | Autoridade por perfil | Regra |
 |---|---|---|
 | `map → odom` | SLAM durante mapeamento; localizador durante operação em mapa | SLAM e localizador nunca publicam ao mesmo tempo |
-| `odom → base_footprint` | fonte de rodas até Sprint 6; EKF após Sprint 7 | uma fonte por launch |
+| `odom → base_footprint` | rodas nos perfis básicos; EKF no perfil `dgbot_localization` | uma fonte por launch; o controlador recebe `enable_odom_tf:=false` com EKF |
 | `base_footprint → base_link` | `robot_state_publisher` | fixa, definida pelo URDF |
 | `base_link →` sensores | `robot_state_publisher` | fixa, após medida física; drivers não podem duplicar |
 | `base_link →` rodas | `robot_state_publisher` a partir de `joint_states` | juntas contínuas das rodas |

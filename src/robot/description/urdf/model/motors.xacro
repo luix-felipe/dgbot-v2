@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Visual motor-reducer assembly. The motor housing is fixed to the chassis;
+    only the corresponding wheel link rotates around its Y axis.
+
+    lateral_sign is +1 on the robot's left and -1 on its right. Negating that
+    sign makes every component extend from the wheel toward the robot center.
+  -->
+  <xacro:macro
+    name="dgbot_motor"
+    params="prefix joint_x joint_y lateral_sign">
+    <xacro:property
+      name="shaft_center_y"
+      value="${-lateral_sign *
+        (dgbot_wheel_width / 2.0 + dgbot_motor_shaft_length / 2.0)}"/>
+    <xacro:property
+      name="gearbox_center_y"
+      value="${-lateral_sign *
+        (dgbot_wheel_width / 2.0 + dgbot_motor_shaft_length +
+         dgbot_motor_gearbox_length / 2.0)}"/>
+    <xacro:property
+      name="body_center_y"
+      value="${-lateral_sign *
+        (dgbot_wheel_width / 2.0 + dgbot_motor_shaft_length +
+         dgbot_motor_gearbox_length + dgbot_motor_body_length / 2.0)}"/>
+    <xacro:property
+      name="encoder_center_y"
+      value="${-lateral_sign *
+        (dgbot_wheel_width / 2.0 + dgbot_motor_shaft_length +
+         dgbot_motor_gearbox_length + dgbot_motor_body_length +
+         dgbot_motor_encoder_length / 2.0)}"/>
+
+    <link name="${prefix}_motor_link">
+      <visual name="${prefix}_motor_output_shaft">
+        <origin xyz="0 ${shaft_center_y} 0" rpy="${pi / 2} 0 0"/>
+        <geometry>
+          <cylinder
+            radius="${dgbot_motor_shaft_radius}"
+            length="${dgbot_motor_shaft_length}"/>
+        </geometry>
+        <material name="dgbot_motor_metal"/>
+      </visual>
+
+      <visual name="${prefix}_motor_gearbox">
+        <origin xyz="0 ${gearbox_center_y} 0" rpy="0 0 0"/>
+        <geometry>
+          <box
+            size="${dgbot_motor_gearbox_size_x}
+                  ${dgbot_motor_gearbox_length}
+                  ${dgbot_motor_gearbox_size_z}"/>
+        </geometry>
+        <material name="dgbot_motor_gearbox"/>
+      </visual>
+
+      <visual name="${prefix}_motor_body">
+        <origin xyz="0 ${body_center_y} 0" rpy="${pi / 2} 0 0"/>
+        <geometry>
+          <cylinder
+            radius="${dgbot_motor_body_radius}"
+            length="${dgbot_motor_body_length}"/>
+        </geometry>
+        <material name="dgbot_motor_body"/>
+      </visual>
+
+      <visual name="${prefix}_motor_encoder">
+        <origin xyz="0 ${encoder_center_y} 0" rpy="${pi / 2} 0 0"/>
+        <geometry>
+          <cylinder
+            radius="${dgbot_motor_encoder_radius}"
+            length="${dgbot_motor_encoder_length}"/>
+        </geometry>
+        <material name="dgbot_black"/>
+      </visual>
+    </link>
+
+    <joint name="${prefix}_motor_mount_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}_motor_link"/>
+      <origin
+        xyz="${joint_x} ${joint_y} ${dgbot_wheel_center_z}"
+        rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

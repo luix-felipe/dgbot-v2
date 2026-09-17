@@ -1,0 +1,74 @@
+ekf_filter_node:
+  ros__parameters:
+    # Local continuous estimate for a planar, holonomic Mecanum base.
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    transform_time_offset: 0.0
+    transform_timeout: 0.0
+    print_diagnostics: true
+    debug: false
+    publish_acceleration: false
+    publish_tf: true
+    permit_corrected_publication: false
+    smooth_lagged_data: false
+    reset_on_time_jump: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Commands inform prediction, not measurement: they do not certify motion
+    # or stop the robot. Match the controller's reference watchdog (0.5 s).
+    use_control: true
+    stamped_control: true
+    control_timeout: 0.5
+    control_config: [true, true, false, false, false, true]
+    # Provisional reduced-order simulation response, not actuator limiters.
+    acceleration_limits: [0.5, 0.5, 0.0, 0.0, 0.0, 1.5]
+    deceleration_limits: [0.5, 0.5, 0.0, 0.0, 0.0, 1.5]
+    acceleration_gains: [10.0, 10.0, 0.0, 0.0, 0.0, 10.0]
+    deceleration_gains: [10.0, 10.0, 0.0, 0.0, 0.0, 10.0]
+
+    # Wheel encoders are one correlated source. Fuse only their independent
+    # planar velocities, not pose and velocity derived from the same encoders.
+    odom0: /odom/raw
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_nodelay: true
+    odom0_differential: false
+    odom0_relative: false
+
+    # The baseline deliberately avoids absolute IMU yaw and acceleration.
+    # Only yaw rate corrects rotation, avoiding magnetometer/world-frame
+    # assumptions and double-counting wheel-derived yaw.
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_nodelay: true
+    imu0_differential: false
+    imu0_relative: false
+    imu0_remove_gravitational_acceleration: false
+
+    # Diagonal form is supported by robot_localization. Lateral terms are
+    # intentionally higher because passive Mecanum rollers increase slip.
+    # These are simulation baselines and must be identified again on hardware.
+    process_noise_covariance: [0.05, 0.08, 0.06,
+                               0.03, 0.03, 0.04,
+                               0.08, 0.12, 0.06,
+                               0.03, 0.03, 0.05,
+                               0.15, 0.20, 0.10]
+    initial_estimate_covariance: [0.001, 0.001, 0.000001,
+                                  0.000001, 0.000001, 0.001,
+                                  0.10, 0.10, 0.000001,
+                                  0.000001, 0.000001, 0.10,
+                                  0.20, 0.20, 0.000001]

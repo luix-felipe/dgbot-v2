@@ -42,6 +42,7 @@ def generate_launch_description():
         ),
         launch_arguments={
             'model': LaunchConfiguration('model'),
+            'payload_mass': LaunchConfiguration('payload_mass'),
             'world': LaunchConfiguration('world'),
             'world_name': LaunchConfiguration('world_name'),
             'gui': LaunchConfiguration('gui'),
@@ -53,6 +54,7 @@ def generate_launch_description():
             'roll': LaunchConfiguration('roll'),
             'pitch': LaunchConfiguration('pitch'),
             'yaw': LaunchConfiguration('yaw'),
+            'enable_odom_tf': LaunchConfiguration('enable_odom_tf'),
         }.items(),
     )
 
@@ -64,8 +66,23 @@ def generate_launch_description():
         parameters=[{'config_file': bridge_config}],
     )
 
+    # Gazebo Harmonic labels the RGB-D cloud as optical without rotating its
+    # native +X-forward values. This node performs the missing axis conversion.
+    point_cloud_corrector = Node(
+        package='dgbot_sensors',
+        executable='rgbd_point_cloud_corrector',
+        name='rgbd_point_cloud_corrector',
+        output='screen',
+        parameters=[{
+            'input_topic': '/camera/depth/points_raw',
+            'output_topic': '/camera/depth/points',
+            'optical_frame_id': 'camera_color_optical_frame',
+        }],
+    )
+
     arguments = [
         DeclareLaunchArgument('model', default_value=default_model),
+        DeclareLaunchArgument('payload_mass', default_value='0.0'),
         DeclareLaunchArgument('world', default_value=default_world),
         DeclareLaunchArgument('world_name', default_value='sensor_world'),
         DeclareLaunchArgument('gui', default_value='true'),
@@ -77,6 +94,13 @@ def generate_launch_description():
         DeclareLaunchArgument('roll', default_value='0.0'),
         DeclareLaunchArgument('pitch', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
+        DeclareLaunchArgument('enable_odom_tf', default_value='true',
+            description=(
+                'Forward wheel-controller TF authority; disable for EKF profiles.'
+            ),
+        ),
     ]
 
-    return LaunchDescription(arguments + [wheel_backend, sensor_bridge])
+    return LaunchDescription(
+        arguments + [wheel_backend, sensor_bridge, point_cloud_corrector]
+    )

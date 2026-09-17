@@ -1,0 +1,35 @@
+motion_validator:
+  ros__parameters:
+    # Safe monitor by default. validate_motion.launch.py explicitly enables motion.
+    run_validation: false
+    backend: monitor
+    command_topic: cmd_vel/test
+    odometry_topic: odom/raw
+    joint_states_topic: joint_states
+    ground_truth_topic: ""
+    command_frame_id: base_footprint
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    control_rate_hz: 20.0
+    data_timeout: 20.0
+
+    # Excitation profile: deliberately low energy and simulation-only.
+    motion_duration: 1.0
+    settle_duration: 0.4
+    repeat_count: 2
+    linear_speed: 0.10
+    angular_speed: 0.25
+
+    # Acceptance limits declared before running the Sprint 5 tests.
+    max_linear_error: 0.03
+    max_angular_error: 0.08
+    max_cross_translation: 0.04
+    max_cross_rotation: 0.08
+    max_odom_position_error: 0.04
+    max_odom_yaw_error: 0.08
+    max_stop_time: 0.50
+    max_repeat_translation_spread: 0.02
+    max_repeat_rotation_spread: 0.04
+    stopped_joint_velocity: 0.10
+    stopped_linear_velocity: 0.02
+    stopped_angular_velocity: 0.03

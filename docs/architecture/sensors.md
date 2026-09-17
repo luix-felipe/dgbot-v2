@@ -17,9 +17,8 @@ continue testável sem renderização.
 
 ## Modelo
 
-- `lidar_mount_link` representa a carcaça na montagem invertida herdada;
-- `laser_frame` cancela essa inversão e fornece X para frente, Y para esquerda
-  e Z para cima;
+- `lidar_mount_link` representa a carcaça na pose extraída do CAD promovido;
+- `laser_frame` fornece X para frente, Y para esquerda e Z para cima;
 - `imu_link` permanece no centro provisório de `base_link` até a escolha e
   medição do IMU físico;
 - a câmera possui `camera_link`, frames de cor/profundidade e os dois frames
@@ -47,11 +46,15 @@ O arquivo `sim_bridge.yaml` declara seis caminhos somente Gazebo → ROS:
 | `/camera/image` | `/camera/color/image_raw` | `Image` |
 | `/camera/camera_info` | `/camera/color/camera_info` | `CameraInfo` |
 | `/camera/depth_image` | `/camera/depth/image_rect_raw` | `Image` |
-| `/camera/points` | `/camera/depth/points` | `PointCloud2` |
+| `/camera/points` | `/camera/depth/points_raw` | `PointCloud2` |
 
-Todos usam `SENSOR_DATA`. `/clock` pertence ao launch de simulação, e
-`/joint_states`, `/cmd_vel/safe`, `/odom/raw` e `/tf` pertencem ao backend de
-rodas.
+Todos usam `SENSOR_DATA`. O tópico `_raw` é uma interface interna: o nó C++
+`rgbd_point_cloud_corrector` aplica a rotação
+`(x, y, z) → (-y, -z, x)` e publica `/camera/depth/points` no frame
+`camera_color_optical_frame`. Isso corrige a divergência do RGB-D do Gazebo
+Harmonic, que altera o `frame_id` para óptico sem converter os valores nativos
+da nuvem. `/clock` pertence ao launch de simulação, e `/joint_states`,
+`/cmd_vel/safe`, `/odom/raw` e `/tf` pertencem ao backend de rodas.
 
 ## Execução e inspeção
 
@@ -67,9 +70,14 @@ ros2 topic hz /scan
 ros2 topic echo --once /imu/data --field header
 ```
 
-O launch aceita substituição de modelo, mundo, pose inicial, GUI e estado
-pausado. Isso permite que o bringup integrado futuro reutilize o perfil sem
-copiar sua orquestração.
+O launch aceita carga útil, substituição de modelo, mundo, pose inicial, GUI e
+estado pausado. `payload_mass` atravessa sensores e hardware até a expansão do
+Xacro oficial. Isso permite que o bringup integrado futuro reutilize o perfil
+sem copiar sua orquestração.
+
+`enable_odom_tf` também é encaminhado ao backend. Seu padrão permanece `true`;
+o perfil de localização o define como `false` para transferir a autoridade de
+`odom -> base_footprint` ao EKF.
 
 No NUC de desenvolvimento, o aceite headless usa ±10% da taxa configurada para
 LiDAR, IMU, RGB e `camera_info`, `25–33 Hz` para depth/points e latência P95
@@ -78,8 +86,10 @@ máxima de `50 ms` contra `/clock`.
 ## Limites
 
 Os valores simulados são baseline recuperado e reproduzível. A câmera RGB-D do
-Gazebo possui um único frame de saída; por isso todos os seus streams simulados
-usam `camera_color_optical_frame`. Drivers físicos, calibração, covariâncias,
+Gazebo possui um único frame público de saída; por isso todos os seus streams
+simulados usam `camera_color_optical_frame`. A correção é específica do fluxo
+simulado e não deve ser colocada após o futuro driver físico, que já deverá
+publicar no padrão óptico. Drivers físicos, calibração, covariâncias,
 diagnóstico e recuperação de falhas não estão implementados nesta sprint.
 
 Durante o spawn, `sdformat` avisa que `gz_frame_id` não pertence ao schema SDF;

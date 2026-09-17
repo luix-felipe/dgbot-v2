@@ -5,12 +5,13 @@ Descrição cinemática e visual do DGBOT-V2.
 ## Conteúdo
 
 - `urdf/dgbot.urdf.xacro`: modelo principal;
-- `urdf/lidar.xacro` e `urdf/camera.xacro`: geometria e frames dos sensores;
-- `meshes/`: malhas CAD em milímetros;
+- `urdf/model/`: camada mecânica modular do DGBOT;
+- `urdf/imu.xacro` e `urdf/camera.xacro`: frames adicionais dos sensores;
+- `urdf/model/lidar.xacro`: geometria e frame do LiDAR;
+- `meshes/model/`: malhas CAD rastreadas em milímetros;
 - `rviz/description.rviz`: inspeção do modelo e da árvore TF;
 - `worlds/minimal_world.sdf`: baseline validado da simulação sem sensores ou
   controle;
-- `worlds/dgbot_world.sdf`: mundo histórico preservado fora do caminho mínimo;
 - `worlds/factory_floor.sdf`: cenário industrial reutilizado pelo perfil
   integrado de `dgbot_sensors`;
 - `launch/view_model.launch.py`: inspeção sem Gazebo ou atuadores;
@@ -19,9 +20,42 @@ Descrição cinemática e visual do DGBOT-V2.
 O modelo base não contém plugins, sensores simulados nem `ros2_control`. Essas
 integrações pertencem às sprints de simulação e controle.
 
-O LiDAR separa `lidar_mount_link`, que preserva a montagem mecânica invertida
-do legado, de `laser_frame`, que mantém eixos canônicos para `LaserScan`. A
-câmera possui frames de cor e profundidade, incluindo seus frames ópticos.
+O modelo derivado do CAD em `urdf/model/` constitui a camada mecânica de
+`urdf/dgbot.urdf.xacro`. Após a validação integrada de 18 de agosto de 2026,
+o modelo anterior, as malhas antigas e a exportação bruta foram removidos para
+que exista uma única descrição canônica no workspace.
+
+Como as rodas exportadas pelo CAD são cilindros facetados sem roletes, o
+modelo constrói seu visual Mecanum por Xacro: cubo, flanges e nove cápsulas
+inclinadas por roda. Essa camada é somente visual. No modelo neutro a colisão
+é cilíndrica; com `mecanum_contact:=true`, o Gazebo usa esfera de raio
+`0,0475 m` e atrito direcional no frame do chassi, seguindo o exemplo oficial
+do Gazebo Sim 8. Isso representa a liberdade lateral dos roletes sem
+colisões retas que alteram o raio efetivo nem juntas passivas adicionais.
+
+Os quatro motorredutores em `motors.xacro` ficam fixos ao chassi e se estendem
+da face interna das rodas em direção ao centro. `top_cover.xacro` fecha a
+abertura superior do quadro com uma tampa removível e quatro fixadores. Como o
+CAD não fornece essas duas peças, suas dimensões são provisórias e ficam
+centralizadas em `properties.xacro`.
+
+As propriedades de massa do CAD foram rejeitadas por erro de material
+na exportação. Enquanto o AMR não é pesado, a dinâmica usa o baseline manual
+histórico: `45,2 kg` no chassi, `0,4 kg` em cada roda e `0,45 kg` no LiDAR.
+Uma estimativa separada de `3,0 kg` representa a eletrônica embarcada. A camada
+mecânica sem carga soma `50,25 kg`; o modelo oficial completo acrescenta os
+`0,072 kg` da câmera e totaliza `50,322 kg`. As inércias correspondentes são
+recalculadas pelas colisões primitivas.
+
+Uma carga útil opcional pode ser acrescentada com o argumento
+`payload_mass`, em quilogramas. Nesse caso, a massa dinâmica total é
+`50,322 kg + payload_mass`. A caixa de carga é uma representação provisória,
+centralizada sobre a tampa; ela não define a capacidade mecânica do AMR.
+
+O LiDAR separa a carcaça `lidar_mount_link` do frame de dados `laser_frame`.
+No modelo promovido, ambos mantêm eixos canônicos para `LaserScan`; a pose
+continua provisória até a medição física. A câmera possui frames de cor e
+profundidade, incluindo seus frames ópticos.
 O pacote exporta também a raiz de recursos para o Gazebo resolver as malhas
 referenciadas por `package://dgbot_description/...`.
 
@@ -32,6 +66,26 @@ source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install --packages-select dgbot_description
 source install/setup.bash
 ros2 launch dgbot_description view_model.launch.py
+```
+
+Uma carga útil pode ser passada pelo argumento Xacro:
+
+```bash
+ros2 launch dgbot_description view_model.launch.py \
+  xacro_args:="payload_mass:=20.0"
+```
+
+Na simulação completa da fábrica, o argumento é direto:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py payload_mass:=20.0
+```
+
+O ensaio automatizado sem interface gráfica usa:
+
+```bash
+ros2 launch dgbot_description simulation.launch.py \
+  xacro_args:="payload_mass:=20.0" headless:=true gui:=false
 ```
 
 Para executar sem RViz e sem GUI:
@@ -71,7 +125,7 @@ As malhas das rodas foram exportadas no referencial global do CAD. O XACRO
 aplica offsets explícitos para recentrá-las no frame de cada junta; os arquivos
 STL originais permanecem inalterados.
 
-Para o mock, os centros das rodas seguem a bitola CAD de `0.54812 m`, o raio
-geométrico é `0.048 m` e a colisão simplificada do chassi acompanha o envelope
-vertical da malha. Damping e atrito específicos do Gazebo não pertencem a este
-modelo neutro.
+Os centros das rodas preservam a pequena assimetria medida no CAD, com bitola
+média aproximada de `0,5481 m`. O raio geométrico promovido é `0,0475 m`, e a
+colisão simplificada do chassi acompanha o envelope vertical da malha. Damping
+e atrito específicos do Gazebo não pertencem a este modelo neutro.

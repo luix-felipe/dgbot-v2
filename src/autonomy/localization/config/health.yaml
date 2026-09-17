@@ -1,0 +1,13 @@
+localization_health_monitor:
+  ros__parameters:
+    odometry_topic: /odom/raw
+    imu_topic: /imu/data
+    filtered_topic: /odometry/filtered
+    odom_frame: odom
+    base_frame: base_footprint
+    imu_frame: imu_link
+    check_rate_hz: 10.0
+    max_message_age: 0.3
+    max_wall_age: 1.0
+    future_tolerance: 0.05
+    startup_grace: 5.0

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="dgbot_chassis">
+    <link name="base_footprint"/>
+
+    <joint name="base_footprint_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 ${dgbot_base_link_height}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_link">
+      <visual>
+        <!-- CAD X/Y becomes ROS Y/-X: ROS X forward, Y left, Z up. -->
+        <origin xyz="0 0 0" rpy="0 0 ${pi / 2}"/>
+        <geometry>
+          <mesh
+            filename="package://dgbot_description/meshes/model/chassis.stl"
+            scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="dgbot_silver"/>
+      </visual>
+
+      <!-- Detailed CAD geometry is visual-only; physics uses a bounded box. -->
+      <collision>
+        <origin xyz="0 0 ${dgbot_base_collision_center_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${dgbot_base_collision_x}
+                     ${dgbot_base_collision_y}
+                     ${dgbot_base_collision_z}"/>
+        </geometry>
+      </collision>
+
+      <!-- Provisional box inertia; the filled-aluminum CAD tensor was rejected. -->
+      <inertial>
+        <origin xyz="0 0 ${dgbot_base_collision_center_z}" rpy="0 0 0"/>
+        <mass value="${dgbot_base_mass}"/>
+        <inertia
+          ixx="${dgbot_base_inertia_xx}" ixy="0.0" ixz="0.0"
+          iyy="${dgbot_base_inertia_yy}" iyz="0.0"
+          izz="${dgbot_base_inertia_zz}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+</robot>

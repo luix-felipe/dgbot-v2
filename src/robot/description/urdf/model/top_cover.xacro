@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Removable top cover. Its dimensions are derived from the 480 mm opening
+    measured in the CAD mesh plus 30 mm of support on each side.
+  -->
+  <xacro:macro name="dgbot_top_cover">
+    <link name="top_cover_link">
+      <visual name="top_cover_panel">
+        <geometry>
+          <box
+            size="${dgbot_top_cover_size_x}
+                  ${dgbot_top_cover_size_y}
+                  ${dgbot_top_cover_thickness}"/>
+        </geometry>
+        <material name="dgbot_top_cover"/>
+      </visual>
+
+      <!-- Fasteners sit over the top aluminum profiles, outside the opening. -->
+      <xacro:top_cover_fastener x="${dgbot_top_cover_fastener_offset}"
+                                y="${dgbot_top_cover_fastener_offset}"
+                                index="front_left"/>
+      <xacro:top_cover_fastener x="${dgbot_top_cover_fastener_offset}"
+                                y="${-dgbot_top_cover_fastener_offset}"
+                                index="front_right"/>
+      <xacro:top_cover_fastener x="${-dgbot_top_cover_fastener_offset}"
+                                y="${dgbot_top_cover_fastener_offset}"
+                                index="rear_left"/>
+      <xacro:top_cover_fastener x="${-dgbot_top_cover_fastener_offset}"
+                                y="${-dgbot_top_cover_fastener_offset}"
+                                index="rear_right"/>
+    </link>
+
+    <joint name="top_cover_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="top_cover_link"/>
+      <origin xyz="0 0 ${dgbot_top_cover_center_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="top_cover_fastener" params="x y index">
+    <visual name="top_cover_${index}_fastener">
+      <origin xyz="${x} ${y} ${dgbot_top_cover_fastener_center_z}"
+              rpy="0 0 0"/>
+      <geometry>
+        <cylinder
+          radius="${dgbot_top_cover_fastener_radius}"
+          length="${dgbot_top_cover_fastener_height}"/>
+      </geometry>
+      <material name="dgbot_motor_metal"/>
+    </visual>
+  </xacro:macro>
+
+</robot>

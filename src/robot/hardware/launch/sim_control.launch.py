@@ -45,6 +45,10 @@ def generate_launch_description():
         ),
         launch_arguments={
             'model': LaunchConfiguration('model'),
+            'xacro_args': [
+                'payload_mass:=', LaunchConfiguration('payload_mass'),
+                ' mecanum_contact:=true',
+            ],
             'world': LaunchConfiguration('world'),
             'world_name': LaunchConfiguration('world_name'),
             'gui': LaunchConfiguration('gui'),
@@ -80,12 +84,20 @@ def generate_launch_description():
             '--controller-manager', '/controller_manager',
             '--controller-manager-timeout', '60.0',
             '--switch-timeout', '30.0',
-            '--controller-ros-args', CONTROLLER_REMAPS,
+            '--controller-ros-args', [
+                CONTROLLER_REMAPS,
+                ' -p enable_odom_tf:=', LaunchConfiguration('enable_odom_tf'),
+            ],
         ],
     )
 
     arguments = [
         DeclareLaunchArgument('model', default_value=default_model),
+        DeclareLaunchArgument(
+            'payload_mass',
+            default_value='0.0',
+            description='Optional simulated payload mass in kilograms.',
+        ),
         DeclareLaunchArgument('world', default_value=default_world),
         DeclareLaunchArgument('world_name', default_value='minimal_world'),
         DeclareLaunchArgument('gui', default_value='true'),
@@ -97,6 +109,14 @@ def generate_launch_description():
         DeclareLaunchArgument('roll', default_value='0.0'),
         DeclareLaunchArgument('pitch', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
+        DeclareLaunchArgument(
+            'enable_odom_tf',
+            default_value='true',
+            description=(
+                'Let the wheel controller publish odom -> base_footprint. '
+                'Set false when an EKF owns this transform.'
+            ),
+        ),
     ]
 
     return LaunchDescription(arguments + [

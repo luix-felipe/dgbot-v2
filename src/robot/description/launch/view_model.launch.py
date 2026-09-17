@@ -26,7 +26,7 @@ def generate_launch_description():
     launch_rviz = LaunchConfiguration('launch_rviz')
 
     robot_description = ParameterValue(
-        Command(['xacro', ' ', model]),
+        Command(['xacro', ' ', model, ' ', LaunchConfiguration('xacro_args')]),
         value_type=str,
     )
 
@@ -35,6 +35,11 @@ def generate_launch_description():
             'model',
             default_value=default_model,
             description='Absolute path to the main DGBOT XACRO file.',
+        ),
+        DeclareLaunchArgument(
+            'xacro_args',
+            default_value='',
+            description='Optional space-separated Xacro name/value mappings.',
         ),
         DeclareLaunchArgument(
             'use_sim_time',

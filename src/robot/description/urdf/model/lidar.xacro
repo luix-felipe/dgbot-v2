@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="dgbot_lidar">
+    <link name="lidar_mount_link">
+      <visual>
+        <origin xyz="-0.270 0 0.0105" rpy="0 0 ${pi / 2}"/>
+        <geometry>
+          <mesh
+            filename="package://dgbot_description/meshes/model/lidar.stl"
+            scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="dgbot_black"/>
+      </visual>
+      <collision>
+        <geometry>
+          <box
+            size="${dgbot_lidar_size_x}
+                  ${dgbot_lidar_size_y}
+                  ${dgbot_lidar_size_z}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${dgbot_lidar_mass}"/>
+        <inertia
+          ixx="${dgbot_lidar_inertia_xx}" ixy="0.0" ixz="0.0"
+          iyy="${dgbot_lidar_inertia_yy}" iyz="0.0"
+          izz="${dgbot_lidar_inertia_zz}"/>
+      </inertial>
+    </link>
+
+    <!-- Pose is derived from the mesh bounds; scan orientation remains provisional. -->
+    <joint name="lidar_mount_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_mount_link"/>
+      <origin xyz="0.270 0 -0.0105" rpy="0 0 0"/>
+    </joint>
+
+    <link name="laser_frame"/>
+    <joint name="laser_joint" type="fixed">
+      <parent link="lidar_mount_link"/>
+      <child link="laser_frame"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

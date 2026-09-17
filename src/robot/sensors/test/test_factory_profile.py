@@ -1,8 +1,8 @@
 """Structural tests for the integrated factory simulation profile."""
 
 import ast
-import xml.etree.ElementTree as ET
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -70,9 +70,14 @@ def test_factory_launch_has_safe_and_overridable_defaults():
     assert defaults['yaw'] == '3.14159265359'
 
     assert set(defaults) == {
-        'model', 'world', 'world_name', 'gui', 'headless', 'paused',
+        'model', 'payload_mass', 'world', 'world_name', 'gui', 'headless', 'paused',
         'launch_rviz', 'rviz_config', 'x', 'y', 'z', 'roll', 'pitch', 'yaw',
+        'enable_odom_tf',
     }
+
+    assert defaults['payload_mass'] == '0.0'
+    assert defaults['enable_odom_tf'] == 'true'
+    assert "'enable_odom_tf': LaunchConfiguration('enable_odom_tf')" in source
 
 
 def test_factory_world_supports_all_robot_sensors():
@@ -81,6 +86,9 @@ def test_factory_world_supports_all_robot_sensors():
     plugins = {plugin.attrib['name'] for plugin in world.findall('plugin')}
 
     assert world.attrib['name'] == 'factory_floor'
+    physics = world.find('physics')
+    assert float(physics.find('max_step_size').text) == 0.001
+    assert float(physics.find('real_time_factor').text) == 1.0
     assert plugins == {
         'gz::sim::systems::Physics',
         'gz::sim::systems::UserCommands',
@@ -94,7 +102,7 @@ def test_factory_world_supports_all_robot_sensors():
 
 
 def test_factory_rviz_observes_the_existing_ros_contract():
-    """RViz must consume, never replace, the established model and topics."""
+    """The RViz profile must only consume the established model and topics."""
     config = yaml.safe_load(RVIZ_FILE.read_text(encoding='utf-8'))
     manager = config['Visualization Manager']
     displays = manager['Displays']

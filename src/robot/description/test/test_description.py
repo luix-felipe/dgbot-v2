@@ -1,19 +1,21 @@
 """Structural tests for the DGBOT URDF/XACRO description."""
 
 import math
+from pathlib import Path
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 
 PACKAGE_ROOT = Path(__file__).parents[1]
 XACRO_FILE = PACKAGE_ROOT / 'urdf' / 'dgbot.urdf.xacro'
 
 
-def _expanded_robot():
+def _expanded_robot(**mappings):
+    command = ['xacro', str(XACRO_FILE)]
+    command.extend(f'{name}:={value}' for name, value in mappings.items())
     result = subprocess.run(
-        ['xacro', str(XACRO_FILE)],
+        command,
         check=True,
         capture_output=True,
         text=True,
@@ -60,10 +62,18 @@ def test_expected_links_and_tree_contract():
     expected_links = {
         'base_footprint',
         'base_link',
+        'component_2_link',
+        'component_3_link',
+        'electronics_link',
         'front_left_wheel',
         'front_right_wheel',
         'rear_left_wheel',
         'rear_right_wheel',
+        'front_left_motor_link',
+        'front_right_motor_link',
+        'rear_left_motor_link',
+        'rear_right_motor_link',
+        'top_cover_link',
         'lidar_mount_link',
         'laser_frame',
         'imu_link',
@@ -89,7 +99,7 @@ def test_meshes_are_installed_package_resources():
     robot, _ = _expanded_robot()
     meshes = robot.findall('.//mesh')
 
-    assert len(meshes) == 5
+    assert len(meshes) == 4
     for mesh in meshes:
         uri = mesh.attrib['filename']
         prefix = 'package://dgbot_description/'
@@ -113,6 +123,7 @@ def test_collisions_exist_for_massive_body_links():
     robot, _ = _expanded_robot()
     required = {
         'base_link',
+        'electronics_link',
         'front_left_wheel',
         'front_right_wheel',
         'rear_left_wheel',
@@ -144,8 +155,8 @@ def test_wheel_joints_have_planar_axes_and_finite_limits():
         assert float(limit.attrib['velocity']) > 0.0
 
 
-def test_mock_geometry_matches_cad_envelope():
-    """The software mock must use wheel centers and envelope derived from CAD."""
+def test_canonical_geometry_matches_the_reviewed_cad_model():
+    """The official model must use the promoted CAD centers and envelope."""
     robot, _ = _expanded_robot()
     joints = {joint.attrib['name']: joint for joint in robot.findall('joint')}
     links = {link.attrib['name']: link for link in robot.findall('link')}
@@ -154,10 +165,10 @@ def test_mock_geometry_matches_cad_envelope():
         joints['base_footprint_joint'].find('origin').attrib['xyz'].split()[2]
     )
     expected_wheel_origins = {
-        'front_left_wheel_joint': (0.2265, 0.27406, -0.115),
-        'front_right_wheel_joint': (0.2265, -0.27406, -0.115),
-        'rear_left_wheel_joint': (-0.2265, 0.27406, -0.115),
-        'rear_right_wheel_joint': (-0.2265, -0.27406, -0.115),
+        'front_left_wheel_joint': (0.2265, 0.2740285, -0.1169),
+        'front_right_wheel_joint': (0.2265, -0.27406, -0.1169),
+        'rear_left_wheel_joint': (-0.2265, 0.274057, -0.1169),
+        'rear_right_wheel_joint': (-0.2265, -0.27406, -0.1169),
     }
 
     for name, expected_origin in expected_wheel_origins.items():
@@ -170,7 +181,7 @@ def test_mock_geometry_matches_cad_envelope():
         radius = float(
             links[wheel_link_name].find('collision/geometry/cylinder').attrib['radius']
         )
-        assert radius == 0.048
+        assert radius == 0.0475
         assert math.isclose(base_height + origin[2] - radius, 0.0, abs_tol=1e-9)
 
     base_collision = links['base_link'].find('collision')
@@ -180,12 +191,12 @@ def test_mock_geometry_matches_cad_envelope():
     collision_size = tuple(
         float(value) for value in base_collision.find('geometry/box').attrib['size'].split()
     )
-    assert collision_origin == (0.0, 0.0, 0.1825)
-    assert collision_size == (0.6, 0.6, 0.635)
+    assert collision_origin == (0.0, 0.0, 0.0815562744)
+    assert collision_size == (0.6000301514, 0.6000179443, 0.4369125366)
 
 
-def test_lidar_mount_and_data_frame_have_separate_semantics():
-    """Mechanical inversion must not invert the contracted LaserScan frame."""
+def test_lidar_mount_and_data_frame_follow_the_promoted_cad_pose():
+    """The promoted LiDAR and its data frame must retain canonical axes."""
     robot, _ = _expanded_robot()
     joints = {joint.attrib['name']: joint for joint in robot.findall('joint')}
 
@@ -198,9 +209,30 @@ def test_lidar_mount_and_data_frame_have_separate_semantics():
         for value in joints['laser_joint'].find('origin').attrib['rpy'].split()
     )
 
-    assert math.isclose(mount_rpy[0], math.pi)
-    assert math.isclose(data_rpy[0], math.pi)
-    assert math.isclose(mount_rpy[0] + data_rpy[0], 2.0 * math.pi)
+    assert mount_rpy == (0.0, 0.0, 0.0)
+    assert data_rpy == (0.0, 0.0, 0.0)
+
+
+def test_promoted_model_propagates_optional_payload_mass():
+    """The canonical wrapper must expose the CAD payload mapping."""
+    empty_robot, _ = _expanded_robot()
+    loaded_robot, _ = _expanded_robot(payload_mass=20.0)
+
+    assert empty_robot.find("link[@name='payload_link']") is None
+    payload = loaded_robot.find("link[@name='payload_link']")
+    assert payload is not None
+    assert float(payload.find('inertial/mass').attrib['value']) == 20.0
+
+    empty_mass = sum(
+        float(item.find('mass').attrib['value'])
+        for item in empty_robot.findall('.//inertial')
+    )
+    loaded_mass = sum(
+        float(item.find('mass').attrib['value'])
+        for item in loaded_robot.findall('.//inertial')
+    )
+    assert math.isclose(empty_mass, 50.322, abs_tol=1e-9)
+    assert math.isclose(loaded_mass, 70.322, abs_tol=1e-9)
 
 
 def test_base_description_has_no_simulation_or_control_plugins():

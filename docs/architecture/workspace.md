@@ -19,7 +19,7 @@ autonomy   estimação de estado, localização, SLAM e navegação
 | `src/system/bringup` | `dgbot_bringup` | Entradas de execução e configurações integradas |
 | `src/system/safety` | `dgbot_safety` | Watchdogs, intertravamentos e parada segura |
 | `src/system/cloud` | `dgbot_cloud` | Telemetria e integrações externas |
-| `src/autonomy/localization` | `dgbot_localization` | EKF, localização e SLAM |
+| `src/autonomy/localization` | `dgbot_localization` | EKF e estimação local; SLAM permanece uma etapa separada |
 | `src/autonomy/navigation` | `dgbot_navigation` | Nav2 e missões |
 
 `colcon` descobre pacotes recursivamente, portanto os agrupamentos intermediários
@@ -45,3 +45,5 @@ A separação entre controlador e backends está definida em
 [Backends de Movimento e Controlador Mecanum](backends.md).
 O overlay de sensores e seus bridges está definido em
 [Modelo e perfil de sensores](sensors.md).
+O EKF e a transferência de autoridade do TF estão definidos em
+[Estimação de Estado Local](localization.md).

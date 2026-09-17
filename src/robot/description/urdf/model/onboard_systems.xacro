@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Fixed estimated mass for the internal computer and control electronics. -->
+  <xacro:macro name="dgbot_electronics">
+    <link name="electronics_link">
+      <visual>
+        <geometry>
+          <box
+            size="${dgbot_electronics_size_x}
+                  ${dgbot_electronics_size_y}
+                  ${dgbot_electronics_size_z}"/>
+        </geometry>
+        <material name="dgbot_electronics"/>
+      </visual>
+      <collision>
+        <geometry>
+          <box
+            size="${dgbot_electronics_size_x}
+                  ${dgbot_electronics_size_y}
+                  ${dgbot_electronics_size_z}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${dgbot_electronics_mass}"/>
+        <inertia
+          ixx="${dgbot_electronics_inertia_xx}" ixy="0.0" ixz="0.0"
+          iyy="${dgbot_electronics_inertia_yy}" iyz="0.0"
+          izz="${dgbot_electronics_inertia_zz}"/>
+      </inertial>
+    </link>
+
+    <joint name="electronics_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="electronics_link"/>
+      <origin xyz="0 0 ${dgbot_electronics_center_z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!--
+    Optional test payload. Zero keeps the link out of the model; a positive
+    mass creates a centered box on the top cover with matching box inertia.
+  -->
+  <xacro:macro name="dgbot_payload" params="payload_mass">
+    <xacro:property name="payload_mass_value" value="${float(payload_mass)}"/>
+    <xacro:if value="${payload_mass_value > 0.0}">
+      <link name="payload_link">
+        <visual>
+          <geometry>
+            <box
+              size="${dgbot_payload_size_x}
+                    ${dgbot_payload_size_y}
+                    ${dgbot_payload_size_z}"/>
+          </geometry>
+          <material name="dgbot_payload"/>
+        </visual>
+        <collision>
+          <geometry>
+            <box
+              size="${dgbot_payload_size_x}
+                    ${dgbot_payload_size_y}
+                    ${dgbot_payload_size_z}"/>
+          </geometry>
+        </collision>
+        <inertial>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <mass value="${payload_mass_value}"/>
+          <inertia
+            ixx="${payload_mass_value *
+              (dgbot_payload_size_y ** 2 + dgbot_payload_size_z ** 2) / 12.0}"
+            ixy="0.0" ixz="0.0"
+            iyy="${payload_mass_value *
+              (dgbot_payload_size_x ** 2 + dgbot_payload_size_z ** 2) / 12.0}"
+            iyz="0.0"
+            izz="${payload_mass_value *
+              (dgbot_payload_size_x ** 2 + dgbot_payload_size_y ** 2) / 12.0}"/>
+        </inertial>
+      </link>
+
+      <joint name="payload_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="payload_link"/>
+        <origin xyz="0 0 ${dgbot_payload_center_z}" rpy="0 0 0"/>
+      </joint>
+    </xacro:if>
+  </xacro:macro>
+
+</robot>

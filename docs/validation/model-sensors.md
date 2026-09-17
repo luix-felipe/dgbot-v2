@@ -12,9 +12,10 @@ Este procedimento valida o baseline de software construído até a Sprint 6:
 - bridges Gazebo → ROS 2;
 - composição sem autoridades duplicadas.
 
-O procedimento não aprova tração ou sensores físicos. Extrínsecas, contato
-Mecanum, covariâncias, drives, encoders, E-stop e segurança ainda exigem
-validação própria.
+O procedimento não aprova tração ou sensores físicos. O contato Mecanum e as
+covariâncias dos backends de software são validados separadamente em
+[`motion.md`](motion.md); extrínsecas físicas, drives, encoders, E-stop e
+segurança ainda exigem validação própria.
 
 ## Regras antes de iniciar
 
@@ -67,6 +68,7 @@ source install/setup.bash
 | Simulação mínima | `src/robot/description/launch/simulation.launch.py` | `ros2 launch dgbot_description simulation.launch.py` | modelo parado, Gazebo e `/clock`; sem controle/sensores |
 | Rodas mock | `src/robot/hardware/launch/mock_control.launch.py` | `ros2 launch dgbot_hardware mock_control.launch.py` | interfaces e controladores sem física |
 | Rodas no Gazebo | `src/robot/hardware/launch/sim_control.launch.py` | `ros2 launch dgbot_hardware sim_control.launch.py` | rodas, física e odometria; sem sensores |
+| Aceite de movimento | `src/robot/hardware/launch/validate_motion.launch.py` | `ros2 launch dgbot_hardware validate_motion.launch.py backend:=sim` | sequência automática Mecanum e ground truth |
 | Modelo completo | `src/robot/sensors/launch/sim_sensors.launch.py` | `ros2 launch dgbot_sensors sim_sensors.launch.py` | rodas, Gazebo, LiDAR, IMU e RGB-D |
 | Fábrica integrada | `src/robot/sensors/launch/factory_sim.launch.py` | `ros2 launch dgbot_sensors factory_sim.launch.py` | modelo completo no chão de fábrica, Gazebo e RViz |
 
@@ -113,7 +115,7 @@ Critério de aprovação:
 0 skipped
 ```
 
-Os 49 testes atuais cobrem:
+Os 69 testes atuais cobrem:
 
 - expansão e aceitação do URDF;
 - árvore, juntas, limites, malhas, colisões, massas e inércias;
@@ -123,6 +125,7 @@ Os 49 testes atuais cobrem:
 - presença exclusiva de LiDAR, IMU e RGB-D;
 - parâmetros herdados de resolução, alcance, FOV e taxa;
 - seis bridges unidirecionais com QoS `SENSOR_DATA`;
+- conversão da nuvem RGB-D nativa para os eixos ópticos do ROS;
 - mundo com os sistemas Gazebo necessários;
 - ausência do plugin nativo Mecanum duplicado.
 
@@ -286,6 +289,7 @@ Nós essenciais esperados:
 /gz_ros_control
 /joint_state_broadcaster
 /mecanum_drive_controller
+/rgbd_point_cloud_corrector
 /robot_state_publisher
 /sensor_bridge
 ```
@@ -313,6 +317,8 @@ Interfaces essenciais:
 
 A câmera RGB-D simulada possui uma única origem de dados; por isso cor,
 profundidade e nuvem usam o mesmo frame óptico neste perfil.
+`/camera/depth/points_raw` é uma interface interna do simulador e não faz parte
+do contrato para RViz, Nav2 ou percepção.
 
 ### Contagem de publishers
 
@@ -498,6 +504,71 @@ atual.
 | LiDAR no RViz | publisher e subscriber `BEST_EFFORT`; frame `laser_frame` |
 | PointCloud2 no RViz | publisher e subscriber `BEST_EFFORT`; frame `camera_color_optical_frame` |
 | Encerramento | RViz, bridges e `robot_state_publisher` encerrados limpidamente com `Ctrl+C` |
+
+## Promoção do modelo CAD — 18 de agosto de 2026
+
+O modelo CAD revisado substituiu o baseline anterior em
+`dgbot_description/urdf/dgbot.urdf.xacro`. Após este ensaio, o arquivo
+anterior, suas malhas e os launches provisórios foram removidos; somente o
+modelo canônico participa dos launches padrão.
+
+O ensaio integrado usou:
+
+```bash
+ros2 launch dgbot_sensors factory_sim.launch.py \
+  payload_mass:=20.0 headless:=true gui:=false launch_rviz:=false
+```
+
+| Item | Resultado observado |
+|---|---|
+| Build | 3 pacotes concluídos |
+| Testes | 62; 0 erros, 0 falhas, 0 skips |
+| Modelo integrado carregado | 23 links com a carga opcional |
+| Massa dinâmica | `70,322 kg`: modelo completo `50,322 kg` + carga `20,000 kg` |
+| Autoridades | 1 sistema `ros2_control`, 1 plugin Gazebo de controle e 1 bridge de sensores |
+| Controladores | `joint_state_broadcaster` e `mecanum_drive_controller` ativos |
+| Juntas | quatro rodas presentes em `/joint_states` |
+| Odometria | `/odom/raw`, frame `odom` |
+| LiDAR | `/scan`, frame `laser_frame` |
+| IMU | `/imu/data`, frame `imu_link` |
+| Câmera | `camera_info` no frame `camera_color_optical_frame`; RGB, depth e points anunciados |
+| Repouso inicial | pose `(4, 0, 0)`, nivelada, com yaw inicial `π` |
+| Movimento de integração | `0,05 m/s` acionou as quatro rodas a aproximadamente `1,05263 rad/s` e alterou a pose física |
+| Parada explícita | comando zero levou as quatro velocidades a aproximadamente zero |
+
+O ensaio de movimento foi apenas um smoke test de integração, não o aceite da
+Sprint 5. Um comando publicado pelo CLI com `stamp: now` usou o relógio do
+sistema, enquanto o controlador usava `/clock`; esse timestamp futuro impediu
+o timeout de referência. O zero foi enviado explicitamente e parou as rodas.
+Os testes automáticos de movimento devem gerar timestamps no mesmo relógio do
+nó com `use_sim_time=true`; misturar relógio do sistema e tempo simulado é
+proibido pelo contrato.
+
+## Correção dos eixos da câmera RGB-D — 18 de agosto de 2026
+
+O RGB-D do Gazebo Harmonic publicava `frame_id` óptico, porém mantinha os
+valores da nuvem em eixos nativos do Gazebo. Em RViz, isso fazia uma câmera
+voltada para o norte produzir pontos voltados para leste. O problema também é
+registrado no repositório oficial do
+[Gazebo Sensors](https://github.com/gazebosim/gz-sensors/issues/29).
+
+A ponte passou a publicar somente a interface interna
+`/camera/depth/points_raw`. O executável C++
+`rgbd_point_cloud_corrector` converte cada ponto pela relação
+`(x, y, z) → (-y, -z, x)` e entrega `/camera/depth/points` no frame
+`camera_color_optical_frame`.
+
+| Medição | Nuvem bruta | Nuvem pública corrigida |
+|---|---:|---:|
+| Eixo de profundidade | mediana `X = 1,569 m` | mediana `Z = 1,568 m` |
+| Percentil 5 da profundidade | `X = 0,829 m` | `Z = 0,829 m` |
+| Percentil 95 da profundidade | `X = 5,477 m` | `Z = 5,478 m` |
+| Pontos finitos | 236.084 | 236.084 |
+| Frame | `camera_color_optical_frame` | `camera_color_optical_frame` |
+
+O número de pontos e as distâncias foram preservados; somente os três eixos
+geométricos foram convertidos. O build do novo executável e a suíte completa
+terminaram com `69 testes, 0 erros, 0 falhas, 0 skips`.
 
 ## Registro de uma nova execução
 

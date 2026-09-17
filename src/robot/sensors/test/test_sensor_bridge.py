@@ -14,8 +14,8 @@ def _bridges():
         return yaml.safe_load(stream)
 
 
-def test_bridge_exposes_only_the_six_sensor_contract_topics():
-    """Clock and wheel interfaces are owned by the composed backend."""
+def test_bridge_exposes_only_the_six_raw_sensor_topics():
+    """The corrected public point cloud is owned by the C++ corrector."""
     bridges = _bridges()
     topics = {item['ros_topic_name'] for item in bridges}
 
@@ -25,7 +25,7 @@ def test_bridge_exposes_only_the_six_sensor_contract_topics():
         '/camera/color/image_raw',
         '/camera/color/camera_info',
         '/camera/depth/image_rect_raw',
-        '/camera/depth/points',
+        '/camera/depth/points_raw',
     }
     assert len(bridges) == len(topics)
 
@@ -46,9 +46,9 @@ def test_message_types_match_the_ros_contract():
     assert bridges['/scan']['gz_type_name'] == 'gz.msgs.LaserScan'
     assert bridges['/imu/data']['ros_type_name'] == 'sensor_msgs/msg/Imu'
     assert bridges['/imu/data']['gz_type_name'] == 'gz.msgs.IMU'
-    assert bridges['/camera/depth/points']['ros_type_name'] == (
+    assert bridges['/camera/depth/points_raw']['ros_type_name'] == (
         'sensor_msgs/msg/PointCloud2'
     )
-    assert bridges['/camera/depth/points']['gz_type_name'] == (
+    assert bridges['/camera/depth/points_raw']['gz_type_name'] == (
         'gz.msgs.PointCloudPacked'
     )

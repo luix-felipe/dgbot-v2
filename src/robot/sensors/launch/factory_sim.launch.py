@@ -46,6 +46,7 @@ def generate_launch_description():
         # Forward the public arguments so this wrapper remains configurable.
         launch_arguments={
             'model': LaunchConfiguration('model'),
+            'payload_mass': LaunchConfiguration('payload_mass'),
             'world': LaunchConfiguration('world'),
             'world_name': LaunchConfiguration('world_name'),
             'gui': LaunchConfiguration('gui'),
@@ -57,6 +58,7 @@ def generate_launch_description():
             'roll': LaunchConfiguration('roll'),
             'pitch': LaunchConfiguration('pitch'),
             'yaw': LaunchConfiguration('yaw'),
+            'enable_odom_tf': LaunchConfiguration('enable_odom_tf'),
         }.items(),
     )
 
@@ -76,6 +78,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'model', default_value=default_model,
             description='Absolute path to the complete simulated DGBOT XACRO.',
+        ),
+        DeclareLaunchArgument(
+            'payload_mass', default_value='0.0',
+            description='Optional simulated payload mass in kilograms.',
         ),
         DeclareLaunchArgument(
             'world', default_value=default_world,
@@ -128,6 +134,12 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'yaw', default_value='3.14159265359',
             description='Initial robot yaw in radians.',
+        ),
+        DeclareLaunchArgument(
+            'enable_odom_tf', default_value='true',
+            description=(
+                'Forward wheel-controller TF authority; disable for EKF profiles.'
+            ),
         ),
     ]
 

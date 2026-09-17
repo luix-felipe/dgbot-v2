@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dgbot_mechanical">
+
+  <xacro:arg name="payload_mass" default="0.0"/>
+  <!-- Keep detailed roller contacts opt-in: only the Gazebo profile needs them. -->
+  <xacro:arg name="mecanum_contact" default="false"/>
+
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/properties.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/materials.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/chassis.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/wheels.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/motors.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/top_cover.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/onboard_systems.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/components.xacro"/>
+  <xacro:include
+    filename="$(find dgbot_description)/urdf/model/lidar.xacro"/>
+
+  <xacro:dgbot_chassis/>
+  <xacro:dgbot_electronics/>
+  <xacro:dgbot_top_cover/>
+  <xacro:dgbot_payload payload_mass="$(arg payload_mass)"/>
+
+  <xacro:dgbot_motor
+    prefix="front_left" joint_x="0.2265" joint_y="0.2740285" lateral_sign="1"/>
+  <xacro:dgbot_motor
+    prefix="front_right" joint_x="0.2265" joint_y="-0.2740600" lateral_sign="-1"/>
+  <xacro:dgbot_motor
+    prefix="rear_left" joint_x="-0.2265" joint_y="0.2740570" lateral_sign="1"/>
+  <xacro:dgbot_motor
+    prefix="rear_right" joint_x="-0.2265" joint_y="-0.2740600" lateral_sign="-1"/>
+
+  <xacro:dgbot_wheel
+    prefix="front_left" joint_x="0.2265" joint_y="0.2740285" handedness="-1"/>
+  <xacro:dgbot_wheel
+    prefix="front_right" joint_x="0.2265" joint_y="-0.2740600" handedness="1"/>
+  <xacro:dgbot_wheel
+    prefix="rear_left" joint_x="-0.2265" joint_y="0.2740570" handedness="1"/>
+  <xacro:dgbot_wheel
+    prefix="rear_right" joint_x="-0.2265" joint_y="-0.2740600" handedness="-1"/>
+
+  <xacro:dgbot_component
+    name="component_2" mesh_file="component_2.stl"
+    joint_x="-0.0042119293" joint_y="-0.2821304626" joint_z="0.1731626205"
+    size_x="0.4884238586" size_y="0.002" size_z="0.1336977081"/>
+  <xacro:dgbot_component
+    name="component_3" mesh_file="component_3.stl"
+    joint_x="-0.0000000076" joint_y="0.2830150146" joint_z="0.1800114784"
+    size_x="0.4800000153" size_y="0.002" size_z="0.1199999924"/>
+
+  <xacro:dgbot_lidar/>
+
+</robot>

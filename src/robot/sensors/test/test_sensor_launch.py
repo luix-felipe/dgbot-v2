@@ -34,12 +34,26 @@ def test_launch_starts_one_yaml_configured_sensor_bridge():
     assert 'sim_bridge.yaml' in source
 
 
+def test_launch_corrects_the_rgbd_cloud_before_publication():
+    """The public cloud must contain ROS optical axes, not native GZ axes."""
+    source = _source()
+
+    assert "executable='rgbd_point_cloud_corrector'" in source
+    assert "'input_topic': '/camera/depth/points_raw'" in source
+    assert "'output_topic': '/camera/depth/points'" in source
+    assert "'optical_frame_id': 'camera_color_optical_frame'" in source
+
+
 def test_launch_provides_consistent_model_and_world_overrides():
     """The full profile must remain reusable by later bringup packages."""
     source = _source()
 
     for argument in (
-        'model', 'world', 'world_name', 'gui', 'headless', 'paused',
-        'x', 'y', 'z', 'roll', 'pitch', 'yaw',
+        'model', 'payload_mass', 'world', 'world_name', 'gui', 'headless',
+        'paused',
+        'x', 'y', 'z', 'roll', 'pitch', 'yaw', 'enable_odom_tf',
     ):
         assert f"DeclareLaunchArgument('{argument}'" in source
+
+    assert "'payload_mass': LaunchConfiguration('payload_mass')" in source
+    assert "'enable_odom_tf': LaunchConfiguration('enable_odom_tf')" in source

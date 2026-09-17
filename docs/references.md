@@ -28,6 +28,9 @@ de safety de outro robô.
 | [gz_ros2_control Jazzy](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html) | backend de juntas para Gazebo Harmonic |
 | [Nav2](https://docs.nav2.org/) | navegação, lifecycle, costmaps, behavior trees e ações |
 | [Gazebo Harmonic](https://gazebosim.org/docs/harmonic/getstarted/) | SDF, física, sensores, plugins e integração com Gazebo |
+| [Exemplo oficial Mecanum — Gazebo Sim 8](https://github.com/gazebosim/gz-sim/blob/gz-sim8/examples/worlds/mecanum_drive.sdf) | Contato de ordem reduzida: esfera, atrito anisotrópico e `fdir1` no chassi; adaptação conceitual consultada em 17/09/2026, sem incorporar seu plugin de drive ou malhas |
+| [Conversor URDF/SDF — sdformat 14](https://github.com/gazebosim/sdformat/blob/sdf14/src/parser_urdf.cc) | Collision blobs preservam atributos de superfície; conversão coberta por teste local |
+| [Gazebo Sim 8 OdometryPublisher](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1OdometryPublisher.html) | ground truth de pose do modelo sem criar autoridade TF no ROS |
 | [Sensores no Gazebo Harmonic](https://gazebosim.org/docs/harmonic/sensors/) | sistemas de mundo, LiDAR e publicação de dados simulados |
 | [ros_gz_bridge Jazzy](https://docs.ros.org/en/jazzy/p/ros_gz_bridge/) | mapeamento de mensagens e bridges ROS ↔ Gazebo |
 | [ros_gz_sim Jazzy](https://docs.ros.org/en/jazzy/p/ros_gz_sim/) | spawn, launches e exportação de caminhos de recursos |
@@ -37,6 +40,8 @@ de safety de outro robô.
 | [Image Jazzy](https://docs.ros.org/en/jazzy/p/sensor_msgs/msg/Image.html) | frame óptico, timestamp e representação de imagens |
 | [SLAM Toolbox Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/slam_toolbox/) | mapeamento, localização e serviços de mapa |
 | [robot_localization Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/robot_localization/) | EKF, frames, variáveis fundidas e covariâncias |
+| [Configuração oficial robot_localization 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/params/ekf.yaml) | Entrada `use_control` na predição, timeout e limites/ganhos de resposta; versão instalada consultada em 17/09/2026 |
+| [Guia oficial de configuração do robot_localization](https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/doc/configuring_robot_localization.rst) | Evitar duplicar pose/velocidade dos encoders e selecionar variáveis no frame correto |
 
 Antes de usar uma interface, conferir a documentação da versão instalada. Um
 nome comum como `cmd_vel` pode ser apenas convenção, enquanto uma interface
