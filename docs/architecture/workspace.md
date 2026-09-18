@@ -48,4 +48,5 @@ O overlay de sensores e seus bridges está definido em
 O EKF e a transferência de autoridade do TF estão definidos em
 [Estimação de Estado Local](localization.md).
 O perfil SLAM e a persistência de mapas estão em
-[Mapeamento 2D](mapping.md), ainda aguardando aceite integrado.
+[Mapeamento 2D](mapping.md), aprovado em simulação na Sprint 8.
+A composição de AMCL, Nav2 e missão está em [Navegação simulada](navigation.md).

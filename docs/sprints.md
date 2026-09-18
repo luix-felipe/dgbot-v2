@@ -58,7 +58,7 @@ aplicáveis.
 | 6 | Sensores simulados e bridges estáveis | 3 | Concluída |
 | 7 | Odometria fundida pelo EKF | 5, 6 | Concluída |
 | 8 | Mapeamento 2D reproduzível | 7 | Concluída |
-| 9 | Missão simulada A → B → A | 8 | Planejada |
+| 9 | Missão simulada A → B → A | 8 | Concluída |
 | 10 | Cadeia de comando segura | 5 | Planejada |
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Planejada |
 | 12 | Comunicação industrial somente leitura | 10, 11 | Planejada |
@@ -436,7 +436,7 @@ Maior erro relativo XY no retorno: `0,0542 m`; erro P95 de superfície até
 `0,0820 m`. Relatórios Ceres registraram otimização automática de loop.
 Mapa parcial `maps/factory_floor/sim-v001`, exclusivo da simulação; não
 certifica cobertura total, calibração ou operação física. Restauração do grafo
-fica para incremento posterior; a Sprint 9 permanece planejada.
+fica para incremento posterior; a navegação prossegue na Sprint 9 abaixo.
 [Relatório e evidências](validation/sprint8-report.md). Procedimento e tolerâncias:
 [validação do mapeamento](validation/mapping.md).
 
@@ -458,7 +458,16 @@ fica para incremento posterior; a Sprint 9 permanece planejada.
 - cancelamento, obstáculo, perda de scan e timeout levam a comportamento seguro;
 - costmaps são inspecionados contra obstáculos fantasmas e footprint incorreto.
 
-**Estado:** Planejada.
+**Estado:** Concluída para simulação. Pacote `dgbot_navigation` implementado em
+18/09/2026, com AMCL Omni, NavFn, DWB holonômico, costmaps, BT/recoveries,
+missão A -> B -> A e barreira temporária exclusiva da simulação. O gate
+dinâmico aprovou A -> B -> A com 0/20 kg, autoridade TF única, cancelamento,
+perda de scan, obstáculo frontal marcado no costmap, timeout e watchdog.
+Maior erro XY em world: `0,0951 m`; parada após perda de scan: `0,316 s`.
+Build limpa dos cinco pacotes e 144 resultados colcon aprovados.
+Mapa parcial da Sprint 8;
+hardware físico e safety completo não estão autorizados.
+[Relatório](validation/sprint9-report.md) e [procedimento](validation/navigation.md).
 
 ## Sprint 10 — Segurança e autoridade de comando
 

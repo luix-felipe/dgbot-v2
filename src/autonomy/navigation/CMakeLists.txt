@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.8)
+project(dgbot_navigation)
+find_package(ament_cmake REQUIRED)
+foreach(dep rclcpp rclcpp_action geometry_msgs sensor_msgs std_msgs std_srvs nav2_msgs tf2 tf2_ros lifecycle_msgs)
+  find_package(${dep} REQUIRED)
+endforeach()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+add_executable(sim_command_gate src/sim_command_gate.cpp)
+ament_target_dependencies(sim_command_gate rclcpp geometry_msgs sensor_msgs std_msgs std_srvs tf2 tf2_ros lifecycle_msgs)
+add_executable(mission_runner src/mission_runner.cpp)
+ament_target_dependencies(mission_runner rclcpp rclcpp_action geometry_msgs std_msgs std_srvs nav2_msgs)
+install(TARGETS sim_command_gate mission_runner DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch config rviz behavior_trees DESTINATION share/${PROJECT_NAME}
+  PATTERN "__pycache__" EXCLUDE PATTERN "*.pyc" EXCLUDE)
+install(FILES README.md DESTINATION share/${PROJECT_NAME})
+# Preserve the approved map in maps/; install a portable runtime copy.
+install(FILES ../../../maps/factory_floor/sim-v001/map.yaml
+  ../../../maps/factory_floor/sim-v001/map.pgm
+  ../../../maps/factory_floor/sim-v001/manifest.json
+  DESTINATION share/${PROJECT_NAME}/maps/factory_floor/sim-v001)
+option(DGBOT_ENABLE_NAVIGATION_TESTS "Register isolated Gazebo Sprint 9 acceptance" OFF)
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_navigation_config test/test_navigation_config.py)
+  if(DGBOT_ENABLE_NAVIGATION_TESTS)
+    ament_add_pytest_test(test_navigation_runtime validation/test_navigation_runtime.py TIMEOUT 600)
+  endif()
+endif()
+ament_package()

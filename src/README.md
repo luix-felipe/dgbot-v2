@@ -12,6 +12,7 @@ Pacotes implementados ou em implementação:
 - `robot/hardware`: `dgbot_hardware`;
 - `robot/sensors`: `dgbot_sensors`.
 - `autonomy/localization`: `dgbot_localization`.
+- `autonomy/navigation`: `dgbot_navigation` (Sprint 9 validada em simulação).
 
 Diretórios com apenas `.gitkeep` estão reservados para etapas futuras e ainda
 não são pacotes ROS 2.

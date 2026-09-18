@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Own small composition of official Nav2 BT nodes, not an algorithm copy. -->
+<root BTCPP_format="4" main_tree_to_execute="DGBOT">
+  <BehaviorTree ID="DGBOT">
+    <RecoveryNode number_of_retries="3">
+      <PipelineSequence>
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" error_code_id="{compute_path_error_code}"/>
+            <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1">
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="goal_checker" error_code_id="{follow_path_error_code}"/>
+          <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <ReactiveFallback>
+        <GoalUpdated/>
+        <RoundRobin>
+          <Wait wait_duration="2.0"/>
+          <Spin spin_dist="0.5" time_allowance="10.0"/>
+          <BackUp backup_dist="0.15" backup_speed="0.05" time_allowance="10.0"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

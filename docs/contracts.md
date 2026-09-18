@@ -1,8 +1,9 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.2
+**Versão:** 0.3
 **Estado:** aprovado para a implementação inicial; integração do controlador
-Mecanum revisada após a Sprint 2.
+Mecanum revisada após a Sprint 2; exceção de ensaio da Sprint 9 registrada
+em 18/09/2026.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -46,6 +47,29 @@ Um launch híbrido só é válido se declarar explicitamente fontes de `/clock`,
 simulação e de relógio do sistema no mesmo grafo de estimação.
 
 ## Grafo de comando
+
+### Exceção limitada de ensaio — Sprint 9
+
+No perfil `dgbot_navigation/navigation_sim.launch.py`, exclusivamente Gazebo,
+Nav2/behaviors publicam `cmd_vel/nav_raw`, smoother publica
+`cmd_vel/nav_smoothed`, collision monitor publica `cmd_vel/nav` e o gate C++
+temporário `sim_command_gate` é o único produtor de `cmd_vel/safe`.
+Ele exige relógio simulado, entradas/TF válidos e lifecycle ativo; publica
+zero em perda de prontidão/intenção. `navigation/ready` é Bool confiável,
+transient-local, depth 1. `navigation/mission_status` é String confiável,
+transient-local, depth 1, com progresso/resultado do cliente finito de missão.
+`navigation/set_enabled` é SetBool: desabilita a saída até reativação explícita,
+que exige intenção nova; não é E-stop nem arbitragem multi-fonte.
+O cliente de missão usa `navigate_to_pose`, cancela e desabilita em falha ou
+timeout e também desabilita ao concluir.
+
+Essa exceção não altera a cadeia final abaixo: a Sprint 10 deve substituir
+o gate pelo mux/safety aprovados. Não iniciar teleop/testes em paralelo,
+publicar direto em `cmd_vel/safe` ou selecionar hardware real nesse perfil.
+Footprint, zona de parada e limites atuais são baselines simulados.
+O perfil integrado atual é mono-robô e usa nomes globais, como os perfis
+EKF/SLAM anteriores. Namespace multi-robô ainda não é suportado nem validado;
+a API relativa acima continua sendo o alvo do bringup da Sprint 11.
 
 ```text
 cmd_vel/nav ----\

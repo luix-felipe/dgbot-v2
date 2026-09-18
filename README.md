@@ -46,6 +46,8 @@ continuam usando o prefixo `dgbot_`.
   completa com o backend de rodas validada no Gazebo Harmonic.
 - `dgbot_localization` com EKF e autoridade exclusiva de odometria validados
   na Sprint 7; SLAM 2D, exportação e reload validados na Sprint 8 em simulação.
+- `dgbot_navigation` com AMCL, Nav2 holonômico e missão simulada A → B → A,
+  validado na Sprint 9 para simulação, sem carga e com 20 kg centrados.
 - Demais pacotes reservados, mas ainda não implementados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
@@ -107,6 +109,18 @@ ros2 launch dgbot_localization saved_map.launch.py \
 ```
 
 Isso não localiza nem movimenta o robô. O mapa é exclusivo da simulação.
+
+Para navegação com o mapa aprovado, AMCL e Nav2 holonômico:
+
+```bash
+ros2 launch dgbot_navigation navigation_sim.launch.py
+# Perfil alternativo: inicia movimento automático apenas no Gazebo.
+ros2 launch dgbot_navigation mission_sim.launch.py
+```
+
+Executar apenas um perfil completo por vez. A missão espera prontidão, executa
+A → B → A e desabilita os comandos ao terminar. Critérios, limites e comandos:
+[validação da navegação](docs/validation/navigation.md).
 
 ## Documentação
 
