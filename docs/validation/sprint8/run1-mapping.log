@@ -1,0 +1,329 @@
+[INFO] [launch]: All log files can be found below /home/luixf/dgbot-v2/log/validation/sprint8-box-static-tf/test_mapping_closed_route_export_reload[1]/ros/2026-09-17-20-34-42-204567-luiznote-71828
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Gazebo arguments: -s -r -v 3 /home/luixf/dgbot-v2/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+[INFO] [gazebo-1]: process started with pid [71904]
+[INFO] [robot_state_publisher-2]: process started with pid [71905]
+[INFO] [create-3]: process started with pid [71906]
+[INFO] [parameter_bridge-4]: process started with pid [71908]
+[INFO] [spawner-5]: process started with pid [71909]
+[INFO] [spawner-6]: process started with pid [71912]
+[INFO] [parameter_bridge-7]: process started with pid [71913]
+[INFO] [rgbd_point_cloud_corrector-8]: process started with pid [71918]
+[INFO] [parameter_bridge-9]: process started with pid [71920]
+[INFO] [ekf_node-10]: process started with pid [71921]
+[INFO] [localization_health_monitor-11]: process started with pid [71922]
+[INFO] [scan_to_scan_filter_chain-12]: process started with pid [71924]
+[INFO] [async_slam_toolbox_node-13]: process started with pid [71926]
+[robot_state_publisher-2] [INFO] [1789691683.192133785] [robot_state_publisher]: Robot initialized
+[rgbd_point_cloud_corrector-8] [INFO] [1789691683.243572494] [rgbd_point_cloud_corrector]: Correcting RGB-D cloud axes: /camera/depth/points_raw -> /camera/depth/points (camera_color_optical_frame)
+[ekf_node-10] [INFO] [1789691683.267760872] [ekf_filter_node]: Waiting for clock to start...
+[create-3] [INFO] [1789691683.310989990] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[parameter_bridge-4] [INFO] [1789691683.325808428] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[async_slam_toolbox_node-13] [INFO] [1789691683.547165589] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-13] [INFO] [1789691683.603971641] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-13] [INFO] [1789691683.692687164] [slam_toolbox]: Activating
+[spawner-6] [INFO] [1789691683.906738013] [spawner_mecanum_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[parameter_bridge-7] [INFO] [1789691684.371437000] [sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1789691684.382216128] [sensor_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1789691684.388604750] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/color/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1789691684.391371123] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/color/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1789691684.395242524] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth/image_rect_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1789691684.399967586] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/points (gz.msgs.PointCloudPacked) -> /camera/depth/points_raw (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1789691684.496869673] [localization_ground_truth_bridge]: Creating GZ->ROS Bridge: [/model/dgbot/ground_truth (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[create-3] [INFO] [1789691684.727817149] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/luixf/dgbot-v2/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/factory_floor/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/factory_floor/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/factory_floor/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/factory_floor/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/factory_floor/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/factory_floor/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/factory_floor[0m[1;32m/control], [[0m[1;32m/world/factory_floor[0m[1;32m/control/state] and [[0m[1;32m/world/factory_floor[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[INFO] [create-3]: process has finished cleanly [pid 71906]
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mfactory_floor[0m[1;32m] initialized with [[0m[1;32m1ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="dgbot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="dgbot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1789691686.348066872] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1789691686.374503878] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1789691686.374642311] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1789691686.390312125] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1789691686.390416826] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1789691686.836960698] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1789691686.837190748] [controller_manager]: Enforcing command limits is enabled...
+[gazebo-1] [INFO] [1789691686.841988737] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1789691686.842039335] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.842064313] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1789691686.842068819] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.842073388] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1789691686.842075836] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.842080113] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1789691686.842082327] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.846609784] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1789691686.846773539] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[gazebo-1] [INFO] [1789691686.846783158] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1789691686.846788114] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1789691686.846795494] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846802931] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846809273] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846811558] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1789691686.846813554] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846841285] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[gazebo-1] [INFO] [1789691686.846846939] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1789691686.846850261] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1789691686.846853323] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846856592] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846858419] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846860445] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1789691686.846862197] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846868477] [gz_ros_control]: Loading joint: rear_left_wheel_joint
+[gazebo-1] [INFO] [1789691686.846888675] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1789691686.846892487] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1789691686.846894757] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846909738] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846914049] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846917409] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1789691686.846920132] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846928268] [gz_ros_control]: Loading joint: rear_right_wheel_joint
+[gazebo-1] [INFO] [1789691686.846931240] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1789691686.846933486] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1789691686.846935405] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846937516] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.846939165] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1789691686.846941149] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1789691686.846942724] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1789691686.847085811] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1789691686.847094111] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1789691686.847097924] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1789691686.847204456] [controller_manager]: Initialize hardware 'DgbotGazeboSystem' 
+[gazebo-1] [WARN] [1789691686.847442295] [controller_manager.hardware_component.system.DgbotGazeboSystem]: Executor is not available during hardware component initialization for 'DgbotGazeboSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1789691686.847878569] [controller_manager]: Successful initialization of hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.848308230] [controller_manager]: Activating component 'DgbotGazeboSystem'.
+[gazebo-1] [INFO] [1789691686.848494519] [resource_manager]: 'configure' hardware 'DgbotGazeboSystem' 
+[gazebo-1] [INFO] [1789691686.848508122] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1789691686.848518936] [resource_manager]: Successful 'configure' of hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1789691686.848531213] [resource_manager]: 'activate' hardware 'DgbotGazeboSystem' 
+[gazebo-1] [INFO] [1789691686.848565299] [resource_manager]: Successful 'activate' of hardware 'DgbotGazeboSystem'
+[gazebo-1] [WARN] [1789691686.848732197] [controller_manager]: Component 'DgbotGazeboSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1789691686.848748452] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-6] [INFO] [1789691686.932431680] [spawner_mecanum_drive_controller]: Setting controller param "node_options_args" to "['--ros-args', '-p', 'use_sim_time:=true', '-r', '~/reference:=cmd_vel/safe', '-r', '~/odometry:=odom/raw', '-r', '~/tf_odometry:=/tf', '-p', 'enable_odom_tf:=false']" for mecanum_drive_controller
+[gazebo-1] [INFO] [1789691686.935956321] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[gazebo-1] [INFO] [1789691686.936050434] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[gazebo-1] [INFO] [1789691686.946788266] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/luixf/dgbot-v2/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true --ros-args -p use_sim_time:=true -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=false 
+[spawner-6] [INFO] [1789691686.987713381] [spawner_mecanum_drive_controller]: Loaded mecanum_drive_controller
+[gazebo-1] [INFO] [1789691686.990086509] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[gazebo-1] [INFO] [1789691687.007451935] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[gazebo-1] [INFO] [1789691687.012296706] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[gazebo-1] [WARN] [1789691688.431106472] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[ekf_node-10] [INFO] [1789691688.462068447] [ekf_filter_node]: Detected a process_noise_covariance parameter with length 15. Assuming diagonal values specified.
+[ekf_node-10] [INFO] [1789691688.462464752] [ekf_filter_node]: Detected a initial_estimate_covariance parameter with length 15. Assuming diagonal values specified.
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/model/dgbot/ground_truth[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/dgbot/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/model/dgbot/ground_truth_tf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/factory_floor/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/factory_floor/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/factory_floor/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [INFO] [1789691697.319885218] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1789691697.343044906] [spawner_mecanum_drive_controller]: Configured and activated mecanum_drive_controller
+[INFO] [spawner-6]: process has finished cleanly [pid 71912]
+[async_slam_toolbox_node-13] Registering sensor: [Custom Described Lidar]
+[spawner-5] [INFO] [1789691698.101179681] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [INFO] [1789691699.116183932] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1789691699.116229216] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1789691699.132896437] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/luixf/dgbot-v2/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1789691699.376245140] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1789691699.462556528] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1789691699.462955562] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1789691699.593693100] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [INFO] [1789691699.608501157] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1789691699.624335545] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-5]: process has finished cleanly [pid 71909]
+[async_slam_toolbox_node-13] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-13] W20260917 20:38:11.808948 71926 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]                                      Original                  Reduced
+[async_slam_toolbox_node-13] Parameter blocks                          117                      114
+[async_slam_toolbox_node-13] Parameters                                117                      114
+[async_slam_toolbox_node-13] Residual blocks                            39                       39
+[async_slam_toolbox_node-13] Residuals                                 117                      117
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-13] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-13] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]                                         Given                     Used
+[async_slam_toolbox_node-13] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-13] Threads                                    50                        4
+[async_slam_toolbox_node-13] Linear solver ordering              AUTOMATIC                      114
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Cost:
+[async_slam_toolbox_node-13] Initial                          1.350657e-27
+[async_slam_toolbox_node-13] Final                            1.350657e-27
+[async_slam_toolbox_node-13] Change                           0.000000e+00
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Minimizer iterations                        1
+[async_slam_toolbox_node-13] Successful steps                            1
+[async_slam_toolbox_node-13] Unsuccessful steps                          0
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Time (in seconds):
+[async_slam_toolbox_node-13] Preprocessor                         0.008659
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]   Residual only evaluation           0.000000 (0)
+[async_slam_toolbox_node-13]   Jacobian & residual evaluation     0.001948 (1)
+[async_slam_toolbox_node-13]   Linear solver                      0.000000 (0)
+[async_slam_toolbox_node-13] Minimizer                            0.002688
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Postprocessor                        0.000024
+[async_slam_toolbox_node-13] Total                                0.011371
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Termination:                      CONVERGENCE (Gradient tolerance reached. Gradient max norm: 6.381562e-13 <= 1.000000e-06)
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] W20260917 20:39:53.562289 71926 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 4.  Bounding to maximum number available.
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]                                      Original                  Reduced
+[async_slam_toolbox_node-13] Parameter blocks                          180                      177
+[async_slam_toolbox_node-13] Parameters                                180                      177
+[async_slam_toolbox_node-13] Residual blocks                            61                       61
+[async_slam_toolbox_node-13] Residuals                                 183                      183
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-13] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-13] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]                                         Given                     Used
+[async_slam_toolbox_node-13] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-13] Threads                                    50                        4
+[async_slam_toolbox_node-13] Linear solver ordering              AUTOMATIC                      177
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Cost:
+[async_slam_toolbox_node-13] Initial                          2.367423e-02
+[async_slam_toolbox_node-13] Final                            1.025318e-03
+[async_slam_toolbox_node-13] Change                           2.264891e-02
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Minimizer iterations                        2
+[async_slam_toolbox_node-13] Successful steps                            2
+[async_slam_toolbox_node-13] Unsuccessful steps                          0
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Time (in seconds):
+[async_slam_toolbox_node-13] Preprocessor                         0.000332
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13]   Residual only evaluation           0.000123 (2)
+[async_slam_toolbox_node-13]   Jacobian & residual evaluation     0.000698 (2)
+[async_slam_toolbox_node-13]   Linear solver                      0.011576 (2)
+[async_slam_toolbox_node-13] Minimizer                            0.014320
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Postprocessor                        0.000014
+[async_slam_toolbox_node-13] Total                                0.014666
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 2.339991e-05 <= 1.000000e-03.)
+[async_slam_toolbox_node-13] 
+[async_slam_toolbox_node-13] Save To File /home/luixf/dgbot-v2/log/validation/sprint8-box-static-tf/test_mapping_closed_route_export_reload[1]/bundle/map.posegraph 
+[async_slam_toolbox_node-13] Mapper <- Module
+[async_slam_toolbox_node-13] Mapper <- m_pSequentialScanMatcher
+[async_slam_toolbox_node-13] Mapper <- m_pGraph
+[async_slam_toolbox_node-13] MapperGraph <- Graph; Graph <- m_Edges; Graph <- m_Vertices
+[async_slam_toolbox_node-13] MapperGraph <- m_pMapper; MapperGraph <- m_pLoopScanMatcher; MapperGraph <- m_pTraversal
+[async_slam_toolbox_node-13] Mapper <- m_pMapperSensorManager
+[async_slam_toolbox_node-13] MapperSensorManager <- m_ScanManagers; MapperSensorManager <- m_Scans
+[async_slam_toolbox_node-13] Mapper <- m_Listeners
+[async_slam_toolbox_node-13] **Finished serializing Mapper**
+[async_slam_toolbox_node-13] Save To File
+[async_slam_toolbox_node-13] **Serializing Dataset**
+[async_slam_toolbox_node-13] Dataset <- m_SensorNameLookup
+[async_slam_toolbox_node-13] Dataset <- m_Data
+[async_slam_toolbox_node-13] Dataset <- m_Lasers
+[async_slam_toolbox_node-13] Dataset <- m_pDatasetInfo
+[async_slam_toolbox_node-13] **Finished serializing Dataset**
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-13]: sending signal 'SIGINT' to process[async_slam_toolbox_node-13]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 71908]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 71905]
+[INFO] [rgbd_point_cloud_corrector-8]: process has finished cleanly [pid 71918]
+[INFO] [parameter_bridge-7]: process has finished cleanly [pid 71913]
+[INFO] [parameter_bridge-9]: process has finished cleanly [pid 71920]
+[INFO] [localization_health_monitor-11]: process has finished cleanly [pid 71922]
+[INFO] [ekf_node-10]: process has finished cleanly [pid 71921]
+[INFO] [scan_to_scan_filter_chain-12]: process has finished cleanly [pid 71924]
+[ERROR] [async_slam_toolbox_node-13]: process has died [pid 71926, exit code -2, cmd '/opt/ros/jazzy/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /home/luixf/dgbot-v2/install/dgbot_localization/share/dgbot_localization/config/slam_mapping.yaml --params-file /tmp/launch_params_0s8k3rk7'].
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[scan_to_scan_filter_chain-12] [INFO] [1789692126.730942673] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1789692126.731269013] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rgbd_point_cloud_corrector-8] [INFO] [1789692126.731737119] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-10] [INFO] [1789692126.731843389] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-13] [INFO] [1789692126.732561087] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-9] [INFO] [1789692126.733738298] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1789692126.733832377] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[localization_health_monitor-11] [INFO] [1789692126.737570339] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-7] [INFO] [1789692126.736913857] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-13] Unregistering sensor: Custom Described Lidar
+[gazebo-1] [INFO] [1789692127.816897072] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1789692127.816982856] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1789692127.821610739] [controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1789692127.821658168] [controller_manager.pal_statistics]: publish_async_failures_ 32
+[ERROR] [gazebo-1]: process has died [pid 71904, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -s -r -v 3 /home/luixf/dgbot-v2/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf --force-version 8'].
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Cannot shutdown a ROS adapter that is not running

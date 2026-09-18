@@ -1,0 +1,137 @@
+{
+  "result": "PASS",
+  "loops": [
+    {
+      "loop": 1,
+      "physical_return_m": 0.001686755503285703,
+      "slam_return_m": 0.05569196442847819,
+      "relative_position_error_m": 0.05411316093320163,
+      "relative_yaw_error_rad": 0.0034489266934483176
+    },
+    {
+      "loop": 2,
+      "physical_return_m": 4.001898122508491e-05,
+      "slam_return_m": 0.04175945941124411,
+      "relative_position_error_m": 0.04172861922748312,
+      "relative_yaw_error_rad": 0.0014278806122876018
+    }
+  ],
+  "raw_scan_self_returns": 320,
+  "masked_scan_returns": 320,
+  "alignment": {
+    "map_x": 6.565089611746378e-20,
+    "map_y": 2.8493576144172025e-20,
+    "map_yaw": 0.0069515609432064815,
+    "truth_x": 4.000000000000001,
+    "truth_y": 2.0,
+    "truth_yaw": -3.1415926535895866
+  },
+  "initial_map_surfaces": {
+    "occupied_cells": 163,
+    "surface_error_p95_m": 0.04964864853245115,
+    "surface_outlier_fraction": 0.0
+  },
+  "legs": [
+    {
+      "loop": 1,
+      "leg": 1,
+      "map_x": -1.9496001613704483,
+      "map_y": -0.039197646785277235,
+      "truth_x": 5.999499607357422,
+      "truth_y": 2.000000370845972,
+      "odom_x": -1.9995745397823521,
+      "odom_y": -0.014034716471960796
+    },
+    {
+      "loop": 1,
+      "leg": 2,
+      "map_x": -1.9980078621018915,
+      "map_y": 3.9596722821363852,
+      "truth_x": 5.999864537078559,
+      "truth_y": -1.9989988299180899,
+      "odom_x": -2.0279822405137953,
+      "odom_y": 3.9848352124497013
+    },
+    {
+      "loop": 1,
+      "leg": 3,
+      "map_x": 0.003045649953782526,
+      "map_y": 3.9737398015363867,
+      "truth_x": 3.9988649302273047,
+      "truth_y": -1.9989984500474638,
+      "odom_x": -0.026928728458120027,
+      "odom_y": 3.998902731849703
+    },
+    {
+      "loop": 1,
+      "leg": 4,
+      "map_x": 0.04129698712615388,
+      "map_y": -0.03736514092306704,
+      "truth_x": 3.9992300049836627,
+      "truth_y": 2.0015007504131863,
+      "odom_x": 0.0008049522365897912,
+      "odom_y": -0.0015092826387877027
+    },
+    {
+      "loop": 2,
+      "leg": 1,
+      "map_x": -1.8980913706593916,
+      "map_y": -0.08098060521190878,
+      "truth_x": 5.998729612346234,
+      "truth_y": 2.0015011288341786,
+      "odom_x": -1.998676552775233,
+      "odom_y": -0.01552799467620237
+    },
+    {
+      "loop": 2,
+      "leg": 2,
+      "map_x": -1.9887675089624277,
+      "map_y": 3.9362655888178337,
+      "truth_x": 5.999094691467929,
+      "truth_y": -1.9989980716306706,
+      "odom_x": -2.0271175499531036,
+      "odom_y": 3.984777092964215
+    },
+    {
+      "loop": 2,
+      "leg": 3,
+      "map_x": -0.0007441404712502861,
+      "map_y": 3.9724170259418594,
+      "truth_x": 3.9995950843242163,
+      "truth_y": -1.998997695360426,
+      "odom_x": -0.027651175129261164,
+      "odom_y": 3.9986347248008167
+    },
+    {
+      "loop": 2,
+      "leg": 4,
+      "map_x": 0.031358563703450366,
+      "map_y": -0.02757703633046993,
+      "truth_x": 3.999960009343231,
+      "truth_y": 2.000001505400077,
+      "odom_x": 0.00033245246916898465,
+      "odom_y": -0.00020125133173974492
+    }
+  ],
+  "tf_authorities_unique": true,
+  "scan_hz": 15.151685899747568,
+  "known_area_m2": 142.6850042523444,
+  "final_map_surfaces": {
+    "occupied_cells": 1782,
+    "surface_error_p95_m": 0.08191938902737103,
+    "surface_outlier_fraction": 0.0
+  },
+  "optimizer_events": [
+    {
+      "initial_cost": 0.05261924,
+      "final_cost": 0.001691436
+    },
+    {
+      "initial_cost": 0.1197274,
+      "final_cost": 0.006598162
+    }
+  ],
+  "reload_cells_equal": true,
+  "bundle": "/home/luixf/dgbot-v2/log/validation/sprint8-box-static-tf/test_mapping_closed_route_export_reload[2]/bundle",
+  "loop_note": "Automatic Ceres optimization observed in mapping-only run; costs and closed-route residuals recorded separately."
+}

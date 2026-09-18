@@ -39,6 +39,11 @@ de safety de outro robô.
 | [LaserScan Jazzy](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) | semântica angular, frame e unidades do LiDAR 2D |
 | [Image Jazzy](https://docs.ros.org/en/jazzy/p/sensor_msgs/msg/Image.html) | frame óptico, timestamp e representação de imagens |
 | [SLAM Toolbox Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/slam_toolbox/) | mapeamento, localização e serviços de mapa |
+| [Launch async SLAM Toolbox Jazzy](https://github.com/SteveMacenski/slam_toolbox/blob/jazzy/launch/online_async_launch.py) | lifecycle/autostart e seleção explícita de parâmetros; consultado em 17/09/2026 |
+| [Mapper SLAM Toolbox 2.8.5](https://github.com/SteveMacenski/slam_toolbox/blob/2.8.5/lib/karto_sdk/src/Mapper.cpp) | Otimização automática após fechamento de loop; versão instalada conferida em 17/09/2026 |
+| [CeresSolver SLAM Toolbox 2.8.5](https://github.com/SteveMacenski/slam_toolbox/blob/2.8.5/solvers/ceres_solver.cpp) | Relatórios de custo/CONVERGENCE usados como evidência de otimização |
+| [LaserScanBoxFilter oficial](https://github.com/ros-perception/laser_filters/blob/ros2/include/laser_filters/box_filter.h) | Máscara geométrica de retornos próprios; API conferida nos headers da versão instalada 2.0.10 |
+| [Nav2 map I/O 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_map_server/src/map_io.cpp) | raster trinary, origem, resolução e limiares de recarregamento; consultado em 17/09/2026 |
 | [robot_localization Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/robot_localization/) | EKF, frames, variáveis fundidas e covariâncias |
 | [Configuração oficial robot_localization 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/params/ekf.yaml) | Entrada `use_control` na predição, timeout e limites/ganhos de resposta; versão instalada consultada em 17/09/2026 |
 | [Guia oficial de configuração do robot_localization](https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/doc/configuring_robot_localization.rst) | Evitar duplicar pose/velocidade dos encoders e selecionar variáveis no frame correto |

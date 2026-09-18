@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "version": "sim-v001",
+  "export_version": "gate-1",
+  "approval": "SIMULATION_ONLY",
+  "profile": "sim",
+  "created_utc": "2026-09-18T00:42:06.509522+00:00",
+  "environment": "factory_floor-sim",
+  "source_commit": "cf85c4c86c8a87b2b35d10f910e93d453e6f938d",
+  "source_dirty": true,
+  "world_sha256": "2f49d06c2d4fa1210f36922d66fc279e4bb476c6955b48cfc1d89652ad3c6a61",
+  "slam_config_sha256": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+  "slam_runtime_contract": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "resolution": 0.05,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "base_footprint",
+    "scan_topic": "/scan/slam",
+    "do_loop_closing": true,
+    "max_laser_range": 25.0,
+    "use_scan_barycenter": false,
+    "debug_logging": true
+  },
+  "scan_filter_config_sha256": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44",
+  "ros_distro": "jazzy",
+  "rmw": "default",
+  "package_versions": {
+    "slam-toolbox": "2.8.5-1noble.20260905.070219",
+    "laser-filters": "2.0.10-5noble.20260903.023212",
+    "nav2-map-server": "1.3.13-1noble.20260903.025026",
+    "robot-localization": "3.8.3-1noble.20260903.023731",
+    "ros-gz-sim": "1.0.24-1noble.20260905.085151"
+  },
+  "grid": {
+    "resolution": 0.05,
+    "origin": [
+      -1.704,
+      -3.96,
+      0
+    ],
+    "width": 274,
+    "height": 238,
+    "frame": "map",
+    "mode": "trinary",
+    "cell_counts": {
+      "free": 55169,
+      "occupied": 1505
+    }
+  },
+  "files": {
+    "map.yaml": "e0fa9f20677d137a393a9c87dd45e88dc92ee4d0f2d521941d00a7797f8a5d66",
+    "map.pgm": "2fabbc0a5f7e20601d59135c406638cb58faec36a2e7dfce2bf5ef23d15901d3",
+    "map.posegraph.gz": "d21ea051696cdc2a1395a2278cced198083bd44b62c0f8821ab42b0936821198",
+    "map.data.gz": "3681c69133351012f241a87f9218010ca5c179a68adb5163cc12695c27e49162",
+    "slam_mapping.yaml": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+    "slam_scan_filter.yaml": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44"
+  },
+  "uncompressed_graph_sha256": {
+    "map.posegraph": "f146b2bc0830af57c1bf41ead5a2c2821ec1b2d013985820377739fc63a3d337",
+    "map.data": "915459f653d0d60756a8a929c010f0deca1a0d94f45dde875be91813affc6e2b"
+  },
+  "acceptance": {
+    "date_local": "2026-09-17",
+    "report": "docs/validation/sprint8-report.md",
+    "summaries": [
+      "docs/validation/sprint8/run1-summary.json",
+      "docs/validation/sprint8/run2-summary.json"
+    ],
+    "duplicate_tf_summary": "docs/validation/sprint8/duplicate-tf-summary.json",
+    "visual_review": "Both rasters inspected: visible factory structures coherent; unknown regions remain.",
+    "scope": "Partial simulated factory map; not approved for physical localization, navigation or safety."
+  },
+  "note": "Raster and graph exported sequentially after stopping motion. Graph archives are lossless gzip; graph restoration is not yet validated. Export was from the recorded dirty Sprint 8 working tree, not a published commit."
+}

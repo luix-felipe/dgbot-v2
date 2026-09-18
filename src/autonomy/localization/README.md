@@ -40,3 +40,28 @@ do EKF com pose restaurada. Logs e `summary.json` são mostrados ao final.
 
 O procedimento de aceite está em `docs/validation/localization.md` na raiz do
 workspace.
+
+## Mapeamento — Sprint 8
+
+Perfil aprovado em duas execuções independentes, somente em simulação:
+
+```bash
+ros2 launch dgbot_localization mapping_sim.launch.py
+```
+
+Reutiliza o perfil acima e adiciona SLAM Toolbox: `/map` e `map -> odom`.
+Não iniciar outro perfil de robô/map server/AMCL em paralelo. O SLAM recebe
+`/scan/slam` e odometria por TF; somente o EKF mantém `odom -> base_footprint`.
+O filtro oficial `laser_filters` mascara o footprint simulado sem modificar
+`/scan` bruto; essa dependência é obrigatória no perfil de mapeamento.
+
+`ros2 run dgbot_localization save_mapping_bundle --help` documenta a ferramenta
+finita de exportação YAML/PGM + grafo + manifesto. Artefatos permanecem
+UNAPPROVED até aceite. `saved_map.launch.py map:=/caminho/map.yaml` recarrega
+apenas o mapa, sem localizar o robô nem comandar movimento.
+
+Gate opt-in: `validation/test_mapping_runtime.py`. Procedimento, tolerâncias,
+limites do teste de retorno/loop: `docs/validation/mapping.md`.
+Evidências: `docs/validation/sprint8-report.md`; mapa parcial aprovado para
+simulação: `maps/factory_floor/sim-v001/map.yaml`, na raiz do workspace.
+Novas exportações continuam UNAPPROVED; o aceite não é automático.

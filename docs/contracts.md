@@ -156,6 +156,17 @@ sensor precisa existir nessa árvore durante a execução.
 
 ## Autonomia e mapas
 
+O perfil `mapping_sim.launch.py` da Sprint 8 implementa a composição proposta
+abaixo, validada em simulação: SLAM é o único produtor de `map` e `map -> odom`;
+EKF mantém `odom -> base_footprint`. Não rodar map server ou AMCL concorrentes.
+O filtro oficial `laser_filters` publica `/scan/slam` (LaserScan, laser_frame,
+reliable/volátil), removendo apenas retornos no envelope configurado do próprio
+robô; `/scan` bruto permanece inalterado. SLAM usa esse tópico filtrado.
+`/slam_toolbox/serialize_map` usa `slam_toolbox/srv/SerializePoseGraph` para
+exportar grafo; YAML/PGM são salvos pelo map saver oficial. O reload isolado
+`saved_map.launch.py` substitui o produtor de `/map`, mas não produz TF/pose.
+Artefatos e regras de aprovação: [mapeamento](architecture/mapping.md).
+
 | Interface | Tipo | Produtor autorizado | Consumidores | QoS | Frame/unidade |
 |---|---|---|---|---|---|
 | `map` | `nav_msgs/msg/OccupancyGrid` | SLAM ou servidor de mapa | Nav2, RViz | confiável, `transient_local`, depth 1 | `map`; m por célula |

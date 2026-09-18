@@ -57,7 +57,7 @@ aplicáveis.
 | 5 | Movimento Mecanum e odometria validados | 4 | Concluída |
 | 6 | Sensores simulados e bridges estáveis | 3 | Concluída |
 | 7 | Odometria fundida pelo EKF | 5, 6 | Concluída |
-| 8 | Mapeamento 2D reproduzível | 7 | Planejada |
+| 8 | Mapeamento 2D reproduzível | 7 | Concluída |
 | 9 | Missão simulada A → B → A | 8 | Planejada |
 | 10 | Cadeia de comando segura | 5 | Planejada |
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Planejada |
@@ -416,7 +416,29 @@ nominal de carga. Relatório e evidências históricas em
 - mapa salvo pode ser carregado em uma execução limpa;
 - origem, resolução, versão e ambiente do mapa ficam registrados.
 
-**Estado:** Planejada.
+**Implementação — 17 de setembro de 2026**
+
+- `mapping_sim.launch.py` reutiliza o EKF/fábrica/sensores da Sprint 7 e
+  compõe o SLAM Toolbox oficial em modo assíncrono com lifecycle/autostart;
+- `slam_mapping.yaml` declara frames, relógio simulado, resolução de `0,05 m`,
+  limites do scan e loop closing; não cria segunda autoridade de odometria;
+- RViz de mapeamento em `map`, exportação PGM/YAML + posegraph/data e
+  manifesto versionado/hashes, sem aprovação nem sobrescrita automática;
+- `saved_map.launch.py` recarrega somente o raster por map server;
+- testes estruturais/offline e gate headless opt-in com dois circuitos em
+  duas execuções, retorno SLAM/ground truth e recarregamento de todas as células.
+
+**Estado:** Concluída para simulação. Duas execuções, cada uma com dois
+circuitos, exportação e reload integral aprovados; autoridade TF única e
+teste negativo de duplicação aprovados. A máscara oficial do chassi corrigiu
+a divergência sem mudar geometria/física ou ampliar tolerâncias.
+Maior erro relativo XY no retorno: `0,0542 m`; erro P95 de superfície até
+`0,0820 m`. Relatórios Ceres registraram otimização automática de loop.
+Mapa parcial `maps/factory_floor/sim-v001`, exclusivo da simulação; não
+certifica cobertura total, calibração ou operação física. Restauração do grafo
+fica para incremento posterior; a Sprint 9 permanece planejada.
+[Relatório e evidências](validation/sprint8-report.md). Procedimento e tolerâncias:
+[validação do mapeamento](validation/mapping.md).
 
 ## Sprint 9 — Navegação simulada
 

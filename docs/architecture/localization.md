@@ -54,7 +54,8 @@ evita assumir uma referência mundial ainda não calibrada.
 - `world_frame: odom`: estimativa local contínua, apropriada ao controle local;
 - `base_link_frame: base_footprint`: frame planar do AMR;
 - `/odometry/filtered`: saída para os futuros consumidores de autonomia;
-- `map -> odom`: continua reservado ao SLAM/localizador da Sprint 8.
+- `map -> odom`: ausente no perfil EKF isolado; o
+  [perfil de mapeamento da Sprint 8](mapping.md) adiciona o SLAM como autoridade.
 
 O perfil é bidimensional (`two_d_mode: true`) e publica a 30 Hz. Após 0,2 s
 sem correções, o EKF executa predição. A ausência individual de uma fonte não

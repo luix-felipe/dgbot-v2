@@ -44,6 +44,8 @@ continuam usando o prefixo `dgbot_`.
   controlador Mecanum validados para o escopo da Sprint 4.
 - `dgbot_sensors` com LiDAR, IMU, câmera RGB-D, bridges mínimos e composição
   completa com o backend de rodas validada no Gazebo Harmonic.
+- `dgbot_localization` com EKF e autoridade exclusiva de odometria validados
+  na Sprint 7; SLAM 2D, exportação e reload validados na Sprint 8 em simulação.
 - Demais pacotes reservados, mas ainda não implementados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
@@ -85,6 +87,26 @@ ros2 launch dgbot_sensors factory_sim.launch.py
 
 O launch já abre as duas interfaces; não é necessário iniciar outro perfil em
 paralelo.
+
+Para mapear com LiDAR e odometria fundida (dependências SLAM/EKF necessárias):
+
+```bash
+ros2 launch dgbot_localization mapping_sim.launch.py
+```
+
+Esse perfil já inclui o cenário da fábrica inteira; o mapa aprovado cobre
+somente a região observada no ensaio. A Sprint 8 está concluída para simulação;
+salvamento, reload e gate estão em
+[validação do mapeamento](docs/validation/mapping.md).
+
+Para carregar apenas o mapa versionado, com o perfil de mapeamento encerrado:
+
+```bash
+ros2 launch dgbot_localization saved_map.launch.py \
+  map:="$PWD/maps/factory_floor/sim-v001/map.yaml"
+```
+
+Isso não localiza nem movimenta o robô. O mapa é exclusivo da simulação.
 
 ## Documentação
 
