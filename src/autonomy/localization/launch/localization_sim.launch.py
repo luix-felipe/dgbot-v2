@@ -16,6 +16,7 @@ def generate_launch_description():
     """Compose sensors, ground truth, EKF, and the localization RViz profile."""
     localization_share = FindPackageShare('dgbot_localization')
     sensor_share = FindPackageShare('dgbot_sensors')
+    safety_share = FindPackageShare('dgbot_safety')
 
     ekf_config = PathJoinSubstitution([
         localization_share, 'config', 'ekf.yaml',
@@ -94,6 +95,17 @@ def generate_launch_description():
         ],
     )
 
+    safety = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution([
+            safety_share, 'launch', 'safety.launch.py',
+        ])),
+        launch_arguments={
+            'use_sim_time': 'true',
+            'allow_test_source': LaunchConfiguration('allow_test_source'),
+            'require_estop_heartbeat': 'false',
+        }.items(),
+    )
+
     arguments = [
         DeclareLaunchArgument('payload_mass', default_value='0.0'),
         DeclareLaunchArgument('gui', default_value='true'),
@@ -106,6 +118,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'launch_ekf', default_value='true',
             description='Disable only when an isolated validation runner owns the EKF.',
+        ),
+        DeclareLaunchArgument(
+            'allow_test_source', default_value='false',
+            description='Enable /cmd_vel/test only in an isolated validation profile.',
         ),
         DeclareLaunchArgument('x', default_value='4.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
@@ -120,4 +136,5 @@ def generate_launch_description():
         ground_truth_bridge,
         ekf,
         health_monitor,
+        safety,
     ])

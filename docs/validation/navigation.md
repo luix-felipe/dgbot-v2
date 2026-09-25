@@ -36,8 +36,12 @@ ros2 lifecycle get /amcl
 ros2 lifecycle get /bt_navigator
 ros2 run tf2_ros tf2_echo map base_footprint
 ros2 topic echo /cmd_vel/safe --once
-# Bloqueia comandos; não é E-stop físico, nem cancela uma meta interativa.
+# Bloqueia somente a fonte Nav2; não é E-stop e não cancela uma meta interativa.
 ros2 service call /navigation/set_enabled std_srvs/srv/SetBool '{data: false}'
+ros2 topic echo /safety/status
+# E-stop lógico latched; não substitui o dispositivo físico.
+ros2 topic pub --once --qos-durability transient_local \
+  /safety/estop std_msgs/msg/Bool '{data: true}'
 ```
 
 Ao concluir/falhar, a missão desabilita o gate. Para uma nova missão, reiniciar
@@ -46,6 +50,15 @@ confirmar ausência de meta antiga ativa:
 
 ```bash
 ros2 service call /navigation/set_enabled std_srvs/srv/SetBool '{data: true}'
+```
+
+Depois de desativar a entrada lógica de E-stop, a autoridade final ainda exige
+reset explícito e uma intenção nova:
+
+```bash
+ros2 topic pub --once --qos-durability transient_local \
+  /safety/estop std_msgs/msg/Bool '{data: false}'
+ros2 service call /safety/reset std_srvs/srv/Trigger '{}'
 ```
 
 Cancelamento interativo pode ser feito pelo serviço padrão de action:

@@ -48,7 +48,10 @@ continuam usando o prefixo `dgbot_`.
   na Sprint 7; SLAM 2D, exportação e reload validados na Sprint 8 em simulação.
 - `dgbot_navigation` com AMCL, Nav2 holonômico e missão simulada A → B → A,
   validado na Sprint 9 para simulação, sem carga e com 20 kg centrados.
-- Demais pacotes reservados, mas ainda não implementados.
+- `dgbot_safety` com arbitragem, watchdog, E-stop lógico latched, diagnóstico
+  e autoridade exclusiva de `/cmd_vel/safe`, validado na Sprint 10 em DDS,
+  backend mock e Gazebo.
+- Bringup geral, interfaces próprias e cloud permanecem reservados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
 CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
@@ -77,8 +80,8 @@ Para executar o modelo completo com rodas e sensores simulados:
 ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
 ```
 
-Esse perfil expõe `/scan`, `/imu/data`, streams RGB-D, `/joint_states`,
-`/cmd_vel/safe` e `/odom/raw`. Ele não acessa hardware real.
+Esse perfil expõe `/scan`, `/imu/data`, streams RGB-D, `/joint_states` e
+`/odom/raw`. Ele não acessa hardware real nem inicia uma fonte de movimento.
 
 Para abrir o cenário industrial completo no Gazebo e observar o robô, sensores,
 TF e odometria no RViz:
@@ -122,12 +125,23 @@ Executar apenas um perfil completo por vez. A missão espera prontidão, executa
 A → B → A e desabilita os comandos ao terminar. Critérios, limites e comandos:
 [validação da navegação](docs/validation/navigation.md).
 
+Para executar somente a autoridade lógica de comando:
+
+```bash
+ros2 launch dgbot_safety safety.launch.py
+```
+
+Arquitetura, API e testes estão em
+[segurança lógica](docs/architecture/safety.md) e
+[validação da Sprint 10](docs/validation/safety.md).
+
 ## Documentação
 
 - [Índice da documentação](docs/README.md)
 - [Arquitetura do workspace](docs/architecture/workspace.md)
 - [Backends de movimento e controlador Mecanum](docs/architecture/backends.md)
 - [Modelo e perfil de sensores](docs/architecture/sensors.md)
+- [Segurança lógica e autoridade de comando](docs/architecture/safety.md)
 - [Convenções de desenvolvimento](docs/development/conventions.md)
 - [Testes e validação do modelo, rodas e sensores](docs/validation/model-sensors.md)
 - [Contratos de arquitetura ROS 2](docs/contracts.md)
@@ -137,6 +151,7 @@ A → B → A e desabilita os comandos ao terminar. Critérios, limites e comand
 
 ## Segurança
 
-Nenhum comando deste repositório está autorizado a movimentar o robô real
-enquanto a cadeia de segurança, o E-stop físico e os limites dos acionamentos
-não estiverem implementados e validados.
+A Sprint 10 implementa somente a camada lógica. Nenhum comando deste
+repositório está autorizado a movimentar o robô real enquanto E-stop físico,
+CLP/relé, STO, limites dos acionamentos e gates industriais não estiverem
+implementados e validados.

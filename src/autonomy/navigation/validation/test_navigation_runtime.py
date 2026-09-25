@@ -53,7 +53,8 @@ class Probe(Node):
         self.create_subscription(LaserScan, '/scan/slam', self.on_scan, qos_profile_sensor_data)
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
         self.create_subscription(TwistStamped, '/cmd_vel/safe', self.on_command, 10)
-        for topic in ('/cmd_vel/nav_raw', '/cmd_vel/nav_smoothed', '/cmd_vel/nav'):
+        for topic in ('/cmd_vel/nav_raw', '/cmd_vel/nav_smoothed',
+                      '/cmd_vel/nav_candidate', '/cmd_vel/nav'):
             self.create_subscription(TwistStamped, topic,
                                      lambda msg, name=topic: self.intentions.update({name: msg}), 10)
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -227,7 +228,7 @@ class Rig:
             assert future.result().current_state.id == 3, f'{name} not ACTIVE'
             self.probe.destroy_client(client)
         publishers = self.probe.get_publishers_info_by_topic('/cmd_vel/safe')
-        assert [p.node_name for p in publishers] == ['sim_command_gate']
+        assert [p.node_name for p in publishers] == ['command_safety']
         self.report['lifecycle_active'] = names
 
     def close(self):
@@ -408,13 +409,18 @@ def test_gate_invalid_intentions_and_watchdog(rig):
     gate = rig.start('gate', ['ros2', 'run', 'dgbot_navigation', 'sim_command_gate',
                              '--ros-args', '-p', 'backend:=sim', '-p', 'use_sim_time:=true',
                              '-p', 'scan_topic:=/scan/navigation'])
+    safety_share = Path(get_package_share_directory('dgbot_safety'))
+    safety = rig.start('safety', [
+        'ros2', 'run', 'dgbot_safety', 'command_safety', '--ros-args',
+        '--params-file', str(safety_share/'config/safety.yaml'),
+        '-p', 'use_sim_time:=true'])
     clock = probe.create_publisher(Clock, '/clock', 10)
     health = probe.create_publisher(Bool, '/localization/healthy',
                                    QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
     poses = probe.create_publisher(PoseWithCovarianceStamped, '/amcl_pose',
                                   QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
     transforms = probe.create_publisher(TFMessage, '/tf', 10)
-    commands = probe.create_publisher(TwistStamped, '/cmd_vel/nav', 10)
+    commands = probe.create_publisher(TwistStamped, '/cmd_vel/nav_candidate', 10)
     lifecycle_state = {'active': True}
     def active_state(_request, response):
         response.current_state.id = 3 if lifecycle_state['active'] else 2
@@ -515,6 +521,7 @@ def test_gate_invalid_intentions_and_watchdog(rig):
     pump(1.3, live=False)
     assert probe.command.twist.linear.x == 0 and not probe.ready
     assert gate.poll() is None
+    assert safety.poll() is None
     rig.report.update(result='PASS', invalid_frames_nan_speed_old_future=True,
                       command_watchdog_s=watchdog, frozen_clock_stop=True,
                       disabled_latched=True, backend='synthetic-DDS-only')

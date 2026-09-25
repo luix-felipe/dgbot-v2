@@ -238,7 +238,7 @@ collision_monitor:
     base_frame_id: base_footprint
     odom_frame_id: odom
     cmd_vel_in_topic: /cmd_vel/nav_smoothed
-    cmd_vel_out_topic: /cmd_vel/nav
+    cmd_vel_out_topic: /cmd_vel/nav_candidate
     state_topic: /navigation/collision_state
     source_timeout: 0.3
     transform_tolerance: 0.3

@@ -8,7 +8,7 @@ system     contratos, segurança, inicialização e integrações externas
 autonomy   estimação de estado, localização, SLAM e navegação
 ```
 
-## Pacotes planejados
+## Pacotes e reservas
 
 | Caminho | Pacote ROS 2 | Responsabilidade |
 |---|---|---|
@@ -21,6 +21,10 @@ autonomy   estimação de estado, localização, SLAM e navegação
 | `src/system/cloud` | `dgbot_cloud` | Telemetria e integrações externas |
 | `src/autonomy/localization` | `dgbot_localization` | EKF e perfis separados de SLAM/mapeamento |
 | `src/autonomy/navigation` | `dgbot_navigation` | Nav2 e missões |
+
+Até a Sprint 10 estão implementados `dgbot_description`, `dgbot_hardware`,
+`dgbot_sensors`, `dgbot_localization`, `dgbot_navigation` e `dgbot_safety`.
+Interfaces, bringup geral e cloud continuam reservados, sem pacote ROS 2.
 
 `colcon` descobre pacotes recursivamente, portanto os agrupamentos intermediários
 não alteram os nomes nem o uso dos pacotes ROS 2.
@@ -50,3 +54,5 @@ O EKF e a transferência de autoridade do TF estão definidos em
 O perfil SLAM e a persistência de mapas estão em
 [Mapeamento 2D](mapping.md), aprovado em simulação na Sprint 8.
 A composição de AMCL, Nav2 e missão está em [Navegação simulada](navigation.md).
+A autoridade de comando e seus modos de falha estão em
+[Segurança lógica](safety.md).

@@ -1,0 +1,21 @@
+command_safety:
+  ros__parameters:
+    enabled_on_start: true
+    allow_test_source: false
+    require_estop_heartbeat: false
+
+    output_rate_hz: 50.0
+    nav_timeout: 0.30
+    teleop_timeout: 0.25
+    test_timeout: 0.25
+    wall_timeout: 0.35
+    estop_heartbeat_timeout: 0.50
+    future_tolerance: 0.05
+
+    max_linear_speed: 0.20
+    max_angular_speed: 0.50
+    command_frame_id: base_footprint
+
+    nav_priority: 100
+    teleop_priority: 200
+    test_priority: 300

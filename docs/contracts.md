@@ -1,9 +1,9 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.3
+**Versão:** 0.4
 **Estado:** aprovado para a implementação inicial; integração do controlador
-Mecanum revisada após a Sprint 2; exceção de ensaio da Sprint 9 registrada
-em 18/09/2026.
+Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
+10 em 25/09/2026.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -48,34 +48,24 @@ simulação e de relógio do sistema no mesmo grafo de estimação.
 
 ## Grafo de comando
 
-### Exceção limitada de ensaio — Sprint 9
+No perfil de navegação simulado, a proteção específica do Nav2 continua antes
+da autoridade geral. `sim_command_gate` exige relógio simulado, scan, TF,
+localização e nós lifecycle válidos. Ele recebe `cmd_vel/nav_candidate` e
+publica somente `cmd_vel/nav`; nunca publica a saída segura. O nó
+`command_safety` faz a arbitragem final e é a única autoridade de
+`cmd_vel/safe` em todos os perfis implementados.
 
-No perfil `dgbot_navigation/navigation_sim.launch.py`, exclusivamente Gazebo,
-Nav2/behaviors publicam `cmd_vel/nav_raw`, smoother publica
-`cmd_vel/nav_smoothed`, collision monitor publica `cmd_vel/nav` e o gate C++
-temporário `sim_command_gate` é o único produtor de `cmd_vel/safe`.
-Ele exige relógio simulado, entradas/TF válidos e lifecycle ativo; publica
-zero em perda de prontidão/intenção. `navigation/ready` é Bool confiável,
-transient-local, depth 1. `navigation/mission_status` é String confiável,
-transient-local, depth 1, com progresso/resultado do cliente finito de missão.
-`navigation/set_enabled` é SetBool: desabilita a saída até reativação explícita,
-que exige intenção nova; não é E-stop nem arbitragem multi-fonte.
-O cliente de missão usa `navigate_to_pose`, cancela e desabilita em falha ou
-timeout e também desabilita ao concluir.
-
-Essa exceção não altera a cadeia final abaixo: a Sprint 10 deve substituir
-o gate pelo mux/safety aprovados. Não iniciar teleop/testes em paralelo,
-publicar direto em `cmd_vel/safe` ou selecionar hardware real nesse perfil.
-Footprint, zona de parada e limites atuais são baselines simulados.
-O perfil integrado atual é mono-robô e usa nomes globais, como os perfis
-EKF/SLAM anteriores. Namespace multi-robô ainda não é suportado nem validado;
-a API relativa acima continua sendo o alvo do bringup da Sprint 11.
+`navigation/ready` é `std_msgs/Bool` confiável, transient-local, depth 1.
+`navigation/set_enabled` controla apenas a fonte Nav2; não é E-stop. A parada
+lógica latched e a habilitação da autoridade geral pertencem aos serviços de
+`dgbot_safety`. O perfil integrado ainda é mono-robô e usa nomes globais;
+namespace multi-robô fica para a composição da Sprint 11.
 
 ```text
-cmd_vel/nav ----\
-cmd_vel/teleop ---+--> command_mux --> cmd_vel/selected --> safety --> cmd_vel/safe
-cmd_vel/test ----/                              ^                    |
-                    estado do hardware + E-stop + timeout -----------+
+Nav2 -> smoother -> collision monitor -> sim_command_gate -> cmd_vel/nav --\
+cmd_vel/teleop ---------------------------------------------------------+--> command_safety --> cmd_vel/safe
+cmd_vel/test ----------------------------------------------------------/           ^
+                                      validade + E-stop + watchdog + autoridade ---+
                                                                     │ remap
                                                                     ▼
                                              mecanum_drive_controller/reference
@@ -85,18 +75,16 @@ cmd_vel/test ----/                              ^                    |
                                                      backend mock | sim | real
 ```
 
-A lógica de colisão, quando existir, integra a política do `dgbot_safety` ou é
-encadeada internamente a ele; ela não cria um caminho que contorne o safety.
-Em uma fase sem mapa/costmap, ela não é ativada, mas `command_mux` e `safety`
-continuam obrigatórios. A Sprint 10 implementará esta cadeia; os nomes ficam
-reservados desde já.
+A arbitragem e a barreira final foram mantidas no mesmo processo C++ para não
+criar uma saída intermediária reutilizável ou uma janela entre mux e safety.
+A proteção de colisão do Nav2 é encadeada antes de `cmd_vel/nav` e não cria
+um caminho que contorne `command_safety`.
 
 | Interface | Tipo | Produtor autorizado | Consumidor | QoS | Unidade/frame | Regra de validade |
 |---|---|---|---|---|---|---|
-| `cmd_vel/nav` | `geometry_msgs/msg/TwistStamped` | `dgbot_navigation` | `command_mux` | confiável, depth 10 | m/s, rad/s; `header.frame_id=base_footprint` | expira no timeout da fonte |
-| `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_footprint` | expira no timeout da fonte |
-| `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `command_mux` | confiável, depth 10 | m/s, rad/s; `base_footprint` | proibido fora do perfil de teste |
-| `cmd_vel/selected` | `geometry_msgs/msg/TwistStamped` | `command_mux` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_footprint` | possui fonte e timeout rastreáveis |
+| `cmd_vel/nav` | `geometry_msgs/msg/TwistStamped` | `dgbot_navigation` | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `header.frame_id=base_footprint` | expira em 0,30 s |
+| `cmd_vel/teleop` | `geometry_msgs/msg/TwistStamped` | teleop aprovado | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_footprint` | expira em 0,25 s |
+| `cmd_vel/test` | `geometry_msgs/msg/TwistStamped` | teste/validador isolado | `dgbot_safety` | confiável, depth 10 | m/s, rad/s; `base_footprint` | expira em 0,25 s; bloqueado por padrão |
 | `cmd_vel/safe` | `geometry_msgs/msg/TwistStamped` | `dgbot_safety` | `mecanum_drive_controller/reference` e entrada de predição do EKF, por remaps explícitos | confiável, depth 10 | m/s, rad/s; `base_footprint` | única entrada externa do controlador; zero em falha |
 
 O `header.stamp` é obrigatório em todos os comandos. `header.frame_id` é
@@ -111,10 +99,11 @@ interfaces `velocity` das quatro juntas; o backend selecionado não recebe
 `odom/raw`. A política completa está em
 [Backends de Movimento e Controlador Mecanum](architecture/backends.md).
 
-O timeout, a prioridade entre fontes e os limites de velocidade/aceleração são
-parâmetros do `command_mux` e do `dgbot_safety`, a serem aprovados na Sprint
-10. Esta Sprint não define valores físicos porque eles dependem da medição e da
-cadeia de segurança do AMR.
+Prioridades padrão: teste `300`, teleop `200`, navegação `100`. O perfil normal
+bloqueia a fonte de teste. O limite lógico atual é `0,20 m/s` para a norma do
+vetor planar e `0,50 rad/s` para yaw, com timeout adicional de chegada de
+`0,35 s` no relógio monotônico. São baselines de software/simulação e não
+limites certificados do AMR físico.
 
 ## Estado de movimento e juntas
 
@@ -206,12 +195,14 @@ serviço pertencem aos pacotes externos e não justificam interfaces próprias.
 |---|---|---|---|
 | `safety/status` | `diagnostic_msgs/msg/DiagnosticArray` | `dgbot_safety` | estado de armamento, timeout, fonte selecionada, E-stop e motivo da parada |
 | `safety/reset` | `std_srvs/srv/Trigger` | `dgbot_safety` | solicita reset lógico; só tem sucesso em condição física segura |
+| `safety/set_enabled` | `std_srvs/srv/SetBool` | `dgbot_safety` | habilitação operacional; sempre exige comando novo ao reabilitar |
+| `safety/estop` | `std_msgs/msg/Bool` | intertravamento aprovado ou teste isolado | `true` trava; `false` apenas torna possível um reset explícito |
 | `system/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | agregador de diagnósticos | observabilidade local e cloud |
 | `system/health` | `std_srvs/srv/Trigger` | bringup/diagnóstico | verificação sem efeito em atuadores |
 
-`safety/reset` não substitui reset físico, E-stop nem permissão do CLP. A sua
-implementação permanece para a Sprint 10, com testes de falha e registro de
-auditoria.
+`safety/reset` não substitui reset físico, E-stop nem permissão do CLP. O
+perfil futuro de hardware real deverá exigir heartbeat da entrada física; a
+Sprint 10 valida apenas a camada lógica em DDS, mock e Gazebo.
 
 ## Decisão sobre `dgbot_interfaces`
 

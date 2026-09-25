@@ -1,4 +1,4 @@
-// Temporary single-source simulation barrier. NOT the Sprint 10 safety/mux.
+// Navigation-specific simulation guard. Final authority belongs to dgbot_safety.
 #include <chrono>
 #include <cstdint>
 #include <cmath>
@@ -38,11 +38,11 @@ public:
       std::isfinite(command_timeout_) && std::isfinite(source_timeout_) && std::isfinite(wall_timeout_))) {
       throw std::runtime_error("Timeouts must be positive");
     }
-    output_ = create_publisher<geometry_msgs::msg::TwistStamped>("/cmd_vel/safe", 10);
+    output_ = create_publisher<geometry_msgs::msg::TwistStamped>("/cmd_vel/nav", 10);
     ready_ = create_publisher<std_msgs::msg::Bool>(
       "/navigation/ready", rclcpp::QoS(1).reliable().transient_local());
     input_ = create_subscription<geometry_msgs::msg::TwistStamped>(
-      "/cmd_vel/nav", 10, [this](geometry_msgs::msg::TwistStamped::ConstSharedPtr msg) {
+      "/cmd_vel/nav_candidate", 10, [this](geometry_msgs::msg::TwistStamped::ConstSharedPtr msg) {
         const auto & t = msg->twist;
         command_valid_ = msg->header.frame_id == "base_footprint" &&
           std::isfinite(t.linear.x) && std::isfinite(t.linear.y) &&
@@ -136,7 +136,7 @@ public:
         }
       });
     timer_ = create_wall_timer(std::chrono::milliseconds(50), [this]() {tick();});
-    RCLCPP_INFO(get_logger(), "Simulation-only Nav2 gate: no teleop/test arbitration or physical E-stop");
+    RCLCPP_INFO(get_logger(), "Simulation-only Nav2 guard; dgbot_safety owns /cmd_vel/safe");
   }
 
 private:

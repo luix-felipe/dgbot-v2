@@ -98,7 +98,7 @@ class Probe(Node):
         self.scan_stamps = []
         self.buffer = Buffer(node=self)
         self.listener = TransformListener(self.buffer, self)
-        self.command = self.create_publisher(TwistStamped, '/cmd_vel/safe', 10)
+        self.command = self.create_publisher(TwistStamped, '/cmd_vel/test', 10)
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.create_subscription(LaserScan, '/scan/slam', self.on_slam_scan, qos_profile_sensor_data)
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -264,7 +264,7 @@ def rig(tmp_path, request):
     try:
         for package in ('slam_toolbox', 'laser_filters', 'nav2_map_server', 'robot_localization', 'ros_gz_sim',
                         'gz_ros2_control', 'mecanum_drive_controller', 'xacro',
-                        'dgbot_localization', 'dgbot_sensors', 'dgbot_hardware'):
+                        'dgbot_localization', 'dgbot_sensors', 'dgbot_hardware', 'dgbot_safety'):
             get_package_share_directory(package)
     except LookupError as error:
         (path / 'summary.json').write_text(json.dumps(dict(
@@ -292,6 +292,7 @@ def test_mapping_closed_route_export_reload(rig, repetition):
     simulation = rig.start('mapping', [
         'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
         'headless:=true', 'gui:=false', 'launch_rviz:=false',
+        'allow_test_source:=true',
         'y:=2.0',
     ])
     probe.wait(probe.ready, 90)

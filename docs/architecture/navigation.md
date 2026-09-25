@@ -1,8 +1,9 @@
-# Navegação simulada — Sprint 9
+# Navegação simulada — Sprints 9 e 10
 
 Implementação em `src/autonomy/navigation` (`dgbot_navigation`), C++17 e
-launchs Python. O estado e o aceite estão no relatório da Sprint 9.
-Não há driver industrial, autorização de hardware nem substituição da Sprint 10.
+launchs Python. O aceite funcional está no relatório da Sprint 9 e a autoridade
+final de comando foi integrada ao `dgbot_safety` na Sprint 10.
+Não há driver industrial nem autorização de hardware.
 
 ## Composição e autoridades
 
@@ -14,7 +15,8 @@ navigation_sim.launch.py
 ├── AMCL Omni → map -> odom
 ├── NavFn A* + DWB holonômico + costmaps + BT + behaviors
 ├── velocity smoother + collision monitor
-├── sim_command_gate C++ → /cmd_vel/safe
+├── sim_command_gate C++ → /cmd_vel/nav
+├── command_safety C++ → /cmd_vel/safe
 └── mission_runner C++ (opt-in)
 ```
 
@@ -38,11 +40,12 @@ Carga: 0–20 kg centrados, envelope 0,40 x 0,40 m já definido no modelo,
 sem saliência. Massa não altera automaticamente o footprint. Carga deslocada,
 saliente ou diferente exige configuração e gate próprios.
 
-## Comando temporário de ensaio
+## Cadeia de comando
 
 ```text
 controller/behaviors -> cmd_vel/nav_raw -> smoother -> cmd_vel/nav_smoothed
--> collision monitor -> cmd_vel/nav -> sim_command_gate -> cmd_vel/safe
+-> collision monitor -> cmd_vel/nav_candidate -> sim_command_gate
+-> cmd_vel/nav -> command_safety -> cmd_vel/safe
 ```
 
 Todos os comandos são TwistStamped. Frame corporal `base_footprint`.
@@ -52,17 +55,19 @@ não distância de proteção física certificada.
 O LiDAR possui campo nominal de 270 graus e auto-oclusões do modelo. A máscara
 do chassi elimina retornos próprios, mas não recupera raios bloqueados nem
 garante proteção lateral/traseira. O ensaio de obstáculo usa um alvo frontal
-efetivamente observado; cobertura de proteção é assunto da Sprint 10 e do
-comissionamento físico.
+efetivamente observado; cobertura de proteção física continua pendente para o
+comissionamento e a análise de risco.
 
-Gate aceita exclusivamente backend sim e relógio simulado. Publica zero
+O gate de navegação aceita exclusivamente backend sim e relógio simulado. Publica zero
 sem intenção válida recente (0,25 s), scan recente (0,30 s), EKF saudável,
 pose AMCL válida, TF atual e todos os lifecycle ativos. Também mede chegada
 pelo relógio real (1 s) para detectar clock congelado. Não renova timestamps
 de intenções antigas. Não há entradas de teleop/testes nem mux; só Nav2.
 `navigation/set_enabled` desabilita persistentemente o gate; reativar não
 reutiliza intenção anterior. Esse serviço não é E-stop físico ou latched
-fault supervisor. Não publicar diretamente em cmd_vel/safe nesse perfil.
+fault supervisor. `command_safety` arbitra fontes, valida timeout/frame/faixa,
+aplica o latch lógico e é o único publisher de `cmd_vel/safe`. Não publicar
+diretamente nesse tópico.
 
 ## Missão e coordenadas
 

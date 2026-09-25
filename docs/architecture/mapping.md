@@ -29,7 +29,8 @@ com o perfil de mapeamento: a composição já inclui o robô inteiro.
 | `/map` | SLAM Toolbox | OccupancyGrid, map, reliable/transient-local |
 | `map -> odom` | SLAM Toolbox | TF dinâmico, período alvo 0,05 s |
 | `odom -> base_footprint` | EKF | controlador com enable_odom_tf=false |
-| `/cmd_vel/safe` | produtor isolado de ensaio | TwistStamped temporizado em base_footprint; somente simulação |
+| `/cmd_vel/test` | produtor isolado de ensaio | TwistStamped temporizado em base_footprint; habilitado somente pelo gate |
+| `/cmd_vel/safe` | `dgbot_safety` | saída exclusiva para controlador e predição do EKF |
 
 O SLAM usa lifecycle/autostart oficiais do Jazzy. Não são usados atrasos fixos
 para tentar adivinhar prontidão; o gate espera mapa, scan, saúde e TF.

@@ -13,12 +13,13 @@ def generate_launch_description():
     share = FindPackageShare('dgbot_localization')
     forwarded = (
         'payload_mass', 'gui', 'headless', 'paused', 'launch_rviz',
-        'x', 'y', 'z', 'roll', 'pitch', 'yaw',
+        'allow_test_source', 'x', 'y', 'z', 'roll', 'pitch', 'yaw',
     )
     defaults = {
         'payload_mass': '0.0', 'gui': 'true', 'headless': 'false',
         'paused': 'false', 'launch_rviz': 'true', 'x': '4.0', 'y': '0.0',
-        'z': '0.001', 'roll': '0.0', 'pitch': '0.0', 'yaw': '3.14159265359',
+        'allow_test_source': 'false', 'z': '0.001', 'roll': '0.0',
+        'pitch': '0.0', 'yaw': '3.14159265359',
     }
     arguments = [DeclareLaunchArgument(name, default_value=defaults[name])
                  for name in forwarded]

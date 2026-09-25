@@ -13,8 +13,10 @@ Execução integrada:
 ros2 launch dgbot_localization localization_sim.launch.py
 ```
 
-O launch abre a fábrica, RViz, sensores, EKF e `/ground_truth/odom`. O comando
-de movimento continua sendo `/cmd_vel/safe`. As covariâncias atuais são uma
+O launch abre a fábrica, RViz, sensores, EKF, `dgbot_safety` e
+`/ground_truth/odom`. Produtores publicam nas entradas `/cmd_vel/{nav,teleop}`;
+`/cmd_vel/test` só é habilitado pelos gates. A autoridade final fornece
+`/cmd_vel/safe`. As covariâncias atuais são uma
 linha de base de simulação, não parâmetros aprovados para o hardware físico.
 
 O comando `TwistStamped` deve usar `header.frame_id=base_footprint` e stamp

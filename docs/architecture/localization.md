@@ -74,7 +74,7 @@ valor/covariância inválidos e mais de um publisher ativo de
 O monitor roda a 10 Hz; seu estado começa falso. O limite de idade é `0,3 s`
 em tempo ROS, com watchdog de `1 s` em tempo real para detectar inclusive
 streams/relógio congelados. Não existe publicação de comandos nesse nó;
-safety e arbitragem permanecem na Sprint 10.
+`dgbot_safety`, integrado ao launch desde a Sprint 10, mantém a autoridade.
 
 O EKF não é reiniciado automaticamente: uma origem zero inesperada invalidaria
 a navegação. Em reinício do nó com mundo preservado, pare o robô e restaure a

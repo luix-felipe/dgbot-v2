@@ -48,6 +48,7 @@ def generate_launch_description():
         local, 'launch', 'localization_sim.launch.py'])), launch_arguments={
             **{key: LaunchConfiguration(key) for key in ('gui', 'headless', 'launch_rviz', 'payload_mass', 'x', 'y', 'yaw')},
             'rviz_config': rviz, 'launch_ekf': 'true',
+            'allow_test_source': 'false',
         }.items())
     filter_node = Node(package='laser_filters', executable='scan_to_scan_filter_chain',
                        parameters=[PathJoinSubstitution([local, 'config', 'slam_scan_filter.yaml'])],

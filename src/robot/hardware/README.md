@@ -95,7 +95,8 @@ odom/raw                                  odometria de rodas
 
 O timeout de referência de `0.5 s` e a taxa de controle de `100 Hz` são
 baselines de software para mock/sim, não parâmetros autorizados para os drives
-reais. A Sprint 10 permanece responsável pela cadeia de comando segura.
+reais. A cadeia lógica da Sprint 10 está implementada em `dgbot_safety`, mas
+os permissivos e dispositivos físicos continuam obrigatórios antes da tração real.
 
 ## Diagnóstico
 

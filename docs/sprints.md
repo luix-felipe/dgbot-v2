@@ -59,7 +59,7 @@ aplicáveis.
 | 7 | Odometria fundida pelo EKF | 5, 6 | Concluída |
 | 8 | Mapeamento 2D reproduzível | 7 | Concluída |
 | 9 | Missão simulada A → B → A | 8 | Concluída |
-| 10 | Cadeia de comando segura | 5 | Planejada |
+| 10 | Cadeia de comando segura | 5 | Concluída |
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Planejada |
 | 12 | Comunicação industrial somente leitura | 10, 11 | Planejada |
 | 13 | Tração real controlada | 12 | Planejada |
@@ -488,8 +488,30 @@ hardware físico e safety completo não estão autorizados.
 - comando ausente, inválido ou vencido resulta deterministicamente em zero;
 - reinício de nó, perda de rede e E-stop são cobertos por testes.
 
-**Estado:** Planejada. Esta sprint é gate obrigatório antes de qualquer escrita
-em hardware industrial.
+**Evidências — 25 de setembro de 2026**
+
+- `dgbot_safety` implementado em C++ como único publisher autorizado de
+  `/cmd_vel/safe`;
+- fontes Nav2, teleop e teste separadas, com prioridade, validação temporal,
+  frame, faixa e watchdog monotônico;
+- E-stop lógico latched, reset explícito, habilitação operacional, heartbeat
+  físico configurável e diagnóstico;
+- falha latched quando surge publisher concorrente, incluindo processo com o
+  mesmo nome ROS;
+- cadeia Nav2 migrada para `cmd_vel/nav_candidate -> sim_command_gate ->
+  cmd_vel/nav -> command_safety`;
+- build limpo dos 6 pacotes e 150 testes padrão sem falha/erro/skip;
+- gates dinâmicos: 4/4 DDS, 1/1 drivetrain mock, 1/1 integração sintética de
+  navegação e 12/12 movimentos nos backends mock e Gazebo;
+- no mock, parada em `0,0179 s` após E-stop, `0,2583 s` após perda de fonte e
+  `0,4979 s` após morte do processo safety.
+
+Relatório e reprodução: [aceite da Sprint 10](validation/sprint10-report.md) e
+[validação da segurança lógica](validation/safety.md).
+
+**Estado:** Concluída para software, mock e simulação. Esta aprovação não
+autoriza escrita em hardware industrial: E-stop físico, relé/CLP, STO e gates
+NR-12 continuam obrigatórios nas Sprints 12/13.
 
 ## Sprint 11 — Bringup e perfis
 

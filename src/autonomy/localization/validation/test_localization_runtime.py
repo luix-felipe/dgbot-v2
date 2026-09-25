@@ -68,7 +68,7 @@ class Probe(Node):
             'odom': self.create_publisher(Odometry, '/test/localization/odom', 10),
             'imu': self.create_publisher(Imu, '/test/localization/imu', 10),
         }
-        self.command = self.create_publisher(TwistStamped, '/cmd_vel/safe', 10)
+        self.command = self.create_publisher(TwistStamped, '/cmd_vel/test', 10)
         self.create_subscription(Odometry, '/odom/raw', lambda msg: self.relay('odom', msg), 10)
         self.create_subscription(Imu, '/imu/data', lambda msg: self.relay('imu', msg), qos_profile_sensor_data)
         self.create_subscription(Odometry, '/ground_truth/odom', lambda msg: self.latest.update(truth=msg), 10)
@@ -196,6 +196,7 @@ class Rig:
             self.launch = self.start('simulation', [
                 'ros2', 'launch', 'dgbot_localization', 'localization_sim.launch.py',
                 'gui:=false', 'headless:=true', 'launch_rviz:=false', 'launch_ekf:=false',
+                'allow_test_source:=true',
                 f'payload_mass:={payload}',
                 'odometry_topic:=/test/localization/odom', 'imu_topic:=/test/localization/imu',
             ])
@@ -321,7 +322,7 @@ def test_sprint7_trajectories(rig):
         'ros2', 'run', 'dgbot_hardware', 'motion_validator', '--ros-args',
         '--params-file', str(config), '-p', 'use_sim_time:=true', '-p', 'run_validation:=true',
         '-p', 'backend:=sim', '-p', 'odometry_topic:=/odometry/filtered',
-        '-p', 'ground_truth_topic:=/ground_truth/odom', '-p', 'command_topic:=/cmd_vel/safe',
+        '-p', 'ground_truth_topic:=/ground_truth/odom', '-p', 'command_topic:=/cmd_vel/test',
         '-p', 'include_diagonals:=true', '-p', 'settle_duration:=1.5',
     ])
     probe.wait(lambda: validator.poll() is not None, 100)

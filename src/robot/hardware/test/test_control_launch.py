@@ -68,7 +68,9 @@ def test_validation_launch_selects_one_backend_and_propagates_failure():
 
     assert "backend not in ('mock', 'sim')" in source
     assert "'run_validation': True" in source
-    assert "'command_topic': 'cmd_vel/safe'" in source
+    assert "'command_topic': 'cmd_vel/test'" in source
+    assert "safety_share" in source
+    assert "'allow_test_source': 'true'" in source
     assert 'OnProcessExit' in source
     assert 'event.returncode != 0' in source
     assert 'ground_truth_bridge' in source

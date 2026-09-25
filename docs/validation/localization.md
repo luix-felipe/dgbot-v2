@@ -152,27 +152,29 @@ como falha do bridge a corrigir antes de aprovar a Sprint para o hardware.
 
 ## 3. Movimentos de ensaio
 
-Publique apenas na simulação, interrompendo cada comando com `Ctrl+C`. Depois
-de interromper, o `reference_timeout` do controlador deve zerar o movimento.
+Publique apenas na simulação iniciada com
+`localization_sim.launch.py allow_test_source:=true`, interrompendo cada
+comando com `Ctrl+C`. Esse argumento é exclusivo de ensaio. Depois de
+interromper, os watchdogs do safety e do controlador devem zerar o movimento.
 
 Avanço:
 
 ```bash
-ros2 topic pub --use-sim-time -r 10 /cmd_vel/safe geometry_msgs/msg/TwistStamped \
+ros2 topic pub --use-sim-time -r 10 /cmd_vel/test geometry_msgs/msg/TwistStamped \
   "{header: {stamp: now, frame_id: base_footprint}, twist: {linear: {x: 0.20}}}"
 ```
 
 Lateral:
 
 ```bash
-ros2 topic pub --use-sim-time -r 10 /cmd_vel/safe geometry_msgs/msg/TwistStamped \
+ros2 topic pub --use-sim-time -r 10 /cmd_vel/test geometry_msgs/msg/TwistStamped \
   "{header: {stamp: now, frame_id: base_footprint}, twist: {linear: {y: 0.15}}}"
 ```
 
 Rotação:
 
 ```bash
-ros2 topic pub --use-sim-time -r 10 /cmd_vel/safe geometry_msgs/msg/TwistStamped \
+ros2 topic pub --use-sim-time -r 10 /cmd_vel/test geometry_msgs/msg/TwistStamped \
   "{header: {stamp: now, frame_id: base_footprint}, twist: {angular: {z: 0.30}}}"
 ```
 
@@ -249,7 +251,8 @@ origem ser estabelecida.
 
 `localization/healthy` e `/diagnostics` tornam a perda de observabilidade
 explícita. O EKF pode continuar extrapolando velocidade e pose sem sensores.
-O monitor não corta comandos, não é E-stop e não substitui a Sprint 10.
+O monitor não corta comandos e não é E-stop; seu estado alimenta o gate do
+Nav2, enquanto `dgbot_safety` mantém a autoridade final.
 No ensaio de perda completa, a parada do modelo físico ocorre pelo timeout
 independente do controlador quando o runner também deixa de enviar comandos.
 Se outro produtor continuar enviando comandos, este monitor sozinho não o

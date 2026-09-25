@@ -31,6 +31,7 @@ def _launch_validation(context):
         raise RuntimeError("backend must be either 'mock' or 'sim'")
 
     package_share = FindPackageShare('dgbot_hardware')
+    safety_share = FindPackageShare('dgbot_safety')
     backend_launch = 'mock_control.launch.py'
     use_sim_time = False
     ground_truth_topic = ''
@@ -54,7 +55,20 @@ def _launch_validation(context):
         }.items() if backend == 'sim' else {},
     )
 
-    actions = [backend_profile]
+    safety_profile = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution([
+            safety_share,
+            'launch',
+            'safety.launch.py',
+        ])),
+        launch_arguments={
+            'use_sim_time': 'true' if use_sim_time else 'false',
+            'allow_test_source': 'true',
+            'require_estop_heartbeat': 'false',
+        }.items(),
+    )
+
+    actions = [backend_profile, safety_profile]
     if backend == 'sim':
         actions.append(Node(
             package='ros_gz_bridge',
@@ -82,7 +96,7 @@ def _launch_validation(context):
             {
                 'run_validation': True,
                 'backend': backend,
-                'command_topic': 'cmd_vel/safe',
+                'command_topic': 'cmd_vel/test',
                 'ground_truth_topic': ground_truth_topic,
                 'use_sim_time': use_sim_time,
             },

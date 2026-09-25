@@ -17,7 +17,8 @@ no frame map. Waypoints A/B/A estão em `config/mission.yaml`.
 `run_mission=false` é o padrão do perfil interativo; a missão é opt-in.
 
 Comando: Nav2 -> `/cmd_vel/nav_raw` -> smoother -> `/cmd_vel/nav_smoothed`
--> collision monitor -> `/cmd_vel/nav` -> `sim_command_gate` -> `/cmd_vel/safe`.
+-> collision monitor -> `/cmd_vel/nav_candidate` -> `sim_command_gate`
+-> `/cmd_vel/nav` -> `command_safety` -> `/cmd_vel/safe`.
 Gate C++ exige tempo simulado, scan vivo, EKF saudável, pose AMCL válida,
 TF atual e intenção temporizada. `/navigation/set_enabled` desabilita a saída;
 reabilitar exige uma intenção nova. Missão cancela e desabilita ao falhar,
@@ -28,7 +29,8 @@ Para novas metas após a missão:
 ros2 service call /navigation/set_enabled std_srvs/srv/SetBool '{data: true}'
 ```
 
-Isso é uma barreira limitada ao ensaio, não o mux/E-stop/safety da Sprint 10.
+O gate continua sendo uma barreira específica da navegação. A arbitragem,
+watchdog, E-stop lógico e autoridade exclusiva são do `dgbot_safety`.
 Não usar no AMR físico. Carga permitida neste perfil: estimativa centrada de
 0 a 20 kg sem ultrapassar o footprint; outras cargas exigem novo aceite.
 Mapa parcial: planner não atravessa região desconhecida. O footprint cobre

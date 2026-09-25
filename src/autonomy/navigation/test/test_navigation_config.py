@@ -47,12 +47,14 @@ def test_stamped_bounded_command_chain_and_collision_monitor():
     assert smoother['max_accel'][1] > 0 and smoother['max_decel'][1] < 0
     monitor = CONFIG['collision_monitor']['ros__parameters']
     assert monitor['cmd_vel_in_topic'] == '/cmd_vel/nav_smoothed'
-    assert monitor['cmd_vel_out_topic'] == '/cmd_vel/nav'
+    assert monitor['cmd_vel_out_topic'] == '/cmd_vel/nav_candidate'
     assert monitor['source_timeout'] <= 0.3 and monitor['StopZone']['action_type'] == 'stop'
     gate = (ROOT / 'src/sim_command_gate.cpp').read_text()
     assert 'backend=sim' in gate and 'Simulation-only' in gate
-    for topic in ('/localization/healthy', '/amcl_pose', '/navigation/set_enabled', '/cmd_vel/safe'):
+    for topic in ('/localization/healthy', '/amcl_pose', '/navigation/set_enabled',
+                  '/cmd_vel/nav_candidate', '/cmd_vel/nav'):
         assert topic in gate
+    assert 'create_publisher<geometry_msgs::msg::TwistStamped>("/cmd_vel/safe"' not in gate
     assert 'result.header.stamp = command_.header.stamp' in gate
 
 
@@ -69,6 +71,7 @@ def test_launches_construct_without_starting_processes(tmp_path, monkeypatch):
         assert isinstance(module.generate_launch_description(), LaunchDescription)
     source = (ROOT / 'launch/navigation_sim.launch.py').read_text()
     assert source.count('localization_sim.launch.py') == 1
+    assert "'allow_test_source': 'false'" in source
     assert 'mapping_sim.launch.py' not in source and 'slam_toolbox' not in source
     assert "'run_mission': 'false'" in source
 
@@ -98,7 +101,8 @@ def test_bt_and_dependencies_are_explicit():
     for tag in ('ComputePathToPose', 'FollowPath', 'Wait', 'Spin', 'BackUp', 'ClearEntireCostmap'):
         assert tree.find('.//' + tag) is not None
     deps = {entry.text for entry in ET.parse(ROOT / 'package.xml').getroot().findall('exec_depend')}
-    assert {'nav2_amcl', 'nav2_controller', 'laser_filters', 'nav2_collision_monitor'} <= deps
+    assert {'nav2_amcl', 'nav2_controller', 'laser_filters', 'nav2_collision_monitor',
+            'dgbot_safety'} <= deps
     mission = (ROOT / 'src/mission_runner.cpp').read_text()
     assert 'async_cancel_goal' in mission and 'Goal timeout' in mission
     assert 'req->data = false' in mission

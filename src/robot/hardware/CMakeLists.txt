@@ -15,6 +15,12 @@ find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(tf2_msgs REQUIRED)
 
+option(
+  DGBOT_ENABLE_SAFETY_MOTION_TESTS
+  "Register isolated mock-backend Sprint 10 safety acceptance"
+  OFF
+)
+
 add_executable(
   motion_validator
   src/motion_validator.cpp
@@ -48,6 +54,13 @@ if(BUILD_TESTING)
     test_control_launch
     test/test_control_launch.py
   )
+  if(DGBOT_ENABLE_SAFETY_MOTION_TESTS)
+    ament_add_pytest_test(
+      test_safety_motion_runtime
+      validation/test_safety_motion_runtime.py
+      TIMEOUT 180
+    )
+  endif()
 endif()
 
 install(

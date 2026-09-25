@@ -6,12 +6,14 @@ Este documento fecha a Sprint 5 somente para os backends de software `mock` e
 `sim`. O procedimento não autoriza torque nem movimento no AMR físico. O
 arquivo de parâmetros inicia em modo monitor (`run_validation: false`); apenas
 `validate_motion.launch.py` habilita a sequência automática e a direciona para
+`cmd_vel/test`, que atravessa `dgbot_safety` antes de chegar a
 `cmd_vel/safe`.
 
 ## Cadeia validada
 
 ```text
-motion_validator (C++) -> cmd_vel/safe -> mecanum_drive_controller
+motion_validator (C++) -> cmd_vel/test -> command_safety
+                       -> cmd_vel/safe -> mecanum_drive_controller
                         -> quatro wheel joints -> mock | Gazebo
                         -> joint_states + odom/raw + odom -> base_footprint
 ```
