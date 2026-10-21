@@ -51,7 +51,9 @@ continuam usando o prefixo `dgbot_`.
 - `dgbot_safety` com arbitragem, watchdog, E-stop lógico latched, diagnóstico
   e autoridade exclusiva de `/cmd_vel/safe`, validado na Sprint 10 em DDS,
   backend mock e Gazebo.
-- Bringup geral, interfaces próprias e cloud permanecem reservados.
+- `dgbot_bringup` centraliza os perfis, prontidão, habilitação e shutdown
+  coordenado da Sprint 11.
+- Interfaces próprias e cloud permanecem reservados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
 CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
@@ -64,6 +66,28 @@ colcon list
 colcon build --symlink-install
 source install/setup.bash
 ```
+
+Os pontos de entrada integrados são do `dgbot_bringup`. Escolha um perfil:
+
+```bash
+ros2 launch dgbot_bringup description.launch.py
+ros2 launch dgbot_bringup base.launch.py backend:=mock
+ros2 launch dgbot_bringup sim.launch.py
+ros2 launch dgbot_bringup localization.launch.py
+ros2 launch dgbot_bringup slam.launch.py
+ros2 launch dgbot_bringup navigation.launch.py
+```
+
+O supervisor habilita comandos somente após prontidão. Para encerrar em ordem:
+
+```bash
+ros2 service call /system/health std_srvs/srv/Trigger '{}'
+ros2 service call /system/shutdown std_srvs/srv/Trigger '{}'
+```
+
+Argumentos, perfis disponíveis e recuperação após falha:
+[bringup e perfis](docs/architecture/bringup.md). Os launches de domínio abaixo
+continuam disponíveis para inspeção e ensaios específicos.
 
 Para iniciar apenas o servidor da simulação mínima:
 

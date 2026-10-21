@@ -1,9 +1,9 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.4
+**Versão:** 0.5
 **Estado:** aprovado para a implementação inicial; integração do controlador
 Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
-10 em 25/09/2026.
+10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -59,7 +59,9 @@ publica somente `cmd_vel/nav`; nunca publica a saída segura. O nó
 `navigation/set_enabled` controla apenas a fonte Nav2; não é E-stop. A parada
 lógica latched e a habilitação da autoridade geral pertencem aos serviços de
 `dgbot_safety`. O perfil integrado ainda é mono-robô e usa nomes globais;
-namespace multi-robô fica para a composição da Sprint 11.
+namespaces multi-robô permanecem fora do baseline da Sprint 11. Execute
+somente um perfil completo por domínio DDS; o bringup recusa autoridades
+concorrentes.
 
 ```text
 Nav2 -> smoother -> collision monitor -> sim_command_gate -> cmd_vel/nav --\
@@ -197,8 +199,16 @@ serviço pertencem aos pacotes externos e não justificam interfaces próprias.
 | `safety/reset` | `std_srvs/srv/Trigger` | `dgbot_safety` | solicita reset lógico; só tem sucesso em condição física segura |
 | `safety/set_enabled` | `std_srvs/srv/SetBool` | `dgbot_safety` | habilitação operacional; sempre exige comando novo ao reabilitar |
 | `safety/estop` | `std_msgs/msg/Bool` | intertravamento aprovado ou teste isolado | `true` trava; `false` apenas torna possível um reset explícito |
-| `system/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | agregador de diagnósticos | observabilidade local e cloud |
-| `system/health` | `std_srvs/srv/Trigger` | bringup/diagnóstico | verificação sem efeito em atuadores |
+| `system/diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | `system_supervisor` | prontidão, motivo, modo/backend e estado dos controladores; reliable/transient-local depth 1 |
+| `system/ready` | `std_msgs/msg/Bool` | `system_supervisor` | true após prontidão e habilitação; reliable/transient-local depth 1 |
+| `system/health` | `std_srvs/srv/Trigger` | `system_supervisor` | consulta de prontidão, sem efeito em atuadores |
+| `system/arm` | `std_srvs/srv/Trigger` | `system_supervisor` | aceita pedido com entradas saudáveis; habilitação confirmada em system/ready; comando novo obrigatório |
+| `system/shutdown` | `std_srvs/srv/Trigger` | `system_supervisor` | aceita sequência de parada, desativação de controladores e encerramento; não é E-stop |
+
+O bringup inicia safety desabilitado, não publica velocidades e permanece
+mono-robô por domínio DDS. A composição e as transições de prontidão estão em
+[Bringup e perfis](architecture/bringup.md). As APIs dos launches de domínio
+permanecem disponíveis para testes isolados.
 
 `safety/reset` não substitui reset físico, E-stop nem permissão do CLP. O
 perfil futuro de hardware real deverá exigir heartbeat da entrada física; a

@@ -1,0 +1,7 @@
+# Backend-specific supervisory policy. Controller tuning stays in dgbot_hardware.
+backend: mock
+use_sim_time: false
+startup_timeout: 30.0
+input_timeout: 1.0
+shutdown_timeout: 8.0
+stop_dwell: 0.30

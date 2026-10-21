@@ -33,7 +33,7 @@ def generate_launch_description():
     rviz = PathJoinSubstitution([share, 'rviz', 'navigation.rviz'])
     tree = PathJoinSubstitution([share, 'behavior_trees', 'navigate.xml'])
     defaults = {'gui': 'true', 'headless': 'false', 'launch_rviz': 'true',
-                'payload_mass': '0.0', 'run_mission': 'false',
+                'payload_mass': '0.0', 'run_mission': 'false', 'safety_enabled_on_start': 'true',
                 'x': '4.0', 'y': '2.0', 'yaw': '3.14159265359',
                 'initial_pose_x': '0.0', 'initial_pose_y': '0.0', 'initial_pose_yaw': '0.0'}
     arguments = [DeclareLaunchArgument(key, default_value=value) for key, value in defaults.items()]
@@ -49,6 +49,7 @@ def generate_launch_description():
             **{key: LaunchConfiguration(key) for key in ('gui', 'headless', 'launch_rviz', 'payload_mass', 'x', 'y', 'yaw')},
             'rviz_config': rviz, 'launch_ekf': 'true',
             'allow_test_source': 'false',
+            'safety_enabled_on_start': LaunchConfiguration('safety_enabled_on_start'),
         }.items())
     filter_node = Node(package='laser_filters', executable='scan_to_scan_filter_chain',
                        parameters=[PathJoinSubstitution([local, 'config', 'slam_scan_filter.yaml'])],

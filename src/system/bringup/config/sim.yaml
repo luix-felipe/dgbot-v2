@@ -1,0 +1,7 @@
+# Gazebo may take longer to create sensors and lifecycle servers on cold start.
+backend: sim
+use_sim_time: true
+startup_timeout: 90.0
+input_timeout: 1.5
+shutdown_timeout: 12.0
+stop_dwell: 0.30

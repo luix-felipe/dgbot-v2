@@ -1,8 +1,14 @@
 """Scope and structure tests for the minimal Sprint 3 simulation."""
 
 import ast
+import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 import xml.etree.ElementTree as ET
+
+import pytest
+from launch import LaunchContext
+from launch.utilities import perform_substitutions
 
 
 PACKAGE_ROOT = Path(__file__).parents[1]
@@ -76,3 +82,38 @@ def test_package_exports_the_gazebo_mesh_resource_root():
 
     assert gazebo_export is not None
     assert gazebo_export.attrib['gazebo_model_path'] == '${prefix}/../'
+
+
+def test_gazebo_exit_does_not_repeat_shutdown_for_lifecycle_adapter():
+    spec = importlib.util.spec_from_file_location('simulation_launch', LAUNCH_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    event = SimpleNamespace(process_name='gazebo-2')
+    assert len(module._gazebo_exited(event, SimpleNamespace(is_shutdown=False))) == 1
+    assert module._gazebo_exited(event, SimpleNamespace(is_shutdown=True)) == []
+    assert module._gazebo_exited(SimpleNamespace(process_name='spawner-3'),
+                                 SimpleNamespace(is_shutdown=False)) == []
+
+
+@pytest.mark.parametrize('gui,headless,server,egl', [
+    ('true', 'false', False, False),
+    ('false', 'false', True, False),
+    ('true', 'true', True, True),
+])
+def test_gazebo_process_owns_server_and_selects_egl(monkeypatch, tmp_path, gui, headless, server, egl):
+    monkeypatch.setenv('ROS_LOG_DIR', str(tmp_path/'ros'))
+    spec = importlib.util.spec_from_file_location('simulation_launch', LAUNCH_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, 'FindPackageShare', lambda _: SimpleNamespace(
+        perform=lambda context: '/tmp/install/share/dgbot_description'))
+    context = LaunchContext()
+    context.launch_configurations.update(
+        world='/tmp/world with spaces.sdf', gui=gui, headless=headless, paused='false')
+    process = module._launch_gazebo(context)[-1]
+    arguments = [perform_substitutions(context, part) for part in process.cmd]
+    assert arguments[:2] == ['gz', 'sim']
+    assert ('-s' in arguments) is server
+    assert ('--headless-rendering' in arguments) is egl
+    assert '/tmp/world with spaces.sdf' in arguments
+    assert arguments[-2:] == ['--force-version', '8']

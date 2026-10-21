@@ -1,0 +1,252 @@
+{
+  "date": "2026-10-21",
+  "result": "PASS",
+  "duration_s": 287.36,
+  "render_driver": "d3d12",
+  "headless_rendering": "EGL",
+  "cases": [
+    {
+      "result": "PASS",
+      "ros_domain_id": "92",
+      "entrypoint": "dgbot_bringup/navigation.launch.py",
+      "lifecycle_active": [
+        "map_server",
+        "amcl",
+        "controller_server",
+        "planner_server",
+        "behavior_server",
+        "bt_navigator",
+        "waypoint_follower",
+        "velocity_smoother",
+        "collision_monitor"
+      ],
+      "payload_kg": 0.0,
+      "errors": [
+        {
+          "map_position_error": 5.1069562117879934e-20,
+          "map_yaw_error": 3.6801432018024763e-05,
+          "world_position_error": 8.881784197001252e-16,
+          "world_yaw_error": 2.0630232273025852e-13
+        },
+        {
+          "map_position_error": 0.031963530320668454,
+          "map_yaw_error": 0.08997725682381034,
+          "world_position_error": 0.007834684776744105,
+          "world_yaw_error": 0.09719634800926968
+        },
+        {
+          "map_position_error": 0.08561548073531196,
+          "map_yaw_error": 0.08726590686585406,
+          "world_position_error": 0.10725613016330286,
+          "world_yaw_error": 0.08176659518480481
+        }
+      ],
+      "lateral_commands": 2338,
+      "tf_unique": true,
+      "stopped_at_end": true,
+      "coordinated_shutdown": true,
+      "status": [
+        "WAITING",
+        "GOAL 1: A",
+        "REACHED A",
+        "GOAL 2: B",
+        "REACHED B",
+        "GOAL 3: A",
+        "REACHED A",
+        "SUCCEEDED: A -> B -> A complete"
+      ],
+      "system_history": [
+        "starting:joint_states",
+        "starting:controllers",
+        "starting:navigation",
+        "arming:navigation",
+        "ready:all_required_components_ready",
+        "inhibited:navigation",
+        "stopping:disable_navigation_and_safety",
+        "stopping:waiting_for_zero_wheels_and_odom",
+        "stopping:deactivating_drive",
+        "stopping:deactivating_broadcaster",
+        "stopped:controllers_inactive_processes_may_exit"
+      ],
+      "clock_gaps_over_200ms": [
+        {
+          "wall_s": 0.985802989000149,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 2.702772583999831,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 0.3884384749999299,
+          "sim_s": 0.14000000000000057,
+          "system_ready": false
+        }
+      ],
+      "case": "test_aba_mission[0.0]"
+    },
+    {
+      "result": "PASS",
+      "ros_domain_id": "109",
+      "entrypoint": "dgbot_bringup/navigation.launch.py",
+      "lifecycle_active": [
+        "map_server",
+        "amcl",
+        "controller_server",
+        "planner_server",
+        "behavior_server",
+        "bt_navigator",
+        "waypoint_follower",
+        "velocity_smoother",
+        "collision_monitor"
+      ],
+      "payload_kg": 20.0,
+      "errors": [
+        {
+          "map_position_error": 1.5437256532530686e-19,
+          "map_yaw_error": 3.4542574946661036e-05,
+          "world_position_error": 8.881784197001252e-16,
+          "world_yaw_error": 2.0630232273025852e-13
+        },
+        {
+          "map_position_error": 0.0774096220320856,
+          "map_yaw_error": 0.08537148895658231,
+          "world_position_error": 0.04139208203183158,
+          "world_yaw_error": 0.09221560121151517
+        },
+        {
+          "map_position_error": 0.0562401969650662,
+          "map_yaw_error": 0.08919755233185864,
+          "world_position_error": 0.07525883787546431,
+          "world_yaw_error": 0.08650664284835433
+        }
+      ],
+      "lateral_commands": 2696,
+      "tf_unique": true,
+      "stopped_at_end": true,
+      "coordinated_shutdown": true,
+      "status": [
+        "WAITING",
+        "GOAL 1: A",
+        "REACHED A",
+        "GOAL 2: B",
+        "REACHED B",
+        "GOAL 3: A",
+        "REACHED A",
+        "SUCCEEDED: A -> B -> A complete"
+      ],
+      "system_history": [
+        "starting:joint_states",
+        "starting:controllers",
+        "arming:controllers",
+        "ready:all_required_components_ready",
+        "inhibited:navigation",
+        "stopping:disable_navigation_and_safety",
+        "stopping:waiting_for_zero_wheels_and_odom",
+        "stopping:deactivating_drive",
+        "stopping:deactivating_broadcaster",
+        "stopped:controllers_inactive_processes_may_exit"
+      ],
+      "clock_gaps_over_200ms": [
+        {
+          "wall_s": 1.0452504289996796,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 3.0914601619997484,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 0.3407191669994063,
+          "sim_s": 0.09799999999999998,
+          "system_ready": false
+        },
+        {
+          "wall_s": 0.35266311400027917,
+          "sim_s": 0.1280000000000001,
+          "system_ready": false
+        }
+      ],
+      "case": "test_aba_mission[20.0]"
+    },
+    {
+      "result": "PASS",
+      "ros_domain_id": "126",
+      "entrypoint": "dgbot_bringup/navigation.launch.py",
+      "lifecycle_active": [
+        "map_server",
+        "amcl",
+        "controller_server",
+        "planner_server",
+        "behavior_server",
+        "bt_navigator",
+        "waypoint_follower",
+        "velocity_smoother",
+        "collision_monitor"
+      ],
+      "explicit_rearm_after_scan_loss": true,
+      "cancel_pass": true,
+      "scan_loss_stop_s": 0.28600000000000025,
+      "recovered": true,
+      "actual_gazebo_obstacle_stop": true,
+      "costmap_obstacle_marked": true,
+      "mission_timeout_disabled": true,
+      "coordinated_shutdown": true,
+      "status": [
+        "FAILED: Goal timeout"
+      ],
+      "system_history": [
+        "starting:joint_states",
+        "starting:controllers",
+        "starting:navigation",
+        "arming:navigation",
+        "ready:all_required_components_ready",
+        "inhibited:navigation",
+        "arming:navigation",
+        "ready:all_required_components_ready",
+        "inhibited:navigation",
+        "stopping:disable_navigation_and_safety",
+        "stopping:waiting_for_zero_wheels_and_odom",
+        "stopping:deactivating_drive",
+        "stopping:deactivating_broadcaster",
+        "stopped:controllers_inactive_processes_may_exit"
+      ],
+      "clock_gaps_over_200ms": [
+        {
+          "wall_s": 1.0375705810001818,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 2.3946919919999345,
+          "sim_s": 0.001,
+          "system_ready": false
+        }
+      ],
+      "case": "test_cancel_scan_loss_obstacle_and_mission_timeout"
+    },
+    {
+      "result": "PASS",
+      "ros_domain_id": "143",
+      "invalid_frames_nan_speed_old_future": true,
+      "command_watchdog_s": 0.27999999999999403,
+      "frozen_clock_stop": true,
+      "disabled_latched": true,
+      "backend": "synthetic-DDS-only",
+      "status": [
+
+      ],
+      "system_history": [
+
+      ],
+      "clock_gaps_over_200ms": [
+
+      ],
+      "case": "test_gate_invalid_intentions_and_watchdog"
+    }
+  ]
+}

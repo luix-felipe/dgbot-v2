@@ -1,0 +1,162 @@
+{
+  "date": "2026-10-21",
+  "result": "PASS",
+  "duration_s": 180.43,
+  "render_driver": "d3d12",
+  "headless_rendering": "EGL",
+  "cases": [
+    {
+      "result": "PASS",
+      "duplicate_refused": true,
+      "original_healthy": true,
+      "case": "test_duplicate_profile_refused_before_starting_second_backend",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "estop_inhibited": true,
+      "explicit_rearm_required": true,
+      "shutdown_during_motion": true,
+      "case": "test_mock_estop_recovery_and_shutdown_during_motion",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "inhibited",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "base",
+      "backend": "mock",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[base-mock-False]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "base",
+      "backend": "sim",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[base-sim-True]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "description",
+      "backend": "mock",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[description-mock-False]",
+      "states": [
+        "ready",
+        "stopped"
+      ],
+      "no_safe_publisher": true
+    },
+    {
+      "result": "PASS",
+      "mode": "localization",
+      "backend": "sim",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[localization-sim-True]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "navigation",
+      "backend": "sim",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[navigation-sim-True]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "sim",
+      "backend": "sim",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[sim-sim-True]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "slam",
+      "backend": "sim",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[slam-sim-True]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "missing_components_never_ready": true,
+      "case": "test_startup_timeout_without_required_components",
+      "states": [
+        "starting",
+        "startup_failed"
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ Pacotes implementados ou em implementação:
 - `autonomy/localization`: `dgbot_localization`;
 - `autonomy/navigation`: `dgbot_navigation` (Sprint 9 validada em simulação).
 - `system/safety`: `dgbot_safety` (Sprint 10, segurança lógica).
+- `system/bringup`: `dgbot_bringup` (Sprint 11, perfis e supervisão).
 
-`system/interfaces`, `system/bringup` e `system/cloud` permanecem reservados e
+`system/interfaces` e `system/cloud` permanecem reservados e
 ainda não são pacotes ROS 2.

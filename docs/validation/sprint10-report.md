@@ -1,6 +1,7 @@
 # Relatório de aceite — Sprint 10
 
 **Data:** 25 de setembro de 2026  
+**Regressão mais recente:** 21 de outubro de 2026
 **Resultado:** aprovada para software, backend mock e simulação  
 **Fora do escopo:** AMR físico, CLP, relé de segurança, STO e certificação NR-12
 
@@ -39,6 +40,8 @@ falhas, erros ou skips. O launch de safety carregou e expôs os argumentos
 | Integração sintética gate Nav2 -> safety, inválidos e timeout | 1/1 cenário |
 | Movimento Mecanum completo pelo safety, mock | 12/12 casos |
 | Movimento Mecanum completo pelo safety, Gazebo | 12/12 casos |
+| Regressão Nav2 A -> B -> A, 0 kg e 20 kg | 2/2 missões |
+| Cancelamento, perda de scan, obstáculo e timeout de missão | 1/1 cenário |
 
 Métricas de parede observadas no gate mock:
 
@@ -63,22 +66,33 @@ Resumos versionados:
 - [watchdog de relógio simulado](sprint10/clock-watchdog-summary.json)
 - [drivetrain mock](sprint10/mock-drivetrain-summary.json)
 - [cadeia de navegação sintética](sprint10/navigation-chain-summary.json)
+- [regressão A -> B -> A, 0 kg](sprint10/navigation-aba-0kg-regression.json)
+- [regressão A -> B -> A, 20 kg](sprint10/navigation-aba-20kg-regression.json)
+- [regressão de falhas do Nav2](sprint10/navigation-faults-regression.json)
 - [manifesto do ensaio](sprint10/manifest.json)
 
-## Limitação do host
+## Regressão completa do Nav2 — 21 de outubro de 2026
 
-O ensaio completo A -> B -> A da Sprint 9 não foi repetido nesta máquina
-porque estão ausentes os pacotes runtime `robot_localization`, componentes
-Nav2, `slam_toolbox` e `laser_filters`. A instalação exigiria acesso
-administrativo. Isso não invalida a evidência já aprovada da Sprint 9 nem os
-gates específicos da Sprint 10: a interface modificada foi coberta por testes
-estáticos e pelo ensaio DDS sintético com os dois nós C++ reais.
+Após instalar `robot_localization`, Nav2, `slam_toolbox` e `laser_filters`, o
+gate integral de `test_navigation_runtime.py` passou em `355,23 s`: quatro
+casos, nenhuma falha. As duas cargas completaram A -> B -> A, observaram
+movimento lateral, mantiveram autoridades TF únicas, usaram exclusivamente
+`command_safety` em `/cmd_vel/safe` e terminaram paradas.
 
-Quando as dependências forem restauradas, repetir o gate da Sprint 9 é uma
-verificação de regressão recomendada antes de alterar a configuração do Nav2.
+| Carga | Máx. XY map | Máx. yaw map | Máx. XY world | Máx. yaw world |
+|---:|---:|---:|---:|---:|
+| 0 kg | 0,08136 m | 0,09596 rad | 0,07523 m | 0,09463 rad |
+| 20 kg | 0,07645 m | 0,09093 rad | 0,10107 m | 0,08891 rad |
+
+Todos ficaram abaixo dos limites de `0,15 m/rad` em map e `0,25 m` /
+`0,15 rad` em world. O cenário de falhas confirmou cancelamento, recuperação
+após perda de scan com parada em `0,244 s` simulados, obstáculo físico marcado
+no costmap e parada, além de timeout de missão com gate desabilitado. O caso
+sintético confirmou intenções inválidas, watchdog e relógio congelado.
 
 ## Decisão
 
-Os critérios da Sprint 10 foram atendidos para os backends autorizados. A
-Sprint 11 pode compor perfis de bringup. Escrita no hardware industrial
-continua bloqueada até as Sprints 12/13 e os gates físicos de segurança.
+Os critérios da Sprint 10 e a regressão integral da Sprint 9 foram atendidos
+para os backends autorizados. A Sprint 11 pode compor perfis de bringup.
+Escrita no hardware industrial continua bloqueada até as Sprints 12/13 e os
+gates físicos de segurança.

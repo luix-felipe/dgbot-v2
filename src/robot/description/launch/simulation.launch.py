@@ -1,12 +1,16 @@
 """Launch the stationary DGBOT model in a minimal Gazebo Harmonic world."""
 
-import shlex
+import os
+from pathlib import Path
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.actions import ExecuteProcess
 from launch.actions import IncludeLaunchDescription
 from launch.actions import LogInfo
 from launch.actions import OpaqueFunction
+from launch.actions import RegisterEventHandler, Shutdown
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command
 from launch.substitutions import LaunchConfiguration
@@ -21,6 +25,15 @@ def _is_true(value):
     return value.strip().lower() in {'1', 'true', 'yes', 'on'}
 
 
+def _gazebo_exited(event, context):
+    # A second Shutdown event after LifecycleNode's ROS adapter has already
+    # stopped raises in launch_ros Jazzy. Keep unexpected-server-exit handling,
+    # but never issue another shutdown while the graph is already closing.
+    if not context.is_shutdown and event.process_name.startswith('gazebo-'):
+        return [Shutdown(reason='Gazebo server exited')]
+    return []
+
+
 def _launch_gazebo(context):
     """Build Gazebo arguments after resolving launch configurations."""
     world = LaunchConfiguration('world').perform(context)
@@ -31,26 +44,32 @@ def _launch_gazebo(context):
     arguments = []
     if headless or not gui:
         arguments.append('-s')
+    if headless:
+        # Sensor rendering must not round-trip through a desktop/X server.
+        # Ogre2 supports EGL rendering without a visible window.
+        arguments.append('--headless-rendering')
     if not paused:
         arguments.append('-r')
-    arguments.extend(['-v', '3', shlex.quote(world)])
+    arguments.extend(['-v', '3', world])
 
-    gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution([
-                FindPackageShare('ros_gz_sim'),
-                'launch',
-                'gz_sim.launch.py',
-            ])
-        ),
-        launch_arguments={
-            'gz_args': ' '.join(arguments),
-            'on_exit_shutdown': 'true',
-        }.items(),
+    # Own the actual Gazebo process rather than a shell parent. Otherwise the
+    # shell can exit on SIGTERM while its Ruby/Gazebo child stays orphaned.
+    resource_root = str(Path(FindPackageShare('dgbot_description').perform(context)).parent)
+    gazebo = ExecuteProcess(
+        cmd=['gz', 'sim', *arguments, '--force-version', '8'],
+        name='gazebo', output='screen', shell=False,
+        additional_env={
+            'GZ_SIM_RESOURCE_PATH': os.pathsep.join(filter(None, [
+                resource_root, os.environ.get('GZ_SIM_RESOURCE_PATH', '')])),
+            'GZ_SIM_SYSTEM_PLUGIN_PATH': os.pathsep.join(filter(None, [
+                os.environ.get('GZ_SIM_SYSTEM_PLUGIN_PATH', ''),
+                os.environ.get('LD_LIBRARY_PATH', '')])),
+        },
     )
 
     return [
         LogInfo(msg=f'Gazebo arguments: {" ".join(arguments)}'),
+        RegisterEventHandler(OnProcessExit(on_exit=_gazebo_exited)),
         gazebo,
     ]
 

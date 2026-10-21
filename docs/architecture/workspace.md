@@ -22,9 +22,9 @@ autonomy   estimação de estado, localização, SLAM e navegação
 | `src/autonomy/localization` | `dgbot_localization` | EKF e perfis separados de SLAM/mapeamento |
 | `src/autonomy/navigation` | `dgbot_navigation` | Nav2 e missões |
 
-Até a Sprint 10 estão implementados `dgbot_description`, `dgbot_hardware`,
-`dgbot_sensors`, `dgbot_localization`, `dgbot_navigation` e `dgbot_safety`.
-Interfaces, bringup geral e cloud continuam reservados, sem pacote ROS 2.
+Até a Sprint 11 estão implementados `dgbot_description`, `dgbot_hardware`,
+`dgbot_sensors`, `dgbot_localization`, `dgbot_navigation`, `dgbot_safety` e
+`dgbot_bringup`. Interfaces e cloud continuam reservados, sem pacote ROS 2.
 
 `colcon` descobre pacotes recursivamente, portanto os agrupamentos intermediários
 não alteram os nomes nem o uso dos pacotes ROS 2.
@@ -56,3 +56,5 @@ O perfil SLAM e a persistência de mapas estão em
 A composição de AMCL, Nav2 e missão está em [Navegação simulada](navigation.md).
 A autoridade de comando e seus modos de falha estão em
 [Segurança lógica](safety.md).
+A composição integrada, a prontidão e o encerramento estão em
+[Bringup e perfis](bringup.md).

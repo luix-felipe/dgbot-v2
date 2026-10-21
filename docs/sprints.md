@@ -60,7 +60,7 @@ aplicáveis.
 | 8 | Mapeamento 2D reproduzível | 7 | Concluída |
 | 9 | Missão simulada A → B → A | 8 | Concluída |
 | 10 | Cadeia de comando segura | 5 | Concluída |
-| 11 | Bringup explícito para cada perfil | 7, 9, 10 | Planejada |
+| 11 | Bringup explícito para cada perfil | 7, 9, 10 | Concluída |
 | 12 | Comunicação industrial somente leitura | 10, 11 | Planejada |
 | 13 | Tração real controlada | 12 | Planejada |
 | 14 | Sensores físicos calibrados | 11 | Planejada |
@@ -505,6 +505,8 @@ hardware físico e safety completo não estão autorizados.
   navegação e 12/12 movimentos nos backends mock e Gazebo;
 - no mock, parada em `0,0179 s` após E-stop, `0,2583 s` após perda de fonte e
   `0,4979 s` após morte do processo safety.
+- regressão integral do Nav2 repetida em 21/10/2026: 4/4 casos, incluindo
+  A -> B -> A com 0 kg e 20 kg, falhas e obstáculo físico no Gazebo.
 
 Relatório e reprodução: [aceite da Sprint 10](validation/sprint10-report.md) e
 [validação da segurança lógica](validation/safety.md).
@@ -512,6 +514,7 @@ Relatório e reprodução: [aceite da Sprint 10](validation/sprint10-report.md) 
 **Estado:** Concluída para software, mock e simulação. Esta aprovação não
 autoriza escrita em hardware industrial: E-stop físico, relé/CLP, STO e gates
 NR-12 continuam obrigatórios nas Sprints 12/13.
+Testes integrados com a Sprint 9 concluídos em 21/10/2026.
 
 ## Sprint 11 — Bringup e perfis
 
@@ -533,7 +536,13 @@ implícita.
 - trocar backend preserva as APIs ROS aprovadas;
 - desligamento encerra controladores e processos em ordem segura.
 
-**Estado:** Planejada.
+**Estado:** Concluída para software, mock e simulação em 21 de outubro de 2026.
+Seis launches, sete pares modo/backend, supervisor C++ e encerramento
+coordenado implementados. Aceite: 178 testes padrão, 10 cenários de bringup e
+4 de regressão Nav2 aprovados. Perfis `real`/`hybrid` seguem recusados até
+implementação e validação física. A dependência de aceleração no WSL e o
+término forçado do renderizador após parada segura estão registrados no
+[relatório da Sprint 11](validation/sprint11-report.md).
 
 ## Sprint 12 — Comunicação industrial
 

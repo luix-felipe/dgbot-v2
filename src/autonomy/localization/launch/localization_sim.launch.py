@@ -103,10 +103,13 @@ def generate_launch_description():
             'use_sim_time': 'true',
             'allow_test_source': LaunchConfiguration('allow_test_source'),
             'require_estop_heartbeat': 'false',
+            'enabled_on_start': LaunchConfiguration('safety_enabled_on_start'),
         }.items(),
     )
 
     arguments = [
+        DeclareLaunchArgument('safety_enabled_on_start', default_value='true',
+                             description='Bringup supervisor starts safety disabled until ready.'),
         DeclareLaunchArgument('payload_mass', default_value='0.0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('headless', default_value='false'),

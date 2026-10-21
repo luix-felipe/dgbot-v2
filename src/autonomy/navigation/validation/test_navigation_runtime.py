@@ -8,6 +8,7 @@ import subprocess
 import time
 
 from ament_index_python.packages import get_package_share_directory
+from diagnostic_msgs.msg import DiagnosticArray
 from geometry_msgs.msg import PoseWithCovarianceStamped, TwistStamped
 from geometry_msgs.msg import TransformStamped
 from lifecycle_msgs.srv import GetState
@@ -24,7 +25,7 @@ from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool, String
-from std_srvs.srv import SetBool
+from std_srvs.srv import SetBool, Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 from tf2_msgs.msg import TFMessage
 import yaml
@@ -42,6 +43,11 @@ class Probe(Node):
     def __init__(self):
         super().__init__('sprint9_probe', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.ready = False
+        self.system_ready = False
+        self.safety_history = []
+        self.clock_gaps = []
+        self.clock_last = None
+        self.system_history = []
         self.truth = self.raw_scan = self.pose = self.command = self.grid = self.local = None
         self.relay = True
         self.status = []
@@ -59,11 +65,18 @@ class Probe(Node):
                                      lambda msg, name=topic: self.intentions.update({name: msg}), 10)
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(Bool, '/navigation/ready', self.on_ready, latched)
+        self.create_subscription(Bool, '/system/ready',
+                                 lambda msg: setattr(self, 'system_ready', msg.data), latched)
+        self.create_subscription(DiagnosticArray, '/safety/status', self.on_safety, 10)
+        self.create_subscription(DiagnosticArray, '/system/diagnostics', self.on_system, latched)
+        self.create_subscription(Clock, '/clock', self.on_clock, qos_profile_sensor_data)
         self.create_subscription(String, '/navigation/mission_status', self.on_status, latched)
         self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.on_pose, latched)
         self.create_subscription(OccupancyGrid, '/map', self.on_map, latched)
         self.create_subscription(OccupancyGrid, '/local_costmap/costmap', self.on_local, latched)
         self.enable = self.create_client(SetBool, '/navigation/set_enabled')
+        self.shutdown_system = self.create_client(Trigger, '/system/shutdown')
+        self.arm_system = self.create_client(Trigger, '/system/arm')
         self.action = ActionClient(self, NavigateToPose, '/navigate_to_pose')
 
     def on_scan(self, msg):
@@ -92,6 +105,30 @@ class Probe(Node):
 
     def on_ready(self, msg):
         self.ready = msg.data
+
+    def on_safety(self, message):
+        for status in message.status:
+            values = {entry.key: entry.value for entry in status.values}
+            level = int.from_bytes(status.level, 'little') if isinstance(status.level, bytes) else int(status.level)
+            entry = dict(reason=status.message, level=level,
+                         enabled=values.get('enabled'), clock_stalled=values.get('clock_stalled'))
+            if not self.safety_history or self.safety_history[-1] != entry:
+                self.safety_history.append(entry)
+
+    def on_system(self, message):
+        for status in message.status:
+            if not self.system_history or self.system_history[-1] != status.message:
+                self.system_history.append(status.message)
+
+    def on_clock(self, message):
+        received = time.monotonic()
+        stamp = message.clock.sec + message.clock.nanosec*1e-9
+        if self.clock_last is not None:
+            elapsed = received-self.clock_last[0]
+            if elapsed > 0.20:
+                self.clock_gaps.append(dict(wall_s=elapsed, sim_s=stamp-self.clock_last[1],
+                                            system_ready=self.system_ready))
+        self.clock_last = received, stamp
 
     def on_pose(self, msg):
         self.pose = msg
@@ -212,12 +249,18 @@ class Rig:
                 pass
 
     def launch(self, payload=0.0):
-        self.sim = self.start('navigation', ['ros2', 'launch', 'dgbot_navigation', 'navigation_sim.launch.py',
+        bringup = os.environ.get('DGBOT_USE_BRINGUP') == 'true'
+        package, launch_file = ('dgbot_bringup', 'navigation.launch.py') if bringup else (
+            'dgbot_navigation', 'navigation_sim.launch.py')
+        self.sim = self.start('navigation', ['ros2', 'launch', package, launch_file,
                               'gui:=false', 'headless:=true', 'launch_rviz:=false',
                               'scan_topic:=/scan/navigation', f'payload_mass:={payload}'])
         self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
                         and self.probe.local and self.probe.action.server_is_ready(), 90)
         assert self.sim.poll() is None
+        if bringup:
+            self.probe.wait(lambda: self.probe.system_ready, 30)
+            self.report['entrypoint'] = 'dgbot_bringup/navigation.launch.py'
         names = ['map_server', 'amcl', 'controller_server', 'planner_server', 'behavior_server',
                  'bt_navigator', 'waypoint_follower', 'velocity_smoother', 'collision_monitor']
         for name in names:
@@ -235,10 +278,25 @@ class Rig:
         try:
             if rclpy.ok() and self.probe.enable.service_is_ready():
                 self.probe.set_enabled(False)
+            if os.environ.get('DGBOT_USE_BRINGUP') == 'true' and \
+                    hasattr(self, 'sim') and self.sim.poll() is None and \
+                    self.probe.shutdown_system.service_is_ready():
+                future = self.probe.shutdown_system.call_async(Trigger.Request())
+                try:
+                    self.probe.wait(future.done, 5)
+                    self.probe.wait(lambda: self.sim.poll() is not None, 25)
+                    self.report['coordinated_shutdown'] = self.sim.returncode == 0
+                except AssertionError:
+                    self.report['coordinated_shutdown'] = False
+        except Exception as error:
+            self.report['cleanup_error'] = str(error)
         finally:
             for proc in reversed(self.processes):
                 self.stop(proc)
             self.report['status'] = self.probe.status
+            self.report['safety_history'] = self.probe.safety_history
+            self.report['system_history'] = self.probe.system_history
+            self.report['clock_gaps_over_200ms'] = self.probe.clock_gaps
             (self.path/'summary.json').write_text(json.dumps(self.report, indent=2)+'\n')
             self.probe.listener.unregister()
             self.probe.destroy_node()
@@ -260,6 +318,9 @@ def rig(tmp_path, request):
         yield instance
     finally:
         instance.close()
+        if os.environ.get('DGBOT_USE_BRINGUP') == 'true' and \
+                instance.report['result'] == 'PASS' and hasattr(instance, 'sim'):
+            assert instance.report.get('coordinated_shutdown'), 'Bringup did not finish its shutdown sequence'
 
 
 @pytest.mark.parametrize('payload', [0.0, 20.0])
@@ -269,7 +330,20 @@ def test_aba_mission(rig, payload):
     share = Path(get_package_share_directory('dgbot_navigation'))
     mission = rig.start('mission', ['ros2', 'run', 'dgbot_navigation', 'mission_runner',
                                   '--ros-args', '--params-file', str(share/'config/mission.yaml')])
-    rig.probe.wait(lambda: mission.poll() is not None, 260)
+    inhibited_since = [None]
+    def mission_done():
+        if mission.poll() is not None:
+            return True
+        terminal = any(entry['status'].startswith(('SUCCEEDED', 'FAILED')) for entry in rig.probe.status)
+        if os.environ.get('DGBOT_USE_BRINGUP') == 'true' and not rig.probe.system_ready and not terminal:
+            if inhibited_since[0] is None:
+                inhibited_since[0] = time.monotonic()
+            assert time.monotonic()-inhibited_since[0] < 2.0, \
+                f'Bringup inhibited during mission: {rig.probe.safety_history[-10:]}'
+        else:
+            inhibited_since[0] = None
+        return False
+    rig.probe.wait(mission_done, 260)
     assert mission.returncode == 0
     reached = [entry for entry in rig.probe.status if entry['status'].startswith('REACHED')]
     assert len(reached) == 3
@@ -319,6 +393,13 @@ def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
     probe.relay = True
     probe.wait(lambda: probe.ready, 15)
     probe.wait(probe.stopped, 5)
+    if os.environ.get('DGBOT_USE_BRINGUP') == 'true':
+        assert not probe.system_ready, 'Bringup silently rearmed after scan loss'
+        future = probe.arm_system.call_async(Trigger.Request())
+        probe.wait(future.done)
+        assert future.result().success, future.result().message
+        probe.wait(lambda: probe.system_ready, 5)
+        rig.report['explicit_rearm_after_scan_loss'] = True
     gt = probe.truth.pose.pose.position
     heading = yaw(probe.truth.pose.pose.orientation)
     # Place ahead of the laser in body coordinates, outside the footprint.

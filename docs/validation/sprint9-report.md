@@ -114,3 +114,15 @@ Arquitetura: [navigation.md](../architecture/navigation.md).
 Safety/mux/E-stop da Sprint 10 e validação física permanecem pendentes.
 Este aceite não certifica cobertura de proteção 360 graus, morte abrupta do
 cliente de missão, exploração da fábrica inteira ou operação do AMR físico.
+
+## Adendo — regressão após a Sprint 10
+
+Em 21 de outubro de 2026, o gate integral foi repetido com a cadeia final
+`sim_command_gate -> cmd_vel/nav -> command_safety -> cmd_vel/safe`. Os quatro
+casos passaram em `355,23 s`: A -> B -> A com 0 kg e 20 kg, falhas/obstáculo e
+entradas sintéticas inválidas/watchdog. `command_safety` foi o único publisher
+de `/cmd_vel/safe`; ambas as missões terminaram paradas e com TF único.
+
+Esse adendo substitui somente a pendência de regressão da camada lógica. Safety
+físico e validação no AMR real continuam pendentes. Evidências atuais:
+[relatório da Sprint 10](sprint10-report.md).

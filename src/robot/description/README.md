@@ -109,6 +109,11 @@ Somente servidor, como usado no ensaio de estabilidade:
 ros2 launch dgbot_description simulation.launch.py headless:=true gui:=false
 ```
 
+`headless:=true` ativa EGL (`--headless-rendering`) além do modo servidor.
+`gui:=false` sem headless preserva o renderizador padrão. Os perfis de
+sensores ainda precisam de renderização; diagnóstico de GPU/WSL em
+`docs/validation/bringup.md`, na raiz do repositório.
+
 O launch aceita `paused`, `x`, `y`, `z`, `roll`, `pitch` e `yaw`. O mundo usa
 passo de `1 ms`, alvo de tempo real `1,0` e gravidade `-9,80665 m/s²`. Nesta
 etapa, apenas `/clock` atravessa o `ros_gz_bridge`; controle, odometria e
