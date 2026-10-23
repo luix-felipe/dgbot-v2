@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-23",
+  "result": "OFFLINE_PASS_PHYSICAL_PENDING",
+  "base_commit": "4d3e26454658139cf4217b16a21e125e86379ad8",
+  "working_tree": "uncommitted Sprint 12 changes",
+  "ros_distribution": "Jazzy",
+  "packages_built": 7,
+  "standard_tests": {
+    "tests": 218,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "runtime_gates": {
+    "industrial": {
+      "passed": 16,
+      "duration_s": 54.19,
+      "summary": "industrial-summary.json"
+    },
+    "bringup_mock": {
+      "passed": 5,
+      "deselected": 5,
+      "duration_s": 50.01,
+      "summary": "bringup-mock-summary.json"
+    }
+  },
+  "dependency_versions": {
+    "libmodbus-dev": "3.1.10-1ubuntu1",
+    "libyaml-cpp-dev": "0.8.0+dfsg-6build1",
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260911.105434"
+  },
+  "source_sha256": {
+    "src/robot/hardware/CMakeLists.txt": "fe7fb685ca487e8a7133357bfbe6561da88002414fdefba94c39298f826ca25d",
+    "src/robot/hardware/package.xml": "f06ae2b38298f076f7daded46ee26e44856e70414a950537a5faa2f9476e39b3",
+    "src/robot/hardware/include/dgbot_hardware/industrial.hpp": "417d325c2f15d2625a8ed4457debd7bd98960540c6da09651a0a9690fdb55922",
+    "src/robot/hardware/src/industrial_map.cpp": "bd26a9e6ad22c23d865778bfd8f714b7b2558d60bc05eef76fcecc6336d77b31",
+    "src/robot/hardware/src/industrial_transport.cpp": "2a673fbc81f916e1818ec410fff3b1042f88ef0d7d9ff6fbab6eaac9d454a47a",
+    "src/robot/hardware/src/plc_monitor.cpp": "28b18b4b0a5a89e7a1b307a96d843e5272f5922a3ce65489b95f1530c3a124a7",
+    "src/robot/hardware/src/plc_mock_server.cpp": "0bceb96fcb122e6451c4dfb80243fbde5f5f97376f76e4b2aca4a44ad64f83b8",
+    "src/robot/hardware/config/industrial_mock_map.yaml": "be6ed5511afac2d231c4ec99a7257d14f509d12594ddfcd64dafa5082c837271",
+    "src/robot/hardware/config/industrial_readonly.yaml": "12447adf503d5734de4eb0b98da0641fda9d6b9bb2bfdd45216719ed81ce7ed0",
+    "src/robot/hardware/launch/industrial_readonly.launch.py": "17751d068bf48f8506198ff721bb2d031fce01e59dbca48b76951e8880259562",
+    "src/system/bringup/launch/commissioning.launch.py": "79fe7543285a1736f8cedf2fd43c7cf4d6520b5ee3d3943a02ce1497cc0dc47d",
+    "src/system/bringup/dgbot_bringup/profiles.py": "029a2d44961dacd0eec522156052870e2fb1d67657f2739123a34a60820628db",
+    "src/robot/hardware/test/test_industrial_map.cpp": "558432cfd5f933f22489e43cb1d97232732e5cad65748585e1765d27161660c0",
+    "src/robot/hardware/test/test_industrial_launch.py": "bd36878991a16f09f4f0d65606a0bda56b4a6936088608adc3f33452e8e1796e",
+    "src/robot/hardware/validation/test_industrial_runtime.py": "80f857f1dff3795fbbfa881b2fd7d4527467dfbd8f7816fb33761a61419dd137"
+  },
+  "physical_clp_accessed": false,
+  "physical_register_map_approved": false,
+  "physical_actuation_or_write_authorized": false,
+  "read_functions": [
+    3,
+    4
+  ],
+  "production_client_write_requests_observed": 0,
+  "intentional_negative_write_tests": {
+    "target": "synthetic loopback server only",
+    "functions": [
+      6,
+      16,
+      23
+    ],
+    "all_rejected": true
+  },
+  "raw_evidence_local": {
+    "workspace": "/tmp/dgbot-sprint12.Im4hTc",
+    "full_build": "/tmp/dgbot-sprint12.Im4hTc/full-build-log",
+    "final_incremental_build": "/tmp/dgbot-sprint12.Im4hTc/final-build-log",
+    "standard_tests": "/tmp/dgbot-sprint12.Im4hTc/test-log",
+    "industrial": "/tmp/dgbot-sprint12.Im4hTc/evidence/industrial-release",
+    "bringup_mock": "/tmp/dgbot-sprint12.Im4hTc/evidence/bringup-mock-regression",
+    "note": "Temporary local raw logs; only compact summaries and this manifest are versioned."
+  },
+  "remaining_gates": [
+    "Official PLC register map and confirmed program/firmware/drive identification",
+    "Reviewed physical timing and network policy",
+    "Physical read-only test without torque and comparison with PLC engineering tool",
+    "Joint software/electrical/automation/safety review; no write authorization implied"
+  ],
+  "known_limits": [
+    "Expected program_version is map metadata, not runtime PLC identification.",
+    "Different read blocks are not an atomic PLC snapshot.",
+    "Diagnostic health is not motion permission or a certified safety signal.",
+    "DDS preflight is finite discovery, not a physical safety or security boundary.",
+    "Only FC03/FC04 and IPv4 are implemented; physical mapping may require reviewed extensions.",
+    "No Gazebo/Nav2 dynamic regression was repeated in Sprint 12; mock bringup regression and all standard tests were repeated."
+  ]
+}

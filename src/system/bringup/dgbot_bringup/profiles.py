@@ -145,7 +145,8 @@ def check_graph():
         while time.monotonic() < deadline:
             executor.spin_once(timeout_sec=0.05)
         critical = {'system_supervisor', 'command_safety', 'controller_manager',
-                    'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox'}
+                    'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
+                    'plc_monitor', 'plc_mock_server'}
         occupied = critical.intersection(node.get_node_names())
         topics = [topic for topic in ('/cmd_vel/safe', '/robot_description', '/clock')
                   if node.get_publishers_info_by_topic(topic)]

@@ -1,0 +1,11 @@
+# Communication test policy, NOT commissioned PLC timing or motion limits.
+plc_monitor:
+  ros__parameters:
+    policy_kind: synthetic
+    use_sim_time: false
+    response_timeout: 0.10
+    poll_hz: 10.0
+    stale_timeout: 0.50
+    heartbeat_timeout: 0.75
+    reconnect_initial: 0.10
+    reconnect_max: 1.0

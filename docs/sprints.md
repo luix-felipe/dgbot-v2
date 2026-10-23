@@ -61,7 +61,7 @@ aplicáveis.
 | 9 | Missão simulada A → B → A | 8 | Concluída |
 | 10 | Cadeia de comando segura | 5 | Concluída |
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Concluída |
-| 12 | Comunicação industrial somente leitura | 10, 11 | Planejada |
+| 12 | Comunicação industrial somente leitura | 10, 11 | Em andamento |
 | 13 | Tração real controlada | 12 | Planejada |
 | 14 | Sensores físicos calibrados | 11 | Planejada |
 | 15 | Localização e navegação reais | 13, 14 | Planejada |
@@ -566,7 +566,12 @@ estão em [Hardware físico do AMR](hardware.md).
 - nenhum endereço ou objeto CANopen é usado com base apenas em hipótese;
 - revisão conjunta de software, elétrica, CLP e safety libera a escrita.
 
-**Estado:** Planejada.
+**Estado:** Em andamento em 23 de outubro de 2026: software e aceite offline
+concluídos, com 218 testes padrão, 16 cenários industriais e 5 regressões mock
+aprovados. Mapa oficial, programa/versão do CLP, identificação dos drives e
+ensaio físico sem torque permanecem pendentes. Não há autorização de escrita
+nem liberação automática para a Sprint 13. Evidências e limites no
+[relatório da Sprint 12](validation/sprint12-report.md).
 
 ## Sprint 13 — Tração real controlada
 

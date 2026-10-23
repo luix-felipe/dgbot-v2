@@ -14,8 +14,24 @@ Integração de movimento do DGBOT-V2 com `ros2_control`.
 - ground truth isolado e contato físico dos roletes no perfil Gazebo;
 - covariâncias iniciais explícitas para `odom/raw`.
 
-O pacote não contém um driver industrial nesta etapa. O futuro backend real
-será implementado em C++ somente depois dos gates de comunicação e safety.
+O pacote contém o monitor industrial somente leitura da Sprint 12, testado
+com servidor sintético. Não contém um plugin de tração real nem um mapa
+físico aprovado. O backend real será implementado em C++ somente depois dos
+gates de comunicação e safety.
+
+## Comissionamento somente leitura — Sprint 12
+
+```bash
+ros2 launch dgbot_bringup commissioning.launch.py
+ros2 service call /hardware/plc/health std_srvs/srv/Trigger '{}'
+```
+
+O comando inicia cliente e servidor Modbus TCP sintéticos em 127.0.0.1,
+sem controladores ou armamento. O runtime é C++; somente launches e testes
+offline usam Python. Dependências: `libmodbus-dev` e `libyaml-cpp-dev`.
+Arquitetura, schema do mapa e barreiras: `docs/architecture/industrial.md`.
+Reprodução e pré-requisitos físicos: `docs/validation/industrial.md`, na raiz.
+Nenhum endereço da fixture deve ser usado no Delta AS228T por suposição.
 
 ## Organização
 

@@ -23,3 +23,8 @@ Políticas por backend: `config/mock.yaml` e `config/sim.yaml`. Perfis `real` e
 `hybrid` são rejeitados antes de iniciar processos. Apenas um perfil completo
 por domínio DDS. Arquitetura e aceite ficam em `docs/architecture/bringup.md`
 e `docs/validation/bringup.md`, na raiz do repositório.
+
+`commissioning.launch.py` é uma entrada separada da Sprint 12: compõe apenas
+o monitor industrial somente leitura e, por padrão, o servidor TCP sintético.
+Não inicia `system_supervisor`, não publica `system/ready` e não arma safety
+ou controladores. Veja `docs/validation/industrial.md` na raiz.

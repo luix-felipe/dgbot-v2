@@ -23,6 +23,8 @@ de safety de outro robô.
 | Fonte | Uso no DGBOT-V2 |
 |---|---|
 | [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/) | APIs fundamentais, launch, URDF, TF, QoS e ferramentas |
+| [Modbus: especificações oficiais](https://www.modbus.org/modbus-specifications) | Funções de leitura, endereçamento PDU e respostas de exceção; não define o mapa do Delta |
+| [libmodbus: API](https://libmodbus.org/reference/) | Transporte da Sprint 12, FC03/FC04 e timeout de resposta; versão instalada conferida 3.1.10 |
 | [ros2_control Jazzy](https://control.ros.org/jazzy/) | hardware interfaces, controller manager e controladores |
 | [Mecanum Drive Controller Jazzy](https://control.ros.org/jazzy/doc/ros2_controllers/mecanum_drive_controller/doc/userdoc.html) | API `TwistStamped`, juntas, cinemática e odometria Mecanum |
 | [gz_ros2_control Jazzy](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html) | backend de juntas para Gazebo Harmonic |

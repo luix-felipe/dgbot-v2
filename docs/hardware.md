@@ -14,7 +14,7 @@ antiga vire especificação aprovada por acidente.
 |---|---|---|
 | Chassi e rodas Mecanum | Modelo e malhas existiam | Precisam de medição e validação |
 | Motores e redutores | Parâmetros configurados no XACRO/YAML | Não validados fisicamente |
-| CLP Delta AS228T | Arquitetura alvo documentada | Sem integração ROS 2 |
+| CLP Delta AS228T | Arquitetura alvo documentada | Cliente somente leitura testado offline; mapa e aceite físicos pendentes |
 | Drives e encoders | Quatro eixos previstos via CANopen/CiA 402 | Modelo, objetos e feedback a confirmar |
 | E-stop e cadeia de potência | Obrigatórios no desenho | Circuito e testes não documentados |
 | LiDAR OLEI LR-1BS5H | Observado em bancada | Revalidação necessária |
@@ -23,7 +23,10 @@ antiga vire especificação aprovada por acidente.
 
 Não havia, no histórico, driver Modbus TCP, mapa de registradores confirmado,
 comunicação ROS 2 com o CLP, leitura real de encoders, escrita CANopen nem
-bringup de tração real. Esses itens permanecem não implementados.
+bringup de tração real. A Sprint 12 adiciona cliente C++ somente leitura e
+bancada sintética, sem recuperar um mapa oficial nem validar comunicação com
+o CLP físico. Encoders reais, escrita CANopen e tração continuam não
+implementados. Veja [Comunicação industrial](architecture/industrial.md).
 
 ## Inventário físico resgatado
 
@@ -65,7 +68,7 @@ damping e resposta dos atuadores serão calibrados no backend `sim`. O valor de
 |---|---|---|
 | Computador | Intel NUC como host ROS 2 | Modelo, sistema de alimentação e interfaces ainda não inventariados |
 | CLP | Delta AS228T | Arquitetura alvo confirmada documentalmente; programa e mapa de I/O não recuperados |
-| NUC → CLP | Ethernet / Modbus TCP | Planejado; sem driver e sem mapa de registradores validado |
+| NUC → CLP | Ethernet / Modbus TCP | Cliente somente leitura validado offline na Sprint 12; sem mapa/ensaio físico aprovado |
 | CLP → drives | CANopen / CiA 402 | Planejado; modelos dos drives e objetos a confirmar nos manuais aprovados |
 | Eixos | Quatro drives, quatro motores e encoders | Feedback, resolução, escala, sentido e falhas ainda não confirmados |
 | Segurança física | E-stop, parada do CLP e cadeia de potência | Obrigatórios antes da tração; circuito, categoria e testes não documentados |
@@ -169,7 +172,11 @@ Também existia um watchdog experimental que assinava e publicava no mesmo
    observador e rollback independente do ROS.
 7. Só então, ensaio de baixa velocidade no piso controlado.
 
-## Informações a obter antes da Sprint 12
+## Informações para integração física — Sprints 12 a 14
+
+Programa, mapa, rede e documentação de tração/safety bloqueiam o aceite físico
+da Sprint 12, não o desenvolvimento da bancada sintética. A seleção e a
+montagem dos sensores pertencem à Sprint 14.
 
 | Informação | Fonte necessária |
 |---|---|

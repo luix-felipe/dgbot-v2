@@ -1,0 +1,362 @@
+{
+  "date": "2026-10-23",
+  "result": "OFFLINE_PASS_PHYSICAL_PENDING",
+  "duration_s": 54.19,
+  "physical_clp_accessed": false,
+  "client_gate_write_requests_observed": 0,
+  "intentional_negative_mock_write_probes": [
+    6,
+    16,
+    23
+  ],
+  "cases": [
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "94",
+      "absent_server_never_healthy": true,
+      "recovered_after_server_restart": true,
+      "health_response_wall_s": 0.021473976001288975,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+        "write_or_unsupported_requests": "0",
+        "fc_3": "35",
+        "fc_4": "7"
+      },
+      "case": "test_absent_server_restart_and_health_service_responsiveness"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "41",
+      "actuator_graph_refused_before_startup": true,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_commissioning_refuses_actuator_authority"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "113",
+      "frozen_initial_value_never_healthy": true,
+      "frozen_reconnected_value_never_healthy": true,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+        "write_or_unsupported_requests": "0",
+        "fc_3": "60",
+        "fc_4": "12"
+      },
+      "case": "test_frozen_heartbeat_never_healthy_on_startup_or_reconnection"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "39",
+      "rejected": "bad_scale",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[bad_scale]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "58",
+      "rejected": "missing_drive",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[missing_drive]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "134",
+      "rejected": "physical_implicit_timing",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[physical_implicit_timing]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "115",
+      "rejected": "physical_with_mock_policy",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[physical_with_mock_policy]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "77",
+      "rejected": "read_write_access",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[read_write_access]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "96",
+      "rejected": "sim_time",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[sim_time]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "170",
+      "rejected": "unapproved_map",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[unapproved_map]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "151",
+      "rejected": "write_function",
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_invalid_config_never_opens_tcp[write_function]"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "172",
+      "occupied_port_never_queried": true,
+      "tcp_connections": 0,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_mock_port_conflict_never_contacts_unrelated_listener"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "60",
+      "intentional_write_probes_rejected": [
+        6,
+        16,
+        23
+      ],
+      "fragmented_tcp_read_passed": true,
+      "physical_io": false,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+        "write_or_unsupported_requests": "3",
+        "fc_3": "1",
+        "fc_6": "1",
+        "fc_16": "1",
+        "fc_23": "1"
+      },
+      "case": "test_mock_rejects_write_and_combined_read_write_requests"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "75",
+      "nominal_cycles_at_least": 100,
+      "failures": {
+        "disconnect": {
+          "detected_wall_s": 0.1667794570021215,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+          ]
+        },
+        "timeout": {
+          "detected_wall_s": 0.2675178270001197,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Connection timed out"
+          ]
+        },
+        "truncated": {
+          "detected_wall_s": 0.16674452000006568,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+          ]
+        },
+        "exception": {
+          "detected_wall_s": 0.16719007599749602,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Illegal data address"
+          ]
+        },
+        "wrong_transaction": {
+          "detected_wall_s": 0.16684790400177008,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+          ]
+        },
+        "wrong_byte_count": {
+          "detected_wall_s": 0.1663309420000587,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+          ]
+        },
+        "out_of_range": {
+          "detected_wall_s": 0.166522249000991,
+          "affected_components": [
+            "dgbot_hardware/plc"
+          ],
+          "reasons": [
+            "invalid:supply_voltage"
+          ]
+        },
+        "invalid_float": {
+          "detected_wall_s": 0.06639040399750229,
+          "affected_components": [
+            "dgbot_hardware/plc"
+          ],
+          "reasons": [
+            "invalid:supply_voltage"
+          ]
+        },
+        "freeze_heartbeat": {
+          "detected_wall_s": 0.8668850020003447,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "plc_heartbeat_stalled"
+          ]
+        },
+        "missing_drive": {
+          "detected_wall_s": 0.06668653400265612,
+          "affected_components": [
+            "dgbot_hardware/plc",
+            "dgbot_hardware/drive/front_left",
+            "dgbot_hardware/drive/front_right",
+            "dgbot_hardware/drive/rear_left",
+            "dgbot_hardware/drive/rear_right"
+          ],
+          "reasons": [
+            "disconnected:Modbus FC3 address=10 words=5: Illegal data address"
+          ]
+        },
+        "fault_drive": {
+          "detected_wall_s": 0.06668661599906045,
+          "affected_components": [
+            "dgbot_hardware/drive/front_left"
+          ],
+          "reasons": [
+            "drive_fault"
+          ]
+        },
+        "drive_not_ready": {
+          "detected_wall_s": 0.06672755800173036,
+          "affected_components": [
+            "dgbot_hardware/drive/front_left"
+          ],
+          "reasons": [
+            "drive_not_ready"
+          ]
+        },
+        "stopped_plc": {
+          "detected_wall_s": 0.06782309300251654,
+          "affected_components": [
+            "dgbot_hardware/plc"
+          ],
+          "reasons": [
+            "plc_not_running"
+          ]
+        }
+      },
+      "read_only_on_wire": true,
+      "duplicate_refused": true,
+      "immutable_configuration": true,
+      "no_actuation_graph": true,
+      "shutdown_during_timeout_wall_s": 0.41546460700192256,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+        "write_or_unsupported_requests": "0",
+        "fc_3": "775",
+        "fc_4": "152"
+      },
+      "case": "test_nominal_faults_recovery_and_no_writes"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "153",
+      "physical_map_not_invented": true,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_physical_launch_has_no_default_map"
+    },
+    {
+      "result": "PASS",
+      "transport": "loopback-only",
+      "ros_domain_id": "132",
+      "robot_profile_refuses_unlocked_monitor": true,
+      "all_managed_processes_exited": true,
+      "function_counts": {
+      },
+      "case": "test_robot_profile_refuses_unlocked_commissioning_node"
+    }
+  ]
+}

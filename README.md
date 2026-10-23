@@ -53,6 +53,8 @@ continuam usando o prefixo `dgbot_`.
   backend mock e Gazebo.
 - `dgbot_bringup` centraliza os perfis, prontidão, habilitação e shutdown
   coordenado da Sprint 11.
+- Sprint 12: monitor C++ Modbus TCP somente leitura e servidor de teste,
+  sem mapa/aceite físico, escrita industrial ou autorização de movimento.
 - Interfaces próprias e cloud permanecem reservados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
@@ -77,6 +79,15 @@ ros2 launch dgbot_bringup localization.launch.py
 ros2 launch dgbot_bringup slam.launch.py
 ros2 launch dgbot_bringup navigation.launch.py
 ```
+
+Para a bancada industrial **sintética**, sem controladores ou Gazebo:
+
+```bash
+ros2 launch dgbot_bringup commissioning.launch.py
+```
+
+Dependências novas: `libmodbus-dev` e `libyaml-cpp-dev`.
+Procedimento e pendências físicas: [validação industrial](docs/validation/industrial.md).
 
 O supervisor habilita comandos somente após prontidão. Para encerrar em ordem:
 

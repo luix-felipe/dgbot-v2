@@ -58,3 +58,6 @@ A autoridade de comando e seus modos de falha estão em
 [Segurança lógica](safety.md).
 A composição integrada, a prontidão e o encerramento estão em
 [Bringup e perfis](bringup.md).
+A observação industrial C++ somente leitura e sua bancada sintética estão em
+[Comunicação industrial](industrial.md). Não constituem backend de tração real
+nem aceite do CLP físico.

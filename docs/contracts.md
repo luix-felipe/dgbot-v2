@@ -1,9 +1,10 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.5
+**Versão:** 0.6
 **Estado:** aprovado para a implementação inicial; integração do controlador
 Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
-10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026.
+10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026;
+comissionamento somente leitura da Sprint 12 em 23/10/2026, sem aceite físico.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -38,6 +39,7 @@ API interna.
 | `description` | `false` | relógio do sistema | nenhum | Sprint 2 |
 | `mock` | `false` | relógio do sistema | loopback `ros2_control`, sem física | Sprint 4+ |
 | `sim` | `true` | `/clock` do Gazebo | `gz_ros2_control`, com física | Sprint 3+ |
+| `commissioning` | `false` | relógio do sistema; prazos monotônicos | nenhum; monitor somente leitura | Sprint 12, aceite offline |
 | `real_sensors` | `false` | relógio do sistema | nenhum | Sprint 14 |
 | `real` | `false` | relógio do sistema | backend industrial | Sprint 13+ |
 | `hybrid` | declarado pelo launch | documentada por cenário | declarado pelo launch | posterior |
@@ -213,6 +215,21 @@ permanecem disponíveis para testes isolados.
 `safety/reset` não substitui reset físico, E-stop nem permissão do CLP. O
 perfil futuro de hardware real deverá exigir heartbeat da entrada física; a
 Sprint 10 valida apenas a camada lógica em DDS, mock e Gazebo.
+
+## Comunicação industrial somente leitura
+
+`plc_monitor` publica `diagnostics` (`diagnostic_msgs/msg/DiagnosticArray`,
+reliable/volatile depth 10, 10 Hz de parede) para CLP e quatro drives.
+`hardware/plc/health` (`std_srvs/srv/Trigger`) é consulta sem efeito: saúde
+não significa permissão de movimento. `hardware/plc_mock/status` usa o mesmo
+tipo de diagnóstico, exclusivo da bancada sintética. Nenhuma dessas interfaces
+habilita safety, publica velocidades/TF/odometria ou representa entrada física
+certificada. O consumidor deve verificar a idade do diagnóstico e as flags
+de validade, não apenas reutilizar o último valor numérico.
+
+Mapas, política temporal, isolamento e fronteira física estão em
+[Comunicação industrial](architecture/industrial.md). Não há mapa físico
+aprovado nem criação de interfaces customizadas nesta entrega.
 
 ## Decisão sobre `dgbot_interfaces`
 

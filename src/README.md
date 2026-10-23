@@ -9,7 +9,8 @@ Os pacotes são agrupados por domínio:
 Pacotes implementados ou em implementação:
 
 - `robot/description`: `dgbot_description`;
-- `robot/hardware`: `dgbot_hardware`;
+- `robot/hardware`: `dgbot_hardware` (rodas mock/sim e comunicação industrial
+  somente leitura validada offline; sem tração ou mapa físico aprovado);
 - `robot/sensors`: `dgbot_sensors`;
 - `autonomy/localization`: `dgbot_localization`;
 - `autonomy/navigation`: `dgbot_navigation` (Sprint 9 validada em simulação).

@@ -63,8 +63,10 @@ bitola média.
 | `real` | futuro plugin C++ `dgbot_hardware/DgbotSystem` | leitura/escrita industrial autorizada após os gates | não pode herdar ganhos ou limites do mock sem calibração |
 
 O perfil `mock` usa relógio do sistema e não inicia Gazebo. O perfil `sim` usa
-`/clock` e `use_sim_time=true`. O perfil `real` começa somente leitura e não
-habilita torque até cumprir os gates de commissioning.
+`/clock` e `use_sim_time=true`. A leitura industrial da Sprint 12 pertence
+ao perfil separado `commissioning`, sem `ros2_control` nem interfaces de
+comando. Ela não libera `backend:=real`; o plugin de tração real pertence à
+Sprint 13, depois dos gates físicos. Veja [Comunicação industrial](industrial.md).
 
 No perfil `sim`, `mecanum_contact:=true` troca a colisão cilíndrica neutra por
 uma esfera com raio constante e atrito anisotrópico, seguindo o

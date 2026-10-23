@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-23",
+  "result": "PASS",
+  "scope": "mock only; no Gazebo or physical PLC",
+  "duration_s": 50.01,
+  "deselected_sim_cases": 5,
+  "cases": [
+    {
+      "result": "PASS",
+      "duplicate_refused": true,
+      "original_healthy": true,
+      "case": "test_duplicate_profile_refused_before_starting_second_backend",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "estop_inhibited": true,
+      "explicit_rearm_required": true,
+      "shutdown_during_motion": true,
+      "case": "test_mock_estop_recovery_and_shutdown_during_motion",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "inhibited",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "base",
+      "backend": "mock",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "sole_safe_authority": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[base-mock-False]",
+      "states": [
+        "starting",
+        "arming",
+        "ready",
+        "stopping",
+        "stopped"
+      ]
+    },
+    {
+      "result": "PASS",
+      "mode": "description",
+      "backend": "mock",
+      "ready": true,
+      "coordinated_shutdown": true,
+      "no_orphan_gazebo": true,
+      "case": "test_profile_ready_and_coordinated_shutdown[description-mock-False]",
+      "states": [
+        "ready",
+        "stopped"
+      ],
+      "no_safe_publisher": true
+    },
+    {
+      "result": "PASS",
+      "missing_components_never_ready": true,
+      "case": "test_startup_timeout_without_required_components",
+      "states": [
+        "starting",
+        "startup_failed"
+      ]
+    }
+  ]
+}
