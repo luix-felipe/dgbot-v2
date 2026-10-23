@@ -54,12 +54,32 @@ Antes de usar uma interface, conferir a documentação da versão instalada. Um
 nome comum como `cmd_vel` pode ser apenas convenção, enquanto uma interface
 como `<controller_name>/reference` pertence à API específica do controlador.
 
-## Yahboom ROSMASTER X3
+## Projetos de referência estudados
+
+Revisão documental e estática em **23/10/2026**. Foram consultados o índice e
+as páginas didáticas da Yahboom, capítulos selecionados de Zero to Robot e,
+nos workspaces, manifests, launches, configurações e código selecionado
+abaixo. Não foram executados scripts de instalação, builds ou simulações
+externos; resultados declarados pelos autores não são resultados de testes
+do DGBOT.
+
+Os links de código abaixo fixam a revisão consultada; os branches de origem
+(`main` ou `jazzy`) podem evoluir.
+
+| Projeto / revisão consultada | Base identificada | Aplicação no DGBOT |
+|---|---|---|
+| [Yahboom ROSMASTERX3 — `8783d6853e0f`](https://github.com/YahboomTechnology/ROSMASTERX3/tree/8783d6853e0fec7cdc25e133aea211dc52688d20) | Material didático Mecanum; portal ROS 2 inclui Humble e repositório também referencia Foxy | Aprendizado de cinemática, encoders, sensores e estimação |
+| [amr_nav_ws — `b2b78d62afa1`](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws/tree/b2b78d62afa1756c20596b77e85c925053b10cbf) | Humble, Gazebo Classic, tração diferencial | Exemplo pequeno de descrição → simulação → SLAM/Nav2 |
+| [ros2_amr_mecanumbot — `385b761c8c96`](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/tree/385b761c8c96757d2cade890c105f1dbfe187ed4) | Humble, Gazebo Classic 11, Mecanum; Jetson/STM32 via UART | Comparação de cinemática, testes, missões e separação do hardware |
+| [ROS 2: Zero to Robot — `d9d7c81e913d`](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/tree/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb) | Livro em persa, Jazzy e Gazebo moderno; ARCHO diferencial | Trilha de aprendizado de arquitetura, controle, localização e operação |
+| [Linorobot2 / `jazzy` — `f6b0bd0350c4`](https://github.com/linorobot/linorobot2/tree/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711) | Jazzy, Gazebo Sim, bases 2WD/4WD/Mecanum e hardware micro-ROS | Comparação de integração, descrição parametrizada, sensores e EKF |
+
+### Yahboom ROSMASTER X3
 
 - [Portal de estudo ROSMASTER X3](https://www.yahboom.net/study/ROSMASTER-X3)
 - [Repositório ROSMASTERX3](https://github.com/YahboomTechnology/ROSMASTERX3)
 
-### Conteúdo útil
+#### Conteúdo útil e pontos de entrada
 
 - cinemática de rodas Mecanum;
 - controle de motores, leitura de encoders e PID;
@@ -67,18 +87,246 @@ como `<controller_name>/reference` pertence à API específica do controlador.
 - organização de URDF, TF, launch, SLAM e navegação;
 - exemplos de integração em um robô omnidirecional completo.
 
-### Restrições
+O [índice ROS 2 no GitHub](https://github.com/YahboomTechnology/ROSMASTERX3/tree/8783d6853e0fec7cdc25e133aea211dc52688d20/04.X3-ROS2-Tutorials)
+é predominantemente uma coleção de PDFs, não um workspace ROS 2 pronto para
+`colcon build`. O portal distribui código e imagens também por downloads
+externos; esses arquivos não foram auditados nesta revisão.
+
+A página de [estimação de estado](https://www.yahboom.net/study/ROSMASTER-X3/7265/)
+explica a cadeia driver → odometria bruta, filtragem de IMU e EKF. Serve para
+entender a separação entre medição e estimação, não para importar covariâncias
+ou adicionar filtros sem avaliar o sensor do DGBOT. Os cursos de hardware e
+controle são pontos de partida para estudar encoders, PID e calibração.
+
+#### Restrições
 
 - o curso ROS 2 declara instalação do Humble, não Jazzy;
 - o repositório também referencia Foxy e hardware Yahboom específico;
 - drivers, firmware, tópicos e frames pertencem ao ROSMASTER X3;
-- o repositório público não apresenta arquivo `LICENSE` na raiz na verificação
-  de 4 de agosto de 2026.
+- nenhum arquivo de licença foi identificado na árvore consultada em
+  23/10/2026; downloads externos exigem verificação própria de licença;
+- a existência de um curso de CAN não comprova compatibilidade CANopen/CiA 402
+  nem aprova o mapa Modbus do nosso CLP.
 
 Por isso, usar a Yahboom para entendimento, comparação arquitetural e casos de
 teste. Não copiar código para o DGBOT sem identificar licença e origem. Quando
 uma ideia for reimplementada, registrar o link consultado e escrever testes
 contra os contratos locais.
+
+### srinivasraovenna1-ctrl/amr_nav_ws
+
+- [Repositório amr_nav_ws](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws)
+- [Descrição e plugin de movimento](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws/blob/b2b78d62afa1756c20596b77e85c925053b10cbf/src/amr_bot_description/urdf/gazebo_control.xacro)
+- [Configuração Nav2](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws/blob/b2b78d62afa1756c20596b77e85c925053b10cbf/src/amr_bot_navigation/config/nav2_params.yaml)
+
+Útil para estudar a separação entre descrição, simulação e navegação, além do
+uso de SLAM Toolbox, costmaps, RViz e envio de objetivos. É uma referência de
+integração didática, **não de cinemática Mecanum**:
+
+- o XACRO usa `libgazebo_ros_diff_drive.so`, duas juntas motrizes e publicação
+  de TF de odometria pelo plugin;
+- o Nav2 usa `DifferentialMotionModel`, DWB com `max_vel_y: 0.0` e velocity
+  smoother com componente lateral nula;
+- o [instalador](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws/blob/b2b78d62afa1756c20596b77e85c925053b10cbf/setup_dependencies.sh)
+  solicita pacotes Humble e `gazebo_ros`, não Jazzy/Harmonic;
+- não foi identificado arquivo de licença na árvore; o
+  [manifest da simulação](https://github.com/srinivasraovenna1-ctrl/amr_nav_ws/blob/b2b78d62afa1756c20596b77e85c925053b10cbf/src/amr_bot_gazebo/package.xml)
+  ainda contém `TODO: License declaration`.
+
+No DGBOT, preservar movimento lateral, controlador oficial Mecanum, backend
+`gz_ros2_control` e autoridade TF do EKF nos perfis com localização. Não copiar
+o torque de simulação, raio, footprint, limites ou YAML de navegação desse
+modelo. Uso apenas conceitual enquanto a licença não estiver esclarecida.
+
+### Trkkhrmn/ros2_amr_mecanumbot
+
+- [Repositório ros2_amr_mecanumbot](https://github.com/Trkkhrmn/ros2_amr_mecanumbot)
+- [README da revisão estudada](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/README.md)
+- [Licença MIT](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/LICENSE)
+
+É uma referência de projeto próxima pela base Mecanum. Oferece separação
+entre descrição, controle, navegação, simulação, bridge físico e gerenciador de
+missão. O README declara autonomia validada em Gazebo; no robô físico, apenas
+demonstrações de teleoperação e elevador. Isso não comprova navegação autônoma
+física nem segurança industrial.
+
+#### O que estudar
+
+- [Nó C++ de movimento](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_control/src/mecanum_drive_node.cpp)
+  e [testes de cinemática](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_control/test/test_kinematics.cpp):
+  frente/trás, lateral, rotação, transformação inversa/direta e saturação que
+  preserva proporções. Usar como comparação de casos, não como substituto do
+  `mecanum_drive_controller` oficial.
+- [Configuração Nav2](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_navigation/config/nav2_params.yaml):
+  modelo `OmniMotionModel` no AMCL e configuração de costmaps. A escolha de um
+  modelo omni no AMCL, sozinha, não demonstra navegação lateral; o controlador
+  local configurado é Regulated Pure Pursuit, diferente do DWB do DGBOT.
+- [Máquina de estados](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_task_manager/mecanum_task_manager/state_machine.py):
+  transições explícitas entre missão, erro e recuperação. QR e elevador são
+  ideias futuras, não requisitos adicionados ao escopo atual.
+- [Protocolo UART](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/hardware/docs/PROTOCOL.md):
+  separação de comando, telemetria e timeout; não é o transporte industrial
+  escolhido para o DGBOT.
+
+#### Divergências e cuidados
+
+- o [launch de simulação](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_simulation/launch/gazebo.launch.py)
+  usa `gazebo_ros`, `spawn_entity.py` e `GAZEBO_MODEL_PATH` do Gazebo Classic;
+  não deve ser transportado diretamente para Harmonic;
+- o controle próprio recebe `geometry_msgs/msg/Twist` e publica velocidades
+  em `Float64MultiArray`; o DGBOT mantém `TwistStamped`, arbitragem de safety
+  e interfaces de juntas do `ros2_control`;
+- o nó C++ lê as quatro primeiras velocidades de `JointState` por posição,
+  sem resolver nomes: não adotar essa suposição de ordem no DGBOT;
+- o YAML Nav2 contém `use_collision_detection: false` no controlador local;
+  não transportar essa desativação nem interpretar costmaps como safety físico;
+- o [bridge Python](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/src/mecanum_hw_bridge/mecanum_hw_bridge/hw_bridge_node.py)
+  possui timeout, mas responde sucesso aos serviços do elevador sem confirmar
+  atuação física; o [controle STM32](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/hardware/stm32/Core/motor_lift_stub.c)
+  ainda é stub. Não equivale a um backend físico completo;
+- a [CI](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/.github/workflows/ci.yml)
+  inclui testes de cinemática e parser em host, mas exclui o pacote de simulação
+  do build; não representa aceite integrado no Gazebo ou no hardware;
+- qualquer reutilização deve preservar os avisos MIT aplicáveis e verificar
+  separadamente dependências e assets de terceiros. Nenhum código foi copiado
+  nesta inclusão de referências.
+
+### Pouya Mansournia — ROS 2: Zero to Robot
+
+- [Repositório educacional](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa)
+- [Livro online e índice dos 20 capítulos e dois apêndices](https://pouya-mansournia.github.io/ros2-zero-to-robot-fa/)
+- [Licença CC BY 4.0](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/LICENSE)
+- [Metadados de citação](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/CITATION.cff)
+
+Livro de Pouya Mansournia, escrito em persa (Farsi), organizado em torno do
+AMR ARCHO. A versão declarada em `CITATION.cff` é 1.0.0. É uma referência
+didática mais alinhada à nossa distribuição: os capítulos de simulação usam
+Jazzy, `gz_ros2_control/GazeboSimSystem` e `ros_gz_sim`, não Gazebo Classic.
+O repositório contém páginas HTML e imagens, não um workspace executável.
+O modelo complementar citado pelo autor está em outro repositório e não foi
+auditado nesta inclusão.
+
+#### Trilha útil para o DGBOT
+
+- Capítulos 1–6: fundamentos, comunicação, URDF/XACRO, TF2 e RViz; usar o
+  índice como roteiro de estudo e o apêndice A como entrada para CAD → URDF.
+- [Capítulos 7–8: simulação e controle](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/08-ros2-control.html):
+  interfaces de comando/estado, controller manager, unidades e separação
+  entre controlador e backend.
+- [Capítulo 9: odometria e EKF](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/09-odometry-sensor-fusion.html):
+  seleção de variáveis, covariâncias, timestamps e inspeção da saída filtrada.
+- Capítulos 10–12: roteiro de SLAM, Nav2, behavior trees e lifecycle;
+  [capítulo 18](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/18-sim-to-real.html):
+  calibração e passagem de simulação para hardware.
+- [Capítulo 19: QoS, diagnósticos e segurança em camadas](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/19-qos-dds-diagnostics-safety.html):
+  compatibilidade publisher/subscriber, dados obsoletos, watchdogs e distinção
+  entre supervisão ROS e proteção física.
+
+#### Limites de aplicação
+
+- ARCHO usa `diff_drive_controller` e duas rodas motrizes; não substituir nosso
+  controlador Mecanum nem transportar sua geometria ou cinemática diferencial.
+- O capítulo 8 mostra `enable_odom_tf: true` e o capítulo 9 habilita TF no EKF.
+  Ao combinar os exemplos, é preciso desligar o TF do controlador; no DGBOT,
+  manter uma única autoridade para `odom → base_footprint` e nossos remaps.
+- Não copiar a máscara EKF: o exemplo habilita yaw e aceleração longitudinal
+  da IMU. Seleção, gravidade, covariâncias e confiança no yaw das rodas devem
+  seguir os sensores e testes locais, não o YAML didático.
+- Os comandos manuais do capítulo 7 publicam diretamente no controlador.
+  No DGBOT, testes devem passar pela entrada aprovada e por `dgbot_safety`,
+  com timestamp e frame válidos; não contornar `cmd_vel/safe`.
+- O capítulo 17 apresenta SocketCAN/CAN e EtherCAT como conceitos. Isso não
+  substitui o CLP Delta nem define o mapa Modbus ou os objetos CiA 402 locais.
+  O capítulo 19 não comprova conformidade NR-12 ou validação de parada física.
+- A licença do livro é CC BY 4.0, não MIT: ao reutilizar material, preservar
+  atribuição, link e indicação de alterações. A própria licença ressalva
+  imagens e capturas de terceiros. Nesta revisão houve apenas estudo e links,
+  sem copiar código, imagens ou traduzir capítulos para o repositório.
+
+### Linorobot2
+
+- [Repositório Linorobot2](https://github.com/linorobot/linorobot2)
+- [Documentação do projeto](https://linorobot.github.io/linorobot2/)
+- [Licença Apache-2.0](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/LICENSE)
+
+Estudado o branch `jazzy`, na revisão indicada na tabela. É uma referência
+prioritária de comparação de integração por reunir Jazzy, descrição Mecanum,
+Gazebo Sim, sensores, EKF, SLAM Toolbox e Nav2. Isso não significa que sua
+configuração padrão seja um perfil holonômico pronto para o DGBOT.
+
+#### Conteúdo útil e pontos de entrada
+
+- [Modelo Mecanum](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_description/urdf/robots/mecanum.urdf.xacro):
+  composição de macros de chassi, rodas e sensores com propriedades físicas
+  separadas. Comparar organização e relações geométricas, sem substituir o
+  URDF preservado do DGBOT.
+- [Roda Mecanum simplificada](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_description/urdf/mech/mecanum_wheel.urdf.xacro):
+  direções diagonais de atrito expressas em `base_footprint`. Seu contato usa
+  cilindros e coeficientes diferentes do nosso modelo reduzido esférico;
+  não transportar atrito, inércias ou dimensões sem validação física local.
+- [EKF](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_base/config/ekf.yaml):
+  funde velocidades `vx`, `vy` e `vyaw` da odometria bruta com `vyaw` da IMU,
+  sem habilitar yaw absoluto da IMU. Comparar a seleção de variáveis, não
+  assumir que os mesmos pesos ou timeouts servem ao nosso AMR.
+- [Launch Gazebo](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_gazebo/launch/gazebo.launch.py):
+  spawn via `ros_gz_sim`, bridges explícitos para relógio, odometria, IMU,
+  LiDAR e câmera, e ativação do EKF com tempo simulado.
+- [Sensores](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/docs/sensors.md):
+  configuração de extrínsecos, drivers e integração de câmeras de profundidade.
+  Serve de comparação para RealSense; não aprova nossos frames/calibração nem
+  substitui a integração específica de `sick_scan_xd`.
+
+#### Divergências e cuidados
+
+- O [controle Mecanum simulado](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_description/urdf/controllers/omni_drive.urdf.xacro)
+  usa o plugin nativo `gz::sim::systems::MecanumDrive`, não o controlador
+  oficial `ros2_control`. No DGBOT, manter `mecanum_drive_controller` com
+  `gz_ros2_control`; nunca carregar ambos sobre as mesmas juntas.
+- Esse XACRO configura `MecanumDrive` e `OdometryPublisher` com o mesmo tópico
+  `odom/unfiltered`. Não reproduzir essa composição: no DGBOT, odometria de
+  rodas e ground truth ficam separadas, e apenas o EKF publica o TF local nos
+  perfis integrados.
+- Apesar de existir modelo Mecanum, o [YAML padrão do Nav2](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_navigation/config/navigation.yaml)
+  usa `DifferentialMotionModel`, Rotation Shim com Regulated Pure Pursuit e
+  limites laterais nulos no velocity smoother. Preservar nosso `OmniMotionModel`,
+  DWB holonômico e testes de deslocamento lateral; selecionar a base Mecanum
+  no URDF não basta para tornar esse YAML holonômico.
+- O [controlador físico documentado](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/docs/base_controller.md)
+  usa firmware micro-ROS, mantido em outro repositório, e o bringup inicia um
+  agente serial ou UDP. Esse firmware não foi auditado aqui e não substitui
+  nosso caminho NUC → Modbus TCP → CLP → CANopen/CiA 402.
+- A interface de comando é `Twist` em `cmd_vel`. O
+  [timeout de simulação em Python](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_gazebo/linorobot2_gazebo/command_timeout.py)
+  publica zero no mesmo tópico em que recebe comandos. Não adotar esse padrão
+  de múltiplos publicadores na entrada final: manter `TwistStamped`, supervisão
+  C++ e autoridade exclusiva de `dgbot_safety` em `cmd_vel/safe`.
+- O YAML inclui Collision Monitor, mas isso não aprova proteção física ou
+  NR-12. Tampouco transferir ganhos e limites de simulação para hardware sem
+  calibração e aceite próprios.
+- A [CI consultada](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/.github/workflows/build.yml)
+  constrói imagens de hardware/Gazebo com `ROBOT_BASE=2wd`; não é evidência de
+  aceite de movimento lateral Mecanum ou do hardware industrial do DGBOT.
+- Antes de reutilizar arquivos, conferir avisos Apache-2.0 e a origem/licença
+  de dependências e assets. Nesta revisão foram adicionados apenas análise e
+  links, sem importar código, instalar drivers ou executar scripts externos.
+
+### Aplicação às próximas implementações
+
+As referências complementam, sem alterar, os [contratos locais](contracts.md):
+
+1. manter C++ para nós de produção e Python para launches;
+2. manter `cmd_vel/safe` como única entrada externa do controlador, sem
+   bridges paralelos de velocidade que contornem `dgbot_safety`;
+3. comparar sinais e unidades em testes de frente/trás, lateral e rotação,
+   respeitando juntas, eixos e geometria do nosso URDF;
+4. manter EKF como autoridade de `odom → base_footprint` nos perfis integrados,
+   e apenas SLAM **ou** AMCL como autoridade de `map → odom`;
+5. preservar o caminho industrial documentado em
+   [comunicação industrial](architecture/industrial.md): NUC → Modbus TCP →
+   Delta AS228T → CANopen/CiA 402 → drives. UART/STM32 e CAN genérico dos
+   exemplos não aprovam mapas, comandos ou limites do AMR físico;
+6. manter a Sprint 12 somente leitura até validação física e autorização
+   apropriadas; exemplos externos não aprovam acionamento nem segurança NR-12.
 
 ## Automatic Addison
 
