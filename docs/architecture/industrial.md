@@ -1,4 +1,8 @@
-# Comunicação industrial somente leitura — Sprint 12
+# Comunicação industrial — Sprints 12 e 13
+
+A seção inicial documenta o cliente **somente leitura** da Sprint 12, que
+permanece inalterado. O [protótipo de tração](#tração--protótipo-offline-da-sprint-13)
+ao final usa protocolo e transporte separados, exclusivamente sintéticos.
 
 O perfil de comissionamento observa dados, não controla rodas. O modelo alvo
 continua NUC -> Modbus TCP -> Delta AS228T -> CANopen/CiA 402 -> quatro drives.
@@ -124,3 +128,141 @@ Referências: [API de leitura libmodbus](https://libmodbus.org/reference/modbus_
 [timeout de resposta](https://libmodbus.org/reference/modbus_set_response_timeout/)
 e [especificações Modbus](https://www.modbus.org/modbus-specifications).
 Procedimento: [validação industrial](../validation/industrial.md).
+
+## Tração — protótipo offline da Sprint 13
+
+Implementação C++: `traction.hpp`, `traction.cpp`, `traction_transport.cpp`,
+`traction_worker.cpp` e `DgbotSystem`, exportado por pluginlib como
+`dgbot_hardware/DgbotSystem`. É um protótipo da fronteira ros2_control/CLP,
+**não um driver liberado para o Delta**. `real`/`hybrid` continuam recusados
+pelo bringup e supervisor; não existe launch físico de tração nesta entrega.
+
+### Decisão de software e fronteiras
+
+- A cinemática permanece no controlador oficial Mecanum; o backend recebe
+  somente quatro referências de junta e fornece posição/velocidade medidas.
+  Não assina velocidades, publica TF/odometria nem duplica o broadcaster.
+- Uma `SystemInterface` representa os quatro eixos acoplados. Claims parciais,
+  juntas extras e interfaces diferentes de `velocity` command e
+  `position`/`velocity` state são recusados. A declaração URDF pode ter outra
+  ordem: o binding é por nome, na ordem lógica FL, FR, RL, RR.
+- O worker é o único proprietário do socket. `read()`/`write()` usam troca
+  limitada por `try_lock`; contenção não renova aquisição ou comando. Mesmo
+  sem novos snapshots, o consumidor expira a última aquisição. Há controle
+  temporal monotônico, mas nenhuma alegação de hard real-time sobre TCP.
+- A API `ReadOnlyTcp`, seu parser e seu servidor continuam sem escrita. O
+  transporte `TractionTcp` é separado e só expõe os dois blocos fixos abaixo.
+  Não há função genérica de escrita, endereço fornecido pelo chamador, DNS,
+  varredura, recuperação libmodbus ou reconexão automática.
+
+### Política sintética, schema 1
+
+`traction_synthetic.yaml` exige todas as chaves, rejeita desconhecidas e
+duplicadas, e só aceita `mode: synthetic_tcp`,
+`map_id: dgbot-traction-synthetic-v1`, `host: 127.0.0.1`, porta 1024–65535 e
+unit ID 1. `physical_tcp`, `real`, outro mapa/host e porta privilegiada são
+recusados **antes de abrir socket**, inclusive ao instanciar o transporte
+diretamente. A porta distribuída é `0`, deliberadamente inválida: cada teste
+recebe a porta efêmera do servidor que ele próprio iniciou.
+
+Os campos por junta são escalas de comando, posição e velocidade, sinais
+independentes de comando/encoder e velocidade máxima. Decodificação é
+`rad = counts * position_scale * encoder_sign` e
+`rad/s = raw_velocity * velocity_scale * encoder_sign`; o comando converte
+por `raw = round(rad/s / command_scale * command_sign)`. Redução e resolução
+devem estar incorporadas uma única vez na escala correspondente. Este formato
+não escolhe encoder, modo CiA 402 ou escala de um drive físico.
+
+Os números do arquivo são apenas de teste. Não os promover para operação;
+endereço loopback também não autoriza túnel/proxy para hardware. O protocolo
+sintético não oferece autenticação e não deve ser exposto em rede industrial.
+
+### Wire contract de ensaio — não é mapa AS228T
+
+Endereços abaixo são PDU zero-based **inventados para testes**. Todos os
+valores de 32 bits usam MSW primeiro e bytes big-endian; valores assinados são
+complemento de dois. Não existem offsets opcionais ou endereços descobertos.
+
+| Bloco/função | Offset em palavras | Campo |
+|---|---|---|
+| Comando, FC16, endereço 1000, exatamente 17 palavras | 0–1 | Magic `0xd613`, protocolo `1` |
+| Comando | 2–3 / 4–5 | Sessão não zero / sequência crescente não zero, u32 |
+| Comando | 6 / 7–8 | Opcode: 0 inhibit, 1 enable, 2 velocity / boot do CLP, u32 |
+| Comando | 9–16 | Quatro referências i32, FL, FR, RL, RR; enable/inhibit exigem zero |
+| Feedback, FC03, endereço 2000, exatamente 34 palavras | 0–2 | Magic, protocolo, versão sintética do programa `0x1301` |
+| Feedback | 3–4 / 5–6 / 7–8 | Boot / sessão aplicada / sequência aplicada (ACK), u32 |
+| Feedback | 9–10 / 32–33 | Contador de aquisição, repetido no fim; os dois devem coincidir |
+| Feedback | 11 | Bits running, permissive, estop asserted, enabled, nessa ordem |
+| Feedback | 12–15 | Um status por eixo: bits ready, fault, active; bits desconhecidos recusados |
+| Feedback | 16–23 / 24–31 | Quatro posições i32 / quatro velocidades medidas i32 |
+
+No peer de teste, os quatro comandos são aplicados como uma unidade e o
+snapshot vem de um mesmo ciclo. FC16 e FC03 **não garantem esse comportamento
+em um CLP real**: ele depende de programa, staging/commit e mapa aprovados.
+O contador de aquisição representa uma aquisição atual dos **quatro** eixos;
+um contador de scan do CLP, sozinho, não comprova atualização dos encoders ou
+dos PDO. Na integração física, exigir idade/heartbeat por drive ou mecanismo
+equivalente que invalide o conjunto quando um eixo deixar de atualizar.
+O contrato físico ainda precisa ser fechado com a automação; os números acima
+não devem ser transcritos para o Delta.
+
+### Estados, habilitação e validade
+
+`observing → ready → arming → armed → disarming → ready`, ou `fault` latched.
+A partida exige duas aquisições avançando, programa esperado, permissivos,
+ausência de E-stop, quatro drives ready/sem fault e outputs desabilitados.
+Uma posição estacionária é válida se o contador de aquisição avança. Reboot,
+regressão/wrap do contador de amostra e salto de encoder fora do envelope
+invalidam a sessão; rollover i32 do encoder é convertido em delta modular.
+Não existe reconstrução de estado a partir da referência ou zero de fallback.
+
+Lifecycle ativo **não arma**. A interface de ensaio `drive/set_enabled`
+(`std_srvs/srv/SetBool`) solicita enable/inhibit fora do loop de controle.
+Enable exige lifecycle ativo, comando zero recente e feedback válido.
+`success=true` exige ACK da mesma sessão/sequência e estados de enable dos
+quatro drives compatíveis. Inhibit já em `ready` confirma o estado desabilitado
+observado e atual; não precisa gerar uma escrita redundante. Pedidos
+concorrentes não substituem uma transação pendente; timeout cancela a intenção
+por falha/inhibit, sem reportar sucesso antecipado.
+
+Existe no máximo um comando em voo e um vetor mais recente aguardando envio;
+nenhum backlog é reproduzido. Cada `write()` aceito pelo buffer cria uma nova
+geração, mesmo para valor constante. Se o produtor para, o worker não gera
+novas sequências a partir de cache. No peer sintético, só uma sequência nova,
+válida e aplicada renova a lease; leitura, duplicata e FC16 sem aplicação não
+renovam autorização. ACK perdido produz execução desconhecida e falha, não
+retry cego. A validade de feedback depende de avanço da aquisição, não do
+instante da resposta TCP ou da publicação ROS.
+
+Vetor não finito, fora do envelope ou que ultrapasse o limite ao quantizar é
+rejeitado integralmente, sem clipping individual. O teste integrado desativa
+`enforce_command_limits` do controller manager **somente na configuração
+temporária da fixture**, para observar essa política sem clipping anterior.
+A configuração física futura terá de fechar essa política, rampas, limites
+elétricos e reação coordenada com o CLP/drives; não está liberada por isso.
+
+### Falha e observabilidade
+
+Falha de um eixo inibe os quatro. O worker tenta uma única escrita de inhibit
+quando possível, encerra o transporte e não reconecta/rearma. Esse envio não
+prova parada física; o watchdog local deve funcionar sem o NUC. O peer
+sintético modela essa lease e permite ensaiar perda de cliente/ACK/aquisição,
+mas não valida a proteção do equipamento real.
+
+`drive/status` (`DiagnosticArray`, volatile/reliable, depth 10, 10 Hz de parede)
+publica estado, sessão, ACK, idade da aquisição e `physical_release=false`,
+com `hardware_id=synthetic-only`. `on_error` encerra o I/O e preserva o
+diagnóstico da falha enquanto não houver cleanup/shutdown/reconfigure.
+O consumidor deve expirar o diagnóstico se o processo inteiro parar; header
+ROS não é timestamp de aquisição do encoder.
+
+`on_deactivate`/`on_shutdown` não retornam sucesso de confirmação quando o
+inhibit não pode ser confirmado. `on_error`/`on_cleanup` liberam recursos ou
+tratam lifecycle; seu sucesso não comprova imobilidade. Nova configuração cria
+nova sessão e continua desarmada, exigindo feedback atual e rearme explícito.
+
+**Pendente para o AMR:** mapa R/W e programa reais, divisão ROS/CLP aprovada,
+modos/PDO dos drives, limites/rampas e tempos medidos, permissivos físicos,
+arbitragem exclusiva de I/O com o comissionamento e integração do supervisor
+`real` com `/system/arm`/`/system/ready`. O serviço de ensaio não é a interface
+operacional de um perfil real liberado. Gates 13C–13E permanecem fechados.

@@ -14,10 +14,10 @@ Integração de movimento do DGBOT-V2 com `ros2_control`.
 - ground truth isolado e contato físico dos roletes no perfil Gazebo;
 - covariâncias iniciais explícitas para `odom/raw`.
 
-O pacote contém o monitor industrial somente leitura da Sprint 12, testado
-com servidor sintético. Não contém um plugin de tração real nem um mapa
-físico aprovado. O backend real será implementado em C++ somente depois dos
-gates de comunicação e safety.
+O pacote contém o monitor industrial somente leitura da Sprint 12 e o
+protótipo C++ de tração offline da Sprint 13. Não contém mapa físico aprovado
+ou backend de tração liberado para o AMR; isso depende dos gates de comunicação
+e safety.
 
 ## Comissionamento somente leitura — Sprint 12
 
@@ -123,3 +123,11 @@ ros2 control list_controllers
 ros2 topic echo /joint_states --once
 ros2 topic echo /odom/raw --once
 ```
+## Sprint 13: protótipo de tração
+
+`dgbot_hardware/DgbotSystem` é um plugin C++ ros2_control disponível somente
+para protocolo sintético TCP em `127.0.0.1`. Não há mapa de escrita Delta,
+perfil físico liberado ou substituição do cliente somente leitura.
+
+Contrato e pendências: [arquitetura industrial](../../../docs/architecture/industrial.md#tração--protótipo-offline-da-sprint-13).
+Procedimento de teste: [validação industrial](../../../docs/validation/industrial.md#tração-offline--sprint-13).

@@ -26,6 +26,11 @@ de safety de outro robô.
 | [Modbus: especificações oficiais](https://www.modbus.org/modbus-specifications) | Funções de leitura, endereçamento PDU e respostas de exceção; não define o mapa do Delta |
 | [libmodbus: API](https://libmodbus.org/reference/) | Transporte da Sprint 12, FC03/FC04 e timeout de resposta; versão instalada conferida 3.1.10 |
 | [ros2_control Jazzy](https://control.ros.org/jazzy/) | hardware interfaces, controller manager e controladores |
+| [Componente de hardware ros2_control Jazzy](https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html) | Plugin `SystemInterface`, lifecycle e testes de carga do backend real; conferir assinaturas nos headers instalados |
+| [Hardware assíncrono ros2_control Jazzy](https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/asynchronous_components.html) | Separar I/O de maior latência do ciclo de controle; validar API e temporização na versão instalada |
+| [Erros de read/write no Jazzy](https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/handling_errors_during_read_write.html) | Retorno de erro e lifecycle; não substitui proteção local quando o ROS perde comunicação |
+| [CiA 402 — CAN in Automation](https://www.can-cia.org/can-knowledge/cia-402-series-canopen-device-profile-for-drives-and-motion-control) | Máquina de estados, controlword/statusword e PDO; modos e objetos efetivos dependem dos manuais/EDS dos drives |
+| [libmodbus: escrita de múltiplos registradores](https://libmodbus.org/reference/modbus_write_registers/) | FC16 e retorno da API; não define ACK de aplicação pelo programa do CLP |
 | [Mecanum Drive Controller Jazzy](https://control.ros.org/jazzy/doc/ros2_controllers/mecanum_drive_controller/doc/userdoc.html) | API `TwistStamped`, juntas, cinemática e odometria Mecanum |
 | [gz_ros2_control Jazzy](https://control.ros.org/jazzy/doc/gz_ros2_control/doc/index.html) | backend de juntas para Gazebo Harmonic |
 | [Nav2](https://docs.nav2.org/) | navegação, lifecycle, costmaps, behavior trees e ações |
@@ -293,8 +298,9 @@ configuração padrão seja um perfil holonômico pronto para o DGBOT.
   no URDF não basta para tornar esse YAML holonômico.
 - O [controlador físico documentado](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/docs/base_controller.md)
   usa firmware micro-ROS, mantido em outro repositório, e o bringup inicia um
-  agente serial ou UDP. Esse firmware não foi auditado aqui e não substitui
-  nosso caminho NUC → Modbus TCP → CLP → CANopen/CiA 402.
+  agente serial ou UDP. Na revisão de 23/10 esse firmware não havia sido
+  auditado; a leitura estática complementar de 26/10 está registrada abaixo.
+  Ele não substitui nosso caminho NUC → Modbus TCP → CLP → CANopen/CiA 402.
 - A interface de comando é `Twist` em `cmd_vel`. O
   [timeout de simulação em Python](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_gazebo/linorobot2_gazebo/command_timeout.py)
   publica zero no mesmo tópico em que recebe comandos. Não adotar esse padrão
@@ -309,6 +315,95 @@ configuração padrão seja um perfil holonômico pronto para o DGBOT.
 - Antes de reutilizar arquivos, conferir avisos Apache-2.0 e a origem/licença
   de dependências e assets. Nesta revisão foram adicionados apenas análise e
   links, sem importar código, instalar drivers ou executar scripts externos.
+
+### Estudo direcionado à Sprint 13
+
+Pesquisa complementar em **26/10/2026**, apenas documental e por leitura de
+código selecionado. Não foram executados firmware, instaladores, exemplos de
+motor ou conexões com equipamento. O resultado é o
+[plano da Sprint 13](sprints.md#sprint-13--tração-real-controlada), não uma
+aprovação de comandos físicos. Os manuais e o programa do hardware do AMR
+continuam sendo entradas obrigatórias.
+
+#### Linorobot2: watchdog local, feedback e limites da comparação
+
+Consultado o repositório complementar `linorobot2_hardware`, revisão
+[`1ed605af61a8`](https://github.com/linorobot/linorobot2_hardware/tree/1ed605af61a806f6bb593709da8bc8f9cec0cbdf):
+
+- [`firmware/src/firmware.ino`](https://github.com/linorobot/linorobot2_hardware/blob/1ed605af61a806f6bb593709da8bc8f9cec0cbdf/firmware/src/firmware.ino):
+  timeout de comando e parada na perda do agente, controle local e odometria
+  baseada em RPM medido dos encoders. Aproveitar o princípio de reação local,
+  não o transporte micro-ROS, os tempos ou a cinemática dentro do firmware.
+  No DGBOT, a proposta é cinemática ROS e reação local CLP/drives.
+- [`firmware/lib/kinematics/kinematics.cpp`](https://github.com/linorobot/linorobot2_hardware/blob/1ed605af61a806f6bb593709da8bc8f9cec0cbdf/firmware/lib/kinematics/kinematics.cpp):
+  possui normalizações condicionais e limitação individual final de RPM;
+  não fornece garantia geral de preservar a proporção de `vx`, `vy` e `wz`
+  simultâneos. Não copiar sua política de saturação ou coeficiente geométrico.
+- [`config/lino_base_config.h`](https://github.com/linorobot/linorobot2_hardware/blob/1ed605af61a806f6bb593709da8bc8f9cec0cbdf/config/lino_base_config.h):
+  inversões de motor e encoder são distintas. Isso reforça testar identificação,
+  sinal e escala separadamente, sem importar constantes de outro robô.
+- [`calibration/src/firmware.ino`](https://github.com/linorobot/linorobot2_hardware/blob/1ed605af61a806f6bb593709da8bc8f9cec0cbdf/calibration/src/firmware.ino)
+  e [`test_motors/src/firmware.cpp`](https://github.com/linorobot/linorobot2_hardware/blob/1ed605af61a806f6bb593709da8bc8f9cec0cbdf/test_motors/src/firmware.cpp):
+  incluem acionamento em PWM máximo; a estimativa de resolução da calibração
+  usa RPM configurado. **Não executar nem transportar esse procedimento ao
+  AMR.** Calibrar contagens por volta por rotação física conhecida, sob
+  procedimento próprio de baixa energia e supervisão.
+
+#### Mecanumbot: contrato de comando não é backend industrial completo
+
+Além dos arquivos já catalogados, lidos
+[`hardware/stm32/main.c`](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/hardware/stm32/main.c)
+e [`hardware/stm32/Core/protocol.c`](https://github.com/Trkkhrmn/ros2_amr_mecanumbot/blob/385b761c8c96757d2cade890c105f1dbfe187ed4/hardware/stm32/Core/protocol.c).
+Há esboço de watchdog e parsing ASCII, mas a integração real do HAL e a
+atualização do timestamp de recepção dependem de código externo. Isso não
+comprova a cadeia completa de validade de comando, ACK e parada.
+
+Aplicação no DGBOT: distinguir comando novo de tráfego/retransmissão; exigir
+confirmação de aplicação pelo CLP, sessão e recuperação explícita. Não
+interpretar porta conectada, sucesso de serviço ROS ou retorno de escrita
+Modbus como confirmação de atuação física. Não importar seu firmware ou
+protocolo UART para o caminho industrial.
+
+#### Comissionamento e calibração
+
+- [Zero to Robot, capítulo 18](https://github.com/Pouya-Mansournia/ros2-zero-to-robot-fa/blob/d9d7c81e913d2252eb5f5b7944afcf4afcc62fcb/18-sim-to-real.html):
+  sequência alimentação/proteção → motores/encoders → backend → localização
+  → navegação e testes progressivos. Adaptar ao CLP e à base Mecanum; não
+  transportar procedimentos de alta energia nem adotar autostart como auto-arm.
+- [Yahboom, calibração de velocidade/odometria](https://www.yahboom.net/study/ROSMASTER-X3/7266/):
+  comparação de deslocamento e rotação com observação física e fatores de
+  correção. Usar referência externa independente; TF/odometria não são prova
+  da própria escala. Distâncias, ângulos e ganhos do curso não são limites
+  iniciais aprovados para nosso AMR.
+- `amr_nav_ws` permanece útil para integração didática, mas sua base
+  diferencial e ausência de um backend industrial validado não sustentam
+  decisões de tração Mecanum/CANopen nesta sprint.
+
+#### Fontes oficiais e decisões ainda necessárias
+
+O ros2_control fornece o mecanismo de plugin/lifecycle e opções de execução
+assíncrona; o projeto ainda precisa medir seus próprios prazos de I/O e
+testar o tratamento de falhas. Conferir os headers instalados do Jazzy antes
+de escolher callbacks/exports, pois a documentação online também evolui.
+`mecanum_drive_controller` continua responsável pela cinemática e odometria
+das rodas; o backend fornece estados medidos e aplica comandos de juntas.
+
+A CiA documenta que o perfil 402 tem funções e parâmetros opcionais, e que
+a implementação varia entre fabricantes. Logo, não fixar modo de velocidade,
+PDO ou sequência de habilitação sem identificar os quatro drives. A API
+`modbus_write_registers` documenta uma operação FC16, não o ciclo de aplicação
+do programa do CLP: atomicidade entre eixos e ACK precisam de contrato próprio.
+
+Na consulta ao [manual oficial Delta AS, edição 2024-10-25](https://filecenter.deltaww.com/Products/download/06/060301/Manual/DELTA_IA-PLC_AS_HOM_EN_20241025.pdf),
+o download redirecionou para verificação de termos; o PDF completo não foi
+validado nesta pesquisa. Solicitar à automação cópia oficial aplicável à
+variante instalada, projeto do CLP e manuais/EDS dos drives. Não inferir mapa,
+módulos adicionais ou compatibilidade de comandos a partir de snippets de
+busca ou de exemplos de outro modelo.
+
+Foram registrados princípios e divergências, sem copiar código. Este estudo
+não altera a API somente leitura da Sprint 12, não aprova mapa de escrita e
+não certifica E-stop, STO ou atendimento à NR-12.
 
 ### Aplicação às próximas implementações
 

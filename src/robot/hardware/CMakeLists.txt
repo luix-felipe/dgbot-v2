@@ -21,6 +21,19 @@ find_package(yaml-cpp REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBMODBUS REQUIRED IMPORTED_TARGET libmodbus)
 find_package(Threads REQUIRED)
+find_package(hardware_interface REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+
+add_library(traction STATIC src/traction.cpp src/traction_transport.cpp src/traction_worker.cpp)
+set_target_properties(traction PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(traction PUBLIC include)
+target_link_libraries(traction PUBLIC yaml-cpp PkgConfig::LIBMODBUS Threads::Threads)
+add_library(dgbot_system SHARED src/dgbot_system.cpp)
+target_include_directories(dgbot_system PUBLIC include)
+target_link_libraries(dgbot_system traction)
+ament_target_dependencies(dgbot_system hardware_interface pluginlib rclcpp rclcpp_lifecycle diagnostic_msgs std_srvs)
+pluginlib_export_plugin_description_file(hardware_interface dgbot_hardware_plugins.xml)
 
 add_library(industrial_readonly STATIC src/industrial_map.cpp src/industrial_transport.cpp)
 target_include_directories(industrial_readonly PUBLIC include)
@@ -59,6 +72,24 @@ ament_target_dependencies(
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_traction test/test_traction.cpp)
+  target_link_libraries(test_traction traction)
+  target_compile_definitions(test_traction PRIVATE
+    TRACTION_TEST_POLICY="${CMAKE_CURRENT_SOURCE_DIR}/config/traction_synthetic.yaml")
+  option(DGBOT_ENABLE_TRACTION_TESTS "Register synthetic loopback-only Sprint 13 gates" OFF)
+  if(DGBOT_ENABLE_TRACTION_TESTS)
+    add_executable(traction_fixture test/traction_fixture_main.cpp)
+    target_link_libraries(traction_fixture traction)
+    ament_add_gtest(test_traction_runtime test/test_traction_runtime.cpp TIMEOUT 90)
+    target_link_libraries(test_traction_runtime traction)
+    ament_add_gtest(test_dgbot_system_runtime test/test_dgbot_system_runtime.cpp TIMEOUT 90)
+    target_link_libraries(test_dgbot_system_runtime traction)
+    ament_target_dependencies(test_dgbot_system_runtime hardware_interface pluginlib rclcpp std_srvs)
+    target_compile_definitions(test_dgbot_system_runtime PRIVATE
+      TRACTION_TEST_POLICY="${CMAKE_CURRENT_SOURCE_DIR}/config/traction_synthetic.yaml")
+    ament_add_pytest_test(test_traction_chain_runtime validation/test_traction_chain_runtime.py
+      TIMEOUT 180 ENV "DGBOT_TRACTION_FIXTURE=$<TARGET_FILE:traction_fixture>")
+  endif()
   ament_add_gtest(test_motion_expectations test/test_motion_expectations.cpp)
   target_include_directories(test_motion_expectations PRIVATE include)
   ament_add_pytest_test(test_geometry_contract test/test_geometry_contract.py)
@@ -100,6 +131,8 @@ install(
   TARGETS motion_validator plc_monitor plc_mock_server
   DESTINATION lib/${PROJECT_NAME}
 )
+
+install(TARGETS dgbot_system LIBRARY DESTINATION lib)
 
 install(
   DIRECTORY include/

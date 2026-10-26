@@ -1,4 +1,8 @@
-# Validação industrial — Sprint 12
+# Validação industrial — Sprints 12 e 13
+
+A bancada somente leitura abaixo continua sendo a Sprint 12. Os testes de
+tração da Sprint 13 estão na [seção própria](#tração-offline--sprint-13);
+ambos os aceites offline são distintos da liberação física.
 
 ## Bancada offline
 
@@ -84,3 +88,114 @@ etapa da Sprint 12; isso permanece na Sprint 13 e seus próprios gates.
 
 Arquitetura: [comunicação industrial](../architecture/industrial.md).
 Resultado: [relatório da Sprint 12](sprint12-report.md).
+
+## Tração offline — Sprint 13
+
+O protocolo de teste e suas fronteiras estão em
+[arquitetura industrial](../architecture/industrial.md#tração--protótipo-offline-da-sprint-13).
+Não é necessário nem permitido fornecer IP, mapa ou acesso ao CLP físico para
+executar esses testes. Não existe comando de partida do AMR neste procedimento.
+
+### Reprodução
+
+Executar os gates **sequencialmente por diretório de CI**. O runner usa lock
+para impedir que duas execuções coletem XML/estado parcial de testes uma da
+outra. Cada execução preserva seus relatórios JUnit/GTest; contar casos reais,
+não somar também os wrappers do CTest.
+
+```bash
+export DGBOT_CI_DIR=/tmp/dgbot-sprint13-validation
+bash scripts/ci.sh build
+bash scripts/ci.sh static
+bash scripts/ci.sh mock
+bash scripts/ci.sh motion-sim
+```
+
+`build` habilita `DGBOT_ENABLE_TRACTION_TESTS=ON`; fora desse runner, adicionar
+essa opção a `colcon build --cmake-args` para registrar os testes de rede.
+Dependências novas declaradas no manifest: `hardware_interface`, `pluginlib`
+e `rclcpp_lifecycle`; não há driver de fabricante a instalar nesta etapa.
+O ambiente precisa permitir sockets loopback e DDS locais. Uma recusa do
+sandbox não é uma falha de comunicação com o AMR: nenhum AMR participa.
+
+| Gate | O que demonstra |
+|---|---|
+| `test_traction` | Política estrita, bloqueio de destino físico antes de socket, wire codec, sinais/escalas, quantização, rollover, sessão, deadlines, ACK, permissivos e falhas latched |
+| `test_traction_runtime` | FC03/FC16 em peer próprio loopback, comando distinto de encoder, lease local, perda de produtor/cliente, duplicata, sucesso Modbus sem aplicação e falhas injetadas |
+| `test_dgbot_system_runtime` | Carga via pluginlib/API instalada, lifecycle, interfaces por nome, serviço confirmado, recusa de claims parciais, real bloqueado e erro de read/write |
+| `test_traction_chain_runtime` | Safety → Mecanum oficial → plugin → TCP → planta sintética → joint states/odom; seis vetores básicos/combinados, source timeout, inhibit, aquisição congelada e vetor fora do envelope |
+
+O executável `traction_fixture` é compilado somente com testes habilitados,
+nunca instalado como serviço industrial. Faz bind exclusivamente loopback em
+porta efêmera, aceita apenas os dois blocos do wire contract e possui lease
+local. No teste integrado, `SIGUSR1` congela sua aquisição. Essa planta é uma
+emulação; mesmo um resultado perfeito não comprova leitura de encoders reais,
+trajetória no piso ou tempo de parada do AMR.
+
+Os testes usam comandos pequenos para manter as quatro rodas dentro do
+envelope sintético de 2 rad/s; na injeção de excesso, esperam rejeição integral
+e falha. O controller manager temporário tem `enforce_command_limits=false`
+para não mascarar esse teste com clipping anterior. Nenhum YAML de controle
+ou limite de safety dos perfis mock/sim é relaxado.
+
+### Entrega e pendências físicas
+
+Contrato de software, protótipo, fixture e gates offline não encerram a
+Sprint 13. A aceitação física depende de G0 e 13C–13E em
+[sprints](../sprints.md#sprint-13--tração-real-controlada). O contrato de escrita
+físico e a divisão ROS/CLP precisam de revisão conjunta; não há endereço ou
+controlword validado nesta entrega. Também permanecem pendentes rampas e
+limites elétricos reais, permissivos físicos, exclusão de I/O entre os perfis
+e integração operacional do supervisor real. Não simular uma IMU ou habilitar
+`auto_arm` para contornar esses requisitos.
+
+### Execução local — 26/10/2026
+
+Árvore de trabalho baseada no commit `91548ff`, com alterações não commitadas.
+Build dos sete pacotes em `/tmp/dgbot-sprint13.afu4JX`, sem alterar a instalação
+do workspace do usuário. Versões: hardware_interface/controller_manager
+4.48.1, mecanum_drive_controller 4.42.1, libmodbus 3.1.10, yaml-cpp 0.8.0 e
+Gazebo Sim 8.15.0. Não foi executada a CI remota.
+
+Aceite novo: **55 casos**, sendo 26 unitários de política/codec/sessão,
+18 TCP sintéticos, 8 de plugin/lifecycle e 3 de cadeia integrada. Os casos
+integrados cobrem seis vetores de movimento, source timeout, disable
+confirmado, aquisição congelada, vetor fora do envelope, diagnóstico latched
+e recusa de novo enable após falha. Nenhum valor é medição do AMR físico.
+
+Regressões e evidências finais:
+
+| Execução | Resultado | Evidência local |
+|---|---|---|
+| `build` | Sete pacotes compilados; sem warnings de compilação C++; CMake apenas informa opções de outros pacotes não usadas | `results/build.log` |
+| `static` | 234 casos, zero erros/falhas/skips, incluindo os 26 novos unitários | `results/static.EdkQIh/test-results.log` e XML por pacote |
+| `mock` — CTest | 53 casos, zero erros/falhas/skips, incluindo os 29 novos runtimes | `results/mock.Mtq9sx/test-results.log` e XML por pacote |
+| `mock` — bringup | Cinco casos sem Gazebo aprovados; cinco casos de simulação fora desse recorte | `results/mock.Mtq9sx/bringup.xml` e `bringup.log` |
+| `motion-sim` | 22 medições aprovadas, duas repetições, mundo mínimo, carga adicional 0 kg | `results/motion-sim.Rqzl07/combined-motion.log` |
+
+Os caminhos da tabela são relativos ao diretório temporário do build. O gate
+de movimento terminou com `VALIDATION PASS` e Gazebo encerrou normalmente.
+SLAM/Nav2 completos, carga de 20 kg e sensores físicos não foram revalidados
+nesta execução; não são resultados herdados para esta sprint.
+
+Durante o desenvolvimento, os testes detectaram e motivaram correções:
+
+- o tratamento de erro desligava o diagnóstico junto com o worker; agora
+  `on_error` mantém publicação de falha e a cadeia integrada verifica isso;
+- o cancelamento do executor de teste podia anteceder seu início; a fixture
+  agora aguarda a inicialização antes de permitir teardown;
+- comparações Python respeitam `DiagnosticStatus.ERROR`, pois `level` é
+  IDL byte, representado como `bytes` no Jazzy;
+- gates simultâneos no mesmo build misturavam XML parcial/de outros gates.
+  O runner agora recusa concorrência por lock; o bloqueio foi testado e as
+  contagens finais vêm das execuções sequenciais, não das tentativas iniciais.
+
+As primeiras tentativas TCP/DDS foram impedidas pelo sandbox (`EPERM` até para
+socket local). O aceite de rede e Gazebo foi executado com permissão para os
+testes locais. Isso não concedeu acesso, mapa ou autorização de escrita ao
+CLP do AMR. `ReadOnlyTcp`, o mapa da Sprint 12 e seu servidor continuam sem
+alterações; as escritas do novo protocolo ocorreram somente no peer sintético.
+
+**Situação:** protótipo offline validado; Sprint 13 ainda em andamento, com
+revisão física de 13A e gates 13C–13E pendentes. Nenhum teste confirma E-stop,
+STO, permissivo, encoder ou parada física do AMR.

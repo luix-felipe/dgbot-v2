@@ -1,0 +1,25 @@
+# TEST ONLY. This is NOT a Delta AS228T register map or a physical release.
+schema_version: 1
+mode: synthetic_tcp
+map_id: dgbot-traction-synthetic-v1
+host: 127.0.0.1
+# Intentionally unusable until a test fixture supplies its ephemeral port.
+port: 0
+unit_id: 1
+io_timeout: 0.03
+cycle: 0.01
+command_timeout: 0.15
+feedback_timeout: 0.20
+ack_timeout: 0.12
+# Test units only: signed 32-bit, big-endian bytes, MSW first.
+axes:
+  front_left_wheel_joint: &synthetic_axis
+    command_scale: 0.001
+    position_scale: 0.001
+    velocity_scale: 0.001
+    command_sign: 1
+    encoder_sign: 1
+    max_velocity: 2.0
+  front_right_wheel_joint: *synthetic_axis
+  rear_left_wheel_joint: *synthetic_axis
+  rear_right_wheel_joint: *synthetic_axis

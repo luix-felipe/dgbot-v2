@@ -1,10 +1,11 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.6
+**Versão:** 0.7
 **Estado:** aprovado para a implementação inicial; integração do controlador
 Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
 10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026;
-comissionamento somente leitura da Sprint 12 em 23/10/2026, sem aceite físico.
+comissionamento somente leitura da Sprint 12 em 23/10/2026, sem aceite físico;
+protótipo offline de tração da Sprint 13 em 26/10/2026, sem liberação de `real`.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -230,6 +231,32 @@ de validade, não apenas reutilizar o último valor numérico.
 Mapas, política temporal, isolamento e fronteira física estão em
 [Comunicação industrial](architecture/industrial.md). Não há mapa físico
 aprovado nem criação de interfaces customizadas nesta entrega.
+
+## Tração — contrato de ensaio da Sprint 13
+
+`dgbot_hardware/DgbotSystem` está disponível como plugin **apenas para ensaio
+sintético TCP loopback**. Não altera a lista de perfis liberados pelo bringup.
+A arquitetura de software mantém cinemática no controlador e quatro juntas
+acopladas no backend; sua adoção no CLP real ainda depende de revisão conjunta.
+
+| Interface | Tipo | Semântica no ensaio |
+|---|---|---|
+| `drive/set_enabled` | `std_srvs/srv/SetBool` | Solicita enable/inhibit; sucesso só com estado/ACK de aplicação confirmado, nunca por retorno de FC16. Não é E-stop nem libera `/system/ready` |
+| `drive/status` | `diagnostic_msgs/msg/DiagnosticArray` | Estado latched, sessão, ACK, idade monotônica de aquisição e `physical_release=false`; reliable/volatile depth 10, 10 Hz |
+
+Ativar lifecycle não habilita torque. `read()` usa estado medido por nome de
+junta; `write()` recebe somente referências de juntas e não assina comandos
+ROS. Perda de aquisição, comando novo ou confirmação não pode renovar a vida
+de dados em cache. Falhas não geram reset de drive, reconexão/rearme automático
+ou confirmação fictícia de parada. O publisher de diagnóstico permanece em
+falha mesmo após `on_error`, até cleanup/shutdown ou reconfiguração explícita.
+
+O supervisor físico futuro será o cliente operacional do enable, condicionado
+a permissivos atuais, zero, heartbeat físico e confirmação de aplicação.
+**Isso ainda não está implementado nem liberado:** a fixture isolada chama o
+serviço para testar o protocolo. Não conectar esse serviço ao perfil sim/mock
+como se fosse um permissivo físico. Wire contract, clocks, escalas, bloqueios e
+pendências em [comunicação industrial](architecture/industrial.md#tração--protótipo-offline-da-sprint-13).
 
 ## Decisão sobre `dgbot_interfaces`
 

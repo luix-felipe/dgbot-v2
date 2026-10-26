@@ -62,7 +62,7 @@ aplicáveis.
 | 10 | Cadeia de comando segura | 5 | Concluída |
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Concluída |
 | 12 | Comunicação industrial somente leitura | 10, 11 | Em andamento |
-| 13 | Tração real controlada | 12 | Planejada |
+| 13 | Tração real controlada | 12 | Em andamento |
 | 14 | Sensores físicos calibrados | 11 | Planejada |
 | 15 | Localização e navegação reais | 13, 14 | Planejada |
 | 16 | Cloud e telemetria desacopladas | 11 | Planejada |
@@ -575,24 +575,238 @@ nem liberação automática para a Sprint 13. Evidências e limites no
 
 ## Sprint 13 — Tração real controlada
 
-**Objetivo:** mover o robô físico com progressão segura e feedback dos eixos.
+**Objetivo:** validar a tração física dos quatro eixos, com feedback medido,
+autoridade de comando única e progressão de bancada até movimento em área
+isolada. Não inclui navegação autônoma, sensores físicos ou produção.
 
-**Entregas**
+**Estado:** Em andamento em **26/10/2026**. Contrato de software e protótipo
+C++ `DgbotSystem` implementados para ensaio sintético loopback, sem mapa ou
+destino físico. 13A tem revisão física pendente; 13B tem aceite offline próprio,
+sem substituir a integração operacional do supervisor real. Os gates 13C–13E
+continuam fechados pelas pendências físicas de G0/Sprint 12. Não houve escrita
+no AMR ou habilitação de torque físico. Reprodução e resultados em
+[validação industrial](validation/industrial.md#tração-offline--sprint-13).
 
-- backend real de `dgbot_hardware`;
-- estados CANopen/CiA 402 confirmados nos manuais;
-- encoder e falhas dos quatro drives;
-- enable, timeout, E-stop físico e parada do CLP;
-- ensaios graduais: sem torque, rodas suspensas e área isolada.
+### Base da decisão
 
-**Critério de saída**
+O [estudo complementar das referências](references.md#estudo-direcionado-à-sprint-13)
+favorece separar controle, transporte, feedback e proteção local. Linorobot
+contribui com watchdog no dispositivo e odometria medida; Zero to Robot, com
+comissionamento incremental; Yahboom, com calibração por medição externa.
+Nenhum desses exemplos aprova o protocolo ou os limites do nosso CLP.
 
-- sinais, escalas e sentidos passam com rodas suspensas;
-- falhas de NUC, rede, CLP, drive e comando levam ao estado seguro;
-- sobrevelocidade e inversão instantânea são impedidas;
-- o robô só toca o chão após aprovação formal dos gates anteriores.
+**Proposta a aprovar com a automação, não decisão já encerrada:** manter a
+cinemática no `mecanum_drive_controller`, conforme os
+[contratos](contracts.md) e o [backend previsto](architecture/backends.md).
 
-**Estado:** Planejada.
+```text
+intenções → dgbot_safety → /cmd_vel/safe (TwistStamped)
+  → mecanum_drive_controller → quatro comandos de junta (rad/s)
+  → dgbot_hardware/DgbotSystem → Modbus TCP → Delta AS228T
+  → CANopen/CiA 402 → quatro drives → motores/encoders
+```
+
+O CLP executaria permissivos operacionais, sequenciamento dos drives,
+watchdogs e aplicação coordenada das referências; o drive fecharia sua malha
+de velocidade. A cadeia de proteção física deve funcionar independentemente
+do ROS e não é certificada pela presença de CLP, CANopen ou watchdog.
+Se o programa real do CLP já calcular a cinemática ou aceitar somente comando
+de corpo, revisar essa divisão antes de implementar: não duplicar cinemática
+ou converter rodas → corpo → rodas para acomodar um contrato incompatível.
+
+### Gate de entrada físico — G0
+
+Pode-se desenvolver lógica e testes offline antes deste gate; **não se pode
+conectar um cliente de escrita ao AMR ou energizar tração** sem sua aprovação.
+São exigidos:
+
+- encerramento das pendências físicas da Sprint 12, incluindo leitura
+  repetível sem torque e revisão conjunta de software, elétrica, CLP e safety;
+- inventário dos quatro drives/motores/encoders, modelos, firmware, manuais
+  e EDS; confirmar variante do AS228T, projeto/versão do CLP, rede CAN e IDs;
+- backup e identificação verificável do programa do CLP e mapa oficial R/W,
+  com responsáveis pela alteração, revisão e autorização;
+- diagrama elétrico e procedimento de parada independente aprovados,
+  incluindo comportamento de potência, freios e STO **quando existentes**;
+- massa, montagem das rodas, raio efetivo, entre-eixos, bitola, redução,
+  resolução do encoder e limites físicos medidos/aprovados;
+- responsáveis pelo ensaio, suporte mecânico, isolamento, observação, critérios
+  de aborto e retorno ao estado sem torque definidos.
+
+Os valores históricos de motor, redução e geometria em [hardware](hardware.md)
+não são limites de operação. Não assumir modo de velocidade, PDO ou sequência
+CiA 402 apenas pelo nome do perfil; selecionar pelos manuais dos drives.
+
+### Pacotes de trabalho e gates
+
+| Etapa | Entrega | Gate para avançar | Situação em 26/10/2026 |
+|---|---|---|---|
+| **13A — Contratos de acionamento** | Decisão ROS/CLP, protocolo de comando/feedback, estados, temporização, permissivos, limites e matriz de parada | Revisão conjunta; nenhum endereço, modo ou valor físico presumido | Contrato de ensaio documentado na v0.7; aprovação física pendente |
+| **13B — Backend e aceite offline** | Plugin C++, transporte de escrita separado, fixture de CLP, testes de falha e integração com safety/supervisor | CI sem hardware e regressões mock/sim aprovadas; não libera movimento | Protótipo e cadeia safety/Mecanum validados offline; adaptação e supervisor real pendentes |
+| **13C — Integração sem torque** | Comunicação com CLP real, sessão/ACK, estados dos quatro drives e bloqueios | G0 aprovado; torque fisicamente impedido por procedimento independente; nenhum enable inesperado | Não executada; G0 não liberado |
+| **13D — Rodas suspensas** | Identificação, escalas, sentidos, limites, resposta de parada e falhas | Suporte e procedimento aprovados; todos os eixos e falhas passam antes de contato com o chão | Não executada |
+| **13E — Piso isolado** | Movimento básico, medição externa, parada e repetibilidade | Liberação formal de 13D; resultados dentro das tolerâncias previamente aprovadas | Não executada |
+
+Aceite local do protótipo: **55 casos novos** (26 unitários, 18 TCP, 8 de
+plugin e 3 de cadeia integrada). Regressões: 234 estáticos/unitários, 53
+runtimes, 5 de bringup sem Gazebo e 22 medições de movimento no Gazebo
+aprovados. Os novos testes já estão incluídos nos totais de seus respectivos
+gates; não somar 55 novamente. Evidências, versões e limites em
+[validação industrial](validation/industrial.md#execução-local--26102026).
+
+Cada etapa termina com revisão de evidências. Falha de um gate interrompe a
+progressão; reconectar, reiniciar ou repetir até passar não substitui análise
+da causa. Não há liberação automática por término de testes de software.
+
+### 13A — Contratos que precisam ser fechados antes do driver
+
+1. **Comando coerente dos quatro eixos.** Definir ordem por nomes de juntas,
+   unidades, sinais, escalas, endianness, endereços PDU e allowlist de escrita.
+   Prever versão do protocolo/programa, identificação de sessão/boot,
+   sequência de comando e confirmação de aplicação pelo CLP. Escrita FC16
+   bem-sucedida não comprova consumo pelo programa nem aplicação pelos drives.
+   Definir staging/commit ou mecanismo equivalente se o CLP não garantir
+   aplicação conjunta; leituras em múltiplos blocos também precisam de
+   contador/snapshot para não misturar ciclos.
+2. **Validade de comando e estado.** Distinguir recebimento TCP, ACK do CLP,
+   referência aceita pelo drive e velocidade medida. Renovar a autorização
+   temporária de movimento somente com nova geração válida de comando;
+   retransmissão de valor em cache, tráfego de diagnóstico e heartbeat de
+   rede não podem manter movimento após travamento do controller manager.
+   Prever contador/idade de aquisição dos encoders: posição constante pode
+   significar robô parado, não necessariamente amostra congelada.
+3. **Estados e habilitação.** Definir desarmado → pronto → habilitado → falha,
+   condições físicas de cada transição e a interface interna com supervisor.
+   `auto_arm=false` no perfil real; lifecycle ativo não significa torque
+   autorizado. `/system/arm` deve depender de permissivos atuais, feedback
+   válido dos quatro eixos e comando zero. Reset lógico não envia fault reset
+   CiA 402 automaticamente. Reinício, reconexão ou ACK perdido invalidam a
+   sessão e exigem reconciliação e rearme explícito, sem replay de não zero.
+4. **Limites coordenados.** Aprovar velocidades, aceleração/desaceleração,
+   corrente/torque e tratamento de inversão. A validação simulada já mostrou
+   que limitar cada roda separadamente pode alterar o movimento do corpo
+   ([evidência](validation/motion.md)). Proposta conservadora para comissionar:
+   rejeitar o vetor completo fora do envelope e inibir movimento. Se for
+   escolhida redução uniforme das quatro referências, documentar e testar
+   essa política; não introduzir clipping individual silencioso. Rampas e
+   paradas precisam de limites coerentes também no CLP/drives.
+5. **Tempos e reação a falhas.** Fixar período de controle/I/O, idade máxima
+   de comando, ACK e feedback, watchdog do CLP e heartbeat CAN, além do tempo
+   e distância admissíveis de parada. Medir latência e pior caso relevante;
+   não herdar os 100 Hz ou timeouts de mock/sim como aprovação física. Definir
+   a reação quando não houver comunicação ou feedback suficiente para
+   confirmar parada; envio de zero não é prova de imobilidade.
+
+Os valores numéricos e tolerâncias ficam pendentes até revisão dos manuais,
+medições e análise de riscos pelos responsáveis. Registrar quem aprovou cada
+limite e sua evidência antes do ensaio correspondente.
+
+### 13B — Implementação de software e pendências
+
+- **`dgbot_hardware`:** um `SystemInterface` C++ para as quatro rodas, exportado
+  por pluginlib como `dgbot_hardware/DgbotSystem`. Interfaces de comando
+  `velocity` e estado `position`/`velocity`, em rad e rad/s. Usar a API dos
+  headers instalados do Jazzy; não copiar assinaturas antigas ou de Rolling.
+- **I/O separado do controle:** `read()`/`write()` trocam snapshots/buffers
+  limitados; operações Modbus e reconexão têm prazos finitos fora do loop
+  crítico. O protótipo usa um worker proprietário do transporte; não habilita
+  uma segunda rotina async do framework disputando o mesmo socket. A medição
+  dos prazos físicos ainda é necessária; não prometer tempo real rígido sobre TCP.
+- **Feedback real:** resolver juntas por nome, converter contagens, redução,
+  sinal e rollover exatamente uma vez. Não espelhar comando como encoder,
+  integrar referência para fingir medição ou substituir feedback perdido por
+  zero. Reboot/descontinuidade do contador invalida estado até recuperação
+  explícita. Falha de um eixo inibe a base inteira; sem modo de três rodas.
+- **Preservar a Sprint 12:** não adicionar escrita a `ReadOnlyTcp`, relaxar
+  seu schema ou reutilizar mapa sintético como mapa físico. Criar transporte,
+  validação de mapa e fixture de acionamento separados, com allowlist,
+  destino explícito e testes somente loopback/transporte injetado na CI.
+- **Um proprietário do I/O industrial em operação:** evitar monitor e backend
+  comandando/consultando independentemente o CLP. O modo de comissionamento
+  somente leitura é exclusivo do modo de tração. Publicar observabilidade
+  pelo backend em `/drive/status` (`DiagnosticArray`), sem segundo socket
+  diagnóstico por padrão.
+- **Pendente no físico — `dgbot_bringup` + `dgbot_safety`:** perfil real básico inicialmente
+  desarmado, `use_sim_time=false`, permissivos físicos frescos e falhas
+  latched. Integrar saúde industrial e confirmação de habilitação ao
+  supervisor, não apenas presença de tópicos. Manter fonte de teste bloqueada
+  por padrão e a autoridade exclusiva de `/cmd_vel/safe`. Definir no contrato
+  a interface de enable/ACK antes de codificar, preferindo tipos ROS padrão.
+- **Descrição e controladores:** preservar nomes de juntas e reutilizar
+  configuração do controlador com geometria/limites reais aprovados. O plugin
+  não assina `cmd_vel` e não publica odometria ou `/joint_states` em paralelo:
+  isso cabe ao controlador e ao `joint_state_broadcaster`. No perfil básico,
+  uma única autoridade de TF local; EKF físico fica para a Sprint 15.
+
+Artefatos previstos ficam em `include/`, `src/`, `test/`, configuração e
+registro de plugin dos pacotes existentes. Launches permanecem em Python.
+Não criar novo pacote de bridge, firmware STM32 ou interfaces customizadas
+apenas para reproduzir exemplos externos. Templates físicos não terão
+endereços/limites executáveis por padrão. Perfis `real`/`hybrid` continuam
+recusados enquanto as respectivas condições de liberação não forem atendidas;
+não habilitar `hybrid` como consequência desta sprint.
+
+### Matriz mínima de falhas
+
+Executar primeiro com fixture offline e depois no gate físico apropriado,
+com procedimento e energia limitados. Registrar detecção, reação, tempo de
+parada quando mensurável e condições de recuperação de cada cenário.
+
+| Falha injetada | Comportamento a demonstrar |
+|---|---|
+| Fonte de comando, safety, controller manager ou NUC para/trava | Nenhum comando antigo mantém movimento; watchdog local independente atua |
+| Ethernet cai/atrasa; resposta de escrita/ACK se perde | Estado de execução desconhecido inibe e é diagnosticado; sem retry cego ou rearme automático |
+| Sessão antiga, sequência repetida ou comando parcial | CLP não aplica referência vencida ou combinação de eixos de ciclos diferentes |
+| CLP reinicia/trava ou programa/versão diverge | Sessão é invalidada; operação não retorna por simples reconexão |
+| CAN perde nó/heartbeat, entra em bus-off ou um drive falha | Os quatro eixos são tratados como uma base acoplada e seguem a parada aprovada |
+| Encoder congela, fica inválido ou muda escala/origem | Feedback é invalidado sem fabricar movimento/parada; recuperação explícita |
+| Limite, inversão ou comando inválido é solicitado | Envelope e rampas aprovados são respeitados; sem saturação individual oculta |
+| E-stop atua ou permissivo físico deixa de estar atual | Proteção física atua sem depender do ROS; reset não provoca retomada |
+| Shutdown/deactivate/on_error ocorre com comunicação perdida | Processo não declara parada física apenas porque tentou escrever zero |
+
+O tratamento de erro do ros2_control deve ser testado por lifecycle, mas não
+substitui a reação do CLP/drives quando o NUC perde a capacidade de atuar.
+
+### 13C–13E — Sequência de comissionamento e medição
+
+1. **Sem torque:** confirmar identidade do programa, mapa e drives, coerência
+   de snapshots, ACK, invalidade de sessão antiga e ausência de habilitação
+   espontânea em boot, falha e reconexão. Escritas de teste só com G0 aprovado
+   e torque impedido independentemente do software em teste.
+2. **Suspenso:** identificar roda/drive/encoder individualmente com baixa
+   energia e procedimento aprovado; confirmar sentido, contagens por volta e
+   conversão para rad/s por referência física conhecida. Usar depois os quatro
+   eixos. Modo de engenharia individual, se necessário, exige transferência
+   explícita de autoridade e exclusão do controlador da base; não é um bridge
+   paralelo que contorna safety. Não usar rotinas externas de PWM/RPM máximo.
+3. **Piso isolado, sem Nav2:** frente/trás → lateral → rotação → diagonais →
+   movimentos combinados e inversões com rampas. Aumentar gradualmente apenas
+   dentro do envelope liberado. Medir distância, ângulo, velocidade e parada
+   com referência independente; a própria `/odom/raw` não valida sua escala.
+4. **Repetição:** definir quantidade de repetições, tolerâncias e condições de
+   piso/carga antes do teste. Não assumir carga de 20 kg ou números de torque
+   da simulação como ponto inicial. Conservar resultados reprovados e avaliar
+   escorregamento Mecanum, especialmente lateral e em movimento combinado.
+
+### Critério de saída e evidências
+
+A sprint só termina com 13E aprovado, não com o build do plugin. O relatório
+de aceite deve identificar revisão Git, inventário e firmware, programa do
+CLP, revisão dos mapas e parâmetros, responsáveis e liberação de cada gate.
+Guardar logs/bags com comando, sequência/ACK, feedback, estados e diagnóstico,
+mais medições externas, latências e matriz de falhas preenchida. Comprovar
+parada e recuperação sem retomada automática; quando faltar feedback, não
+declarar imobilidade apenas a partir do diagnóstico lógico.
+
+Aceite offline exige carga/lifecycle do plugin, codec, escalas, sessão,
+timeouts, coerência dos quatro eixos e falhas testados, além de regressões
+mock e Gazebo sem perda de movimento lateral/combinado. CI não acessa CLP
+físico, não contém destinos industriais e não substitui 13C–13E.
+
+**Primeiro passo de execução:** 13A e coleta dos itens pendentes do G0,
+principalmente projeto do CLP, mapa R/W e manuais/EDS dos drives. Sensores
+físicos, fusão EKF, SLAM/Nav2 reais, cloud e operação produtiva continuam nas
+Sprints 14–17; não simular sensores para satisfazer prontidão do perfil real.
 
 ## Sprint 14 — Sensores físicos
 
@@ -712,4 +926,6 @@ Estas observações orientam novos testes, mas não comprovam o estado atual:
 | Nomes da cadeia de comando e prioridades | Sprint 10 |
 | Modelo exato do LiDAR físico | Sprint 14 |
 | Mapa oficial do CLP e backend industrial | Sprint 12 |
+| Divisão da cinemática ROS/CLP e protocolo coerente dos quatro eixos | Sprint 13A, antes do backend de escrita |
+| Modo/PDO dos drives, permissivos, limites e orçamento de parada | Sprint 13A; antes de qualquer ensaio físico correspondente |
 | Tolerâncias quantitativas de cada ensaio | Antes do aceite da sprint correspondente |

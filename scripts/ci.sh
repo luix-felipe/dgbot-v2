@@ -11,6 +11,13 @@ case "$ci_mode" in
 esac
 mkdir -p "$ci_dir/results"
 ci_dir="$(cd -- "$ci_dir" && pwd)"
+# CTest writes shared per-target XML, including transient missing-result files.
+# A second gate in this build tree could collect those as its own evidence.
+exec 9>"$ci_dir/.run.lock"
+if ! flock -n 9; then
+  printf 'CI directory already in use; run gates sequentially or use another DGBOT_CI_DIR.\n' >&2
+  exit 2
+fi
 cd -- "$ci_repo"
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID="${DGBOT_CI_DOMAIN_ID:-166}"
@@ -34,7 +41,7 @@ if [[ "$ci_mode" == build ]]; then
     -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON \
     -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON \
     -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON \
-    -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON \
+    -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON \
     -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON \
     2>&1 | tee "$ci_dir/results/build.log"
   exit 0
@@ -60,7 +67,7 @@ fi
 
 case "$ci_mode" in
   static) ci_filter=(-E runtime) ;;
-  mock) ci_filter=(-R '^test_(mecanum|industrial|safety|safety_motion)_runtime$') ;;
+  mock) ci_filter=(-R '^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion)_runtime$') ;;
   simulation) ci_filter=(-R '^test_(localization|mapping|navigation|bringup)_runtime$') ;;
 esac
 colcon --log-base "$ci_dir/log" test --build-base "$ci_dir/build" \

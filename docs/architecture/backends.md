@@ -60,13 +60,16 @@ bitola média.
 |---|---|---|---|
 | `mock` | `mock_components/GenericSystem` | carga do controller, interfaces, ordem/sinais das rodas, timeout e odometria em loopback | contato com o piso, massa, atrito ou movimento no Gazebo |
 | `sim` | `gz_ros2_control/GazeboSimSystem` | juntas ligadas à física do Gazebo Harmonic, movimento e odometria simulados | dinâmica dos motores e segurança do AMR físico |
-| `real` | futuro plugin C++ `dgbot_hardware/DgbotSystem` | leitura/escrita industrial autorizada após os gates | não pode herdar ganhos ou limites do mock sem calibração |
+| ensaio sintético (não é perfil operacional) | protótipo C++ `dgbot_hardware/DgbotSystem` | lifecycle, protocolo, ACK, encoders e falhas em TCP loopback | não possui mapa nem destino físico liberado |
+| `real` | adaptação industrial futura de `dgbot_hardware/DgbotSystem` | leitura/escrita industrial autorizada após os gates | permanece bloqueado; não herda ganhos ou limites de mock/fixture |
 
 O perfil `mock` usa relógio do sistema e não inicia Gazebo. O perfil `sim` usa
 `/clock` e `use_sim_time=true`. A leitura industrial da Sprint 12 pertence
 ao perfil separado `commissioning`, sem `ros2_control` nem interfaces de
 comando. Ela não libera `backend:=real`; o plugin de tração real pertence à
-Sprint 13, depois dos gates físicos. Veja [Comunicação industrial](industrial.md).
+Sprint 13, depois dos gates físicos. O protótipo offline já existe, mas só
+aceita o protocolo sintético e `127.0.0.1`; não libera `real`/`hybrid`.
+Veja [Comunicação industrial](industrial.md#tração--protótipo-offline-da-sprint-13).
 
 No perfil `sim`, `mecanum_contact:=true` troca a colisão cilíndrica neutra por
 uma esfera com raio constante e atrito anisotrópico, seguindo o

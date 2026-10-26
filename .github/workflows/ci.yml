@@ -44,7 +44,7 @@ jobs:
         run: bash scripts/ci.sh build
       - name: Static contracts, geometry and C++ unit tests
         run: bash scripts/ci.sh static
-      - name: Isolated mock, safety, bringup and read-only TCP loopback
+      - name: Isolated mock, safety, bringup and synthetic industrial TCP
         run: bash scripts/ci.sh mock
       - name: Preserve versions, logs and test reports
         if: always()
