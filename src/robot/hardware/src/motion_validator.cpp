@@ -1,4 +1,5 @@
 #include "dgbot_hardware/motion_validator.hpp"
+#include "dgbot_hardware/motion_expectations.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -39,6 +40,13 @@ MotionValidator::MotionValidator()
   odom_frame_id_ = declare_parameter<std::string>("odom_frame_id", "odom");
   run_validation_ = declare_parameter<bool>("run_validation", false);
   const auto include_diagonals = declare_parameter<bool>("include_diagonals", false);
+  const auto include_combined = declare_parameter<bool>("include_combined", false);
+  // The launch obtains this from controllers.yaml; never guess CAD geometry
+  // when validating combined wheel signs.
+  const auto projection = declare_parameter<double>("kinematic_projection", 0.0);
+  if (include_combined && (!std::isfinite(projection) || projection <= 0.0)) {
+    throw std::invalid_argument("Combined motion requires controller kinematic_projection");
+  }
 
   const auto control_rate_hz = declare_parameter<double>("control_rate_hz", 20.0);
   data_timeout_ = declare_parameter<double>("data_timeout", data_timeout_);
@@ -92,6 +100,15 @@ MotionValidator::MotionValidator()
     cases_.push_back({
       "diagonal_right", linear_speed_, -linear_speed_, 0.0,
       PrimaryAxis::DIAGONAL, {1, 0, 0, 1}});
+  }
+  if (include_combined) {
+    const auto add_combined = [&](const char * name, double vx, double vy, double wz) {
+        cases_.push_back({name, vx, vy, wz, PrimaryAxis::COMBINED,
+          expected_mecanum_signs(vx, vy, wz, projection)});
+      };
+    add_combined("combined_forward", linear_speed_, linear_speed_ / 2.0, angular_speed_);
+    add_combined("combined_reverse", -linear_speed_, -linear_speed_ / 2.0, -angular_speed_);
+    add_combined("combined_lateral", 0.0, linear_speed_, -angular_speed_);
   }
 
   command_publisher_ = create_publisher<geometry_msgs::msg::TwistStamped>(
@@ -299,6 +316,7 @@ void MotionValidator::finish_case(double stop_time)
   double primary_limit = max_linear_error_;
   double cross_translation = 0.0;
   double cross_rotation = std::abs(truth_delta.yaw);
+  bool passed = true;
 
   if (motion_case.primary_axis == PrimaryAxis::X) {
     actual_primary = truth_delta.x;
@@ -315,6 +333,17 @@ void MotionValidator::finish_case(double stop_time)
     expected_primary = speed * motion_duration_;
     cross_translation = std::abs(
       truth_delta.x * motion_case.linear_y - truth_delta.y * motion_case.linear_x) / speed;
+  } else if (motion_case.primary_axis == PrimaryAxis::COMBINED) {
+    const auto expected = expected_planar_motion(
+      motion_case.linear_x, motion_case.linear_y, motion_case.angular_z, motion_duration_);
+    actual_primary = std::hypot(truth_delta.x, truth_delta.y);
+    expected_primary = std::hypot(expected[0], expected[1]);
+    // Vector error also catches wrong direction with the right path length.
+    cross_translation = std::hypot(truth_delta.x - expected[0], truth_delta.y - expected[1]);
+    cross_rotation = std::abs(normalize_angle(truth_delta.yaw - expected[2]));
+    passed &= check(cross_translation <= max_linear_error_, motion_case.name + ": combined endpoint");
+    passed &= check(cross_rotation <= max_angular_error_, motion_case.name + ": combined yaw");
+    primary_measurements_[motion_case.name + "_yaw"].push_back(truth_delta.yaw);
   } else {
     actual_primary = truth_delta.yaw;
     expected_primary = motion_case.angular_z * motion_duration_;
@@ -328,7 +357,6 @@ void MotionValidator::finish_case(double stop_time)
   const double odom_yaw_error = std::abs(normalize_angle(
     odom_delta.yaw - truth_delta.yaw));
 
-  bool passed = true;
   passed &= check(
     std::abs(actual_primary - expected_primary) <= primary_limit,
     motion_case.name + ": primary motion error");
@@ -382,6 +410,12 @@ void MotionValidator::finish_validation()
     const double allowed = motion_case.primary_axis == PrimaryAxis::YAW ?
       max_repeat_rotation_spread_ : max_repeat_translation_spread_;
     check(spread <= allowed, motion_case.name + ": repeatability spread");
+    if (motion_case.primary_axis == PrimaryAxis::COMBINED) {
+      const auto & yaws = primary_measurements_.at(motion_case.name + "_yaw");
+      const auto range = std::minmax_element(yaws.begin(), yaws.end());
+      check(*range.second - *range.first <= max_repeat_rotation_spread_,
+        motion_case.name + ": yaw repeatability spread");
+    }
   }
 
   exit_code_ = failures_.empty() ? 0 : 1;

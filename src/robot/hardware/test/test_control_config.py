@@ -88,6 +88,8 @@ def test_validation_profile_is_safe_by_default_and_has_fixed_limits():
     )['motion_validator']['ros__parameters']
 
     assert parameters['run_validation'] is False
+    assert parameters['include_diagonals'] is False
+    assert parameters['include_combined'] is False
     assert parameters['command_frame_id'] == 'base_footprint'
     assert parameters['base_frame_id'] == 'base_footprint'
     assert parameters['repeat_count'] == 2

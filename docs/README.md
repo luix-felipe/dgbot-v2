@@ -10,7 +10,7 @@ e configurações da implementação anterior não fazem parte desta base.
 - [Modelo e perfil de sensores](architecture/sensors.md)
 - [Estimação de estado local](architecture/localization.md)
 - [Mapeamento 2D e persistência](architecture/mapping.md)
-- [Convenções de desenvolvimento](development/conventions.md)
+- [Convenções de desenvolvimento e CI](development/conventions.md)
 - [Testes e validação do modelo, rodas e sensores](validation/model-sensors.md)
 - [Modelo DGBOT derivado do CAD](validation/cad-model.md)
 - [Validação de movimento Mecanum e odometria](validation/motion.md)

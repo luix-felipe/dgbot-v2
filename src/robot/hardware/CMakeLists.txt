@@ -59,6 +59,13 @@ ament_target_dependencies(
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_motion_expectations test/test_motion_expectations.cpp)
+  target_include_directories(test_motion_expectations PRIVATE include)
+  ament_add_pytest_test(test_geometry_contract test/test_geometry_contract.py)
+  option(DGBOT_ENABLE_MECANUM_TESTS "Register isolated mock combined-motion gates" OFF)
+  if(DGBOT_ENABLE_MECANUM_TESTS)
+    ament_add_pytest_test(test_mecanum_runtime validation/test_mecanum_runtime.py TIMEOUT 180)
+  endif()
   ament_add_gtest(test_industrial_map test/test_industrial_map.cpp)
   target_link_libraries(test_industrial_map industrial_readonly)
   target_compile_definitions(test_industrial_map PRIVATE

@@ -128,6 +128,87 @@ adicionais simulados. Parada após zero até `0,150 s`, sem relaxar os limites.
 Evidências finais: [relatório da Sprint 7](sprint7-report.md).
 Consultar [o gate da localização](localization.md).
 
+## Gates adicionais de consolidação
+
+O gate básico mantém seus seis movimentos e limites originais. Para incluir
+duas diagonais e três movimentos com translação e rotação simultâneas:
+
+```bash
+ros2 launch dgbot_hardware validate_motion.launch.py backend:=mock \
+  include_diagonals:=true include_combined:=true
+ros2 launch dgbot_hardware validate_motion.launch.py backend:=sim \
+  gui:=false headless:=true include_diagonals:=true include_combined:=true
+```
+
+São 11 casos, duas repetições por caso. O validador C++ usa a solução analítica
+SE(2) do twist constante no corpo, não uma reta no frame mundial. Confere erro
+vetorial do ponto final, yaw, sinais das rodas derivados da geometria do
+controlador, repetibilidade translacional/angular e parada. A geometria é
+lida pelo launch de `controllers.yaml`; não foi criado outro controlador.
+
+`test_geometry_contract.py` expande o URDF e cruza nomes, raio e meia geometria
+média das rodas com o YAML do controlador. Também verifica se os dois
+footprints cobrem a projeção conservadora das colisões simuladas no frame
+corporal, sem usar malhas visuais para definir colisão. Casos negativos
+alteram raio, posição, nome de junta e tamanho do footprint para demonstrar
+que divergências são recusadas. A tolerância geométrica de 0,5 micrômetro
+preserva o arredondamento documentado do CAD; não é precisão física medida.
+
+O gate opt-in `DGBOT_ENABLE_MECANUM_TESTS` executa GenericSystem, controlador
+oficial e safety. Exercita twists combinados, reversão de comando, odometria,
+perda de fonte e saturação. Para provocar saturação sem aumentar os limites
+de safety, uma fixture **temporária e exclusivamente mock** reduz as interfaces
+de rodas para 2 rad/s. O ensaio distingue o twist solicitado daquele resultante
+das velocidades limitadas: limitar rodas individualmente pode mudar a direção
+do movimento. Não presumir preservação de proporções nem aprovar essa política
+para hardware físico. Os arquivos de controle de produção não são alterados.
+
+Reprodução e CI: [convenções de desenvolvimento](../development/conventions.md#ci-e-regressão-reproduzível).
+
+### Verificação local — 26/10/2026
+
+Build limpo dos sete pacotes aprovado, seguido por rebuild incremental e
+repetição dos gates. Resultados da versão consolidada:
+
+| Gate | Resultado |
+|---|---|
+| Contratos estáticos e testes C++ | 208 casos, sem erros/falhas/skips |
+| Mecanum combinado, saturação e validador automático mock | 3 casos aprovados; o validador contém 22 medições |
+| Safety DDS e parada das rodas mock | 4 + 1 casos aprovados |
+| Modbus TCP somente loopback | 16 casos aprovados |
+| Bringup sem Gazebo | 5 casos aprovados |
+| Validador ampliado Gazebo Harmonic 8.15.0 | 22/22 medições aprovadas, mundo mínimo e carga adicional de 0 kg |
+
+A contagem de 208 considera os casos JUnit/GTest, sem recontar wrappers do
+CTest. As 22 medições do validador não são somadas novamente aos três casos
+pytest que o exercitam. Os relatórios anteriores permanecem históricos, com
+o método de contagem registrado à época.
+
+Nas seis medições combinadas Gazebo, o maior erro vetorial observado foi
+0,0056 m e o maior erro angular foi 0,0125 rad; parada até 0,100 s. São
+resultados de simulação desse ensaio, não especificações do AMR físico.
+Nenhum limite de aceite, parâmetro físico ou controlador foi alterado para
+aprovar os novos casos.
+
+A automação expôs corridas na preparação dos testes antigos: relógio simulado
+enviado antes da descoberta, retomada observada só depois de cessar comandos
+e publisher industrial considerado visível apenas pelo próprio cache local.
+Os testes agora aguardam os eventos relevantes, incluindo visibilidade em
+participante DDS independente no último caso, sem mudar o preflight ou os
+watchdogs de produção e sem adicionar tentativas automáticas de aprovação.
+
+Logs, XML/JSON, revisão, hashes e versões estão no diretório temporário local
+`/tmp/dgbot-consolidation.WV3XzC`, que pode ser removido pelo sistema. Versões
+observadas: controller manager 4.48.1, controlador Mecanum 4.42.1,
+`gz_ros2_control` 1.2.20 e libmodbus 3.1.10.
+
+A regressão integral SLAM/Nav2 e o gate com 20 kg não foram repetidos nesta
+consolidação. O workflow remoto não foi publicado/executado. A imagem oficial
+fixada foi baixada e seu digest confirmado, mas o bootstrap do container local
+parou em HTTP 403 no repositório ROS; a consulta HTTPS também não validou o
+certificado. Não foram desativadas verificações de assinatura/TLS. Portanto,
+os resultados locais não aprovam o bootstrap nem a execução remota da CI.
+
 ## Covariâncias iniciais
 
 `odom/raw` usa diagonais explícitas em `[x, y, z, roll, pitch, yaw]`:

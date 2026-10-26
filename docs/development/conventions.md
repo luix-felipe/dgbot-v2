@@ -47,6 +47,57 @@ colcon test
 colcon test-result --verbose
 ```
 
+## CI e regressão reproduzível
+
+O workflow [Jazzy contracts and simulation](../../.github/workflows/ci.yml)
+separa contratos/mock da regressão Gazebo. Pushes e pull requests executam
+build, testes estáticos/C++ e gates de mock, safety, bringup e Modbus TCP
+loopback. A simulação completa roda diariamente às 06:00 UTC e por execução
+manual com `simulation=true`; não é condição para cada alteração pequena.
+
+A imagem oficial ROS Jazzy/Ubuntu 24.04 e as Actions estão fixadas por digest
+ou commit. As dependências apt/rosdep continuam vindo dos repositórios ativos:
+isso **não** é um lock completo de versões nem uma promessa de reprodução
+bit a bit. Cada build salva revisão, hashes dos arquivos, estado da árvore e
+versões dpkg; atualizar a imagem ou as dependências exige rever os resultados,
+sem atualizar baselines
+de teste automaticamente. Sintaxe: [documentação oficial GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+
+O mesmo ponto de entrada pode ser usado localmente, com as dependências Jazzy
+já instaladas e em uma sessão de teste isolada, sem hardware físico:
+
+```bash
+bash scripts/ci.sh build
+bash scripts/ci.sh static
+bash scripts/ci.sh mock
+# Gates opcionais e mais demorados:
+bash scripts/ci.sh motion-sim
+bash scripts/ci.sh simulation
+```
+
+Os comandos não instalam dependências nem acessam destinos físicos. Os outputs
+ficam em `artifacts/ci/` (ignorado pelo Git); `DGBOT_CI_DIR` permite escolher
+outro diretório de build/instalação/resultados. Cada execução de teste ganha um
+diretório próprio, e os cenários dinâmicos usam descoberta local, domínio DDS
+isolado e, quando aplicável, partição Gazebo exclusiva. Não executar gates
+concorrentes na mesma árvore de build. A CI usa executores sequenciais para
+evitar interferência entre os cenários.
+
+As opções `DGBOT_ENABLE_*_TESTS` continuam desligadas por padrão no build normal;
+o script as habilita explicitamente, sem iniciar testes durante o build.
+`static` exclui os testes `*_runtime`; `mock` seleciona somente os gates sem
+Gazebo e os cinco casos mock do bringup; `simulation` seleciona localização,
+SLAM, navegação e bringup integrados. `motion-sim` executa o validador C++ com
+diagonais e movimentos combinados contra ground truth. Logs, XML/JSON e versões
+são publicados como artefatos por 14 dias, inclusive quando um gate falha.
+O resumo de cada gate considera somente XML novo daquela execução, sem somar
+resultados antigos ou contar novamente os wrappers do CTest. Ausência de
+resultados novos reprova o gate, mesmo se um filtro não selecionar testes.
+
+Criar o workflow no repositório não equivale a executá-lo no GitHub: a primeira
+execução remota depende de publicação e Actions habilitado. Não declarar
+aprovação remota apenas com resultados locais.
+
 ## Referências externas
 
 Exemplos e tutoriais devem seguir a política de autoridade, compatibilidade e

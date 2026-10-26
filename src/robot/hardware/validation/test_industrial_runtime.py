@@ -340,13 +340,31 @@ def test_mock_port_conflict_never_contacts_unrelated_listener(rig):
 
 def test_commissioning_refuses_actuator_authority(rig):
     publisher = rig.probe.create_publisher(TwistStamped, '/cmd_vel/safe', 10)
-    rig.probe.wait(lambda: len(rig.probe.get_publishers_info_by_topic('/cmd_vel/safe')) == 1)
-    process = rig.launch()
-    rig.probe.wait(lambda: process.poll() is not None)
-    assert process.returncode != 0
-    assert 'isolated domain' in (rig.path/'launch.log').read_text()
-    assert not {'plc_monitor', 'plc_mock_server'}.intersection(rig.probe.get_node_names())
-    rig.probe.destroy_publisher(publisher)
+    # Seeing one's own publisher in a local graph cache does not establish
+    # that another DDS participant can discover the test fixture yet.
+    context = rclpy.context.Context()
+    rclpy.init(context=context, domain_id=int(rig.env['ROS_DOMAIN_ID']))
+    witness = rclpy.create_node('industrial_fixture_witness', context=context)
+    witness.create_subscription(TwistStamped, '/cmd_vel/safe', lambda msg: None, 10)
+    try:
+        deadline = time.monotonic()+10
+        def visible():
+            return publisher.get_subscription_count() > 0 and \
+                len(witness.get_publishers_info_by_topic('/cmd_vel/safe')) == 1
+
+        while time.monotonic() < deadline and not visible():
+            rclpy.spin_once(witness, timeout_sec=.02)
+            rclpy.spin_once(rig.probe, timeout_sec=.02)
+        assert visible(), 'Fixture was not advertised to another participant graph'
+        process = rig.launch()
+        rig.probe.wait(lambda: process.poll() is not None)
+        assert process.returncode != 0
+        assert 'isolated domain' in (rig.path/'launch.log').read_text()
+        assert not {'plc_monitor', 'plc_mock_server'}.intersection(rig.probe.get_node_names())
+    finally:
+        witness.destroy_node()
+        rclpy.shutdown(context=context)
+        rig.probe.destroy_publisher(publisher)
     rig.report.update(result='PASS', actuator_graph_refused_before_startup=True)
 
 

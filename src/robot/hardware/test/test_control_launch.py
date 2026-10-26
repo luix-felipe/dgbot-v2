@@ -74,3 +74,13 @@ def test_validation_launch_selects_one_backend_and_propagates_failure():
     assert 'OnProcessExit' in source
     assert 'event.returncode != 0' in source
     assert 'ground_truth_bridge' in source
+
+
+def test_extended_motion_is_opt_in_and_reads_controller_geometry():
+    source = _source('validate_motion.launch.py')
+    for name in ('include_diagonals', 'include_combined'):
+        assert f"'{name}', default_value='false'" in source
+        assert f"LaunchConfiguration('{name}'), value_type=bool" in source
+    assert 'config/controllers.yaml' in source
+    assert 'sum_of_robot_center_projection_on_X_Y_axis' in source
+    assert "'kinematic_projection': projection" in source

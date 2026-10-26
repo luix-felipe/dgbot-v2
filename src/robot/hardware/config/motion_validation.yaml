@@ -2,6 +2,8 @@ motion_validator:
   ros__parameters:
     # Safe monitor by default. validate_motion.launch.py explicitly enables motion.
     run_validation: false
+    include_diagonals: false
+    include_combined: false
     backend: monitor
     command_topic: cmd_vel/test
     odometry_topic: odom/raw

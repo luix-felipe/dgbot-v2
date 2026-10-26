@@ -1,5 +1,9 @@
 """Run the automatic Sprint 5 motion validation on mock or Gazebo."""
 
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
+import yaml
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription
@@ -12,6 +16,7 @@ from launch.substitutions import LaunchConfiguration
 from launch.substitutions import PathJoinSubstitution
 
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -31,6 +36,10 @@ def _launch_validation(context):
         raise RuntimeError("backend must be either 'mock' or 'sim'")
 
     package_share = FindPackageShare('dgbot_hardware')
+    controllers = yaml.safe_load((Path(get_package_share_directory('dgbot_hardware')) /
+                                  'config/controllers.yaml').read_text())
+    projection = controllers['mecanum_drive_controller']['ros__parameters']['kinematics'][
+        'sum_of_robot_center_projection_on_X_Y_axis']
     safety_share = FindPackageShare('dgbot_safety')
     backend_launch = 'mock_control.launch.py'
     use_sim_time = False
@@ -99,6 +108,11 @@ def _launch_validation(context):
                 'command_topic': 'cmd_vel/test',
                 'ground_truth_topic': ground_truth_topic,
                 'use_sim_time': use_sim_time,
+                'include_diagonals': ParameterValue(
+                    LaunchConfiguration('include_diagonals'), value_type=bool),
+                'include_combined': ParameterValue(
+                    LaunchConfiguration('include_combined'), value_type=bool),
+                'kinematic_projection': projection,
             },
         ],
     )
@@ -117,6 +131,14 @@ def generate_launch_description():
             'backend',
             default_value='mock',
             description="Validation backend: 'mock' or 'sim'.",
+        ),
+        DeclareLaunchArgument(
+            'include_diagonals', default_value='false',
+            description='Add two diagonal translations to the automatic gate.',
+        ),
+        DeclareLaunchArgument(
+            'include_combined', default_value='false',
+            description='Add constant body-twist arcs and their wheel-sign checks.',
         ),
         DeclareLaunchArgument(
             'gui',

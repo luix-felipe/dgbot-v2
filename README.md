@@ -177,7 +177,7 @@ Arquitetura, API e testes estão em
 - [Backends de movimento e controlador Mecanum](docs/architecture/backends.md)
 - [Modelo e perfil de sensores](docs/architecture/sensors.md)
 - [Segurança lógica e autoridade de comando](docs/architecture/safety.md)
-- [Convenções de desenvolvimento](docs/development/conventions.md)
+- [Convenções de desenvolvimento e CI](docs/development/conventions.md)
 - [Testes e validação do modelo, rodas e sensores](docs/validation/model-sensors.md)
 - [Contratos de arquitetura ROS 2](docs/contracts.md)
 - [Hardware físico do AMR](docs/hardware.md)

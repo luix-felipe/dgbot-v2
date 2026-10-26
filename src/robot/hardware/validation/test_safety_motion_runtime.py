@@ -53,9 +53,11 @@ class Probe(Node):
         values = {entry.key: entry.value for entry in self.status.values}
         return f'{self.status.message}: {values}'
 
-    def wait(self, predicate, timeout=10.0):
+    def wait(self, predicate, timeout=10.0, command_x=None):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
+            if command_x is not None:
+                self.publish(command_x)
             rclpy.spin_once(self, timeout_sec=0.02)
             if predicate():
                 return
@@ -213,9 +215,10 @@ def test_estop_source_loss_and_safety_restart_stop_mock_wheels(rig):
     time.sleep(0.4)
     rclpy.spin_once(probe, timeout_sec=0.05)
     assert probe.stopped(), 'Restart moved without a fresh command'
-    probe.stream(1.0)
     try:
-        probe.wait(probe.moving, 3)
+        # Observe recovery while fresh commands are still being sent. Waiting
+        # only after a fixed stream conflates DDS rematching with source loss.
+        probe.wait(probe.moving, 3, command_x=0.1)
     except AssertionError as error:
         raise AssertionError(f'Restart did not accept fresh command; {probe.status_text()}') from error
     assert backend.poll() is None

@@ -301,8 +301,13 @@ def test_frozen_sim_clock_fails_closed_despite_live_commands(rig):
     runtime.start(use_sim_time=True)
     sim_seconds = 10.0
 
-    deadline = time.monotonic() + 1.0
-    while time.monotonic() < deadline:
+    # Discovery/process startup is not the watchdog under test. Keep advancing
+    # time until an actual nonzero safe output is observed, then freeze it.
+    probe.wait(lambda: probe.clock.get_subscription_count() > 0 and
+               probe.nav.get_subscription_count() > 0, 10)
+    deadline = time.monotonic() + 5.0
+    while time.monotonic() < deadline and not (
+            probe.safe is not None and probe.safe.twist.linear.x > 0):
         sim_seconds += 0.02
         sim_time = rclpy.time.Time(seconds=sim_seconds)
         clock = Clock()
@@ -311,7 +316,8 @@ def test_frozen_sim_clock_fails_closed_despite_live_commands(rig):
         probe.publish(probe.nav, x=0.1, stamp=sim_time)
         rclpy.spin_once(probe, timeout_sec=0.02)
         time.sleep(0.02)
-    probe.wait(lambda: probe.safe is not None and probe.safe.twist.linear.x > 0, 10)
+    assert probe.safe is not None and probe.safe.twist.linear.x > 0, \
+        'Safety never accepted commands with a progressing simulation clock'
 
     sim_time = rclpy.time.Time(seconds=sim_seconds)
     started = time.monotonic()

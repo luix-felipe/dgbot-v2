@@ -25,7 +25,7 @@ public:
 
 private:
   enum class Phase {WAITING, SETTLING, MOVING, STOPPING, COMPLETE};
-  enum class PrimaryAxis {X, Y, YAW, DIAGONAL};
+  enum class PrimaryAxis {X, Y, YAW, DIAGONAL, COMBINED};
 
   struct PlanarPose
   {
