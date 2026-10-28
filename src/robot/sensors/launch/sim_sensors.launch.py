@@ -1,4 +1,7 @@
-"""Launch wheel control and all simulated DGBOT sensors."""
+"""Compose Gazebo wheels/sensors for factory, EKF, SLAM and Nav2 profiles.
+
+This is the simulation domain entry point, not the planned physical sensor bench.
+"""
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -68,6 +71,7 @@ def generate_launch_description():
 
     # Gazebo Harmonic labels the RGB-D cloud as optical without rotating its
     # native +X-forward values. This node performs the missing axis conversion.
+    # Never reuse it automatically after a physical camera's optical output.
     point_cloud_corrector = Node(
         package='dgbot_sensors',
         executable='rgbd_point_cloud_corrector',

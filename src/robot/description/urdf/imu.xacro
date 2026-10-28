@@ -4,6 +4,8 @@
   <!--
     Provisional IMU frame at the chassis reference. The simulated sensor uses
     this frame; its physical pose remains a commissioning measurement.
+    The Sprint 14 IMU source/native frame is not selected or implemented here;
+    changing a physical message header alone would not calibrate its axes.
   -->
   <link name="imu_link"/>
 

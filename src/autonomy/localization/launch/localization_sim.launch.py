@@ -1,4 +1,4 @@
-"""Launch the factory simulation with one DGBOT local-state EKF."""
+"""Compose factory simulation, EKF, passive health monitoring and logical safety."""
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -13,7 +13,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    """Compose sensors, ground truth, EKF, and the localization RViz profile."""
+    """Reuse the sensor profile with one odom TF authority and localization RViz."""
     localization_share = FindPackageShare('dgbot_localization')
     sensor_share = FindPackageShare('dgbot_sensors')
     safety_share = FindPackageShare('dgbot_safety')
@@ -52,6 +52,8 @@ def generate_launch_description():
         }.items(),
     )
 
+    # Validation reference only: ground truth is not an EKF measurement or a
+    # second odom TF authority. Production inputs remain wheel odometry and IMU.
     ground_truth_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -107,6 +109,9 @@ def generate_launch_description():
         }.items(),
     )
 
+    # Standalone simulation defaults to logical safety enabled. Integrated
+    # bringup overrides this to false until its supervisor establishes readiness.
+    # Neither mode authorizes physical actuation.
     arguments = [
         DeclareLaunchArgument('safety_enabled_on_start', default_value='true',
                              description='Bringup supervisor starts safety disabled until ready.'),

@@ -16,7 +16,7 @@ imu/data ── wz ──────┘           │
 sem ser uma medição ou uma nova autoridade de TF. O comando é `TwistStamped`
 em `base_footprint` e usa o relógio da simulação. O EKF oficial exige esse
 frame corporal ou frame vazio; não transforma automaticamente um comando
-carimbado em `base_link`. Produtores do DGBOT agora usam `base_footprint`.
+carimbado em `base_link`. Produtores do DGBOT usam `base_footprint`.
 
 O timeout de controle é `0,5 s`, igual ao watchdog de referência do
 controlador. Ao expirar, a predição passa a modelar desaceleração para zero,
@@ -27,8 +27,9 @@ As covariâncias continuam crescendo sem correções e a saúde permanece falsa.
 
 No launch `localization_sim.launch.py`, o parâmetro `enable_odom_tf` do
 controlador é forçado para `false`. O EKF usa `publish_tf: true`; portanto há
-uma única autoridade para `odom -> base_footprint`. Os launches anteriores
-mantêm `enable_odom_tf: true` por padrão e continuam autônomos.
+uma única autoridade para `odom -> base_footprint`. Perfis de rodas/sensores
+sem EKF mantêm `enable_odom_tf: true` por padrão; não devem executar junto com
+um perfil EKF no mesmo grafo.
 
 ## Variáveis fundidas
 
@@ -53,9 +54,11 @@ evita assumir uma referência mundial ainda não calibrada.
 
 - `world_frame: odom`: estimativa local contínua, apropriada ao controle local;
 - `base_link_frame: base_footprint`: frame planar do AMR;
-- `/odometry/filtered`: saída para os futuros consumidores de autonomia;
+- `/odometry/filtered`: estimativa consumida pelos perfis de SLAM e Nav2;
 - `map -> odom`: ausente no perfil EKF isolado; o
-  [perfil de mapeamento da Sprint 8](mapping.md) adiciona o SLAM como autoridade.
+  [perfil de mapeamento](mapping.md) usa SLAM como autoridade, enquanto o
+  [perfil de navegação](navigation.md) usa AMCL. São alternativas, nunca duas
+  autoridades simultâneas.
 
 O perfil é bidimensional (`two_d_mode: true`) e publica a 30 Hz. Após 0,2 s
 sem correções, o EKF executa predição. A ausência individual de uma fonte não

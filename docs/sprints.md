@@ -653,6 +653,10 @@ runtimes, 5 de bringup sem Gazebo e 22 medições de movimento no Gazebo
 aprovados. Os novos testes já estão incluídos nos totais de seus respectivos
 gates; não somar 55 novamente. Evidências, versões e limites em
 [validação industrial](validation/industrial.md#execução-local--26102026).
+Essas contagens pertencem ao ensaio de 26/10/2026. Na revisão de 28/10, os
+logs temporários originais estavam indisponíveis; o
+[registro de rastreabilidade](validation/industrial.md#rastreabilidade--revisão-de-28102026)
+documenta a limitação, sem representar reexecução ou novo aceite.
 
 Cada etapa termina com revisão de evidências. Falha de um gate interrompe a
 progressão; reconectar, reiniciar ou repetir até passar não substitui análise
@@ -810,28 +814,229 @@ Sprints 14–17; não simular sensores para satisfazer prontidão do perfil real
 
 ## Sprint 14 — Sensores físicos
 
-**Objetivo:** integrar e calibrar a percepção usada no robô real.
+**Objetivo:** disponibilizar percepção física rastreável — LiDAR, RGB-D e
+IMU — com TF, unidades, tempo, qualidade e recuperação caracterizados antes
+da localização/navegação real.
 
-O histórico documenta uma bancada com OLEI LR-1BS5H e D455, mas a seleção do
-LiDAR a integrar precisa ser confirmada no AMR antes de escolher o driver.
+**Estado:** Planejada em **28/10/2026**, após estudo do histórico `faa4ae8`,
+dos contratos atuais e das [fontes técnicas](references.md#estudo-direcionado-à-sprint-14).
+Nenhum driver foi instalado/iniciado, sensor configurado ou código de runtime
+alterado nesta revisão. A Sprint 13 permanece parcial no commit `3a14b7f`.
 
-**Entregas**
+### Escopo e dependências
 
-- seleção confirmada do LiDAR e driver compatível;
-- `sick_scan_xd` quando o modelo físico for suportado;
-- `realsense2_camera`;
-- fonte de IMU real;
-- TF extrínseca, rede, USB e sincronização temporal caracterizadas.
+O perfil `real_sensors` será uma **bancada sem autoridade de movimento**:
+drivers físicos, descrição/TF, diagnóstico, RViz opcional e captura de dados.
+Não carrega Gazebo, `ros_gz_bridge`, controller manager, mock de rodas, cliente
+industrial, EKF, SLAM ou Nav2; não publica intenção de velocidade nem chama
+armamento. Não cria `/system/ready=true` a partir de sensores saudáveis.
 
-**Critério de saída**
+É possível prepará-lo em paralelo à Sprint 13. Para operar sensores montados
+no AMR, porém, exigir procedimento independente de bloqueio de tração,
+alimentação/montagem verificadas e responsável pela bancada. Ensaios que
+movam a base dependem dos gates físicos da Sprint 13; não fazem parte do
+aceite estacionário de sensores. A Sprint 15 depende de ambas as entregas
+físicas, não apenas de seus testes offline.
 
-- frequências, latências, perdas e largura de banda são medidas em mais de um
-  ensaio;
-- frames refletem a montagem mecânica final;
-- bags permitem desenvolvimento offline;
-- falha ou degradação de cada sensor é diagnosticada.
+### Estratégia recomendada e decisões de 14A
 
-**Estado:** Planejada.
+| Item | Recomendação | Confirmação necessária |
+|---|---|---|
+| LiDAR | Identificar o instalado; OLEI LR-1BS5H é evidência histórica, não seleção aprovada | Placa/modelo/firmware, manual de protocolo, interface e montagem |
+| Driver LiDAR | Preferir driver mantido e compatível; `sick_scan_xd` somente para modelo SICK suportado | Build Jazzy e teste do modelo/release escolhido; um driver OLEI de outro modelo não comprova compatibilidade |
+| OLEI, se confirmado | Parser/reassembler C++ testável fora do ROS, caso não haja driver adequado | Manual e capturas autorizadas para validar o protocolo legado; licença antes de reutilizar código externo |
+| RGB-D | `realsense2_camera`, selecionando unidade explícita, sem escolher a primeira câmera disponível | D455/variante, serial, firmware, USB 3, perfis anunciados e combinação wrapper/SDK |
+| IMU | Avaliar primeiro a IMU integrada da D455; sensor separado apenas se os requisitos não forem atendidos | Streams da unidade, ruído/bias, montagem, vibração, tempo e disponibilidade requeridos |
+| TF interno RealSense | Preferir o driver como autoridade das extrínsecas calibradas; URDF apenas para a montagem no chassi | Revisão explícita dos contratos antes de implementar a exceção física |
+
+A D455 possui acelerômetro/giroscópio, mas isso não confirma a disponibilidade
+ou suficiência da unidade instalada. Seu uso também cria uma dependência comum
+USB/alimentação com a câmera, que deve entrar na análise de falhas. A
+unificação de accel/gyro não produz orientação absoluta: sem orientação
+estimada, usar a semântica de indisponibilidade de `sensor_msgs/Imu`, não um
+quaternion de yaw fictício. A seleção de variáveis e ajuste do EKF ficam na
+Sprint 15; o baseline atual usa somente velocidade angular z da IMU.
+
+### Etapas e gates de execução
+
+| Etapa | Entrega | Gate de saída |
+|---|---|---|
+| **14A — Inventário e contratos** | Modelos, documentação, versões, perfis, tópicos/frames, autoridade TF, política de tempo e matriz de tolerâncias | Decisões registradas antes de ligar drivers físicos; revisão de segurança da bancada |
+| **14B — Infraestrutura e aceite offline** | Perfil explícito `real_sensors`, monitor C++, fixtures, replay e CI sem hardware | Configuração inválida/ausente recusada; nenhum componente de tração ou dado simulado apresentado como real |
+| **14C — LiDAR isolado** | Driver e `/scan` validados com alvos conhecidos, captura/reassembly, ângulos, alcance e tempo | Parser e semântica do scan aprovados; perdas/scan incompleto não viram espaço livre válido |
+| **14D — RGB-D e IMU isoladas** | RGB/depth/CameraInfo, IMU candidata e nuvem opcional, por unidade explícita | Unidades, alinhamento, covariâncias, eixos, frames e limites de USB/CPU medidos |
+| **14E — Montagem, tempo e operação conjunta** | Extrínsecas finais, orçamento de banda/latência e diagnóstico de falhas | Conjunto satisfaz limites acordados, inclusive durante gravação e reconexão |
+| **14F — Aceite e dados para a Sprint 15** | Ensaios repetidos, bags e manifest de calibração reproduzíveis | Todos os gates físicos aprovados; replay isolado útil e relatório com evidências |
+
+As etapas podem ter software pronto sem aceite físico. Sensor ausente ou sem
+manual deixa o gate correspondente pendente; não usar bridge Gazebo ou dado
+sintético para satisfazer a prontidão física. A restauração de conectividade
+não libera movimento nem reaproveita calibração de outra unidade.
+
+### 14B — Organização prevista, sem novos pacotes por fabricante
+
+- **`dgbot_sensors`:** launches Python pequenos por driver e composição,
+  YAML por finalidade, código C++ de aquisição/adaptação quando necessário,
+  `sensors_health_monitor`, testes e fixtures. Reutilizar o driver oficial da
+  câmera; não reimplementar librealsense. Python permanece para launch/testes.
+- **`dgbot_description`:** parametrizar a composição de frames para separar
+  baseline simulado e montagem física. Preservar CAD/malhas e valores padrão
+  de simulação; não duplicar o URDF inteiro em outra pasta.
+- **`dgbot_bringup/real_sensors.launch.py`:** entrada de bancada proposta,
+  sem habilitar `backend:=real` nos launches de movimento. Reutilizar lock e
+  preflight do grafo; recusar `/clock`, produtores concorrentes e configuração
+  física implícita. Não inventar `/joint_states`, `/odom` ou TF de localização
+  para fazer o RViz/monitor parecer pronto; usar `base_link` como fixed frame.
+- **Configuração física:** unidade/NIC/destino/porta e arquivo de calibração
+  explícitos, sem IP/serial do AMR no Git. Endpoints sintéticos usam loopback
+  e política distinta; não podem ser promovidos a físicos por fallback.
+- **Dependências:** preferir pacotes Jazzy compatíveis e fixar versões;
+  build de fonte somente quando necessário, em overlay controlado. Não
+  misturar SDKs/instalações RealSense nem fazer flash de firmware, reset de
+  fábrica ou escrita de calibração persistente automaticamente.
+
+Na inspeção de 28/10, `ros2 pkg prefix` não encontrou `realsense2_camera`,
+`realsense2_description` ou `sick_scan_xd` no ambiente ROS consultado. Isso
+não identifica dispositivos conectados nem autoriza instalar todos os drivers:
+selecionar o LiDAR primeiro e definir as dependências em 14A.
+
+### LiDAR: revisar o legado, não restaurá-lo diretamente
+
+O Python histórico recebia UDP em endereço genérico, aceitava o magic do
+pacote e montava scans por wrap angular. Não limitava o trabalho por callback
+nem validava origem, versão/modelo e completude de uma volta como exigiremos
+agora. A informação de direção era extraída, mas não usada na ordenação.
+
+Se OLEI for confirmado, planejar:
+
+- aquisição com origem/interface permitidas, prazos finitos, buffers e
+  processamento limitados; parser puro separado de socket/publicação;
+- validação de tamanho, campos, modelo/versão, escala e limites do manual;
+  duplicatas, perda, inversão de ordem, reset e rotação incorreta testados;
+- uma volta não pode misturar pacotes de ciclos diferentes. Definir cobertura
+  mínima, timeout e política de descarte/degradação de scan incompleto;
+- não representar pacote ausente/erro como retorno sem obstáculo. Distinguir
+  inválido, abaixo do mínimo e sem retorno conforme protocolo/REP-117;
+- validar zero angular, sentido e montagem com alvos à frente/esquerda/direita,
+  sem assumir `ângulo bruto - 180°` apenas porque o legado usava essa regra;
+- respeitar `LaserScan`: stamp da aquisição do primeiro raio, não da publicação;
+  `time_increment` vem do intervalo real entre raios. Para rotação uniforme
+  documentada, é proporcional ao passo angular sobre a volta completa, não
+  `scan_time/(N-1)` do recorte de 270°;
+- caracterizar clock do dispositivo, unidade, rollover, reboot e associação ao
+  tempo ROS. Se só houver estimativa pelo host, declarar método e incerteza;
+  não vender esse valor como latência de aquisição exata.
+
+As 819 amostras do simulador e as 1201 registradas no driver antigo não são
+configurações físicas intercambiáveis. Também não herdar seu alcance mínimo,
+taxa, porta, offsets ou o protocolo incompleto apenas de um datasheet comercial.
+
+### RGB-D, IMU e TF: proposta para revisão dos contratos
+
+Manter os nomes públicos de imagens/scan e acrescentar, na revisão contratual,
+`camera/depth/camera_info`, além da distinção explícita entre depth nativo e
+depth alinhado à cor. Cada imagem deve usar a calibração e o frame do seu
+próprio fluxo; não publicar imagem alinhada no tópico de depth nativo.
+
+Recomendação de autoridade para o perfil físico:
+
+```text
+base_link → camera_link                         robot_state_publisher
+                 → frames internos calibrados   realsense2_camera
+base_link → lidar_mount_link → laser_frame       robot_state_publisher
+```
+
+Isso exige revisar a regra atual que deixa todos os frames de sensores com
+o URDF. No perfil físico, omitir do RSP as mesmas arestas internas publicadas
+pelo driver; no simulado, manter o baseline atual. Uma alternativa de exportar
+extrínsecas para o URDF e desabilitar TF do driver só será usada se a revisão
+exigir, sempre ligada à unidade/calibração e sem duas autoridades.
+
+Se a IMU escolhida for a D455, preferir o frame nativo efetivamente publicado
+e sua TF calibrada no perfil físico de `imu/data`; propor essa exceção na
+revisão contratual, mantendo `imu_link` no simulado. Não trocar apenas o
+`header.frame_id` para parecer estar no centro do chassi. Caso se exija
+normalização, transformar vetores e covariâncias corretamente, preservando
+origem e timestamp. O monitor de localização já permite configurar `imu_frame`;
+o perfil real futuro deverá apontar para o frame aprovado.
+
+Validar encoding/escala do depth e geometria da nuvem; aplicar REP-118 quando
+usar `16UC1` em mm ou `32FC1` em m. Nunca passar nuvem física pelo
+`rgbd_point_cloud_corrector`, cuja rotação corrige somente o Gazebo.
+Começar com fluxos essenciais e habilitar alinhamento/nuvem após medir a
+carga. Para a IMU candidata, comparar unificação/interpolação de accel/gyro
+com os dados de origem; medir atraso, bias, ruído, sinais, gravidade e efeito
+térmico/vibração. Sem yaw absoluto fictício ou covariância nula como certeza.
+
+### Saúde, tempo e QoS
+
+Planejar `sensors/status` (`DiagnosticArray`) e `sensors/health` (`Trigger`),
+com nomes de componentes estáveis e estado inicial inválido. São propostas a
+revisar antes de codificar, não novas APIs já implementadas. O monitor é
+passivo, não reinicia drivers em loop nem acessa atuadores. Deve distinguir
+dispositivo conectado, dado chegando e medida utilizável.
+
+Validar conteúdo, idade de aquisição/chegada, sequência quando disponível,
+unidades, frames, TF no tempo da medida e perfil/calibração. Stamp repetido,
+futuro, regressivo ou congelado não renova a validade por haver callback novo.
+Publicar taxas/perdas/idade por fluxo, temperatura/USB quando disponíveis e
+motivo de degradação. Consumidores também expiram o próprio diagnóstico.
+Essa expiração se aplica aos fluxos de medição: `tf_static` e calibração
+intrínseca persistente não ficam inválidos apenas porque seu stamp é antigo;
+devem corresponder à unidade, ao perfil e à sessão de calibração vigentes.
+
+`real_sensors` usa `use_sim_time=false`; idade de chegada/deadlines usa relógio
+monotônico. Sincronismo entre streams da câmera não comprova sincronismo
+com LiDAR/host. Medir offset/drift entre domínios de relógio e não supor PTP
+ou timestamp de hardware onde o dispositivo/driver não os oferecem.
+
+Verificar compatibilidade QoS entre driver, monitor, RViz e gravador, não só
+taxa via CLI. Partir do contrato `sensor_data` e documentar ajustes suportados
+por cada driver; usar política adequada de `tf_static` na gravação/reprodução.
+Para LiDAR rotativo, separar idade do primeiro raio, janela de aquisição e
+atraso adicional: o P95 de 50 ms do Gazebo não é tolerância física aprovada.
+
+### Matriz de falhas, medições e critério de saída
+
+| Ensaio | Evidência exigida |
+|---|---|
+| UDP truncado/duplicado/fora de ordem, origem errada, scan parcial | Parser limitado; sem volta misturada ou espaço livre inventado; degradação explícita |
+| Ethernet/USB removido, processo morto, câmera errada após reconexão | Expiração no prazo acordado, identidade conferida e recuperação observável, sem fallback simulado |
+| Clock congelado/regressivo, bag antigo, TF duplicada/incorreta | Invalidez detectada sem trocar stamp por `now()` para esconder a falha |
+| IMU estacionária e em poses/rotações conhecidas na bancada apropriada | Bias/ruído/covariância, eixo/sinal, gravidade, ausência de orientação e repetibilidade registrados |
+| Alvos de distância/ângulo e RGB-D em posições conhecidas | Erro/range/cobertura, intrínsecas, extrínsecas e alinhamento dentro de tolerâncias acordadas |
+| Todos os fluxos + RViz + gravação, disco lento/cheio e CPU sob carga | Throughput, gaps, latências P95/P99, memória e armazenamento caracterizados; IMU/scan não mascarados pela nuvem |
+
+Fechar em 14A, por fluxo: perfil/taxa e faixa aceitável, cobertura mínima,
+limites de erro, gaps/perdas, offset/drift, idades P95/P99, timeout de saúde e
+recuperação, tolerância TF/calibração e orçamento de CPU/USB/rede/disco.
+Limites físicos não serão copiados do simulado. Proposta de repetibilidade:
+três sessões independentes, com duração e aquecimento definidos antes do
+ensaio; nenhuma tolerância é alterada depois para tornar um resultado aprovado.
+
+Gerar bags curtos por cenário e manifest com revisão Git, unidade/firmware,
+drivers/SDK/kernel, calibração, montagem, parâmetros, QoS e política de tempo.
+Definir volume/duração antes de gravar RGB-D/nuvens; nada de captura ilimitada
+ou `ros2 bag record -a` indiscriminado. Identidades/capturas físicas ficam em
+artefatos locais controlados, não nos fixtures públicos da CI.
+
+Replay é offline e isolado do perfil físico, com relógio próprio e allowlist
+de tópicos. Não reproduz comandos, diagnósticos de prontidão/armamento ou
+serviços; não inicia drivers ao mesmo tempo. Fixtures sintéticos e bags
+históricos não viram evidência de montagem atual. CI cobre parser/monitor,
+preflight, TF e falhas em loopback/replay, além da regressão simulada existente;
+o aceite físico continua sendo um gate manual com relatório separado.
+
+**Saída da sprint:** 14A–14F aprovados, três modalidades físicas selecionadas e
+caracterizadas — LiDAR, RGB-D e IMU; a D455 pode prover as duas últimas —,
+montagem final e dados
+reproduzíveis entregues à Sprint 15. Isso não libera tração ou comprova
+conformidade de proteção física; LiDAR de navegação e câmera não se tornam
+sensores de segurança certificados por estarem integrados ao ROS.
+
+**Primeiro passo de execução:** 14A — confirmar qual LiDAR está instalado,
+identificar a D455 e obter os respectivos manuais/perfis; decidir a IMU e a
+autoridade TF. Depois implementar 14B, sem iniciar hardware por suposição.
 
 ## Sprint 15 — Localização e navegação reais
 
@@ -925,6 +1130,9 @@ Estas observações orientam novos testes, mas não comprovam o estado atual:
 | Autoridade de odometria e TF | Sprint 5 |
 | Nomes da cadeia de comando e prioridades | Sprint 10 |
 | Modelo exato do LiDAR físico | Sprint 14 |
+| Fonte de IMU, versão driver/SDK e perfis físicos dos sensores | Sprint 14A |
+| Autoridade TF interna da câmera e frame físico de `imu/data` | Sprint 14A, antes de alterar os contratos/URDF |
+| Tempo, QoS, calibração e orçamentos de qualidade/banda dos sensores | Sprint 14A, antes dos ensaios 14C–14F |
 | Mapa oficial do CLP e backend industrial | Sprint 12 |
 | Divisão da cinemática ROS/CLP e protocolo coerente dos quatro eixos | Sprint 13A, antes do backend de escrita |
 | Modo/PDO dos drives, permissivos, limites e orçamento de parada | Sprint 13A; antes de qualquer ensaio físico correspondente |

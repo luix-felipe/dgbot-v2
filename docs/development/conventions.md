@@ -47,6 +47,129 @@ colcon test
 colcon test-result --verbose
 ```
 
+## Dependências Python e ROS
+
+O [requirements.txt](../../requirements.txt) declara as dependências Python
+externas diretas: NumPy para validação numérica, pytest para testes e PyYAML
+para configuração/exportação. Ele não instala o workspace ROS, drivers,
+Gazebo ou bibliotecas nativas. Essas dependências continuam declaradas nos
+`package.xml` e devem ser resolvidas por apt/rosdep para o Jazzy.
+
+No ambiente padrão Ubuntu 24.04, preferir `python3-numpy`, `python3-pytest` e
+`python3-yaml` via apt/rosdep. Pacotes como `rclpy`, `launch`, `launch_ros`,
+`ament_index_python`, `xacro` e mensagens ROS não entram no requirements de
+PyPI; precisam do underlay/overlay corretos. A CI continua usando apt/rosdep,
+sem substituir bibliotecas ROS por pacotes pip de mesmo nome.
+
+Para ferramentas Python em ambiente virtual opcional, usar o Python 3.12 do
+sistema e preservar acesso aos pacotes apt. Com `python3-venv` instalado:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+/usr/bin/python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+# Para testes que importam pacotes deste workspace, depois do build:
+source install/setup.bash
+```
+
+Não usar `sudo pip`, `--break-system-packages`, Conda ou outro Python para
+substituir o interpretador das extensões binárias do ROS. O venv é opcional;
+o fluxo Make/colcon padrão usa o ambiente Jazzy/Ubuntu. Desativá-lo antes de
+build/aceite se alterar a seleção de interpretador ou módulos do sistema.
+
+As faixas do requirements mantêm o baseline NumPy 1.x e evitam mudanças de
+major não avaliadas; não são um lock integral nem uma garantia de segurança
+de todas as versões permitidas. A configuração local observada em 28/10/2026
+usa NumPy 1.26.4, pytest 7.4.4 e PyYAML 6.0.1, fornecidos pelo Ubuntu, com seus
+patches de distribuição. Alterar faixas/major exige validação e registro;
+não congelar wheels antigos de PyPI como se incluíssem patches do Ubuntu.
+
+As regras de contribuição para agentes ficam no
+[AGENTS.md da raiz](../../AGENTS.md), seguindo a
+[convenção documentada do Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+
+## Atalhos do workspace com Make
+
+O [Makefile](../../Makefile) segue a organização por etapas e a ajuda extraída
+de descrições `##` da [referência RV32-multicycle](https://github.com/cmosuea-arch/RV32-multicycle/blob/main/Makefile).
+A organização foi adaptada ao ROS; não foram importados scripts/receitas do
+projeto de processador. Diferentemente da referência, o alvo padrão é `help`,
+sem execução automática de build, testes ou simulação.
+
+As receitas delegam a [scripts/ws.sh](../../scripts/ws.sh), que usa Bash,
+carrega Jazzy e, quando necessário, o overlay. `colcon` continua responsável
+por compilar/testar e os launches existentes mantêm as validações de perfil,
+grafo e prontidão. Não há lógica de driver ou safety no Makefile.
+
+| Grupo | Alvos |
+|---|---|
+| Ambiente | `help`, `doctor`, `list` |
+| Build/teste local | `build`, `test`, `test-results`, `test-tools` |
+| Perfis | `description`, `base`, `sim`, `localization`, `slam`, `navigation`, `mission`, `commissioning` |
+| Consulta/encerramento | `status`, `health`, `shutdown` |
+| CI | `ci`, `ci-build`, `ci-static`, `ci-mock`, `ci-motion-sim`, `ci-simulation` |
+
+```bash
+make build PACKAGES=dgbot_sensors BUILD_TYPE=Debug
+make base BACKEND=sim HEADLESS=true GUI=false
+make sim HEADLESS=true GUI=false RVIZ=false
+make navigation MAP="/caminho com espaços/map.yaml"
+make health
+make shutdown
+make ci  # build -> static -> mock, sem Gazebo
+```
+
+`PACKAGES` vazio seleciona todo o workspace. No build usa `--packages-up-to`,
+incluindo dependências locais; no teste usa `--packages-select`. `make test`
+exige build/overlay existentes, executa sequencialmente e sempre mostra o
+relatório mesmo quando há falha. Um resultado posterior bem-sucedido não
+apaga o código de erro anterior. `test-results` apenas consulta o build local.
+
+Variáveis exportadas: `ROS_SETUP` (padrão `/opt/ros/jazzy/setup.bash`), `OVERLAY`
+(`install/setup.bash`, relativo à raiz ou absoluto), `BUILD_TYPE`, `PACKAGES`,
+`BACKEND`, `GUI`, `HEADLESS`, `RVIZ`, `PAYLOAD`, `AUTO_ARM`, `MAP`, `PARAMS_FILE`
+e `MISSION_FILE`. Booleanos usam `true`/`false`; seleção de pacote usa nomes
+separados por espaços. Arquivos de navegação são passados como argumentos
+individuais, sem `eval`. Não há encaminhamento genérico de `LAUNCH_ARGS`.
+
+`BACKEND` só admite `mock`/`sim` nos perfis compatíveis. Sem valor, `base` e
+`description` usam mock, e os demais perfis de movimento usam sim. Navegação
+não executa missão por padrão; `make mission` faz opt-in explícito. O default
+`AUTO_ARM=true` conserva o comportamento do supervisor **mock/sim**, não é
+armamento de hardware físico. A fonte de teste fica desabilitada. `status`,
+`health` e `shutdown` usam o `ROS_DOMAIN_ID` do terminal; aceitação de shutdown
+não comprova a conclusão da sequência nem parada física.
+
+`commissioning` não aceita troca para transporte físico. Alvos `real`,
+`hybrid` e `real-sensors` falham explicitamente, sem fallback. Não há `clean`,
+`setup`, instalação com sudo, reset de falhas ou serviço de armamento nos
+atalhos. Usar os procedimentos de cada sprint para ações físicas.
+
+Build/testes locais usam `build/`, `install/` e `log/`; os alvos `ci-*` usam o
+overlay próprio de `scripts/ci.sh`, que continua escolhendo o underlay Jazzy e
+respeitando `DGBOT_CI_DIR`, `DGBOT_CI_WORKERS` e `DGBOT_CI_DOMAIN_ID`. Não
+confundir os dois overlays: `make build` não prepara `make ci-static`; para
+isso executar `make ci-build`. Um override de `ROS_SETUP` não reconfigura a CI.
+
+`.NOTPARALLEL` impede que `make -j` execute alvos simultâneos neste arquivo;
+um lock também rejeita build/test local de outra invocação. Isso não altera
+o paralelismo interno do compilador. Perfis ROS continuam usando seus locks
+de domínio; executar somente um perfil completo por domínio DDS.
+
+`make test-tools` usa ferramentas falsas em diretórios temporários, sem ROS,
+DDS, Gazebo ou dispositivos. O gate `ci-static` também executa esses testes e
+inclui seu JUnit no resumo, mantendo a recusa de um gate colcon vazio. A
+prévia `make -n <alvo>` mostra a receita sem executar o helper ou carregar ROS.
+
+Verificação local em 28/10/2026: 37 testes dos atalhos aprovados, `doctor` e
+`list` executados, build de `dgbot_description` concluído por `make build
+PACKAGES=dgbot_description` e suas três suítes/30 casos aprovados por `make
+test PACKAGES=dgbot_description`. O resumo padrão do colcon também conta os
+três wrappers CTest (33 no total), não 33 casos distintos. Nenhum launch,
+serviço ROS, Gazebo ou hardware foi iniciado nesse aceite; o workflow remoto
+e os gates completos de CI não foram executados nesta alteração.
+
 ## CI e regressão reproduzível
 
 O workflow [Jazzy contracts and simulation](../../.github/workflows/ci.yml)

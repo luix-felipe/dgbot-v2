@@ -57,6 +57,12 @@ DGBOT_VALIDATION_DIR="$(mktemp -d "$ci_dir/results/${ci_mode}.XXXXXX")"
 touch "$DGBOT_VALIDATION_DIR/started"
 
 ci_test_status=0
+if [[ "$ci_mode" == static ]]; then
+  # Exercise the command interface with fake tools, without launching ROS.
+  python3 -m pytest scripts/test_ws.py -q \
+    --junitxml="$DGBOT_VALIDATION_DIR/tools.xunit.xml" \
+    2>&1 | tee "$DGBOT_VALIDATION_DIR/tools.log" || ci_test_status=$?
+fi
 if [[ "$ci_mode" == motion-sim ]]; then
   timeout --signal=INT --kill-after=15s 150s ros2 launch dgbot_hardware \
     validate_motion.launch.py backend:=sim gui:=false headless:=true \
@@ -87,6 +93,9 @@ mkdir -p "$DGBOT_VALIDATION_DIR/xml"
 if [[ -z "$(find "$DGBOT_VALIDATION_DIR/xml" -type f -name '*.xml' -print -quit)" ]]; then
   printf 'No fresh test XML generated; refusing an empty green gate.\n' >&2
   ci_test_status=1
+fi
+if [[ -f "$DGBOT_VALIDATION_DIR/tools.xunit.xml" ]]; then
+  cp "$DGBOT_VALIDATION_DIR/tools.xunit.xml" "$DGBOT_VALIDATION_DIR/xml/"
 fi
 colcon test-result --test-result-base "$DGBOT_VALIDATION_DIR/xml" --verbose \
   2>&1 | tee "$DGBOT_VALIDATION_DIR/test-results.log" || ci_test_status=$?

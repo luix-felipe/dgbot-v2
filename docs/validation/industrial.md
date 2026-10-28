@@ -105,11 +105,16 @@ não somar também os wrappers do CTest.
 
 ```bash
 export DGBOT_CI_DIR=/tmp/dgbot-sprint13-validation
-bash scripts/ci.sh build
-bash scripts/ci.sh static
-bash scripts/ci.sh mock
-bash scripts/ci.sh motion-sim
+make ci-build
+make ci-static
+make ci-mock
+make ci-motion-sim
 ```
+
+Esses alvos delegam a `scripts/ci.sh`, com overlay próprio e o mesmo lock;
+não reutilizam o build local de `make build`. Para uma nova execução, escolha
+um diretório de artefatos exclusivo e preserve logs/XML e um resumo com versões
+e identificação da árvore testada antes de remover os arquivos temporários.
 
 `build` habilita `DGBOT_ENABLE_TRACTION_TESTS=ON`; fora desse runner, adicionar
 essa opção a `colcon build --cmake-args` para registrar os testes de rede.
@@ -150,6 +155,10 @@ e integração operacional do supervisor real. Não simular uma IMU ou habilitar
 `auto_arm` para contornar esses requisitos.
 
 ### Execução local — 26/10/2026
+
+Registro histórico do ensaio. Os resultados abaixo não foram reexecutados
+na revisão documental de 28/10/2026; a disponibilidade das evidências está
+descrita na [revisão de rastreabilidade](#rastreabilidade--revisão-de-28102026).
 
 Árvore de trabalho baseada no commit `91548ff`, com alterações não commitadas.
 Build dos sete pacotes em `/tmp/dgbot-sprint13.afu4JX`, sem alterar a instalação
@@ -199,3 +208,22 @@ alterações; as escritas do novo protocolo ocorreram somente no peer sintético
 **Situação:** protótipo offline validado; Sprint 13 ainda em andamento, com
 revisão física de 13A e gates 13C–13E pendentes. Nenhum teste confirma E-stop,
 STO, permissivo, encoder ou parada física do AMR.
+
+### Rastreabilidade — revisão de 28/10/2026
+
+O diretório `/tmp/dgbot-sprint13.afu4JX` não está mais disponível nesta máquina.
+Portanto, os logs/XML da tabela não puderam ser reabertos e seus resultados
+não foram reconferidos nesta revisão. As contagens acima são as relatadas no
+ensaio de 26/10, não resultados de testes atuais nem aceite físico.
+
+O commit `3a14b7f4b1b2f56c67b48ba3a9f3a22036e69feb` preserva o código e este
+relato. Isso não identifica de forma independente a árvore exata executada:
+o ensaio ocorreu sobre `91548ff` com alterações locais, sem manifesto de hashes
+originais recuperável. Não foram recriados logs, XML ou hashes desse ensaio.
+
+O [registro compacto de rastreabilidade](sprint13-evidence.json) cataloga essas
+informações e limitações. É um inventário do relato histórico, **não evidência
+bruta recuperada**. Uma nova validação deve executar os gates da seção
+[Reprodução](#reprodução) e arquivar seus próprios resultados, versões e hashes,
+sem sobrescrever a data ou alegar recuperação do ensaio antigo. Os gates físicos
+e os bloqueios de `real`/`hybrid` permanecem inalterados.

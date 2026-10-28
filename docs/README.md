@@ -1,7 +1,24 @@
 # Documentação
 
-Esta documentação descreve somente a nova implementação do DGBOT-V2. Relatórios
-e configurações da implementação anterior não fazem parte desta base.
+Esta documentação descreve a nova implementação do DGBOT-V2. Decisões e
+evidências antigas sobre o AMR foram catalogadas em [hardware físico](hardware.md),
+sem restaurar drivers/configurações antigos nem tratá-los como calibração atual.
+
+## Por onde começar
+
+- [Uso e atalhos Make](../README.md#atalhos-com-make), [Makefile](../Makefile) e
+  [convenções de desenvolvimento](development/conventions.md).
+- [Orientações para agentes](../AGENTS.md) e
+  [dependências Python e ROS](development/conventions.md#dependências-python-e-ros)
+  ([requirements.txt](../requirements.txt)).
+- [Contratos aprovados](contracts.md) e [estado das sprints](sprints.md).
+
+Em 28/10/2026, as Sprints 0–11 estão concluídas nos seus escopos de software e
+simulação. A Sprint 12 tem aceite offline; a 13 tem protótipo offline e gates
+físicos pendentes. A [Sprint 14](sprints.md#sprint-14--sensores-físicos) está
+planejada, não implementada. A
+[revisão de rastreabilidade da Sprint 13](validation/industrial.md#rastreabilidade--revisão-de-28102026)
+registra a ausência dos logs temporários originais; não é uma nova validação.
 
 ## Índice
 
@@ -29,6 +46,7 @@ e configurações da implementação anterior não fazem parte desta base.
 - [Relatório da Sprint 11](validation/sprint11-report.md)
 - [Comunicação industrial: leitura e protótipo de tração](architecture/industrial.md)
 - [Validação industrial — Sprints 12 e 13](validation/industrial.md)
+- [Registro de rastreabilidade da Sprint 13](validation/sprint13-evidence.json)
 - [Relatório da Sprint 12](validation/sprint12-report.md)
 - [Mapas aprovados](../maps/README.md)
 - [Contratos de arquitetura ROS 2](contracts.md)

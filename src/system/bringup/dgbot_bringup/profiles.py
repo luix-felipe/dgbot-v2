@@ -1,4 +1,8 @@
-"""Explicit profile policy and preflight; no subprocess or actuator commands."""
+"""Validate and compose the supported mock/sim profiles before starting nodes.
+
+Industrial commissioning has a separate entry point. The Sprint 13 synthetic
+plugin does not enable real/hybrid; the Sprint 14 sensor bench is still planned.
+"""
 
 from pathlib import Path
 import fcntl
@@ -18,6 +22,7 @@ from launch_ros.actions import Node
 import yaml
 
 
+# Explicit allowlist: plugin availability alone never approves a physical profile.
 TARGETS = {
     ('description', 'mock'): ('dgbot_description', 'view_model.launch.py'),
     ('base', 'mock'): ('dgbot_hardware', 'mock_control.launch.py'),

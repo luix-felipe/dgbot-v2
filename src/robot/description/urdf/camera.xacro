@@ -49,6 +49,9 @@
   <!--
     A baseline simulado considera os centros ópticos de cor e profundidade
     coincidentes. A transformação real deve vir da calibração da câmera.
+    A Sprint 14 propõe separar montagem URDF e TF interno do driver físico;
+    essa revisão contratual ainda não foi implementada. Não publicar ambas
+    as árvores simultaneamente nem tratar estes zeros como extrínsecas reais.
   -->
   <link name="camera_depth_frame"/>
   <joint name="camera_depth_joint" type="fixed">

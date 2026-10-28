@@ -1,0 +1,15 @@
+# Bibliotecas Python externas usadas diretamente por ferramentas/testes.
+# Plataforma: Python 3.12 / Ubuntu 24.04 / ROS 2 Jazzy.
+# Preferir apt/rosdep; para pip, usar venv --system-site-packages com o Python
+# do sistema. Ver docs/development/conventions.md#dependências-python-e-ros.
+# Faixas de compatibilidade, NAO um lock completo de ambiente.
+# ROS (rclpy, launch, xacro, mensagens etc.) e bibliotecas C++ ficam no rosdep.
+
+# Validacao numerica offline; preserva o baseline NumPy 1.x do Jazzy/Noble.
+numpy>=1.26.4,<2
+
+# Suites Python, incluindo os testes dos atalhos Makefile.
+pytest>=7.4.4,<9
+
+# Leitura/escrita das configuracoes YAML de launch, testes e mapas.
+PyYAML>=6.0.1,<7

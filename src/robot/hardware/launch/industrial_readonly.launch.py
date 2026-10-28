@@ -1,4 +1,8 @@
-"""Isolated read-only commissioning. No controllers, safety arming or simulated clock."""
+"""Isolated read-only commissioning; no controllers, arming or simulated clock.
+
+Physical reads require explicit authorization and reviewed map/policy files.
+This is not the Sprint 13 traction fixture and cannot issue drive commands.
+"""
 
 import fcntl
 import math

@@ -12,6 +12,7 @@ namespace dgbot_hardware::industrial
 struct Field
 {
   std::string name, component, role, type, unit, byte_order, word_order;
+  // address is zero-based Modbus PDU addressing, not a 4xxxx reference label.
   int function{3}, address{0}, words{1}, bit{-1};
   double scale{1}, offset{0}, minimum{0}, maximum{0};
 };
@@ -22,6 +23,7 @@ struct Block
 };
 struct RegisterMap
 {
+  // program_version is reviewed map metadata, not a version read from the PLC.
   std::string id, revision, kind, source, program_version, reviewed_by;
   bool approved{false};
   std::vector<Field> fields;
@@ -41,6 +43,7 @@ void validate_endpoint(const TcpSettings & settings, const RegisterMap & map);
 double decode(const Field & field, const std::vector<std::uint16_t> & words);
 
 // The public transport deliberately has no write or raw-request operation.
+// FC03/FC04 observation only; do not reuse this API for traction commands.
 class ReadOnlyTcp
 {
 public:

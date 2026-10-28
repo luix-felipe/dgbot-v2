@@ -1,4 +1,8 @@
-"""Run the automatic Sprint 5 motion validation on mock or Gazebo."""
+"""Run automatic basic/combined motion regression on isolated mock or Gazebo.
+
+Started in Sprint 5 and extended by later gates; never a physical commissioning
+entry point. Validation publishes test intent through the logical safety chain.
+"""
 
 from pathlib import Path
 

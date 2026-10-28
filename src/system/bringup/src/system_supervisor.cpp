@@ -29,6 +29,9 @@ using SwitchController = controller_manager_msgs::srv::SwitchController;
 
 namespace dgbot_bringup
 {
+// Operational supervisor for the implemented mock/sim profiles, not a physical
+// PLC session/permissive monitor. Readiness or shutdown success is not proof of
+// physical stop; adding the synthetic traction plugin does not extend this scope.
 class SystemSupervisor : public rclcpp::Node
 {
 public:
@@ -122,6 +125,9 @@ public:
       controller_timer_ = create_wall_timer(std::chrono::milliseconds(250), [this]() {poll_controllers();});
     }
     if (sensors_) {
+      // Baseline simulation checks use content/frame and steady arrival age.
+      // They do not establish physical acquisition freshness/calibration; the
+      // planned sensor bench requires its own quality and timestamp validation.
       subscriptions_.push_back(create_subscription<sensor_msgs::msg::LaserScan>(
         "/scan", rclcpp::SensorDataQoS(), [this](sensor_msgs::msg::LaserScan::ConstSharedPtr msg) {
           scan_ok_ = msg->header.frame_id == "laser_frame" && !msg->ranges.empty();

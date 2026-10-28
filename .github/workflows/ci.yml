@@ -36,7 +36,7 @@ jobs:
       - name: Install declared dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-pytest python3-numpy python3-pil python3-yaml
+          apt-get install -y --no-install-recommends make python3-colcon-common-extensions python3-rosdep python3-pytest python3-numpy python3-pil python3-yaml
           if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi
           rosdep update --rosdistro jazzy
           rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
@@ -76,7 +76,7 @@ jobs:
       - name: Install dependencies and software rendering
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-pytest python3-numpy python3-pil python3-yaml xvfb xauth libgl1-mesa-dri libegl1
+          apt-get install -y --no-install-recommends make python3-colcon-common-extensions python3-rosdep python3-pytest python3-numpy python3-pil python3-yaml xvfb xauth libgl1-mesa-dri libegl1
           if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi
           rosdep update --rosdistro jazzy
           rosdep install --from-paths src --ignore-src --rosdistro jazzy -y

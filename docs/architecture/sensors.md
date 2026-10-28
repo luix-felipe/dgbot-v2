@@ -61,10 +61,22 @@ da nuvem. `/clock` pertence ao launch de simulação, e `/joint_states`,
 O procedimento completo de aceite está em
 [Testes e validação do modelo, rodas e sensores](../validation/model-sensors.md).
 
+Da raiz do workspace, compile e escolha **um** perfil. O integrado inclui
+supervisão e safety:
+
 ```bash
-build
-ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false
-ros2 launch dgbot_sensors factory_sim.launch.py
+make build
+make sim GUI=false HEADLESS=true RVIZ=false
+```
+
+Como alternativa para ensaios de domínio, após carregar o ambiente, use
+`ros2 launch dgbot_sensors sim_sensors.launch.py headless:=true gui:=false`
+ou `ros2 launch dgbot_sensors factory_sim.launch.py`; não os inicie em paralelo
+com outro perfil. Em um segundo terminal, inspecione o perfil em execução:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
 ros2 topic list -t
 ros2 topic hz /scan
 ros2 topic echo --once /imu/data --field header
@@ -72,8 +84,8 @@ ros2 topic echo --once /imu/data --field header
 
 O launch aceita carga útil, substituição de modelo, mundo, pose inicial, GUI e
 estado pausado. `payload_mass` atravessa sensores e hardware até a expansão do
-Xacro oficial. Isso permite que o bringup integrado futuro reutilize o perfil
-sem copiar sua orquestração.
+Xacro oficial. O bringup integrado da Sprint 11 reutiliza esse perfil sem
+copiar sua orquestração.
 
 `enable_odom_tf` também é encaminhado ao backend. Seu padrão permanece `true`;
 o perfil de localização o define como `false` para transferir a autoridade de
@@ -89,11 +101,30 @@ Os valores simulados são baseline recuperado e reproduzível. A câmera RGB-D d
 Gazebo possui um único frame público de saída; por isso todos os seus streams
 simulados usam `camera_color_optical_frame`. A correção é específica do fluxo
 simulado e não deve ser colocada após o futuro driver físico, que já deverá
-publicar no padrão óptico. Drivers físicos, calibração, covariâncias,
-diagnóstico e recuperação de falhas não estão implementados nesta sprint.
+publicar no padrão óptico. Drivers, calibração, covariâncias e
+diagnóstico/recuperação específicos dos sensores físicos permanecem no plano
+da Sprint 14, sem implementação ou aceite físico nesta base.
 
 Durante o spawn, `sdformat` avisa que `gz_frame_id` não pertence ao schema SDF;
 essa é uma extensão consumida pelo Gazebo e os frames foram confirmados nas
 mensagens ROS. `gz_ros2_control` também informa que ignorou a IMU por ela não
 estar em `hardware_info`: isso é intencional, pois o IMU é autoridade do sistema
 de sensores + bridge, não uma interface do controlador das rodas.
+
+## Planejamento físico — Sprint 14
+
+O [plano da Sprint 14](../sprints.md#sprint-14--sensores-físicos), estudado em
+28/10/2026, prevê uma bancada `real_sensors` sem tração, separada da simulação
+e dos perfis de movimento. Ainda não foi implementada nesta base.
+
+Confirmar primeiro LiDAR/unidade RGB-D e avaliar a IMU integrada da D455.
+A proposta de TF físico deixa montagem no chassi com o URDF e extrínsecas
+internas calibradas da câmera com o driver, sem duplicação. O frame nativo
+da IMU física pode diferir de `imu_link`; isso exige revisão contratual,
+não apenas mudança de header. Essas propostas não alteram a árvore simulada
+ou os contratos aprovados atuais durante o planejamento.
+
+`rgbd_point_cloud_corrector`, parâmetros de câmera coincidentes e tolerâncias
+de latência do Gazebo não serão reaproveitados automaticamente no hardware.
+Critérios físicos, calibração e evidências devem seguir os gates do plano e
+as [referências estudadas](../references.md#estudo-direcionado-à-sprint-14).

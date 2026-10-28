@@ -21,6 +21,8 @@ namespace dgbot_localization
 
 // A fresh EKF publication may be prediction-only. Observe its inputs separately;
 // this node never publishes motion commands or replaces the safety chain.
+// Its health output gates Nav2 and integrated bringup. It neither resets the
+// EKF nor grants physical readiness/enable; sensor commissioning is separate.
 class LocalizationHealthMonitor : public rclcpp::Node
 {
 public:

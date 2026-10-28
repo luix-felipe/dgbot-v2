@@ -14,6 +14,8 @@ namespace dgbot_sensors
 // Gazebo Harmonic publishes RGB-D points in its native sensor convention:
 // +X forward, +Y left and +Z up. ROS optical frames use +Z forward, +X right
 // and +Y down, so changing only frame_id would rotate the cloud in RViz.
+// Simulation-only axis correction, not an extrinsic calibration. Do not chain
+// it after a physical driver already publishing points in optical convention.
 class RgbdPointCloudCorrector : public rclcpp::Node
 {
 public:
@@ -27,7 +29,8 @@ public:
     optical_frame_id_ = declare_parameter<std::string>(
       "optical_frame_id", "camera_color_optical_frame");
 
-    // SensorDataQoS matches the BEST_EFFORT profile used by camera drivers.
+    // Match the SENSOR_DATA profile configured in sim_bridge.yaml; physical
+    // driver QoS must be evaluated separately rather than inherited from here.
     publisher_ = create_publisher<sensor_msgs::msg::PointCloud2>(
       output_topic, rclcpp::SensorDataQoS());
     subscription_ = create_subscription<sensor_msgs::msg::PointCloud2>(
@@ -68,6 +71,7 @@ private:
       return;
     }
 
+    // Coordinates have already been converted; preserve the acquisition stamp.
     cloud->header.frame_id = optical_frame_id_;
     publisher_->publish(std::move(cloud));
   }

@@ -405,6 +405,69 @@ Foram registrados princípios e divergências, sem copiar código. Este estudo
 não altera a API somente leitura da Sprint 12, não aprova mapa de escrita e
 não certifica E-stop, STO ou atendimento à NR-12.
 
+### Estudo direcionado à Sprint 14
+
+Pesquisa em **28/10/2026**, cruzada com o código/documentação histórica do
+commit local `faa4ae8` e a base atual `3a14b7f`. Somente leitura e planejamento:
+nenhum driver externo executado, pacote instalado, câmera aberta ou rede de
+sensor acessada. O resultado está no
+[plano da Sprint 14](sprints.md#sprint-14--sensores-físicos).
+
+#### Fontes primárias consultadas
+
+| Fonte | Aplicação ao plano |
+|---|---|
+| [Wrapper oficial RealSense ROS 2](https://github.com/realsenseai/realsense-ros) | Instalação Jazzy/Ubuntu 24.04, seleção de unidade, QoS e composição dos streams; conferir release/SDK antes de implementar |
+| [Launch oficial RealSense](https://github.com/realsenseai/realsense-ros/blob/ros2-master/realsense2_camera/launch/rs_launch.py) | Parâmetros disponíveis, espera/reconexão, TF, diagnóstico e processamento habilitado por perfil |
+| [Implementação TF RealSense](https://github.com/realsenseai/realsense-ros/blob/ros2-master/realsense2_camera/src/tfs.cpp) | Extrínsecas do dispositivo e conversão de coordenadas: não duplicar seus frames com os do URDF |
+| [IMU Calibration Tool, revisão 1.4](https://www.realsenseai.com/wp-content/uploads/2020/07/IMU_Calibration_Tool_for_Intel_RealSense-Depth_Cameras_Whitepaper.pdf) | A D455 contém acelerômetro/giroscópio; estudar calibração e limitações, não assumir que a unidade já está calibrada para o AMR |
+| [Driver oficial SICK](https://github.com/SICKAG/sick_scan_xd) | Escolher apenas após identificar um modelo SICK suportado; não é um driver genérico para OLEI |
+| [LaserScan Jazzy](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) | Stamp do primeiro raio, sentido angular, `scan_time` e `time_increment` |
+| [Imu Jazzy](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg) | Unidades, covariâncias desconhecidas e orientação ausente |
+| [REP-117](https://github.com/ros-infrastructure/rep/blob/master/rep-0117.rst) | Distinguir leitura inválida, abaixo do mínimo e sem retorno; pacote perdido não é raio livre |
+| [REP-118](https://github.com/ros-infrastructure/rep/blob/master/rep-0118.rst) | Encoding/unidade do depth e associação à calibração da imagem |
+| [QoS Jazzy — fonte oficial](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst) | Compatibilidade publisher/subscriber e perfil sensor_data |
+| [QoS de rosbag2 — fonte oficial Jazzy](https://github.com/ros2/ros2_documentation/blob/jazzy/source/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.rst) | Captura/replay com políticas compatíveis, incluindo dados persistentes de TF |
+
+O repositório oficial RealSense atualmente usa a organização `realsenseai`;
+links antigos `IntelRealSense` redirecionam. As fontes `ros2-master` acima
+foram lidas para pesquisa, **não fixadas como versão de runtime**. Registrar
+release/commit, SDK e firmware escolhidos no gate 14A; não construir produção
+a partir de branch flutuante por conveniência.
+
+A documentação ROS em `docs.ros.org` recusou acesso automatizado nesta
+consulta; foram usadas as fontes oficiais do branch Jazzy no GitHub, sem
+contornar o bloqueio. Não foi identificado nesta pesquisa um driver oficial
+OLEI LR-1BS5H com compatibilidade Jazzy demonstrada; isso não prova que não
+exista. Obter manual/protocolo e indicação do fabricante antes da escolha.
+
+#### Conclusões e limites
+
+- O driver RealSense reúne accel/gyro com `unite_imu_method`; interpolação é
+  candidata a ensaio, não estimador de yaw. Avaliar ruído, atraso e dependência
+  comum USB com os streams de imagem; não selecionar IMU separada por omissão
+  nem aprovar a integrada apenas por existir.
+- TF e frames precisam de uma decisão por perfil: montagem do chassi e
+  extrínsecas internas não são a mesma responsabilidade. A proposta é
+  conservar os frames calibrados do driver, com revisão explícita da regra
+  atual do URDF e sem aplicar a correção de nuvem específica do Gazebo.
+- No legado local, o LiDAR calculava `time_increment` sobre o número de raios
+  recortados e carimbava na publicação. Refazer essas partes e a reassembly
+  sob contrato de aquisição/completude, sem tratar todos os inválidos como
+  `+Inf`. Manual e captura autorizada continuam necessários.
+- [Sensores do Linorobot2 / Jazzy](https://github.com/linorobot/linorobot2/blob/jazzy/docs/sensors.md)
+  reforçam separar seleção de driver, montagem e dados consumidos por
+  SLAM/Nav2. Não transportar seu instalador, parâmetros físicos ou escolha
+  de LiDAR para o DGBOT. O branch consultado pode evoluir; a revisão anterior
+  fixada no catálogo continua sendo referência histórica distinta.
+- Yahboom, Zero to Robot e os exemplos AMR já catalogados continuam úteis
+  para aprendizado de calibração/integração. Não demonstram protocolo OLEI,
+  calibração D455, sincronização entre dispositivos ou segurança do nosso AMR.
+
+Não houve cópia de código ou restauração de driver Python antigo. O estudo
+não altera as APIs aprovadas de sensores: mudanças de TF, frame físico de
+IMU, CameraInfo de depth e diagnóstico serão propostas em 14A antes do código.
+
 ### Aplicação às próximas implementações
 
 As referências complementam, sem alterar, os [contratos locais](contracts.md):

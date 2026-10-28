@@ -9,6 +9,7 @@
 
 namespace dgbot_hardware::traction
 {
+// Monotonic local deadlines: ROS/simulation time must not extend a TCP lease.
 using Clock = std::chrono::steady_clock;
 using Time = Clock::time_point;
 using Wheels = std::array<double, 4>;
@@ -24,6 +25,8 @@ using FeedbackWords = std::array<std::uint16_t, feedback_words>;
 
 struct Axis
 {
+  // Command/velocity scales are rad/s per wire unit; position is rad/count.
+  // Command and encoder signs are independent, not evidence of physical wiring.
   double command_scale{}, position_scale{}, velocity_scale{}, max_velocity{};
   int command_sign{}, encoder_sign{};
 };
@@ -49,6 +52,8 @@ struct Command
 struct Feedback
 {
   std::uint16_t program_version{program};
+  // sample advances on coherent acquisition of all four encoders, not merely
+  // a PLC scan/heartbeat or another successful read of the same register block.
   std::uint32_t boot{}, session{}, ack{}, sample{};
   bool running{}, permissive{}, estop{}, enabled{};
   std::array<bool, 4> ready{}, fault{}, active{};
@@ -115,6 +120,7 @@ private:
 struct Snapshot
 {
   Wheels position{}, velocity{};
+  // Local time when acquisition advanced; copying/publishing must not refresh it.
   Time acquired{};
   State state{State::observing};
   std::uint32_t session{}, ack{};
@@ -132,7 +138,10 @@ public:
   // Nonblocking bounded buffer operations; false means no exchange, not new data.
   bool offer(const Wheels &, Time);
   bool snapshot(Snapshot &) const;
-  bool set_enabled(bool);  // Non-RT: success requires matching application ACK.
+  // Non-RT: transitions require matching application ACK and feedback state.
+  // Disable while already ready may succeed from fresh disabled feedback alone.
+  // Neither result confirms a physical stop; this transport is synthetic only.
+  bool set_enabled(bool);
   void inhibit();
   std::string reason() const;
 private:

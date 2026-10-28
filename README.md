@@ -32,9 +32,13 @@ src/
 ```
 
 Os diretórios físicos agrupam responsabilidades. Os nomes dos pacotes ROS 2
-continuam usando o prefixo `dgbot_`.
+continuam usando o prefixo `dgbot_`. `interfaces/` e `cloud/` são reservas;
+ainda não contêm pacotes ROS 2.
 
 ## Estado atual
+
+Resumo revisado em 28/10/2026; as datas e os escopos dos ensaios permanecem
+nos respectivos relatórios, sem implicar nova execução nesta revisão.
 
 - Infraestrutura inicial do repositório criada.
 - `dgbot_description` independente de hardware, com XACRO e árvore validados.
@@ -55,12 +59,55 @@ continuam usando o prefixo `dgbot_`.
   coordenado da Sprint 11.
 - Sprint 12: monitor C++ Modbus TCP somente leitura e servidor de teste,
   sem mapa/aceite físico, escrita industrial ou autorização de movimento.
+- Sprint 13: protótipo C++ `DgbotSystem` e cadeia safety → Mecanum → TCP
+  validados offline com planta sintética loopback. Aprovação física de 13A,
+  gates 13C–13E e supervisor real continuam pendentes. A
+  [validação industrial](docs/validation/industrial.md#rastreabilidade--revisão-de-28102026)
+  explicita a indisponibilidade dos logs temporários do ensaio histórico.
+- Sprint 14: [plano dos sensores físicos](docs/sprints.md#sprint-14--sensores-físicos)
+  preparado; drivers, bancada e calibração física ainda não implementados.
 - Interfaces próprias e cloud permanecem reservados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
 CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
+`real`, `hybrid` e o perfil de sensores físicos continuam bloqueados; êxito
+offline/simulado não comprova permissivos, encoders ou parada física.
 
-## Uso básico
+## Atalhos com Make
+
+Orientações para agentes estão em [AGENTS.md](AGENTS.md). A separação entre
+dependências ROS e o [requirements.txt](requirements.txt) está descrita em
+[dependências Python e ROS](docs/development/conventions.md#dependências-python-e-ros).
+
+O [Makefile](Makefile) organiza os comandos por etapas, com ajuda gerada pelas
+descrições dos alvos. `make` sozinho mostra a ajuda, sem iniciar testes ou robô.
+
+```bash
+make help
+make doctor
+make build
+make test
+make sim GUI=false HEADLESS=true RVIZ=false
+```
+
+O ambiente Jazzy e o overlay são carregados em cada execução; não é necessário
+executar `source` antes dos atalhos. Para compilar um pacote e suas dependências:
+
+```bash
+make build PACKAGES=dgbot_sensors
+make test PACKAGES=dgbot_sensors
+make -n navigation  # Apenas mostra a receita, sem executá-la.
+```
+
+Também estão disponíveis `description`, `base`, `localization`, `slam`,
+`navigation`, `mission`, `commissioning`, `status`, `health` e `shutdown`.
+Somente `mission` solicita a missão automática, exclusivamente no Gazebo.
+`commissioning` é sempre sintético; `real`, `hybrid` e `real-sensors` continuam
+bloqueados. Não há atalhos de armamento/reset, instalação automática ou limpeza
+destrutiva. CI, variáveis e limites estão nas
+[convenções de desenvolvimento](docs/development/conventions.md#atalhos-do-workspace-com-make).
+
+## Uso básico sem Make
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -86,7 +133,7 @@ Para a bancada industrial **sintética**, sem controladores ou Gazebo:
 ros2 launch dgbot_bringup commissioning.launch.py
 ```
 
-Dependências novas: `libmodbus-dev` e `libyaml-cpp-dev`.
+Dependências nativas da bancada industrial: `libmodbus-dev` e `libyaml-cpp-dev`.
 Procedimento e pendências físicas: [validação industrial](docs/validation/industrial.md).
 
 O supervisor habilita comandos somente após prontidão. Para encerrar em ordem:

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "historical_report_audit",
+  "execution_date": "2026-10-26",
+  "audit_date": "2026-10-28",
+  "report": {
+    "path": "docs/validation/industrial.md",
+    "section": "Execução local — 26/10/2026",
+    "snapshot_commit": "3a14b7f4b1b2f56c67b48ba3a9f3a22036e69feb",
+    "documented_base_commit": "91548ff",
+    "uncommitted_changes_at_execution": true,
+    "exact_tested_tree_independently_identified": false
+  },
+  "audit": {
+    "historical_gates_reexecuted": false,
+    "historical_results_reverified": false,
+    "scope": "Inventário do relato versionado; não recupera nem substitui os logs/XML originais."
+  },
+  "documented_results": {
+    "built_packages": 7,
+    "new_cases": {
+      "total": 55,
+      "unit": 26,
+      "synthetic_tcp": 18,
+      "plugin_lifecycle": 8,
+      "integrated_chain": 3
+    },
+    "regression_gates": {
+      "static_unit": {"cases": 234, "includes_new_unit_cases": 26},
+      "mock_runtime": {"cases": 53, "includes_new_runtime_cases": 29},
+      "bringup_without_gazebo": {"cases": 5},
+      "gazebo_motion": {"measurements": 22, "additional_payload_kg": 0, "world": "minimal"}
+    },
+    "counting_note": "Os 55 novos casos já integram os respectivos gates; não somar novamente nem contar wrappers CTest.",
+    "versions": {
+      "hardware_interface": "4.48.1",
+      "controller_manager": "4.48.1",
+      "mecanum_drive_controller": "4.42.1",
+      "libmodbus": "3.1.10",
+      "yaml_cpp": "0.8.0",
+      "gazebo_sim": "8.15.0"
+    }
+  },
+  "raw_evidence": {
+    "historical_root": "/tmp/dgbot-sprint13.afu4JX",
+    "root_available_at_audit": false,
+    "original_artifacts_recovered": false,
+    "original_source_hashes": null,
+    "logs_xml_or_hashes_recreated": false,
+    "reported_relative_paths": [
+      "results/build.log",
+      "results/static.EdkQIh/test-results.log",
+      "results/mock.Mtq9sx/test-results.log",
+      "results/mock.Mtq9sx/bringup.xml",
+      "results/mock.Mtq9sx/bringup.log",
+      "results/motion-sim.Rqzl07/combined-motion.log"
+    ]
+  },
+  "limits": {
+    "remote_ci_executed_in_historical_run": false,
+    "physical_hardware_validated": false,
+    "physical_motion_authorized": false,
+    "not_revalidated_in_historical_run": ["SLAM/Nav2 completos", "carga de 20 kg", "sensores físicos"],
+    "pending": ["aprovação física de 13A/G0", "13C", "13D", "13E", "supervisor real"]
+  },
+  "new_validation_commands": ["make ci-build", "make ci-static", "make ci-mock", "make ci-motion-sim"]
+}

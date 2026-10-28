@@ -11,6 +11,9 @@
 namespace dgbot_hardware
 {
 // Sprint 13B prototype: physical endpoints are deliberately not implemented.
+// Receives four joint velocities via ros2_control, never cmd_vel. It does not
+// publish odom/joint_states/TF; those remain controller/broadcaster authorities.
+// Lifecycle ACTIVE is not drive enable and does not approve a physical profile.
 class DgbotSystem : public hardware_interface::SystemInterface
 {
 public:
