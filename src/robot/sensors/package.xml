@@ -3,14 +3,21 @@
 <package format="3">
   <name>dgbot_sensors</name>
   <version>0.0.0</version>
-  <description>Simulated sensor profiles and ROS-Gazebo bridges for DGBOT-V2.</description>
+  <description>Simulated sensors, bridges and isolated offline sensor validation for DGBOT-V2.</description>
   <maintainer email="luix.felipe008@gmail.com">dgbot</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
 
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_msgs</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>std_msgs</depend>
 
   <exec_depend>dgbot_description</exec_depend>
   <exec_depend>dgbot_hardware</exec_depend>
@@ -19,8 +26,15 @@
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>rviz2</exec_depend>
   <exec_depend>xacro</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>rosbag2_transport</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
 
   <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>rosbag2_py</test_depend>
+  <test_depend>rosbag2_storage_default_plugins</test_depend>
   <test_depend>python3-yaml</test_depend>
 
   <export>

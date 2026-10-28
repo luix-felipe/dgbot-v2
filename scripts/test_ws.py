@@ -56,6 +56,10 @@ class Rig:
         launch.mkdir(parents=True)
         for name in ('description', 'base', 'sim', 'localization', 'slam', 'navigation', 'commissioning'):
             (launch/f'{name}.launch.py').touch()
+        sensor_launch = self.prefix/'share/dgbot_sensors/launch'
+        sensor_launch.mkdir(parents=True)
+        for name in ('sensors_offline', 'replay_sensors'):
+            (sensor_launch/f'{name}.launch.py').touch()
         (path/'build/dgbot_description').mkdir(parents=True)
         (path/'build/dgbot_description/CTestTestfile.cmake').touch()
         self.log = path/'commands.jsonl'
@@ -65,7 +69,8 @@ class Rig:
         self.env.update(PATH=f'{self.bin}:{os.environ["PATH"]}', ROS_SETUP=str(self.setup),
                         OVERLAY='install/setup.bash', PACKAGES='', BACKEND='', BUILD_TYPE='RelWithDebInfo',
                         GUI='true', HEADLESS='false', RVIZ='true', AUTO_ARM='true', PAYLOAD='0.0',
-                        MAP='', PARAMS_FILE='', MISSION_FILE='', DGBOT_TEST_LOG=str(self.log),
+                        MAP='', PARAMS_FILE='', MISSION_FILE='', BAG='', ROS_DOMAIN_ID='191',
+                        ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST', ROS_LOCALHOST_ONLY='', DGBOT_TEST_LOG=str(self.log),
                         DGBOT_TEST_PREFIX=str(self.prefix))
 
     def run(self, *args, success=True):
@@ -174,6 +179,28 @@ def test_unsafe_or_incompatible_selection_is_rejected_before_ros(rig, args):
 def test_commissioning_cannot_forward_physical_transport(rig):
     rig.run('commissioning', 'TRANSPORT=physical_tcp', 'LAUNCH_ARGS=allow_physical_reads:=true')
     assert rig.calls('ros2')[-1]['args'] == ['launch', 'dgbot_bringup', 'commissioning.launch.py']
+
+
+def test_sensor_offline_and_replay_never_forward_motion_arguments(rig):
+    rig.run('sensors-offline', 'AUTO_ARM=true', 'LAUNCH_ARGS=source_mode:=physical')
+    assert rig.calls('ros2')[-1]['args'] == ['launch', 'dgbot_sensors', 'sensors_offline.launch.py']
+    path = str(rig.path/'bag with spaces; touch UNEXPECTED')
+    rig.run('sensors-replay', f'BAG={path}')
+    assert rig.calls('ros2')[-1]['args'] == ['launch', 'dgbot_sensors', 'replay_sensors.launch.py', f'bag:={path}']
+    assert not (rig.path/'UNEXPECTED').exists()
+
+
+@pytest.mark.parametrize('target,values', [
+    ('sensors-offline', {'ROS_DOMAIN_ID': ''}), ('sensors-offline', {'ROS_DOMAIN_ID': '0'}),
+    ('sensors-offline', {'ROS_DOMAIN_ID': '233'}), ('sensors-offline', {'BACKEND': 'mock'}),
+    ('sensors-offline', {'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET'}),
+    ('sensors-offline', {'ROS_LOCALHOST_ONLY': '1'}), ('sensors-replay', {'BAG': ''}),
+])
+def test_sensor_preconditions_fail_before_loading_ros(rig, target, values):
+    rig.env.update(values)
+    rig.env['ROS_SETUP'] = '/missing/setup.bash'
+    rig.run(target, success=False)
+    assert rig.calls() == []
 
 
 @pytest.mark.parametrize('args', [('build', 'PACKAGES=--bad'), ('build', 'BUILD_TYPE=invalid')])

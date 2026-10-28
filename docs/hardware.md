@@ -21,6 +21,12 @@ antiga vire especificação aprovada por acidente.
 | RealSense D455 | Observada em bancada | Montagem e TF final pendentes |
 | IMU física | Nenhuma fonte confirmada | Pendente de seleção e integração |
 
+Em 28/10/2026, o responsável confirmou os modelos OLEI LR-1BS5H e RealSense
+D455, ainda com detalhes a confirmar. Isso atualiza a identificação informada,
+não as medições/validações herdadas. Firmware, manuais, perfis e calibração
+permanecem no [inventário da Sprint 14](validation/sensors-inventory.yaml).
+A IMU integrada da D455 é candidata, não fonte já selecionada/aprovada.
+
 Não havia, no histórico, driver Modbus TCP, mapa de registradores confirmado,
 comunicação ROS 2 com o CLP, leitura real de encoders, escrita CANopen nem
 bringup de tração real. A Sprint 12 adiciona cliente C++ somente leitura e

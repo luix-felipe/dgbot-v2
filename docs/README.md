@@ -15,8 +15,9 @@ sem restaurar drivers/configurações antigos nem tratá-los como calibração a
 
 Em 28/10/2026, as Sprints 0–11 estão concluídas nos seus escopos de software e
 simulação. A Sprint 12 tem aceite offline; a 13 tem protótipo offline e gates
-físicos pendentes. A [Sprint 14](sprints.md#sprint-14--sensores-físicos) está
-planejada, não implementada. A
+físicos pendentes. A [Sprint 14](sprints.md#sprint-14--sensores-físicos) tem
+instrumentação offline parcial de 14B; drivers, calibração e gates físicos
+permanecem pendentes. A
 [revisão de rastreabilidade da Sprint 13](validation/industrial.md#rastreabilidade--revisão-de-28102026)
 registra a ausência dos logs temporários originais; não é uma nova validação.
 
@@ -25,6 +26,7 @@ registra a ausência dos logs temporários originais; não é uma nova validaç�
 - [Arquitetura do workspace](architecture/workspace.md)
 - [Backends de movimento e controlador Mecanum](architecture/backends.md)
 - [Modelo e perfil de sensores](architecture/sensors.md)
+- [Instrumentação offline e gates físicos — Sprint 14](validation/sensors.md)
 - [Estimação de estado local](architecture/localization.md)
 - [Mapeamento 2D e persistência](architecture/mapping.md)
 - [Convenções de desenvolvimento e CI](development/conventions.md)

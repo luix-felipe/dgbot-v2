@@ -111,13 +111,20 @@ mensagens ROS. `gz_ros2_control` também informa que ignorou a IMU por ela não
 estar em `hardware_info`: isso é intencional, pois o IMU é autoridade do sistema
 de sensores + bridge, não uma interface do controlador das rodas.
 
-## Planejamento físico — Sprint 14
+## Sensores físicos e instrumentação offline — Sprint 14
 
 O [plano da Sprint 14](../sprints.md#sprint-14--sensores-físicos), estudado em
 28/10/2026, prevê uma bancada `real_sensors` sem tração, separada da simulação
-e dos perfis de movimento. Ainda não foi implementada nesta base.
+e dos perfis de movimento. Drivers e operação física ainda não estão implementados.
 
-Confirmar primeiro LiDAR/unidade RGB-D e avaliar a IMU integrada da D455.
+O responsável informou OLEI LR-1BS5H e RealSense D455, com detalhes a confirmar.
+O [inventário de 14A](../validation/sensors-inventory.yaml) mantém explícitas as
+pendências. A entrega parcial de 14B acrescenta monitor C++, preflight e replay
+**exclusivamente sintéticos**, descritos na
+[validação de sensores](../validation/sensors.md). A entrada `real_sensors`
+recusa execução antes de iniciar nós; não existe fallback para a fixture.
+
+Confirmar documentação/versões/perfis das unidades e avaliar a IMU integrada da D455.
 A proposta de TF físico deixa montagem no chassi com o URDF e extrínsecas
 internas calibradas da câmera com o driver, sem duplicação. O frame nativo
 da IMU física pode diferir de `imu_link`; isso exige revisão contratual,

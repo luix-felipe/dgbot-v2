@@ -470,6 +470,17 @@ IMU, CameraInfo de depth e diagnóstico serão propostas em 14A antes do código
 
 ### Aplicação às próximas implementações
 
+Na execução parcial de 14B em 28/10/2026, foram conferidas novamente as fontes
+Jazzy de [LaserScan](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg),
+[Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg),
+[Image](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Image.msg),
+[CameraInfo](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/CameraInfo.msg),
+REP-117/118 e a
+[CLI oficial de replay](https://github.com/ros2/rosbag2/blob/jazzy/ros2bag/ros2bag/verb/play.py).
+A implementação própria usa essas semânticas e as APIs Jazzy instaladas;
+não houve cópia de driver ou protocolo externo. As fontes de mensagem/replay
+não aprovam firmware, calibração, protocolo UDP OLEI ou limites físicos.
+
 As referências complementam, sem alterar, os [contratos locais](contracts.md):
 
 1. manter C++ para nós de produção e Python para launches;

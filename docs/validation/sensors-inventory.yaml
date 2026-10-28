@@ -1,0 +1,35 @@
+# Gate 14A inventory, not runtime configuration or an approved physical map.
+schema_version: 1
+review_date: '2026-10-28'
+source: 'Modelos informados pelo responsável nesta sessão; detalhes a confirmar.'
+physical_release: false
+bench_torque_isolation_approved: false
+lidar:
+  model: OLEI LR-1BS5H
+  model_reported_by_owner: true
+  manual_protocol_revision: null
+  firmware: null
+  driver_release: null
+  packet_capture_reviewed: false
+  mounting_calibration: null
+camera:
+  model: RealSense D455
+  model_reported_by_owner: true
+  firmware: null
+  wrapper_release: null
+  librealsense_release: null
+  usb_profiles_reviewed: false
+  mounting_calibration: null
+imu:
+  candidate: 'IMU integrada da D455; seleção depende de ensaio e requisitos.'
+  selected: false
+  frame_and_covariance_approved: false
+tf_authority_reviewed: false
+timing_qos_and_quality_limits_approved: false
+gates:
+  14A: pending_physical_details_and_review
+  14B: partial_synthetic_infrastructure_validated_locally
+  14C: not_executed
+  14D: not_executed
+  14E: not_executed
+  14F: not_executed

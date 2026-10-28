@@ -3,6 +3,11 @@
 Perfil dos sensores simulados do DGBOT-V2 para ROS 2 Jazzy e Gazebo
 Harmonic.
 
+Inclui também instrumentação C++ **offline/sintética** da Sprint 14, com
+preflight e replay restrito; não contém driver físico OLEI/RealSense. Estado,
+comandos, inventário e limites estão na documentação central:
+[validação de sensores](../../../docs/validation/sensors.md).
+
 ## Responsabilidade
 
 - compor o modelo de rodas de `dgbot_hardware` com LiDAR, IMU e câmera RGB-D;

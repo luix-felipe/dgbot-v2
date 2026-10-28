@@ -1,0 +1,16 @@
+# Original recorded names, before remapping into /sensors/replay.
+/scan: &measurement
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/imu/data: *measurement
+/camera/color/image_raw: *measurement
+/camera/depth/image_rect_raw: *measurement
+/camera/color/camera_info: *measurement
+/camera/depth/camera_info: *measurement
+/tf_static:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local

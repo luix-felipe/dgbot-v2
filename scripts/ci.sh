@@ -41,7 +41,7 @@ if [[ "$ci_mode" == build ]]; then
     -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON \
     -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON \
     -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON \
-    -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON \
+    -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SENSOR_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON \
     -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON \
     2>&1 | tee "$ci_dir/results/build.log"
   exit 0
@@ -73,7 +73,7 @@ fi
 
 case "$ci_mode" in
   static) ci_filter=(-E runtime) ;;
-  mock) ci_filter=(-R '^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion)_runtime$') ;;
+  mock) ci_filter=(-R '^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors)_runtime$') ;;
   simulation) ci_filter=(-R '^test_(localization|mapping|navigation|bringup)_runtime$') ;;
 esac
 colcon --log-base "$ci_dir/log" test --build-base "$ci_dir/build" \

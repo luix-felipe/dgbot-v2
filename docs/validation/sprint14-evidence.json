@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "kind": "local_synthetic_acceptance",
+  "execution_date": "2026-10-28",
+  "scope": "Sprint 14B parcial: instrumentação, fixtures, DDS e replay sintéticos; não é aceite de sensores físicos.",
+  "source_tree": {
+    "base_commit": "12b96ac79de59451cdc93a0c5aa9d808745a36f3",
+    "uncommitted_changes": true,
+    "hash_scope": "Arquivos alterados/novos de código, testes, build, políticas e contratos; demais fontes de implementação pertencem ao commit base. Documentação/inventário não são integralmente cobertos.",
+    "sha256": {
+      "Makefile": "4c6fdf4071062d9a50bcec129f33fc5dec08d1089cbb8167ac7b65cc4fb788bb",
+      "docs/contracts.md": "a8963fd089ee997b39b89619741625dd53b77a59159ba0bfc88359a62d4168c1",
+      "scripts/ci.sh": "19dfddddf8142af7b42c38be41542e2caef74c002cc875319e987055806d9cd7",
+      "scripts/test_ws.py": "1a9fb42b417b24a41fdfad3f517c8c0f7e5d1d6b3eb012c61f0b656c78e503fc",
+      "scripts/ws.sh": "af2e85f4baab0f482fe14342bace7adcf567e2be9db45c6fac902b61fc9214a5",
+      "src/robot/hardware/launch/industrial_readonly.launch.py": "acf0a8ac6d64ca335590c55954b7e56d53f4b940f5fab33cfdba8fb9c90f1e72",
+      "src/robot/sensors/CMakeLists.txt": "801503628dc1c9dc8aae12ce1b9a53b2fdea367b22d31ba779ee013c3ea6ccf2",
+      "src/robot/sensors/config/offline_health.yaml": "0f7e0422635d652d0d5b901ae3b18ca23189e1f771a72472574300debb6893a3",
+      "src/robot/sensors/config/replay_qos.yaml": "bfea8ee88b57a9fbeb2082ef9c53352c79a8c585629439d26255b15b0a48854b",
+      "src/robot/sensors/dgbot_sensors/__init__.py": "18579949346891b6eabe5b7cff3af385af8ad19d49bf24b36fd949abe69c97e0",
+      "src/robot/sensors/dgbot_sensors/bench.py": "876571bdcbcc9a2977496f5e821515bea0e74a9b7f9f0d59c51c762ed92a468d",
+      "src/robot/sensors/include/dgbot_sensors/health.hpp": "2b3ffb1acfa54978ae227bcd29eac2d4c11156fcb5dcbae1127518efdcf1fd5d",
+      "src/robot/sensors/launch/replay_sensors.launch.py": "fbaaaddd966ef789ece61e331e7971e734c12dbb628bcb7404697db441a3bf9e",
+      "src/robot/sensors/launch/sensors_offline.launch.py": "c656cc6bd8d5479d955d4fbc660061722fe189f1ddab8224684e74ea2674bb25",
+      "src/robot/sensors/package.xml": "2fc8642c2df74e3518a350ca0acdd80274034b37b78c8695a024e7c61c52af69",
+      "src/robot/sensors/src/health.cpp": "f4dd37c5f329405b6d0dbfa2e6dc7b9133572804e6067a6a735c05c5630309b6",
+      "src/robot/sensors/src/sensors_health_monitor.cpp": "81bb1d1a60accfadba1f214d433a940a8e10fdbf982b564fd38492c3d819542e",
+      "src/robot/sensors/test/test_sensor_bench.py": "b56d336763634b8123011369b02481e2a48a53dbc26c22ff8883a00d868f3f6b",
+      "src/robot/sensors/test/test_sensor_health.cpp": "0950c1300bf5e7b132f6504d478e381a5a868b961dc4edb605792e17d2dd9922",
+      "src/robot/sensors/validation/test_sensors_runtime.py": "dd210bc619d6c9495c4e11b8dfa7b79369a6037295456fbc42b2b6622921d0dd",
+      "src/system/bringup/dgbot_bringup/profiles.py": "fb999dc40afc16dc6b83ac9981286443bb79f319041f004cf28284ee715c6163",
+      "src/system/bringup/launch/real_sensors.launch.py": "92668f3190ab88eb0b0e11c7a9ed8abfa75ac60079f3f494188fa8fa457b7645"
+    }
+  },
+  "versions": {
+    "libgtest-dev": "1.14.0-1",
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260911.105434",
+    "ros-jazzy-ros2bag": "0.26.11-1noble.20261006.034406",
+    "ros-jazzy-rosbag2-py": "0.26.11-1noble.20260912.163450",
+    "ros-jazzy-sensor-msgs": "5.3.8-1noble.20260911.140426",
+    "ros-jazzy-tf2-msgs": "0.36.23-1noble.20260915.172312"
+  },
+  "build": {
+    "packages": 7,
+    "result": "PASS",
+    "commands": [
+      "make build PACKAGES=dgbot_sensors",
+      "make build PACKAGES=dgbot_bringup"
+    ]
+  },
+  "static": {
+    "command": "make test",
+    "cases": 308,
+    "ctest_wrappers": 27,
+    "colcon_summary_including_wrappers": 335,
+    "packages": {
+      "dgbot_bringup": {
+        "cases": 23,
+        "suites": [
+          {
+            "path": "build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml",
+            "sha256": "309bd7ec2ea43cfe2b5820571a751c1689e050ac7796dabaecdd5b74b4f23b3a",
+            "cases": 23,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_description": {
+        "cases": 30,
+        "suites": [
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_description.xunit.xml",
+            "sha256": "b9b014513afea12bceea95d26224c71bce26668f8997f0ba16b3c0f791618e13",
+            "cases": 10,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_model_description.xunit.xml",
+            "sha256": "69cdefe0ae4e81fa610b2bcd1473d5ffd71572f66161c6d4a68903668d262ff8",
+            "cases": 12,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_simulation.xunit.xml",
+            "sha256": "a6e387c5b07ed955a099719a87f2058d6523085c7140529e103c1d914f351154",
+            "cases": 8,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_hardware": {
+        "cases": 95,
+        "suites": [
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_config.xunit.xml",
+            "sha256": "4e060959589bdf775faf1a578019c2c0854689f85166e8240c8a9adb7a25b1db",
+            "cases": 7,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_description.xunit.xml",
+            "sha256": "d604eb3bad66def6073e0832e61f3ace86879a1318cb3832a963c44f250e855b",
+            "cases": 6,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_launch.xunit.xml",
+            "sha256": "7fb0f02339cfc86485fbd39d677226dcadca658b45e2bb26a003dacff9f84792",
+            "cases": 7,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_geometry_contract.xunit.xml",
+            "sha256": "ff95e71375e25baa77d9ff4e7e0626fd744255ddd2fb28ac80dacd202cd17549",
+            "cases": 6,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_launch.xunit.xml",
+            "sha256": "ee90f45c3780fc1100dbf4640e5e84cc3fcd4a31869e9bb0898b7927094c0d73",
+            "cases": 21,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_map.gtest.xml",
+            "sha256": "8dbd12f1296a1dd05e54a73b71e501410ab0fe450898d942311cafb0013c322d",
+            "cases": 17,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml",
+            "sha256": "1a81822284d00be85a00a834f3b07a5c32c658db7c5328cde5545c2e60695e27",
+            "cases": 5,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_traction.gtest.xml",
+            "sha256": "d36a46995556edca98d3b334596af8d24c02085685b7fb868b87754265b4a5ca",
+            "cases": 26,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_localization": {
+        "cases": 53,
+        "suites": [
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml",
+            "sha256": "57a049af97bc075c24e833992e9b43bd11c325755b383e725469328e61a7dcff",
+            "cases": 5,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml",
+            "sha256": "c7266b6adcd39c84f009d218bd73906bba90fe1311018178509fdeccea1b95ab",
+            "cases": 3,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml",
+            "sha256": "d085f4a249dae0b5780a513997ac98cf8fbee2b4c52cbe96a2803e2e223f9e33",
+            "cases": 5,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml",
+            "sha256": "81def654c0122d6b245525795a1a256470b5c1f1437f5b92f19fa3684db5e486",
+            "cases": 1,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml",
+            "sha256": "4e0307a8c29d4b72e6822c2c5c0b807e36596e3dda833d588c60188a45dc4569",
+            "cases": 26,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml",
+            "sha256": "400640068fa56195a19104010ee78b443c140ebc99cda01e9c9184d21dcd2d57",
+            "cases": 7,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml",
+            "sha256": "929102622b40956b062c5834c3bb0f90c9c51fb3450204f20b2e194823086a1c",
+            "cases": 6,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_navigation": {
+        "cases": 11,
+        "suites": [
+          {
+            "path": "build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml",
+            "sha256": "5a24d7b0b9e8b4cab03f2443cb6d3a60dcab75fda7d4d5ac1cc6c8e7916c31d1",
+            "cases": 11,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_safety": {
+        "cases": 5,
+        "suites": [
+          {
+            "path": "build/dgbot_safety/test_results/dgbot_safety/test_safety_contract.xunit.xml",
+            "sha256": "b075851f4fbbadab6e2d4898d9dcb9741046603848204237c7cd37535ab5c4c1",
+            "cases": 5,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_sensors": {
+        "cases": 91,
+        "suites": [
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml",
+            "sha256": "109ee687402dae24ce5f68286d6cf52d28ed187991e55846de0d2cdb81fb3172",
+            "cases": 4,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml",
+            "sha256": "e49ff87ef200d05a2d6789c218778c8002e30533fb7970f3ab138ff6f9e93fd1",
+            "cases": 48,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml",
+            "sha256": "673e36c2c06cc44f4f4125b7daf462a532e4190753f31fb51f2f937ccbf46991",
+            "cases": 3,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml",
+            "sha256": "2d361b7bc62c4c1d0a441437bc18e9ae89ec0b98aa4970411fe876c90895f4f3",
+            "cases": 6,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml",
+            "sha256": "ba73f023b81ca33efde39a2b564492b84c8091bded5fa0977398aad1072b3f9c",
+            "cases": 26,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml",
+            "sha256": "162a01f035a58ee45d7470a8a8a53f71160765b0f5ed7021001066fceeb9804d",
+            "cases": 4,
+            "failure": 0,
+            "error": 0,
+            "skipped": 0
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "path": "artifacts/sprint14-tools.xml",
+    "sha256": "c0824c074d8cd5c24c34f24cab767afd84af85110c0de8dfc287621f4eaf51e1",
+    "cases": 45,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "sensors_runtime": {
+    "path": "artifacts/sprint14-runtime.qOt86i/runtime.xml",
+    "sha256": "211c932420c44f60fd2b6c5c8b80bf4cc29c08b8e3281f4949fc8e1f7f8110bc",
+    "cases": 8,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "counting": "26 casos C++ e 48 de política novos estão nos 91 de sensores e nos 308 estáticos; ferramentas e oito runtimes são separados. Não contar wrappers CTest como casos novos.",
+  "raw_evidence": {
+    "available_at_recording": true,
+    "versioned_in_this_record": "Contagens, versões e hashes; logs/XML/bags brutos permanecem nos caminhos locais indicados, não versionados.",
+    "runtime_logs_directory": "artifacts/sprint14-runtime.qOt86i"
+  },
+  "limitations": {
+    "physical_release": false,
+    "devices_opened": false,
+    "drivers_installed": false,
+    "remote_ci_executed": false,
+    "complete_ci_mock_gate_executed": false,
+    "gazebo_runtime_reexecuted": false,
+    "robot_description_or_sim_resources_changed": false,
+    "14A": "Modelos informados; manuais/protocolo, firmware/perfis, IMU, TF, limites e liberação da bancada pendentes.",
+    "14B": "Subescopo sintético validado; integração física pendente.",
+    "14C_14F": "Não executados."
+  },
+  "notes": [
+    "Tentativa inicial limitada por EPERM de sockets; executor da fixture corrigido para contexto próprio.",
+    "Execução final DDS/replay autorizada somente para comunicação local e fixtures do teste.",
+    "O teste físico apenas verifica a recusa do launch antes de qualquer nó/driver iniciar.",
+    "CI registra DGBOT_ENABLE_SENSOR_TESTS=ON e inclui test_sensors_runtime no gate mock; workflow remoto não foi executado."
+  ]
+}

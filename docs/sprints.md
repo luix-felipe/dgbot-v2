@@ -818,10 +818,22 @@ Sprints 14–17; não simular sensores para satisfazer prontidão do perfil real
 IMU — com TF, unidades, tempo, qualidade e recuperação caracterizados antes
 da localização/navegação real.
 
-**Estado:** Planejada em **28/10/2026**, após estudo do histórico `faa4ae8`,
-dos contratos atuais e das [fontes técnicas](references.md#estudo-direcionado-à-sprint-14).
-Nenhum driver foi instalado/iniciado, sensor configurado ou código de runtime
-alterado nesta revisão. A Sprint 13 permanece parcial no commit `3a14b7f`.
+**Estado:** Em execução parcial em **28/10/2026**. OLEI LR-1BS5H e RealSense
+D455 informados pelo responsável; detalhes físicos de 14A ainda pendentes.
+Parte de 14B implementada: monitor C++, preflight, fixtures e replay sintético.
+Nenhum driver instalado/iniciado ou sensor físico configurado; 14C–14F não
+executados. [Inventário](validation/sensors-inventory.yaml) e
+[procedimento/evidências](validation/sensors.md). A Sprint 13 permanece parcial.
+
+O planejamento original desta data estudou o histórico `faa4ae8`, os contratos
+e as [fontes técnicas](references.md#estudo-direcionado-à-sprint-14). A execução
+offline não fecha as decisões de hardware nem modifica a árvore TF física.
+
+Aceite local do subescopo offline: 26 casos C++, 48 de política e oito runtimes
+de sensores aprovados; regressão estática dos sete pacotes e 45 testes dos
+atalhos também aprovados. Casos novos já estão nos seus respectivos totais;
+ver [relatório e limitações](validation/sensors.md#execução-local--28102026).
+Isso não conclui 14B físico nem autoriza 14C.
 
 ### Escopo e dependências
 
@@ -873,7 +885,14 @@ manual deixa o gate correspondente pendente; não usar bridge Gazebo ou dado
 sintético para satisfazer a prontidão física. A restauração de conectividade
 não libera movimento nem reaproveita calibração de outra unidade.
 
-### 14B — Organização prevista, sem novos pacotes por fabricante
+### 14B — Organização, sem novos pacotes por fabricante
+
+Implementação atual: `sensors_health_monitor`, núcleo C++ testável,
+`sensors_offline.launch.py`, `replay_sensors.launch.py`, política/QoS de fixture,
+gates estáticos e DDS. Os modos usam somente `fixture_*` e namespaces offline,
+sem drivers ou calibração físicos. `real_sensors.launch.py` contém uma recusa
+explícita antes de iniciar nós. Os itens físicos abaixo permanecem alvo, não
+entrega completa de 14B; a parametrização física do URDF foi adiada até 14A.
 
 - **`dgbot_sensors`:** launches Python pequenos por driver e composição,
   YAML por finalidade, código C++ de aquisição/adaptação quando necessário,
@@ -970,9 +989,11 @@ térmico/vibração. Sem yaw absoluto fictício ou covariância nula como certez
 
 ### Saúde, tempo e QoS
 
-Planejar `sensors/status` (`DiagnosticArray`) e `sensors/health` (`Trigger`),
-com nomes de componentes estáveis e estado inicial inválido. São propostas a
-revisar antes de codificar, não novas APIs já implementadas. O monitor é
+As interfaces físicas `sensors/status` (`DiagnosticArray`) e `sensors/health`
+(`Trigger`) permanecem propostas para revisão de 14A. A v0.8 dos
+[contratos](contracts.md#instrumentação-offline-da-sprint-14) implementa somente
+as variantes `/sensors/offline/{status,health}` e `/sensors/replay/{status,health}`,
+com nomes de componentes estáveis, origem sintética e estado inicial inválido. O monitor é
 passivo, não reinicia drivers em loop nem acessa atuadores. Deve distinguir
 dispositivo conectado, dado chegando e medida utilizável.
 
@@ -1034,9 +1055,10 @@ reproduzíveis entregues à Sprint 15. Isso não libera tração ou comprova
 conformidade de proteção física; LiDAR de navegação e câmera não se tornam
 sensores de segurança certificados por estarem integrados ao ROS.
 
-**Primeiro passo de execução:** 14A — confirmar qual LiDAR está instalado,
-identificar a D455 e obter os respectivos manuais/perfis; decidir a IMU e a
-autoridade TF. Depois implementar 14B, sem iniciar hardware por suposição.
+**Próximo passo físico:** fechar 14A — obter manual/protocolo do OLEI e
+firmware/perfis/versões da D455; decidir IMU, TF, tolerâncias e aprovação da
+bancada sem torque. A infraestrutura offline não substitui essas decisões nem
+libera instalação/início de drivers por suposição.
 
 ## Sprint 15 — Localização e navegação reais
 

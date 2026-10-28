@@ -64,8 +64,10 @@ nos respectivos relatórios, sem implicar nova execução nesta revisão.
   gates 13C–13E e supervisor real continuam pendentes. A
   [validação industrial](docs/validation/industrial.md#rastreabilidade--revisão-de-28102026)
   explicita a indisponibilidade dos logs temporários do ensaio histórico.
-- Sprint 14: [plano dos sensores físicos](docs/sprints.md#sprint-14--sensores-físicos)
-  preparado; drivers, bancada e calibração física ainda não implementados.
+- Sprint 14 em execução parcial: OLEI LR-1BS5H e RealSense D455 informados;
+  [monitor C++ e bancada offline](docs/validation/sensors.md) com fixtures e
+  replay sintético. Manuais, versões/perfis, seleção da IMU e gates físicos
+  continuam pendentes; nenhum driver físico ou calibração foi liberado.
 - Interfaces próprias e cloud permanecem reservados.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
@@ -106,6 +108,11 @@ Somente `mission` solicita a missão automática, exclusivamente no Gazebo.
 bloqueados. Não há atalhos de armamento/reset, instalação automática ou limpeza
 destrutiva. CI, variáveis e limites estão nas
 [convenções de desenvolvimento](docs/development/conventions.md#atalhos-do-workspace-com-make).
+
+Sensores sem hardware: `ROS_DOMAIN_ID=191 make sensors-offline` inicia somente
+o monitor passivo; sem dados ele fica inválido. `sensors-replay BAG=...` aceita
+apenas bags sintéticos identificados, em domínio exclusivo, não bags físicos
+nem comandos. Procedimento: [validação de sensores](docs/validation/sensors.md).
 
 ## Uso básico sem Make
 

@@ -25,20 +25,21 @@ AUTO_ARM ?= true
 MAP ?=
 PARAMS_FILE ?=
 MISSION_FILE ?=
+BAG ?=
 
 # Exportar valores evita interpolá-los como código shell nas receitas.
 export ROS_SETUP OVERLAY BUILD_TYPE PACKAGES BACKEND GUI HEADLESS RVIZ PAYLOAD
-export AUTO_ARM MAP PARAMS_FILE MISSION_FILE
+export AUTO_ARM MAP PARAMS_FILE MISSION_FILE BAG
 
 .PHONY: help doctor list build test test-results test-tools \
         description base sim localization slam navigation mission commissioning \
         status health shutdown ci ci-build ci-static ci-mock ci-motion-sim ci-simulation \
-        real hybrid real-sensors
+        sensors-offline sensors-replay real hybrid real-sensors
 
 help: ## Lista alvos, variáveis e exemplos; não carrega ROS nem inicia processos.
 	@printf 'Uso: make <alvo> [VAR=valor]\nPrévia: make -n sim\n\n'
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' "$(ROOT)/Makefile"
-	@printf '\nVariáveis: ROS_SETUP OVERLAY BUILD_TYPE PACKAGES BACKEND GUI HEADLESS RVIZ PAYLOAD AUTO_ARM MAP PARAMS_FILE MISSION_FILE\n'
+	@printf '\nVariáveis: ROS_SETUP OVERLAY BUILD_TYPE PACKAGES BACKEND GUI HEADLESS RVIZ PAYLOAD AUTO_ARM MAP PARAMS_FILE MISSION_FILE BAG\n'
 	@printf 'Exemplos:\n  make build PACKAGES=dgbot_sensors\n  make base BACKEND=mock\n  make sim GUI=false HEADLESS=true RVIZ=false\n  make navigation MAP=/caminho/map.yaml\n\nCI: DGBOT_CI_DIR e DGBOT_CI_WORKERS seguem scripts/ci.sh.\nReservados/bloqueados: real, hybrid, real-sensors.\n'
 
 # 1. Conferir o ambiente e descobrir os pacotes; sem instalações automáticas.
@@ -85,6 +86,13 @@ mission: ## Executa explicitamente a missão A-B-A apenas na simulação.
 
 commissioning: ## Inicia somente monitor e servidor Modbus sintéticos em loopback.
 	@bash "$(ROOT)/scripts/ws.sh" commissioning
+
+# Bancada de aceitação sintética, separada dos perfis de robô; domínio explícito.
+sensors-offline: ## Inicia monitor passivo sem drivers; exige ROS_DOMAIN_ID exclusivo e local.
+	@bash "$(ROOT)/scripts/ws.sh" sensors-offline
+
+sensors-replay: ## Reproduz somente sensores de bag sintético validado; informar BAG e domínio exclusivo.
+	@bash "$(ROOT)/scripts/ws.sh" sensors-replay
 
 # 4. Inspecionar ou encerrar o perfil atual; sem atalhos de armamento/reset.
 status: ## Lista nós e tópicos do ROS_DOMAIN_ID atual; somente consulta.

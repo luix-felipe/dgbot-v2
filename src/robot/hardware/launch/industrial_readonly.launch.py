@@ -94,7 +94,8 @@ def _preflight(start_mock):
         while time.monotonic() < deadline:
             executor.spin_once(timeout_sec=0.05)
         forbidden = {'plc_monitor', 'system_supervisor', 'controller_manager', 'command_safety',
-                     'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox'}
+                     'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
+                     'sensors_health_monitor'}
         if start_mock:
             forbidden.add('plc_mock_server')
         if forbidden.intersection(node.get_node_names()) or any(

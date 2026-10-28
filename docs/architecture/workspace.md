@@ -26,7 +26,8 @@ Em 28/10/2026, os sete pacotes implementados são `dgbot_description`, `dgbot_ha
 `dgbot_sensors`, `dgbot_localization`, `dgbot_navigation`, `dgbot_safety` e
 `dgbot_bringup`. Interfaces e cloud continuam reservados, sem pacote ROS 2.
 As Sprints 12 e 13 ampliaram `dgbot_hardware` com leitura industrial e tração
-sintética offline, sem liberar hardware real. A Sprint 14 permanece planejada.
+sintética offline, sem liberar hardware real. A Sprint 14 acrescenta
+instrumentação sintética em `dgbot_sensors`; seus drivers/gates físicos permanecem pendentes.
 
 `colcon` descobre pacotes recursivamente, portanto os agrupamentos intermediários
 não alteram os nomes nem o uso dos pacotes ROS 2.

@@ -107,6 +107,7 @@ grafo e prontidão. Não há lógica de driver ou safety no Makefile.
 | Ambiente | `help`, `doctor`, `list` |
 | Build/teste local | `build`, `test`, `test-results`, `test-tools` |
 | Perfis | `description`, `base`, `sim`, `localization`, `slam`, `navigation`, `mission`, `commissioning` |
+| Sensores sintéticos | `sensors-offline`, `sensors-replay` |
 | Consulta/encerramento | `status`, `health`, `shutdown` |
 | CI | `ci`, `ci-build`, `ci-static`, `ci-mock`, `ci-motion-sim`, `ci-simulation` |
 
@@ -128,8 +129,8 @@ apaga o código de erro anterior. `test-results` apenas consulta o build local.
 
 Variáveis exportadas: `ROS_SETUP` (padrão `/opt/ros/jazzy/setup.bash`), `OVERLAY`
 (`install/setup.bash`, relativo à raiz ou absoluto), `BUILD_TYPE`, `PACKAGES`,
-`BACKEND`, `GUI`, `HEADLESS`, `RVIZ`, `PAYLOAD`, `AUTO_ARM`, `MAP`, `PARAMS_FILE`
-e `MISSION_FILE`. Booleanos usam `true`/`false`; seleção de pacote usa nomes
+`BACKEND`, `GUI`, `HEADLESS`, `RVIZ`, `PAYLOAD`, `AUTO_ARM`, `MAP`, `PARAMS_FILE`,
+`MISSION_FILE` e `BAG`. Booleanos usam `true`/`false`; seleção de pacote usa nomes
 separados por espaços. Arquivos de navegação são passados como argumentos
 individuais, sem `eval`. Não há encaminhamento genérico de `LAUNCH_ARGS`.
 
@@ -145,6 +146,13 @@ não comprova a conclusão da sequência nem parada física.
 `hybrid` e `real-sensors` falham explicitamente, sem fallback. Não há `clean`,
 `setup`, instalação com sudo, reset de falhas ou serviço de armamento nos
 atalhos. Usar os procedimentos de cada sprint para ações físicas.
+
+`ROS_DOMAIN_ID=191 make sensors-offline` inicia apenas instrumentação sintética,
+inicialmente inválida, em domínio exclusivo de 1 a 232 com descoberta local.
+Não aceita `BACKEND` ou opções de movimento. `sensors-replay BAG=...` exige
+bag sintético com manifest/hashes e allowlist de dados; não reproduz comandos,
+serviços ou TF da base. Detalhes e limites em
+[validação de sensores](../validation/sensors.md). `real-sensors` continua bloqueado.
 
 Build/testes locais usam `build/`, `install/` e `log/`; os alvos `ci-*` usam o
 overlay próprio de `scripts/ci.sh`, que continua escolhendo o underlay Jazzy e
@@ -162,7 +170,8 @@ DDS, Gazebo ou dispositivos. O gate `ci-static` também executa esses testes e
 inclui seu JUnit no resumo, mantendo a recusa de um gate colcon vazio. A
 prévia `make -n <alvo>` mostra a receita sem executar o helper ou carregar ROS.
 
-Verificação local em 28/10/2026: 37 testes dos atalhos aprovados, `doctor` e
+Verificação local inicial em 28/10/2026, anterior à instrumentação da Sprint 14:
+37 testes dos atalhos aprovados, `doctor` e
 `list` executados, build de `dgbot_description` concluído por `make build
 PACKAGES=dgbot_description` e suas três suítes/30 casos aprovados por `make
 test PACKAGES=dgbot_description`. O resumo padrão do colcon também conta os

@@ -1,11 +1,13 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.7
+**Versão:** 0.8
 **Estado:** aprovado para a implementação inicial; integração do controlador
 Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
 10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026;
 comissionamento somente leitura da Sprint 12 em 23/10/2026, sem aceite físico;
 protótipo offline de tração da Sprint 13 em 26/10/2026, sem liberação de `real`.
+Revisão da Sprint 14 em 28/10/2026: instrumentação offline de sensores,
+sem aprovação de drivers, calibração ou TF físicos.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -149,6 +151,39 @@ streams simulados usam `camera_color_optical_frame`. O driver físico deverá
 publicar os frames calibrados sem duplicar as transformações do URDF.
 
 ## TF e modelo
+
+### Instrumentação offline da Sprint 14
+
+O conjunto informado pelo responsável em 28/10/2026 é OLEI LR-1BS5H e
+RealSense D455; manuais, versões, perfis, calibração e seleção final da IMU
+continuam pendentes. A implementação inicial usa exclusivamente fixtures
+identificadas, não abre dispositivos e não altera a autoridade TF física.
+
+O monitor C++ `sensors_health_monitor` aceita somente `source_mode=fixture`
+ou `replay`. Entradas e saídas ficam sob `/sensors/offline` ou
+`/sensors/replay`, respectivamente, sem remapeamento para a API física:
+
+| Interface relativa ao prefixo offline | Tipo | Regra |
+|---|---|---|
+| `scan`, `imu/data`, `camera/color/image_raw`, `camera/depth/image_rect_raw` | Tipos de sensor já definidos | SensorDataQoS; frame/perfil, conteúdo, aquisição e chegada validados; stamp inválido não renova validade |
+| `camera/color/camera_info`, `camera/depth/camera_info` | `sensor_msgs/msg/CameraInfo` | Calibração persistente associada ao perfil; não expira apenas pela idade do stamp; mudança durante a sessão exige reinício explícito |
+| `tf_static` | `tf2_msgs/msg/TFMessage` | Reliable/transient-local; árvore estática de fixture, sem `map`, `odom` ou rodas; autoridade concorrente é falha |
+| `status` | `diagnostic_msgs/msg/DiagnosticArray` | Reliable/volatile, 10 Hz de parede; nomes `dgbot_sensors/{scan,imu,color,depth,color_calibration,depth_calibration,tf}`; inclui modo e `physical_release=false` |
+| `health` | `std_srvs/srv/Trigger` | Consulta passiva; sucesso significa somente medidas offline utilizáveis no instante da consulta |
+
+`fixture` usa relógio do sistema; `replay` usa relógio do bag em domínio
+isolado, mantendo timeout de chegada monotônico. Perfil ausente/inválido e
+modos físicos são recusados. Nenhuma saída publica `system/ready`, comandos,
+odometria, joint states ou habilitação. O diagnóstico expira no consumidor;
+não equivale a dispositivo fisicamente conectado ou safety certificado.
+
+O perfil de teste contém frames `fixture_*`, intrínsecas e tolerâncias
+**sintéticos**, que não são calibração nem limites do OLEI/D455. A API pública
+física proposta `sensors/status`/`sensors/health`, a IMU nativa da câmera e a
+divisão URDF/driver de TF permanecem condicionadas a 14A. `real_sensors`
+continua recusado até os drivers e os gates necessários serem implementados.
+
+### Árvore vigente do robô
 
 ```text
 map → odom → base_footprint → base_link

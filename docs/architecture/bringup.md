@@ -21,6 +21,13 @@ não implementadas são rejeitados, sem fallback. O perfil sim usa `/clock`; o
 mock usa relógio do sistema. Os backends expõem os mesmos tópicos de rodas e
 comando definidos nos contratos.
 
+`real_sensors.launch.py` é uma entrada **bloqueada** da Sprint 14, não um
+perfil operacional ou alias para simulação. Recusa os gates físicos pendentes
+antes de iniciar nós. As entradas sintéticas `sensors_offline.launch.py` e
+`replay_sensors.launch.py` pertencem a `dgbot_sensors`, usam o lock de domínio
+compartilhado e não instanciam `system_supervisor` nem liberam `/system/ready`.
+Procedimento: [validação de sensores](../validation/sensors.md).
+
 Os launches pequenos delegam a política comum ao módulo Python
 `dgbot_bringup.profiles`. `config/mock.yaml` e `config/sim.yaml` separam
 backend, relógio e timeouts de supervisão. Parâmetros de controle, sensores e

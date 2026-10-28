@@ -60,6 +60,14 @@ case "$ws_action" in
     done ;;
   commissioning)
     [[ -z "${BACKEND:-}" || "$BACKEND" == mock ]] || fail 'Commissioning deste atalho é exclusivamente sintético.' ;;
+  sensors-offline|sensors-replay)
+    [[ -z "${BACKEND:-}" ]] || fail 'Bancada offline de sensores não seleciona backend de movimento.'
+    [[ "${ROS_DOMAIN_ID:-}" =~ ^[0-9]+$ ]] &&
+      ((10#${ROS_DOMAIN_ID} >= 1 && 10#${ROS_DOMAIN_ID} <= 232)) || fail 'Informe ROS_DOMAIN_ID exclusivo de 1 a 232 para a bancada offline.'
+    [[ -z "${ROS_AUTOMATIC_DISCOVERY_RANGE:-}" || "$ROS_AUTOMATIC_DISCOVERY_RANGE" == LOCALHOST ]] || fail 'Bancada offline exige discovery LOCALHOST.'
+    [[ -z "${ROS_LOCALHOST_ONLY:-}" ]] || fail 'Remova ROS_LOCALHOST_ONLY e use ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST.'
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    [[ "$ws_action" != sensors-replay || -n "${BAG:-}" ]] || fail 'Informe BAG com diretório de fixture sintética validada.' ;;
   *) fail "Alvo desconhecido: $ws_action" ;;
 esac
 
@@ -109,6 +117,17 @@ case "$ws_action" in
   shutdown) exec ros2 service call /system/shutdown std_srvs/srv/Trigger '{}' ;;
 esac
 load_overlay
+if [[ "$ws_action" == sensors-offline || "$ws_action" == sensors-replay ]]; then
+  ws_sensor_launch=sensors_offline
+  ws_sensor_arguments=()
+  if [[ "$ws_action" == sensors-replay ]]; then
+    ws_sensor_launch=replay_sensors
+    ws_sensor_arguments=("bag:=$BAG")
+  fi
+  ws_sensor_prefix="$(ros2 pkg prefix dgbot_sensors)" || fail 'dgbot_sensors ausente no overlay.'
+  [[ -f "$ws_sensor_prefix/share/dgbot_sensors/launch/$ws_sensor_launch.launch.py" ]] || fail 'Launch offline de sensores ausente; recompile dgbot_sensors.'
+  exec ros2 launch dgbot_sensors "$ws_sensor_launch.launch.py" "${ws_sensor_arguments[@]}"
+fi
 ws_prefix="$(ros2 pkg prefix dgbot_bringup)" || fail 'dgbot_bringup não encontrado no overlay selecionado.'
 ws_launch="$ws_action"
 [[ "$ws_action" != mission ]] || ws_launch=navigation
