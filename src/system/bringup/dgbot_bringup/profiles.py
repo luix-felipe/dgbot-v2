@@ -5,9 +5,12 @@ plugin does not enable real/hybrid; the Sprint 14 sensor bench is still planned.
 """
 
 from pathlib import Path
+from contextlib import ExitStack
 import fcntl
 import math
 import os
+import json
+import socket
 import tempfile
 import time
 
@@ -135,33 +138,84 @@ def preflight_packages(mode, backend):
     return sorted(packages)
 
 
+CRITICAL_NODES = {
+    'system_supervisor', 'command_safety', 'controller_manager',
+    'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
+    'plc_monitor', 'plc_mock_server', 'sensors_health_monitor',
+    'offline_navigation_guard', 'offline_mission_runner',
+}
+CRITICAL_TOPICS = {
+    '/cmd_vel/safe', '/robot_description', '/clock',
+    '/sensors/offline/status', '/sensors/replay/status',
+}
+
+
+def graph_snapshot(node, commissioning_available=False):
+    """Independent graph views: a node name is not the only authority signal."""
+    names = set(node.get_node_names())
+    topics = {topic for topic in CRITICAL_TOPICS if node.get_publishers_info_by_topic(topic)}
+    # Commissioning may rename its node. Its standard read-only service still
+    # identifies an incompatible profile; generic diagnostics remain allowed.
+    # A global service-name list can include client-only endpoints in Jazzy.
+    # Use actual server availability, supplied by a non-invoking client probe.
+    services = {'/hardware/plc/health'} if commissioning_available else set()
+    diagnostic_nodes = {endpoint.node_name for endpoint in
+                        node.get_publishers_info_by_topic('/diagnostics')}
+    return names, topics, services, CRITICAL_NODES.intersection(names | diagnostic_nodes)
+
+
 def check_graph():
-    """One finite DDS discovery probe, before any managed process is started."""
+    """Use a three-second discovery window; incompatible observations refuse.
+
+    This is cooperative discovery, not proof against hidden or hostile peers.
+    Never treat failed discovery as an empty graph or retry into acceptance.
+    """
+    # Socket failure must not look like an isolated, empty DDS graph.
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.bind(('127.0.0.1', 0))
+    except OSError as error:
+        raise RuntimeError('Local DDS sockets unavailable; graph isolation cannot be verified') from error
     import rclpy
     from rclpy.executors import SingleThreadedExecutor
-    context = rclpy.context.Context()
-    rclpy.init(args=[], context=context)
-    node = rclpy.create_node('_dgbot_bringup_preflight', context=context,
-                             use_global_arguments=False)
-    executor = SingleThreadedExecutor(context=context)
-    executor.add_node(node)
-    try:
+    from std_srvs.srv import Trigger
+    expected_domain = int(os.environ.get('ROS_DOMAIN_ID', '0'))
+    with ExitStack() as cleanup:
+        context = rclpy.context.Context()
+        rclpy.init(args=[], context=context, domain_id=expected_domain)
+        cleanup.callback(rclpy.shutdown, context=context)
+        actual_domain = context.get_domain_id()
+        if actual_domain != expected_domain:
+            raise RuntimeError('Preflight DDS domain differs from the requested profile domain')
+        node = rclpy.create_node('_dgbot_bringup_preflight', context=context,
+                                 use_global_arguments=False)
+        cleanup.callback(node.destroy_node)
+        commissioning = node.create_client(Trigger, '/hardware/plc/health')
+        executor = SingleThreadedExecutor(context=context)
+        cleanup.callback(executor.shutdown)
+        executor.add_node(node)
         deadline = time.monotonic() + 3.0
-        while time.monotonic() < deadline:
+        observed = set()
+        while True:
+            names, topics, services, occupied = graph_snapshot(node, commissioning.service_is_ready())
+            observed.update(names)
+            blocked = bool(occupied or topics or services)
+            finished = time.monotonic() >= deadline
+            if blocked or finished:
+                state = 'occupied' if blocked else (
+                    'clear' if node.get_name() in names else 'unverified')
+                print('DGBOT preflight: '+json.dumps(dict(
+                    state=state, requested_domain=expected_domain, actual_domain=actual_domain,
+                    nodes=sorted(observed), occupied=sorted(occupied),
+                    topics=sorted(topics), services=sorted(services))), flush=True)
+                if blocked:
+                    raise RuntimeError(f'Robot graph already occupied: nodes={sorted(occupied)}, '
+                                       f'topics={sorted(topics)}, services={sorted(services)}')
+                if state != 'clear':
+                    raise RuntimeError('DDS discovery unverified: preflight node missing from its own graph')
+                return
+            # Refuse on first observation, not just the final cache snapshot.
             executor.spin_once(timeout_sec=0.05)
-        critical = {'system_supervisor', 'command_safety', 'controller_manager',
-                    'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
-                    'plc_monitor', 'plc_mock_server', 'sensors_health_monitor'}
-        occupied = critical.intersection(node.get_node_names())
-        topics = [topic for topic in ('/cmd_vel/safe', '/robot_description', '/clock',
-                                     '/sensors/offline/status', '/sensors/replay/status')
-                  if node.get_publishers_info_by_topic(topic)]
-        if occupied or topics:
-            raise RuntimeError(f'Robot graph already occupied: nodes={sorted(occupied)}, topics={topics}')
-    finally:
-        executor.shutdown()
-        node.destroy_node()
-        rclpy.shutdown(context=context)
 
 
 def _supervisor_exited(event, context):

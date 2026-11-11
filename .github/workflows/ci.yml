@@ -56,6 +56,7 @@ jobs:
             artifacts/ci/log/
             artifacts/ci/build/**/test_results/
             artifacts/ci/*.txt
+            artifacts/ci/*.json
             artifacts/ci/packages.tsv
             artifacts/ci/sources.sha256
           retention-days: 14
@@ -96,6 +97,7 @@ jobs:
             artifacts/ci/log/
             artifacts/ci/build/**/test_results/
             artifacts/ci/*.txt
+            artifacts/ci/*.json
             artifacts/ci/packages.tsv
             artifacts/ci/sources.sha256
           retention-days: 14

@@ -79,11 +79,14 @@ def load_policy(filename):
 def validate_graph(nodes, published_topics):
     forbidden = {'system_supervisor', 'controller_manager', 'command_safety',
                  'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
-                 'plc_monitor', 'plc_mock_server', 'sensors_health_monitor'}
+                 'plc_monitor', 'plc_mock_server', 'sensors_health_monitor',
+                 'offline_navigation_guard', 'offline_mission_runner'}
     topics = {'/clock', '/cmd_vel/safe', '/robot_description', '/joint_states',
               '/odom/raw', '/tf', '/tf_static', '/sensors/offline/status',
               '/sensors/replay/status'} | set(TOPICS)
     topics |= {prefix+name for prefix in ('/sensors/offline', '/sensors/replay') for name in TOPICS}
+    topics |= {'/autonomy/offline/'+name for name in
+               ('status', 'ready', 'evidence', 'intent', 'approved_intent', 'mission/lease')}
     if forbidden.intersection(nodes) or topics.intersection(published_topics):
         raise RuntimeError('Sensor bench requires an isolated graph without robot/live sensor authorities')
 
@@ -104,7 +107,14 @@ def lock_profile():
     _locks.append(descriptor)
 
 
-def preflight():
+def validate_empty_graph(nodes, published_topics, own_name):
+    """Motion gates require an empty graph, including unknown authorities."""
+    if list(nodes) != [own_name] or \
+            set(published_topics) - {'/rosout', '/parameter_events'}:
+        raise RuntimeError('Motion gate requires an empty local DDS graph')
+
+
+def preflight(*, require_empty=False):
     # Some DDS implementations log EPERM yet leave an empty-looking graph.
     # Refuse that condition instead of mistaking failed discovery for isolation.
     try:
@@ -127,6 +137,8 @@ def preflight():
         published = {name for name, _ in node.get_topic_names_and_types()
                      if node.get_publishers_info_by_topic(name)}
         validate_graph(node.get_node_names(), published)
+        if require_empty:
+            validate_empty_graph(node.get_node_names(), published, node.get_name())
     finally:
         executor.shutdown()
         node.destroy_node()

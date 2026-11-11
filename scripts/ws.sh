@@ -60,7 +60,7 @@ case "$ws_action" in
     done ;;
   commissioning)
     [[ -z "${BACKEND:-}" || "$BACKEND" == mock ]] || fail 'Commissioning deste atalho é exclusivamente sintético.' ;;
-  sensors-offline|sensors-replay)
+  sensors-offline|sensors-replay|autonomy-offline)
     [[ -z "${BACKEND:-}" ]] || fail 'Bancada offline de sensores não seleciona backend de movimento.'
     [[ "${ROS_DOMAIN_ID:-}" =~ ^[0-9]+$ ]] &&
       ((10#${ROS_DOMAIN_ID} >= 1 && 10#${ROS_DOMAIN_ID} <= 232)) || fail 'Informe ROS_DOMAIN_ID exclusivo de 1 a 232 para a bancada offline.'
@@ -117,6 +117,11 @@ case "$ws_action" in
   shutdown) exec ros2 service call /system/shutdown std_srvs/srv/Trigger '{}' ;;
 esac
 load_overlay
+if [[ "$ws_action" == autonomy-offline ]]; then
+  ws_autonomy_prefix="$(ros2 pkg prefix dgbot_navigation)" || fail 'dgbot_navigation ausente no overlay.'
+  [[ -f "$ws_autonomy_prefix/share/dgbot_navigation/launch/autonomy_offline.launch.py" ]] || fail 'Launch offline de autonomia ausente; recompile dgbot_navigation.'
+  exec ros2 launch dgbot_navigation autonomy_offline.launch.py
+fi
 if [[ "$ws_action" == sensors-offline || "$ws_action" == sensors-replay ]]; then
   ws_sensor_launch=sensors_offline
   ws_sensor_arguments=()

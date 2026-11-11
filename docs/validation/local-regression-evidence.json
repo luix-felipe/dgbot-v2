@@ -1,0 +1,1057 @@
+{
+  "schema_version": 1,
+  "kind": "local_regression_followup",
+  "execution_date": "2026-11-03",
+  "review_date": "2026-11-06",
+  "base_commit": "1cc6f6b825686279db4a05065cb5d6b6180e39fa",
+  "uncommitted_changes": true,
+  "report": "docs/validation/autonomy.md#revalidação-local--consolidada-em-06112026",
+  "status": "localization_harness_fixed_integrated_gate_not_approved",
+  "build": {
+    "command": "make ci-build",
+    "packages": 7,
+    "result": "PASS",
+    "log": {
+      "path": "artifacts/ci/results/build.log",
+      "sha256": "11f9cadaf4c599aa93dec366dc396dea977bf7434e45f884743e1ee439dcea9a"
+    },
+    "final_source_snapshot": {
+      "path": "artifacts/ci/sources.sha256",
+      "sha256": "d4e3cced5d5b52821b5aedcf6903cdc5768eff86c472218f1a8f8c21fbe5185e"
+    },
+    "package_versions": {
+      "path": "artifacts/ci/packages.tsv",
+      "sha256": "90915a39c6d012f0e60bb48246fe78d2d98eacdf350abc0f6ae307dc2547fdb0"
+    },
+    "code_and_resource_snapshot_checks_on_review": 193,
+    "snapshot_mismatches": 0
+  },
+  "static": {
+    "command": "make ci-static",
+    "root": "artifacts/ci/results/static.UxbgXv",
+    "cases": 438,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": [
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml",
+        "sha256": "a2fca1140e1e2610a955de5702e26c123b0382ee20f4af04c0017393a19bb9ff",
+        "cases": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:42.392956"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_description/test_results/dgbot_description/test_description.xunit.xml",
+        "sha256": "1128c3c0bfd1fa56d5e11f75172d73f3679733318d0e61cbf45022bd4d46d0c7",
+        "cases": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:03.981459"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_description/test_results/dgbot_description/test_model_description.xunit.xml",
+        "sha256": "2be49b13fc690a23d70f65412fcec3a6bdd889bf5fef82634d675004600de44f",
+        "cases": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:08.402219"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_description/test_results/dgbot_description/test_simulation.xunit.xml",
+        "sha256": "35062cc883aaa2ca7d74edd58027e2eef212a84e005000859c44088b2f8785f5",
+        "cases": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:13.745987"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_control_config.xunit.xml",
+        "sha256": "1e6514675f45e78ba558b20756d447b343caff2d75d5eca30b081fb19ad59108",
+        "cases": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:22.696455"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_control_description.xunit.xml",
+        "sha256": "9e542b89913a839e7e3d60d29279c401003e3576da2eee0295018a25f8929a79",
+        "cases": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:19.377301"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_control_launch.xunit.xml",
+        "sha256": "6ab5481e655b10d14506f79e19ed93eeb5c4d3eb54873b807eaaf805e1322c34",
+        "cases": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:23.527611"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_geometry_contract.xunit.xml",
+        "sha256": "8b9f7df8d4c1495d5bfd775c4cef4cd86b8841166cd82e374d08d9a105d63f61",
+        "cases": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:16.644861"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_industrial_launch.xunit.xml",
+        "sha256": "7e633ccd17112237b3b252556e136f2e37c778f2bf0c90fe04d563c69f687b79",
+        "cases": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:18.056489"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_industrial_map.gtest.xml",
+        "sha256": "fe1eb85ef6abd2c2fb7789688ab6aad2d4075ce5697fe064ee2e8764711238e8",
+        "cases": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:17.320"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml",
+        "sha256": "5638b896e0e83d9aff7eff7f250456f8643f4b5ab921fee0e4efef7d5b741842",
+        "cases": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:15.834"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_hardware/test_results/dgbot_hardware/test_traction.gtest.xml",
+        "sha256": "fb069db7b953577afd91349fd2561cbf695a8cf98c4ba4a28dd13a155231f7f9",
+        "cases": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:15.636",
+          "2026-11-03T09:31:15.648",
+          "2026-11-03T09:31:15.648"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml",
+        "sha256": "ce2f9ff985b5f9b55c0a5be886e5c5204630828c9d61d9ba4d92539a0fef3653",
+        "cases": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:30.532"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml",
+        "sha256": "32db93ebbbccb45cf58443662669d7cdeda5bafa12cdb03c5bf58a623823434b",
+        "cases": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:31.183126"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml",
+        "sha256": "a23d11144416b226710c621d4419ba2c5f79b665f86b270e031f3ca52a9d884a",
+        "cases": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:34.821959"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml",
+        "sha256": "0e699b7a0dc861d52a5ff415a9801ed6f331eacf90658b9a6316ae9e2368e9d5",
+        "cases": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:33.911283"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml",
+        "sha256": "5e9711fd5e4209e482bed40c020a06446dc41f9a8f12e53e2e8fbd58e80b0aa5",
+        "cases": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:32.112472"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml",
+        "sha256": "5dc431554d9df90e0a771e3754081491ab08356e9fe96245a66d16372dc2b595",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:33.052371"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml",
+        "sha256": "495cc2271a24b84db3449d98a5a7e37bb81a1c095a9dd199ffc8882476fc1bd0",
+        "cases": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:36.738868"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml",
+        "sha256": "cf8dd64b069684c6374548cb78c61ea3e2cb15b6aa611ef218ac48da47c6d3a7",
+        "cases": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:35.713525"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml",
+        "sha256": "96581a7f9d2a10f80fac55449e7edaebca7903d8b572a525e2966c4c65010c90",
+        "cases": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:37.790260"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml",
+        "sha256": "68db136e089a4501d169a0a72e49314cbee1c5d80e8cb129a52b214390900807",
+        "cases": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:39.807201"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml",
+        "sha256": "a528a347d4e79f4c2d236d99ffb1b001f8791c4e76602376b2f77bf43e7ac4a7",
+        "cases": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:41.095162"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml",
+        "sha256": "9502a34a7ff1afcfd3d1a9097344d9a1822d996cabecbab6689a6ac979c9219b",
+        "cases": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:39.112"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_safety/test_results/dgbot_safety/test_safety_contract.xunit.xml",
+        "sha256": "7c876f9d858fe8df1b8a694717d226dbec121f8f3d1d72ab46bc6a0b1d0a0421",
+        "cases": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:14.969023"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml",
+        "sha256": "6ae0ea7c3ef89f108b51b5e6bcc62f14668d9dfe9904c8bfd57703032cf84902",
+        "cases": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:29.926794"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml",
+        "sha256": "346c73be6ab1763abec5273b4582ec8397790390a9a2f7e8dc7d5c0c5c9b60cc",
+        "cases": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:24.884959"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml",
+        "sha256": "3d30ebfd278d3634fdbc2f68f73a6b79837b309b2f42eca6a9ef272ce432c5fc",
+        "cases": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:28.383049"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml",
+        "sha256": "01c29c21b48384628add599185fd6ba97008b3ed3f9d26f586b5f74682d8d4fe",
+        "cases": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:25.951568"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml",
+        "sha256": "7ed2110773ca3a5bd2eb2ed786cb22bcf55f1214558514bb93213f525a4e0c8c",
+        "cases": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:24.160",
+          "2026-11-03T09:31:24.161",
+          "2026-11-03T09:31:24.161",
+          "2026-11-03T09:31:24.161",
+          "2026-11-03T09:31:24.162",
+          "2026-11-03T09:31:24.162",
+          "2026-11-03T09:31:24.162"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml",
+        "sha256": "7add429d0c12af5810b14938aee933c119dd67e73265836b31ffe26619d5ba16",
+        "cases": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:31:29.206489"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/static.UxbgXv/xml/tools.xunit.xml",
+        "sha256": "284028441eb11df82267ace005db520e62a2ebc2bdef729afe216a03cd7beebb",
+        "cases": 58,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:30:54.068663"
+        ],
+        "failed_cases": []
+      }
+    ]
+  },
+  "mock": {
+    "command": "make ci-mock",
+    "root": "artifacts/ci/results/mock.rI9KA3",
+    "cases": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": [
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml",
+        "sha256": "f2e9d622e5c0f1a661c8ba07b8f36b1cb3ff37427a4202e6599ea4bacad85031",
+        "cases": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:05:07.379"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml",
+        "sha256": "6032df1787938a2f4b7f3fd3f317e7a8aba7c4fc1f67e021cb4a25a116202e8e",
+        "cases": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:06:50.925702"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml",
+        "sha256": "f67b2c8ccc3737709948f6ad779df7de59b1e1b1951cc16fdaae4c93569727a6",
+        "cases": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:05:42.226594"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml",
+        "sha256": "7240b51fceabab37c975b9e5ce0d9cca8e6a15e3673af82d3293a0bbfc72e2da",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:07:45.327883"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml",
+        "sha256": "db88e0e30a3990ee20759fc7f85333045133c77f142f0c2743318aa986ee8291",
+        "cases": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:05:08.901140"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml",
+        "sha256": "9853c9619d04c3b8c152ea2308eca62a071b80921d790552c3c8a0eb5079753a",
+        "cases": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:05:04.995",
+          "2026-11-03T09:05:06.105"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml",
+        "sha256": "9c4f87784dfbfe0068b967a08fed816d2746d6cf12eb59d4f1562ae2c0b81873",
+        "cases": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:08:47.985962"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_safety/test_results/dgbot_safety/test_safety_runtime.xunit.xml",
+        "sha256": "79787673c341c795ac2d987224a651b88bb0c733b97979121118f8fac690ac93",
+        "cases": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:04:38.901751"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/mock.rI9KA3/xml/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml",
+        "sha256": "226c10041757ca8a62a9bc06ef5782164077eba3d10f4f3e8d007c5a49e7f4d0",
+        "cases": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:08:02.614092"
+        ],
+        "failed_cases": []
+      }
+    ],
+    "separate_bringup": {
+      "path": "artifacts/ci/results/mock.rI9KA3/bringup.xml",
+      "sha256": "59c9a950d4633da702b95b814da1c91977741c4dc86857cc5ba166f335f976ea",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamps": [
+        "2026-11-03T09:09:44.050972"
+      ],
+      "failed_cases": []
+    }
+  },
+  "motion": {
+    "command": "make ci-motion-sim",
+    "measurements": 22,
+    "result": "PASS",
+    "log": {
+      "path": "artifacts/ci/results/motion-sim.ilCnmD/combined-motion.log",
+      "sha256": "8b55033ade06db6ec75e9c07effe83a6149d83630eb0616fc6fc754e6fa4e9ff"
+    },
+    "isolation": "ROS_DOMAIN_ID=169 local-only, existing sensor bench preflight lock held by parent plus strict empty-graph discovery check before Make target",
+    "counting": "Measurements, not 22 separate JUnit cases"
+  },
+  "software_simulation": {
+    "command": "QT_QPA_PLATFORM=offscreen make ci-simulation",
+    "root": "artifacts/ci/results/simulation.yYNqzd",
+    "cases": 19,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0,
+    "junit": [
+      {
+        "path": "artifacts/ci/results/simulation.yYNqzd/xml/artifacts/ci/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml",
+        "sha256": "f2d3e9042936434d6ac79da5e97065d822ecbfe3ef68676ae7c25f1d0e5c3406",
+        "cases": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T08:58:57.467897"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/simulation.yYNqzd/xml/artifacts/ci/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml",
+        "sha256": "640e3283e5ad7202d7cacd6e87a4ef9b7b90f788f8be536060aec45db74ad144",
+        "cases": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T08:49:18.861162"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/simulation.yYNqzd/xml/artifacts/ci/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml",
+        "sha256": "efa4bdace068bb80ac0dc07cd3bc756f52ae9ba0522a36156fa0e7823bb0d39d",
+        "cases": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T08:54:38.722765"
+        ],
+        "failed_cases": [
+          "test_mapping_closed_route_export_reload[1]",
+          "test_mapping_closed_route_export_reload[2]"
+        ]
+      },
+      {
+        "path": "artifacts/ci/results/simulation.yYNqzd/xml/artifacts/ci/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml",
+        "sha256": "7d2738692bdfa2ce3afc8ed18b24aedda7fbe33b10409899211872ec50d20b20",
+        "cases": 4,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T08:56:24.576416"
+        ],
+        "failed_cases": [
+          "test_aba_mission[0.0]",
+          "test_aba_mission[20.0]"
+        ]
+      }
+    ],
+    "harvest_note": "Runner edited during active shell execution; unexpected EOF after colcon finished. Original 19 fresh JUnit cases preserved manually before later builds/runs; no green result inferred.",
+    "localization": {
+      "path": "artifacts/ci/results/simulation.yYNqzd/summary.json",
+      "sha256": "5eda72b803488c28c5fd74953b636bfecdd8991fc829d6cea91f5adf69b48e35",
+      "data": {
+        "payload_mass_kg": 0,
+        "startup_absent_imu": "PASS: no false healthy state",
+        "startup_absent_odom": "PASS: no invented translation",
+        "trajectory_timing": {
+          "elapsed_wall_s": 210.36396641900046,
+          "elapsed_sim_s": 42.484,
+          "observed_real_time_factor": 0.20195473931776353,
+          "sim_budget_s": 52.4,
+          "wall_budget_s": 240,
+          "stall_budget_s": 10
+        },
+        "motion_dynamics_pass": true,
+        "motion_failed_criteria": [],
+        "motion_cases": 16,
+        "max_position_error_m": 0.0002,
+        "max_yaw_error_rad": 0.0025,
+        "max_zero_command_stop_s": 0.127,
+        "simulated_output_hz": 29.998351738915442,
+        "tf_authorities": 1,
+        "velocity_rmse_vx_vy_wz": [
+          0.003732933302132909,
+          0.004832893409551026,
+          0.001867413675307815
+        ],
+        "covariance_finite_symmetric_psd": true,
+        "trajectory_gate_pass": true,
+        "duplicate_tf_detection": "PASS: target-transform publisher GIDs monitored",
+        "loss_imu": {
+          "prediction_continues": true,
+          "variance_before": 0.00040003999839988494,
+          "variance_after": 0.0628000399983999
+        },
+        "loss_odom": {
+          "prediction_continues": true,
+          "variance_before": 0.0038703264721740506,
+          "variance_after": 0.3642155466978792
+        },
+        "delay_imu_600ms": "PASS: diagnosed as stale",
+        "delay_odom_600ms": "PASS: diagnosed as stale",
+        "bad_covariance": "PASS: invalid input diagnosed",
+        "bad_frame": "PASS: invalid input diagnosed",
+        "complete_loss_physical_timeout_stop_s": 0.23700000000000002,
+        "complete_loss_physical_timeout_stop_pass": true,
+        "max_position_step_including_faults_m": 0.009743999780561723,
+        "max_yaw_step_including_faults_rad": 0.010416751265879489,
+        "fault_recovery_continuity_pass": true,
+        "restored_ekf_restart": {
+          "position_jump_m": 0,
+          "yaw_jump_rad": 0.00000214541652709965
+        },
+        "restored_restart_pass": true,
+        "faults_and_restart_pass": true,
+        "result": "PASS"
+      }
+    }
+  },
+  "native_simulation": {
+    "command": "DGBOT_CI_RENDERING=native GALLIUM_DRIVER=d3d12 QT_QPA_PLATFORM=offscreen make ci-simulation",
+    "root": "artifacts/ci/results/simulation.FiqXAa",
+    "cases": 19,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "junit": [
+      {
+        "path": "artifacts/ci/results/simulation.FiqXAa/xml/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml",
+        "sha256": "88405f4600ec0df5c097cb1b6e9f928ad1255a52d5b2195f46090471a00eef50",
+        "cases": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:26:17.394545"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/simulation.FiqXAa/xml/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml",
+        "sha256": "fb966037f8c8b5dc19216326dd1e1abf549f8135a3d82818e2a67691c9a950f0",
+        "cases": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:10:47.379094"
+        ],
+        "failed_cases": []
+      },
+      {
+        "path": "artifacts/ci/results/simulation.FiqXAa/xml/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml",
+        "sha256": "ab85ef086f1077b13acc7b12a85e06c062ad348f1f31ed16eabc7cd681847286",
+        "cases": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:13:52.576126"
+        ],
+        "failed_cases": [
+          "test_mapping_closed_route_export_reload[1]",
+          "test_mapping_closed_route_export_reload[2]"
+        ]
+      },
+      {
+        "path": "artifacts/ci/results/simulation.FiqXAa/xml/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml",
+        "sha256": "4a268f858d2847d5730043b20ad93fa2365a1282121b5497bb4eb3d50bb5f670",
+        "cases": 4,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "timestamps": [
+          "2026-11-03T09:22:39.089676"
+        ],
+        "failed_cases": [
+          "test_aba_mission[20.0]"
+        ]
+      }
+    ],
+    "result": "NOT APPROVED: 16 passed, 3 failed",
+    "after_run_source_changes": [
+      "localization_health_monitor: transition logging only",
+      "mapping runtime fixture: 0.25s diagnostic drain after inhibition"
+    ],
+    "exact_full_integration_source_manifest_retained": false,
+    "source_manifest_note": "The build snapshot path was refreshed by later builds. Latest hashes below identify final instrumentation, not an independently sealed earlier integrated-run tree.",
+    "localization": {
+      "path": "artifacts/ci/results/simulation.FiqXAa/summary.json",
+      "sha256": "bb8673eec324b93c01467bfa1b8a96c1f07cc57062ff7baa5ee5720f4c2275be",
+      "data": {
+        "payload_mass_kg": 0,
+        "startup_absent_imu": "PASS: no false healthy state",
+        "startup_absent_odom": "PASS: no invented translation",
+        "trajectory_timing": {
+          "elapsed_wall_s": 110.6133559029995,
+          "elapsed_sim_s": 44.069,
+          "observed_real_time_factor": 0.3984057769537845,
+          "sim_budget_s": 52.4,
+          "wall_budget_s": 240,
+          "stall_budget_s": 10
+        },
+        "motion_dynamics_pass": true,
+        "motion_failed_criteria": [],
+        "motion_cases": 16,
+        "max_position_error_m": 0.0001,
+        "max_yaw_error_rad": 0.0023,
+        "max_zero_command_stop_s": 0.134,
+        "simulated_output_hz": 29.996820927380895,
+        "tf_authorities": 1,
+        "velocity_rmse_vx_vy_wz": [
+          0.004406782144299654,
+          0.0049776019883011405,
+          0.0017821901352803036
+        ],
+        "covariance_finite_symmetric_psd": true,
+        "trajectory_gate_pass": true,
+        "duplicate_tf_detection": "PASS: target-transform publisher GIDs monitored",
+        "loss_imu": {
+          "prediction_continues": true,
+          "variance_before": 3.999839988490781e-8,
+          "variance_after": 0.06445003999839992
+        },
+        "loss_odom": {
+          "prediction_continues": true,
+          "variance_before": 0.0039783194593506445,
+          "variance_after": 0.41331529162796105
+        },
+        "delay_imu_600ms": "PASS: diagnosed as stale",
+        "delay_odom_600ms": "PASS: diagnosed as stale",
+        "bad_covariance": "PASS: invalid input diagnosed",
+        "bad_frame": "PASS: invalid input diagnosed",
+        "complete_loss_physical_timeout_stop_s": 0.319,
+        "complete_loss_physical_timeout_stop_pass": true,
+        "max_position_step_including_faults_m": 0.009727749778113652,
+        "max_yaw_step_including_faults_rad": 0.010260157663843028,
+        "fault_recovery_continuity_pass": true,
+        "restored_ekf_restart": {
+          "position_jump_m": 0,
+          "yaw_jump_rad": 0.0000012523499588459538
+        },
+        "restored_restart_pass": true,
+        "faults_and_restart_pass": true,
+        "result": "PASS"
+      }
+    },
+    "nav20_summary": {
+      "path": "artifacts/ci/results/simulation.FiqXAa/test_aba_mission[20.0]/summary.json",
+      "sha256": "aa94307de1c3d39d5c76cab7a8f5ad48a2577604661203cbdb196fa83be2524c",
+      "result": "FAIL",
+      "statuses": [
+        "REACHED A",
+        "GOAL 2: B",
+        "FAILED: Navigation readiness lost"
+      ],
+      "safety_history": [
+        {
+          "reason": "waiting_for_clock",
+          "level": 2,
+          "enabled": "true",
+          "clock_stalled": "true"
+        },
+        {
+          "reason": "command_forwarded",
+          "level": 0,
+          "enabled": "true",
+          "clock_stalled": "false"
+        },
+        {
+          "reason": "clock_stalled",
+          "level": 2,
+          "enabled": "true",
+          "clock_stalled": "true"
+        },
+        {
+          "reason": "command_forwarded",
+          "level": 0,
+          "enabled": "true",
+          "clock_stalled": "false"
+        },
+        {
+          "reason": "clock_stalled",
+          "level": 2,
+          "enabled": "true",
+          "clock_stalled": "true"
+        },
+        {
+          "reason": "command_forwarded",
+          "level": 0,
+          "enabled": "true",
+          "clock_stalled": "false"
+        }
+      ],
+      "clock_gaps_over_200ms": [
+        {
+          "wall_s": 0.8300857020003605,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 2.3407666029997927,
+          "sim_s": 0.001,
+          "system_ready": false
+        },
+        {
+          "wall_s": 0.30034570899988466,
+          "sim_s": 0.0600000000000005,
+          "system_ready": false
+        }
+      ],
+      "interpretation": "Clock stalls and loss of readiness observed; timing evidence alone does not prove every localization failure cause."
+    }
+  },
+  "diagnostic_followup": {
+    "after_transition_logging": true,
+    "offline": {
+      "path": "artifacts/sprint15-followup.2eBfIb/offline.xml",
+      "sha256": "a440d1a94d21394b14861673fa08bac17aa7efb77b7e007c3647a47781bb5b93",
+      "cases": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamps": [
+        "2026-11-03T09:32:37.075941"
+      ],
+      "failed_cases": []
+    },
+    "single_mapping_case": {
+      "path": "artifacts/sprint15-followup.2eBfIb/mapping.xml",
+      "sha256": "b14660033e767bd4197a0f121f126797e507d8cbbb0499b3032d53dc0c650369",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamps": [
+        "2026-11-03T09:33:31.624231"
+      ],
+      "failed_cases": []
+    },
+    "mapping_summary": {
+      "path": "artifacts/sprint15-followup.2eBfIb/mapping/test_mapping_closed_route_export_reload[1]/summary.json",
+      "sha256": "800c4493b5fa3b24e06ba02cbec91b10a8cf7ab7d3adee7fd90fdf5a02f4d371",
+      "result": "PASS",
+      "loops": [
+        {
+          "loop": 1,
+          "physical_return_m": 0.0007301437636957306,
+          "slam_return_m": 0.022636918745595733,
+          "relative_position_error_m": 0.023353807836408638,
+          "relative_yaw_error_rad": 0.00012273343066704356
+        },
+        {
+          "loop": 2,
+          "physical_return_m": 0.002960284784911653,
+          "slam_return_m": 0.028498655611546974,
+          "relative_position_error_m": 0.03135167491939318,
+          "relative_yaw_error_rad": 0.00016592486315980537
+        }
+      ],
+      "tf_authorities_unique": true,
+      "scan_hz": 15.151685393258427,
+      "known_area_m2": 141.93250422991815,
+      "final_map_surfaces": {
+        "occupied_cells": 1602,
+        "surface_error_p95_m": 0.06452111893811555,
+        "surface_outlier_fraction": 0
+      },
+      "reload_cells_equal": true
+    },
+    "monitor_log": {
+      "path": "artifacts/sprint15-followup.2eBfIb/mapping/test_mapping_closed_route_export_reload[1]/mapping.log",
+      "sha256": "b6d7b64714a5822e412e66b20aa1e186cd708cea64cd4d704d1f154cfeca759d"
+    },
+    "interpretation": "One parametrized case, two loops/export/reload passed; no localization failure reproduced during route. Does not replace failed full integrated gate. No integration rerun after final log-only instrumentation."
+  },
+  "review_checks": {
+    "date": "2026-11-06",
+    "doctor": "PASS: make doctor",
+    "tools": {
+      "path": "artifacts/sprint15-resume-tools.xml",
+      "sha256": "397f738abeaf13c6e7bbc40522d022ab072e4823d954e92502872370c14fa774",
+      "cases": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamps": [
+        "2026-11-06T07:25:18.495402"
+      ],
+      "failed_cases": []
+    },
+    "full_ci_or_gazebo_rerun_on_review_date": false
+  },
+  "graphics": {
+    "glx_native": {
+      "path": "artifacts/ci/rendering-native.txt",
+      "sha256": "28b655cb71a359cd3b85a9df59a0571dc7ba49fc7fe3e89339f4a313fd86fb6d"
+    },
+    "ogre_software": {
+      "path": "artifacts/ci/rendering-software-ogre.log",
+      "sha256": "e1b19bca4982f186b884d6e11539893e691d2f136042368a0673f30df624e3ab"
+    },
+    "ogre_native": {
+      "path": "artifacts/ci/rendering-native-ogre.log",
+      "sha256": "0478dcd3bea1652de8bf6ecb7f2326f6aca0b1599ab28c41266bd730c87100d1"
+    },
+    "source_note": "Ogre logs copied from shared per-user .gz/rendering/ogre2.log after the corresponding runs/startup. Not an independent per-case logging stream. Software log shows llvmpipe; native log shows D3D12 AMD Radeon."
+  },
+  "versions_at_build": {
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260911.105434",
+    "ros-jazzy-rclcpp-action": "28.1.22-1noble.20260912.162328",
+    "ros-jazzy-nav2-navfn-planner": "1.3.13-1noble.20260921.031752",
+    "ros-jazzy-nav2-smac-planner": "1.3.13-1noble.20260921.031850",
+    "ros-jazzy-nav2-costmap-2d": "1.3.13-1noble.20260921.024946",
+    "ros-jazzy-robot-localization": "3.8.3-1noble.20260915.182602",
+    "ros-jazzy-slam-toolbox": "2.8.5-1noble.20260915.204151",
+    "libgl1-mesa-dri": "25.2.8-0ubuntu0.24.04.4"
+  },
+  "source_hash_scope": "Changed/new code, tests, build/dependency/launch policies, Make/orchestration and contracts at consolidation; excludes documentation and this self-referential manifest. Full build snapshot also preserved in ignored artifacts.",
+  "source_sha256": {
+    "Makefile": "0e407677b77d6a3e1d14168958fcbe457ea2f22df5b736a7b5d2761dcfb7bcbc",
+    "docs/contracts.md": "d6d7c6eee95c591761755f71e870cbeb3ac78c9f3d970ba64967c9b94bf50930",
+    "scripts/ci.sh": "c3683bd3d1275f8c08417e70f21102e54db5ea0035d72539f3cbcec14833e27a",
+    "scripts/ci_rendering.sh": "1ffe372ff9279078ecf6ebe99e12f965bba7b291a9ac2747453c4e69622ff388",
+    "scripts/test_ws.py": "e3c9dcdead4a369749513eec7797a973b4356db41abe20dbaed4ad2d053d3bb4",
+    "scripts/ws.sh": "4a405d98e4cbbadd5c3813fa571d42b41b9d514bfd5ab19b8026cc78ddf6a6c6",
+    "src/autonomy/localization/CMakeLists.txt": "40ce88229837dc23d5c962106ed06a708fc90043b177c64fddf7d0a7fd762e3f",
+    "src/autonomy/localization/include/dgbot_localization/acquisition.hpp": "938a634232416b7d628b45863beb6886694f33d7d981d0d8e9529d1ec0180541",
+    "src/autonomy/localization/package.xml": "eb4f3672b8923dd0e9c06e99b0f0f6106f91f7943f68daa7665ef7a7abf92f0b",
+    "src/autonomy/localization/src/localization_health_monitor.cpp": "cb752128ed17e44424044c313c0fd6a319d6ab97038aa5efdc0a6a86b4f92be2",
+    "src/autonomy/localization/test/test_acquisition.cpp": "eb9d22d918d4ea0dd96e30697b59319e1835b2d6b7c6ab3134f27ed594e4143c",
+    "src/autonomy/localization/test/test_runtime_timing.py": "463e9ee019ab84a67dbffac71e73e9e5e1366c9b7b933db398bc1c42390086dd",
+    "src/autonomy/localization/validation/runtime_timing.py": "01db8bdb0ccac94e1a3d1c35f4c103398b55107c812e49432ed95ea59c28791f",
+    "src/autonomy/localization/validation/test_localization_runtime.py": "b05135d4ff1b473575cfb18e7217aa9b089bf2317d71cb514d3edb9d483ebe28",
+    "src/autonomy/localization/validation/test_mapping_runtime.py": "1352569296c8ac211c86fb3a3d2082b509841164f4adb209c8b63d6472266fea",
+    "src/autonomy/navigation/CMakeLists.txt": "2229682377eddae203c5bf36c6e99141c1fe406932c159e234764577b333db0b",
+    "src/autonomy/navigation/config/offline_autonomy.yaml": "768f49a56ecab5ba9c05a5856b1c14cddf6421fa853620c8da9e04bb90afe949",
+    "src/autonomy/navigation/dgbot_navigation/__init__.py": "770dc669032eb56e817045e8169141380d06ecedcbed2527dc4f1388d7d3ee52",
+    "src/autonomy/navigation/dgbot_navigation/offline.py": "7cd77d605d4bec1e53f2126133b2f70456202d0d2f36c6517670d58fb117e01a",
+    "src/autonomy/navigation/include/dgbot_navigation/offline_guard.hpp": "b50b399e66d02e2a7613ea03d8a524a78cf91e93832a1665911f96a1266b58b8",
+    "src/autonomy/navigation/include/dgbot_navigation/offline_ros.hpp": "4aeb89665ad6d1e571857b9a977b554bd3ddb65500174c9f42aa1882e0cf7af0",
+    "src/autonomy/navigation/launch/autonomy_offline.launch.py": "bea69dca72ac0733d228d3921ef673ba4101455cc81ead224be7ef72aad7774d",
+    "src/autonomy/navigation/package.xml": "b4f54d3a5850b32575bde951459ed01d57b1b2ae2ed524cc596dd0f7ebbef613",
+    "src/autonomy/navigation/src/offline_guard.cpp": "6643f02ea26ba469256fc69c9a9adec5a0809cd4ff2537d7861c38f4a5900caf",
+    "src/autonomy/navigation/src/offline_mission_runner.cpp": "bab99f6e5b44ab19e0946b5c348ffd0d5c87c2ccf765b2d13bb3168504cc0934",
+    "src/autonomy/navigation/src/offline_navigation_guard.cpp": "7657d7b20b0afc9e2ee97aac5177748ca9d9a7154285ed5441d36dc91c59a042",
+    "src/autonomy/navigation/test/test_offline_autonomy.py": "ddb877490f324159e5b2d9ffc582d5acd8b17ed9e4e24cee3ef524ec44141a8d",
+    "src/autonomy/navigation/test/test_offline_guard.cpp": "c8a697b6d1cad910d553fbe77472a481610261ac7db69d2b5b63aa01e082884e",
+    "src/autonomy/navigation/validation/planner_probe.cpp": "46ddcb7a821106e6fea818784042a9ed23e800448f9dfe9eddcdab9ed268eed9",
+    "src/autonomy/navigation/validation/test_autonomy_runtime.py": "84013cc9ba1d53ba9253896f23d4be9603fe7b8186bd35a1f35a0a58725a2529",
+    "src/robot/hardware/launch/industrial_readonly.launch.py": "9e8409b9ca5e84af9c7ea5d6a014621d959692e26b390d0e72cd5ac85fbc79b0",
+    "src/robot/sensors/dgbot_sensors/bench.py": "adcbd2ea4f93e6e714de4cea5c297577f52131d041679963e67ec50ef7b5b303",
+    "src/system/bringup/dgbot_bringup/profiles.py": "ee71d1863c04bf0f4415de6dddaf9850cac48f6f1666bd61167431467094df33",
+    "src/system/bringup/launch/localization_real.launch.py": "b2b13403c90a57c20306ac9208c1ab02a2c349bc403d26f757d93a60f7cb5201",
+    "src/system/bringup/launch/mapping_real.launch.py": "6f3b1ab2d82625846e3d9e8296f37e51a382d614315b41476e51f5d712c112c1",
+    "src/system/bringup/launch/mission_real.launch.py": "268bff7ac5e7b209b442abf85070b55bcc6c955098af7927fc24d6955ecc42a2",
+    "src/system/bringup/launch/navigation_real.launch.py": "614ae1445e09b767f91eac335d87127f28d932a9db5a8c74905c4e4c08167d45"
+  },
+  "counting_notes": [
+    "Static 438 includes 380 package cases and 58 tool cases. The 18 timing and 10 rendering cases are included, not additional.",
+    "Mock 73 includes the 12 offline cases; five separate bringup cases repeat inside the ten bringup cases of the integrated suite.",
+    "Directed SLAM followup is one case with two loops, not two new acceptance gates.",
+    "Do not add reruns or CTest wrappers to unique test totals."
+  ],
+  "limits": {
+    "whole_integrated_gate_passed": false,
+    "remote_ci_executed": false,
+    "robot_hardware_accessed": false,
+    "graphics_device_used": true,
+    "physical_motion_authorized": false,
+    "physical_profiles_released": false,
+    "model_sensors_ekf_nav2_limits_changed": false,
+    "pending": [
+      "Diagnose/reproduce integrated SLAM localization-health losses with event-origin logs and clock/input timestamps",
+      "Investigate timing/readiness loss in simulated 20kg mission without relaxing watchdogs",
+      "Reproducible whole integrated acceptance",
+      "Physical traction/supervisor and sensor gates 13/14, then physical15C-15G"
+    ]
+  }
+}

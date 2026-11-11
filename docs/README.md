@@ -6,6 +6,7 @@ sem restaurar drivers/configurações antigos nem tratá-los como calibração a
 
 ## Por onde começar
 
+- [Ambiente ROS 2 independente e workspace: Ubuntu nativo e WSL2](development/installation.md).
 - [Uso e atalhos Make](../README.md#atalhos-com-make), [Makefile](../Makefile) e
   [convenções de desenvolvimento](development/conventions.md).
 - [Orientações para agentes](../AGENTS.md) e
@@ -20,6 +21,12 @@ instrumentação offline parcial de 14B; drivers, calibração e gates físicos
 permanecem pendentes. A
 [revisão de rastreabilidade da Sprint 13](validation/industrial.md#rastreabilidade--revisão-de-28102026)
 registra a ausência dos logs temporários originais; não é uma nova validação.
+A [Sprint 15](sprints.md#sprint-15--localização-e-navegação-reais) possui
+execução offline parcial de 15A/15B: monitor/gate/lease e benchmark sintéticos,
+separados dos gates físicos ainda pendentes de 13/14/15.
+A [revalidação consolidada em 06/11](validation/autonomy.md#revalidação-local--consolidada-em-06112026)
+fecha o timeout da localização, mas mantém o gate integrado pendente: três
+reprovações na rodada nativa, apesar do aceite posterior de um caso SLAM isolado.
 
 ## Índice
 
@@ -38,6 +45,7 @@ registra a ausência dos logs temporários originais; não é uma nova validaç�
 - [Validação do mapeamento — Sprint 8](validation/mapping.md)
 - [Relatório da Sprint 8](validation/sprint8-report.md)
 - [Navegação simulada](architecture/navigation.md)
+- [Autonomia offline e gates físicos — Sprint 15](validation/autonomy.md)
 - [Segurança lógica e autoridade de comando](architecture/safety.md)
 - [Validação da navegação — Sprint 9](validation/navigation.md)
 - [Relatório da Sprint 9](validation/sprint9-report.md)

@@ -22,6 +22,7 @@ option(DGBOT_ENABLE_BRINGUP_TESTS "Register isolated Sprint 11 integration gates
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   ament_add_pytest_test(test_profiles test/test_profiles.py)
+  ament_add_pytest_test(test_preflight test/test_preflight.py)
   if(DGBOT_ENABLE_BRINGUP_TESTS)
     ament_add_pytest_test(test_bringup_runtime validation/test_bringup_runtime.py TIMEOUT 1200)
   endif()

@@ -28,6 +28,13 @@ antes de iniciar nós. As entradas sintéticas `sensors_offline.launch.py` e
 compartilhado e não instanciam `system_supervisor` nem liberam `/system/ready`.
 Procedimento: [validação de sensores](../validation/sensors.md).
 
+As entradas `localization_real`, `mapping_real`, `navigation_real` e
+`mission_real` também são recusas explícitas de gates pendentes, não perfis
+físicos implementados. `autonomy_offline.launch.py`, em `dgbot_navigation`,
+é uma bancada sintética separada, com lock compartilhado e sem supervisor
+de tração. Não publica `/system/ready`; ver
+[autonomia offline](../validation/autonomy.md).
+
 Os launches pequenos delegam a política comum ao módulo Python
 `dgbot_bringup.profiles`. `config/mock.yaml` e `config/sim.yaml` separam
 backend, relógio e timeouts de supervisão. Parâmetros de controle, sensores e
@@ -42,6 +49,32 @@ robô. Essa verificação usa o executor/contexto próprios e não publica coman
 Um lock de processo por usuário/domínio DDS também impede partidas locais
 concorrentes antes da descoberta. O lock é liberado pelo sistema operacional
 quando o launch termina. O bringup permanece mono-robô por domínio DDS.
+
+O preflight observa nós, publicadores críticos e a disponibilidade do servidor
+de commissioning
+`/hardware/plc/health` durante a janela existente de três segundos. Uma
+autoridade incompatível é recusada na primeira detecção, sem aguardar apenas
+o snapshot final; o serviço identifica também um monitor renomeado. Metadados
+de publicadores de `/diagnostics` complementam a lista de nós, sem proibir
+diagnóstico genérico de outros instrumentos.
+
+A presença desse servidor é consultada com `service_is_ready()`, sem chamar
+o serviço. A lista global de nomes de serviços não basta: no middleware
+instalado ela também expõe o nome quando há somente clientes. Esse caso não
+deve ser confundido com um monitor ativo.
+
+Socket local indisponível, domínio efetivo divergente ou ausência do próprio
+nó na consulta final impedem aprovar o grafo. O contexto recebe explicitamente
+o domínio solicitado; erros de descoberta não viram aceitação. O log JSON
+`DGBOT preflight` registra estado `clear`, `occupied` ou `unverified`, domínios,
+nós observados e autoridades conflitantes. Contexto, nó e executor próprios
+são encerrados mesmo quando a inicialização falha parcialmente.
+
+Essas verificações e locks são cooperativos, não prova de ausência de peers
+invisíveis/hostis nem proteção contra uma autoridade surgindo depois do
+preflight. A janela não garante latência de inicialização DDS em host pausado
+ou sob falha do middleware. Não substitui os gates físicos ou a proteção de
+torque, e não libera os perfis `real`/`hybrid`.
 
 O safety começa com `enabled_on_start=false`. O supervisor verifica descrição,
 joint states válidos/recentes, controladores ativos, odometria, autoridade TF

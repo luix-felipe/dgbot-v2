@@ -12,7 +12,15 @@ from pathlib import Path
 import re
 import signal
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]/'scripts'))
+from timing_capture import start_capture, note_capture_state, summarize_capture
+
+import yaml
+
+from runtime_timing import SimulationDeadline, motion_simulation_budget
 
 from ament_index_python.packages import get_package_share_directory
 from diagnostic_msgs.msg import DiagnosticArray
@@ -127,6 +135,18 @@ class Probe(Node):
         end = self.get_clock().now().nanoseconds + int(seconds * 1e9)
         self.wait(lambda: self.get_clock().now().nanoseconds >= end, max(10, seconds * 3))
 
+    def wait_trajectory(self, process, sim_budget, report):
+        deadline = SimulationDeadline(self.get_clock().now().nanoseconds * 1e-9,
+                                      time.monotonic(), sim_budget)
+        try:
+            while True:
+                rclpy.spin_once(self, timeout_sec=0.01)
+                deadline.check(self.get_clock().now().nanoseconds * 1e-9, time.monotonic())
+                if process.poll() is not None:
+                    return
+        finally:
+            report['trajectory_timing'] = deadline.metrics()
+
     def healthy_again(self):
         self.forward = {'odom': True, 'imu': True}
         self.delay = {'odom': 0.0, 'imu': 0.0}
@@ -193,6 +213,7 @@ class Rig:
             while time.monotonic() < deadline:
                 rclpy.spin_once(self.probe, timeout_sec=0.01)
             assert self.probe.get_node_names() == ['sprint7_probe'], 'DDS domain already occupied'
+            start_capture(self, wheel_odometry='/test/localization/odom', imu='/test/localization/imu')
             self.launch = self.start('simulation', [
                 'ros2', 'launch', 'dgbot_localization', 'localization_sim.launch.py',
                 'gui:=false', 'headless:=true', 'launch_rviz:=false', 'launch_ekf:=false',
@@ -246,8 +267,10 @@ class Rig:
             break
 
     def close(self):
+        note_capture_state(self)
         for proc in reversed(self.processes):
             self.stop(proc)
+        summarize_capture(self)
         self.probe.destroy_node()
         rclpy.try_shutdown()
         for handle in self.handles:
@@ -325,7 +348,13 @@ def test_sprint7_trajectories(rig):
         '-p', 'ground_truth_topic:=/ground_truth/odom', '-p', 'command_topic:=/cmd_vel/test',
         '-p', 'include_diagonals:=true', '-p', 'settle_duration:=1.5',
     ])
-    probe.wait(lambda: validator.poll() is not None, 100)
+    profile = yaml.safe_load(config.read_text())['motion_validator']['ros__parameters']
+    # The validator's phase durations use simulation time, not host wall time.
+    # Keep its physical/dynamics limits unchanged while bounding both clocks.
+    budget = motion_simulation_budget(8, profile['repeat_count'], 1.5,
+                                      profile['motion_duration'], profile['max_stop_time'],
+                                      profile['control_rate_hz'])
+    probe.wait_trajectory(validator, budget, report)
     motion_log = (rig.path / 'motion.log').read_text()
     report['motion_dynamics_pass'] = validator.returncode == 0
     report['motion_failed_criteria'] = re.findall(r'\[motion_validator\]:   - (.+)', motion_log)

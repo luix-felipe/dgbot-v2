@@ -468,7 +468,70 @@ Não houve cópia de código ou restauração de driver Python antigo. O estudo
 não altera as APIs aprovadas de sensores: mudanças de TF, frame físico de
 IMU, CameraInfo de depth e diagnóstico serão propostas em 14A antes do código.
 
+### Estudo direcionado à Sprint 15
+
+Pesquisa e planejamento em **28/10/2026**, sobre `1cc6f6b` (Sprint 14 offline).
+Foram lidos configurações/launches e código selecionado de localização,
+navegação, supervisão, safety e exportação de mapas do DGBOT; as pendências
+físicas de 13/14 foram confrontadas com os contratos v0.8. Não foram
+executados nós, testes de movimento, replay, drivers ou instaladores nesta
+pesquisa. O resultado é o [plano da Sprint 15](sprints.md#sprint-15--localização-e-navegação-reais),
+não um relatório de aceite ou nova autorização física.
+
+Versões instaladas conferidas por `dpkg-query`: `robot_localization` 3.8.3,
+Nav2/AMCL/controller 1.3.13, SLAM Toolbox 2.8.5 e
+`mecanum_drive_controller` 4.42.1. Os links de código abaixo usam tags/revisão;
+as páginas do site Jazzy podem receber backports e devem ser confrontadas com
+essas versões durante a implementação.
+
+| Fonte consultada | Aplicação / limite no DGBOT |
+|---|---|
+| [Configuração robot_localization 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/doc/configuring_robot_localization.rst) | Seleção por variável/frame, modo planar e correlação da odometria. O exemplo não holonômico de `vy=0` não é restrição do Mecanum |
+| [Preparação de dados 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/doc/preparing_sensor_data.rst) | Frames de pose/twist, TF de montagem e convenções da IMU; não basta renomear header |
+| [Parâmetros EKF 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/params/ekf.yaml) | Predição sem correção pode continuar publicando; `use_control` modela resposta e não mede movimento |
+| [AMCL Omni 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_amcl/src/motion_model/omni_motion_model.cpp) | Ruído de translação/rotação/lateral; ajustar com medidas, sem copiar `alpha*` da simulação |
+| [Gerador DWB 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_dwb_controller/dwb_plugins/src/standard_traj_generator.cpp) | Amostragem e projeção de trajetória; preservar controle holonômico e validar custos/envelopes |
+| [Tuning Guide Jazzy](https://docs.nav2.org/jazzy/configuration_and_development/tuning_guide/) | Footprint não circular, inflação e escolha de planner/controller; caminhos 2D não comprovam viabilidade orientada |
+| [Smac Planner 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_smac_planner/README.md) | Lattice admite modelos omni e footprint arbitrário; comparar com o NavFn existente em cenários representativos |
+| [Configuração Lattice 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_smac_planner/src/smac_planner_lattice.cpp) | `lattice_filepath` padrão aponta para primitivas Ackermann; escolher/validar conjunto omni explícito e resolução compatível |
+| [Velocity Smoother Jazzy](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_velocity_smoother/) | CLOSED_LOOP depende de odometria rápida/pouco atrasada; revisar `TwistStamped`, timeout e restamping |
+| [Implementação smoother 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_velocity_smoother/src/velocity_smoother.cpp) | Conferir limites e tratamento do comando na versão instalada, não presumir API do rolling |
+| [Collision Monitor 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_collision_monitor/README.md) | Filtro adicional por fontes/zonas; não fornece certificação de proteção física |
+| [Configuração Collision Monitor Jazzy](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/) | Expiração de fontes e polígonos por direção; timeout zero desabilita bloqueio e não será atalho para ensaio |
+| [SLAM Toolbox 2.8.5](https://github.com/SteveMacenski/slam_toolbox/blob/2.8.5/README.md) | Diferenciar raster, grafo serializado, mapeamento e localização; uma autoridade global por perfil |
+| [EKF Linorobot2 fixado](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_base/config/ekf.yaml) e [Nav2 da mesma revisão](https://github.com/linorobot/linorobot2/blob/f6b0bd0350c4a9d6b815ef4bb5c701a1e5129711/linorobot2_navigation/config/navigation.yaml) | Integração didática; seu padrão diferencial/RPP e smoother sem lateral não são configuração omni pronta |
+
+Conclusões de projeto, não resultados medidos:
+
+- baseline físico inicial proposto: rodas `vx/vy` + giroscópio Z e controle
+  preditivo desabilitado até identificação; pesos/limites dependem dos ensaios;
+- manter DWB como candidato de controle e estudar Lattice omni para a base
+  não circular; benchmark e envelope medido precedem a escolha física;
+- AMCL com mapa congelado é a primeira proposta de localização global;
+  SLAM concorrente e pose inicial fictícia ficam proibidos;
+- preservar os guards sim-only existentes; entradas físicas precisam de
+  política/contratos próprios e do supervisor físico ainda pendente;
+- morte do cliente de missão não pode depender só de cancelamento de action:
+  planejar lease/inibição supervisionada e confirmação independente de parada;
+- referências didáticas Yahboom, AMR e Zero to Robot continuam no catálogo
+  anterior; não foram reexecutadas nem usados seus parâmetros físicos.
+
+Nenhum código upstream foi copiado. O estudo não muda os contratos v0.8,
+os parâmetros de simulação, os atalhos Make ou a condição bloqueada do físico.
+Algumas URLs antigas sem prefixo de versão do site Nav2 retornaram 404;
+foram usadas as páginas Jazzy atuais e fontes com tag, sem inferir conteúdo
+das páginas indisponíveis.
+
 ### Aplicação às próximas implementações
+
+Na execução offline parcial da Sprint 15 em **03/11/2026**, as APIs de
+`rclcpp_action` foram conferidas nos headers Jazzy instalados e na
+[fonte oficial Jazzy](https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_action/include/rclcpp_action/client.hpp).
+O probe compara os plugins NavFn/Smac Lattice 1.3.13 instalados, usando seu
+conjunto omni explícito e registrando a metadata/hash das primitivas, sem
+copiar algoritmos ou primitivas para o repositório. Resultado e restrições:
+[autonomia offline](validation/autonomy.md). Não altera a escolha do planner
+físico, não instala firmware/SDK e não aprova os gates de hardware.
 
 Na execução parcial de 14B em 28/10/2026, foram conferidas novamente as fontes
 Jazzy de [LaserScan](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg),

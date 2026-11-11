@@ -2,17 +2,21 @@
 <package format="3">
   <name>dgbot_navigation</name>
   <version>0.0.0</version>
-  <description>Simulation-only holonomic Nav2 and finite DGBOT missions.</description>
+  <description>Holonomic Nav2 simulation and quarantined offline autonomy/mission validation.</description>
   <maintainer email="luix.felipe008@gmail.com">dgbot</maintainer>
   <license>TODO: License declaration</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
   <depend>rclcpp</depend><depend>rclcpp_action</depend>
   <depend>geometry_msgs</depend><depend>sensor_msgs</depend>
   <depend>std_msgs</depend><depend>std_srvs</depend>
   <depend>nav2_msgs</depend><depend>tf2</depend><depend>tf2_ros</depend>
   <depend>lifecycle_msgs</depend>
-  <exec_depend>dgbot_localization</exec_depend>
+  <depend>dgbot_localization</depend>
+  <depend>diagnostic_msgs</depend><depend>rcl_interfaces</depend>
+  <exec_depend>dgbot_sensors</exec_depend>
   <exec_depend>dgbot_safety</exec_depend>
+  <exec_depend>ament_index_python</exec_depend><exec_depend>python3-yaml</exec_depend>
   <exec_depend>launch</exec_depend><exec_depend>launch_ros</exec_depend>
   <exec_depend>laser_filters</exec_depend><exec_depend>nav2_amcl</exec_depend>
   <exec_depend>nav2_map_server</exec_depend><exec_depend>nav2_controller</exec_depend>
@@ -22,7 +26,12 @@
   <exec_depend>nav2_behaviors</exec_depend><exec_depend>nav2_waypoint_follower</exec_depend>
   <exec_depend>nav2_velocity_smoother</exec_depend><exec_depend>nav2_collision_monitor</exec_depend>
   <exec_depend>nav2_lifecycle_manager</exec_depend><exec_depend>rviz2</exec_depend>
-  <test_depend>ament_cmake_pytest</test_depend><test_depend>python3-yaml</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>rosgraph_msgs</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>nav2_smac_planner</test_depend><test_depend>nav2_costmap_2d</test_depend>
+  <test_depend>nav2_util</test_depend><test_depend>tf2_geometry_msgs</test_depend>
+  <test_depend>rclcpp_lifecycle</test_depend>
   <test_depend>python3-numpy</test_depend><test_depend>rclpy</test_depend>
   <test_depend>nav_msgs</test_depend>
   <test_depend>rosgraph_msgs</test_depend><test_depend>tf2_msgs</test_depend>

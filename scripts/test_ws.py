@@ -10,6 +10,38 @@ import pytest
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize('policy,incoming,expected', [
+    (None, None, '1'), ('software', '0', '1'), ('software', '1', '1'),
+    ('native', '1', 'unset'), ('native', '0', 'unset'), ('native', None, 'unset'),
+])
+def test_ci_rendering_selection_is_explicit_and_preserves_driver(policy, incoming, expected):
+    env = os.environ.copy()
+    env.pop('DGBOT_CI_RENDERING', None)
+    env.pop('LIBGL_ALWAYS_SOFTWARE', None)
+    env['GALLIUM_DRIVER'] = 'fixture-driver'
+    if policy is not None:
+        env['DGBOT_CI_RENDERING'] = policy
+    if incoming is not None:
+        env['LIBGL_ALWAYS_SOFTWARE'] = incoming
+    result = subprocess.run([
+        'bash', '-c', 'source "$1" || exit $?; printf "%s|%s" "${LIBGL_ALWAYS_SOFTWARE-unset}" "$GALLIUM_DRIVER"',
+        'bash', str(REPOSITORY/'scripts/ci_rendering.sh'),
+    ], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == expected+'|fixture-driver'
+
+
+@pytest.mark.parametrize('policy', ['', 'true', 'auto', 'real'])
+def test_invalid_ci_rendering_is_rejected(policy):
+    result = subprocess.run([
+        'bash', '-c', 'source "$1"', 'bash', str(REPOSITORY/'scripts/ci_rendering.sh'),
+    ], env={**os.environ, 'DGBOT_CI_RENDERING': policy}, capture_output=True, text=True)
+    assert result.returncode == 2
+    assert 'software or native' in result.stderr
+
+
 LOGGER = '''#!/usr/bin/env python3
 import json
 import os
@@ -60,6 +92,9 @@ class Rig:
         sensor_launch.mkdir(parents=True)
         for name in ('sensors_offline', 'replay_sensors'):
             (sensor_launch/f'{name}.launch.py').touch()
+        autonomy_launch = self.prefix/'share/dgbot_navigation/launch'
+        autonomy_launch.mkdir(parents=True)
+        (autonomy_launch/'autonomy_offline.launch.py').touch()
         (path/'build/dgbot_description').mkdir(parents=True)
         (path/'build/dgbot_description/CTestTestfile.cmake').touch()
         self.log = path/'commands.jsonl'
@@ -190,11 +225,17 @@ def test_sensor_offline_and_replay_never_forward_motion_arguments(rig):
     assert not (rig.path/'UNEXPECTED').exists()
 
 
+def test_autonomy_offline_cannot_forward_motion_or_physical_arguments(rig):
+    rig.run('autonomy-offline', 'AUTO_ARM=true', 'LAUNCH_ARGS=source_mode:=real run_mission:=true')
+    assert rig.calls('ros2')[-1]['args'] == ['launch', 'dgbot_navigation', 'autonomy_offline.launch.py']
+
+
 @pytest.mark.parametrize('target,values', [
     ('sensors-offline', {'ROS_DOMAIN_ID': ''}), ('sensors-offline', {'ROS_DOMAIN_ID': '0'}),
     ('sensors-offline', {'ROS_DOMAIN_ID': '233'}), ('sensors-offline', {'BACKEND': 'mock'}),
     ('sensors-offline', {'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET'}),
     ('sensors-offline', {'ROS_LOCALHOST_ONLY': '1'}), ('sensors-replay', {'BAG': ''}),
+    ('autonomy-offline', {'BACKEND': 'real'}), ('autonomy-offline', {'ROS_DOMAIN_ID': '0'}),
 ])
 def test_sensor_preconditions_fail_before_loading_ros(rig, target, values):
     rig.env.update(values)

@@ -94,3 +94,51 @@ a supervisão completa será implementada na cadeia de segurança.
 
 Configuração/composição próprias; algoritmos são plugins upstream instalados.
 Parâmetros são baselines de simulação, não calibração física.
+
+## Transição física planejada — Sprint 15
+
+O [plano da Sprint 15](../sprints.md#sprint-15--localização-e-navegação-reais)
+mantém os perfis simulados e seus guards intactos. `sim_command_gate` e
+`mission_runner` não são entradas para hardware; trocar somente o relógio
+ou remover sua recusa não implementa um perfil físico.
+
+Está proposta a comparação NavFn versus Smac State Lattice com primitivas
+omni para o footprint não circular, mantendo DWB como candidato de controle.
+A escolha depende de benchmark, dimensões/carga medidas e cobertura aprovada,
+não está aplicada ao `nav2_sim.yaml`. Gate físico, lease de missão e BT
+restritivo exigem contratos próprios; nenhum alvo Make ou movimento físico
+é liberado pelo planejamento.
+
+## Instrumentação sintética — execução parcial de 15B
+
+`autonomy_offline.launch.py` compõe `offline_navigation_guard` e
+`offline_mission_runner`, C++17, exclusivamente em `/autonomy/offline`.
+O gate inicia desabilitado; o cliente inicia em IDLE, publica lease e espera
+pedido explícito. Só existe servidor de action nos testes. Não há Nav2,
+controller manager, rodas ou safety do robô nessa composição.
+
+O gate valida evidências sintéticas de aquisição, origem e lease vinculada
+à sessão/mapa/UUID. Perda de entrada/intenção/lease trava a falha; retorno de
+callbacks não rearma. Intenção anterior ao armamento/goal não é reaproveitada.
+A saída `approved_intent` é sintética, nunca `/cmd_vel/nav` ou `/cmd_vel/safe`,
+e não deve ser remapeada para movimento. `physical_release=false` permanece
+no diagnóstico mesmo quando o gate de fixture está pronto.
+
+A matriz de falhas da bancada inclui metas rejeitadas na primeira/segunda
+etapa, action abortada, resultado com erro mesmo sob status `SUCCEEDED`,
+servidor ausente na partida, prazos de meta/missão, aceitação/resultado tardios,
+cancelamento recusado, prontidão falsa/congelada e reinício isolado do cliente.
+Estados terminais não aceitam nova partida no mesmo processo. Reiniciar só o
+cliente altera a origem da lease e não autoriza reset/rearme do gate antigo.
+
+Os testes observam lease, saída sintética e pedidos/resultados de action em
+`mission-events.json`, além dos logs dos processos. Servidor que recusa
+cancelamento continua deliberadamente emitindo intenção para desafiar o gate.
+Se o próprio gate estiver congelado, não pode publicar um zero novo: o ensaio
+verifica o watchdog de prontidão do cliente e só observa saída zero após
+retomar o processo. Nenhum desses eventos confirma parada física.
+
+A comparação dos plugins instalados usa três mapas/casos hipotéticos, não o
+footprint do AMR. Não muda a configuração simulada nem seleciona o planner
+físico. Resultados, limites da amostragem geométrica e gates pendentes em
+[validação de autonomia](../validation/autonomy.md).

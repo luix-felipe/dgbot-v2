@@ -5,7 +5,11 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]/'scripts'))
+from timing_capture import start_capture, note_capture_state, summarize_capture
 
 from ament_index_python.packages import get_package_share_directory
 from diagnostic_msgs.msg import DiagnosticArray
@@ -275,6 +279,7 @@ class Rig:
         self.report['lifecycle_active'] = names
 
     def close(self):
+        note_capture_state(self)
         try:
             if rclpy.ok() and self.probe.enable.service_is_ready():
                 self.probe.set_enabled(False)
@@ -293,6 +298,7 @@ class Rig:
         finally:
             for proc in reversed(self.processes):
                 self.stop(proc)
+            summarize_capture(self)
             self.report['status'] = self.probe.status
             self.report['safety_history'] = self.probe.safety_history
             self.report['system_history'] = self.probe.system_history
@@ -315,6 +321,7 @@ def rig(tmp_path, request):
         while time.monotonic() < end:
             rclpy.spin_once(instance.probe, timeout_sec=0.02)
         assert instance.probe.get_node_names() == ['sprint9_probe'], 'Refuse occupied DDS domain'
+        start_capture(instance, scan='/scan/navigation')
         yield instance
     finally:
         instance.close()

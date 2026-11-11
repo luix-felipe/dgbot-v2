@@ -1,0 +1,19 @@
+# Fixture deadlines/envelopes only; not OLEI/D455/AMR parameters or physical approval.
+offline_navigation_guard:
+  source_mode: fixture
+  profile_id: synthetic-autonomy-v1
+  use_sim_time: false
+  max_acquisition_age: 0.5
+  max_arrival_gap: 0.5
+  future_tolerance: 0.05
+  lease_timeout: 0.3
+  command_timeout: 0.25
+  max_linear_speed: 0.2
+  max_angular_speed: 0.5
+offline_mission_runner:
+  source_mode: fixture
+  profile_id: synthetic-autonomy-v1
+  use_sim_time: false
+  goal_timeout: 5.0
+  mission_timeout: 20.0
+  ready_timeout: 0.5

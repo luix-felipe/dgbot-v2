@@ -79,6 +79,11 @@ em tempo ROS, com watchdog de `1 s` em tempo real para detectar inclusive
 streams/relógio congelados. Não existe publicação de comandos nesse nó;
 `dgbot_safety`, integrado ao launch desde a Sprint 10, mantém a autoridade.
 
+Transições para erro também são registradas em log pelo próprio monitor,
+com motivo e stamps recebido/aceito. Bool e DiagnosticArray são tópicos
+distintos e seus callbacks podem chegar em ordens diferentes; o log registra
+a decisão na origem, sem alterar validade, recuperação ou watchdogs.
+
 O EKF não é reiniciado automaticamente: uma origem zero inesperada invalidaria
 a navegação. Em reinício do nó com mundo preservado, pare o robô e restaure a
 pose/covariância pelo serviço `/set_pose` antes de reabrir as entradas. A
@@ -98,3 +103,53 @@ simulação: o hardware físico exigirá identificação e calibração própria
 
 O procedimento operacional está em
 [Validação da localização e EKF](../validation/localization.md).
+
+## Transição física planejada — Sprint 15
+
+O [plano da Sprint 15](../sprints.md#sprint-15--localização-e-navegação-reais)
+propõe perfil físico separado, baseado em medições de rodas/IMU e TF
+calibrados, com controle preditivo inicialmente desabilitado e critérios
+quantitativos de drift/reinício. Não altera `ekf.yaml` nesta revisão.
+
+Desde a entrega offline de 03/11/2026, o monitor verifica avanço do stamp
+por meio do núcleo C++ `Acquisition`; callback com stamp repetido/regressivo,
+inválido ou vencido não renova a aquisição/chegada válida. O teste DDS injeta
+uma IMU congelada enquanto odometria/EKF/TF continuam chegando.
+
+Isso não prova que um driver não carimbou novamente dado velho: contadores
+de aquisição, origem/sessão e calibração físicos dependem de 13/14. Entrada
+estacionária pode ter valores constantes e stamps novos legítimos. Covariâncias,
+prazos e pesos atuais não constituem aceite físico. Procedimento em
+[validação de autonomia](../validation/autonomy.md).
+
+## Registro temporal passivo
+
+`timing_recorder`, C++ no próprio `dgbot_localization`, é um instrumento
+opcional para `sim`/`fixture`, não outro monitor de prontidão. Não possui
+publicadores ROS, clientes de serviço ou comandos; rosout, eventos/serviços
+de parâmetros e o serviço de descrição de tipo ficam desabilitados. Seu
+wall timer e `/clock` observado são independentes: congelar o relógio ROS
+não congela a captura. Não é iniciado por padrão nos launches operacionais.
+
+Registra JSONL com relógio, stamps de rodas/IMU/EKF/scan e TFs selecionados,
+decisões do monitor e chegadas de `localization/healthy`, `navigation/ready`
+e `system/ready`. O monitor acrescenta sequência, início local, stamps
+recebido/aceito, contagem aceita e clocks da decisão, sem alterar sua regra
+de saúde ou ordem Bool/DiagnosticArray. O gravador não valida novamente
+inércia, covariância ou calibração; evolução de stamp observada não equivale
+a aquisição aceita pelo watchdog.
+
+`scripts/analyze_timing.py` correlaciona transições true→false com diagnósticos
+anteriores **e posteriores** numa janela explícita. A ordem de chegada de
+callbacks não demonstra causalidade; Bool retido não tem idade de aquisição.
+Gaps do observador também são medidos: não atribuir uma pausa automaticamente
+ao Gazebo, GPU, sensor ou rede. A captura adiciona carga de CPU/IO e usa QoS
+best-effort para medições/diagnósticos, sem garantia de ausência de perda DDS.
+
+Os harnesses de localização, SLAM e Nav2 iniciam o gravador após o preflight,
+antes do backend, e o encerram por último. Produzem `timing.jsonl` e
+`timing-summary.json` ao lado dos logs. Erros/limites da captura são explícitos
+no resumo e não mudam o resultado original da dinâmica. A integração desses
+harnesses ainda exige execução no host de simulação; não equivale a fechar as
+três reprovações integradas anteriores. Procedimento e esquema:
+[diagnóstico passivo](../validation/localization.md#diagnóstico-passivo-e-correlação-temporal).

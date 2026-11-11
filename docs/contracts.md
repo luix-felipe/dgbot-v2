@@ -1,6 +1,6 @@
 # Contratos de Arquitetura ROS 2
 
-**Versão:** 0.8
+**Versão:** 0.9
 **Estado:** aprovado para a implementação inicial; integração do controlador
 Mecanum revisada após a Sprint 2; cadeia de autoridade implementada na Sprint
 10 em 25/09/2026; supervisão integrada pela Sprint 11 em 21/10/2026;
@@ -8,6 +8,10 @@ comissionamento somente leitura da Sprint 12 em 23/10/2026, sem aceite físico;
 protótipo offline de tração da Sprint 13 em 26/10/2026, sem liberação de `real`.
 Revisão da Sprint 14 em 28/10/2026: instrumentação offline de sensores,
 sem aprovação de drivers, calibração ou TF físicos.
+Revisão de 03/11/2026: contratos de instrumentação sintética de autonomia e
+lease operacional de missão; gates físicos de 13/14/15 continuam pendentes.
+Revisão aditiva de 06/11/2026: evidência temporal de decisão e captura passiva
+local de simulação/fixture, sem nova autoridade de saúde, TF ou comando.
 
 Este documento define os contratos entre os pacotes do DGBOT-V2 antes da
 implementação de simulação, controle ou hardware real. Ele especifica a API
@@ -127,6 +131,33 @@ limites certificados do AMR físico.
 somente `odom/raw`. O bringup deve declarar essa escolha, nunca remapear um
 dos tópicos silenciosamente para o outro.
 
+### Evidência temporal passiva — revisão aditiva de 06/11/2026
+
+Os quatro componentes `dgbot_localization/*` em `diagnostics` passam a incluir
+`decision_sequence`, `decision_ros_ns`, `decision_steady_ns`, `decision_healthy`,
+`received_stamp_ns`, `received_stamp_syntax_valid`, `accepted_stamp_ns` e
+`accepted_count` e `monitor_start_steady_ns`. Sequência é local ao processo e reinicia com o monitor;
+os quatro estados do mesmo relatório compartilham a decisão. Contagem zero
+indica nenhuma aquisição aceita. Stamp recebido inválido não vira aquisição
+válida só por estar expresso numericamente. Esses campos não alteram o Bool,
+critérios de saúde, limiares ou ordem de publicação existentes.
+
+`timing_recorder` é um instrumento C++ opcional e finito de simulação/fixture:
+assina relógio, stamps de entradas/TF, diagnósticos e prontidão e escreve JSONL
+local. Não cria API de comando, saída de saúde, TF, service client de atuação
+ou autorização física; não chama serviços. Seus parâmetros de tópicos e o
+arquivo são explícitos; `real` e `use_sim_time=true` são recusados. A captura
+usa wall timer/steady e observa `/clock` como dado, inclusive quando congela.
+
+Bool de prontidão não tem stamp e pode ser retido por QoS. A observação
+registra chegada local, não horário da decisão nem confirmação de parada.
+Callbacks de Bool e DiagnosticArray podem chegar em ordens diferentes; o
+analisador aceita contexto anterior/posterior sem inferir causa. Steady de
+processos em hosts diferentes não deve ser subtraído como latência. Captura
+limitada, perda DDS, carga do observador e ausência de footer são limitações
+explícitas, nunca aceites físicos. Procedimento em
+[instrumentação temporal](validation/localization.md#diagnóstico-passivo-e-correlação-temporal).
+
 ## Sensores
 
 | Interface | Tipo | Produtor autorizado | Consumidores | QoS | Frame/unidade |
@@ -208,6 +239,46 @@ map → odom → base_footprint → base_link
 sensor precisa existir nessa árvore durante a execução.
 
 ## Autonomia e mapas
+
+### Instrumentação sintética da Sprint 15
+
+O perfil offline de autonomia é exclusivo de `/autonomy/offline`, com tempo
+de sistema (`use_sim_time=false`), domínio DDS local explícito e lock comum
+ao bringup. Não instancia rodas, drivers, EKF, SLAM, Nav2 ou safety do robô.
+Seus dados identificam `synthetic-autonomy-v1`, `synthetic-map-v1` e sessão
+`synthetic-aba-v1`; não são medições/limites ou aprovação do AMR físico.
+
+| Interface sob `/autonomy/offline` | Tipo | Semântica |
+|---|---|---|
+| `evidence` | `diagnostic_msgs/msg/DiagnosticArray` | Oito componentes sintéticos: `wheel_odometry`, `imu`, `ekf`, `scan`, `tf_local`, `tf_global`, `global_localization`, `lifecycle`; header carimbado e `hardware_id=synthetic-autonomy-v1`; cada componente contém somente `acquisition_ns`, inteiro decimal positivo no relógio ROS, e nível OK para medida utilizável |
+| `mission/lease` | `diagnostic_msgs/msg/DiagnosticArray` | Um componente `dgbot_navigation/mission_lease`; mesmo hardware_id, header carimbado; message é `IDLE`, `WAITING`, `ACTIVE`, `COMPLETE`, `CANCELLED` ou `FAULT`; valores `sequence`, `goal_id`, `map_id`, `session_id` |
+| `intent` / `approved_intent` | `geometry_msgs/msg/TwistStamped` | Intenção sintética/resultado do gate em `fixture_base`; m/s e rad/s; nunca remapear para comandos do robô. Saída não nula preserva stamp original |
+| `ready`, `status`, `health` | `std_msgs/msg/Bool`, `DiagnosticArray`, `std_srvs/srv/Trigger` | Prontidão/diagnóstico/consulta exclusivos do ensaio; sempre `physical_release=false`, sem `/system/ready` |
+| `set_enabled`, `reset` | `std_srvs/srv/SetBool`, `std_srvs/srv/Trigger` | Habilitação/reset apenas do gate sintético; partida desabilitada, falha travada e comando novo após habilitação/goal novo; nenhuma chamada a drive/safety |
+| `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | Action de fixture em `fixture_map`, distinta da action global de navegação. Servidor sintético existe somente nos testes |
+| `mission/start`, `mission/cancel` | `std_srvs/srv/Trigger` | Pedido explícito ao cliente C++ offline; sem missão automática ao lançar. Cancelamento é solicitação, não confirmação de parada |
+
+`evidence`, `lease` e intenções usam reliable/volatile depth 10; `ready` usa
+reliable/transient-local depth 1. Evidence é uma fixture de prontidão, não
+substitui validação de dados brutos em um futuro gate físico. `goal_id` é o
+UUID de 32 dígitos hex da action quando `ACTIVE`, vazio nos demais estados.
+Sequência e stamp da lease devem avançar; sua origem deve permanecer no
+mesmo publicador durante a sessão.
+Os nomes de mapa/sessão são vinculados à política de fixture, não identidades
+criptograficamente autenticadas. Esta é proteção cooperativa, não contra peers hostis.
+
+Perda de aquisição, lease, produtor ou relógio enquanto habilitado trava o
+gate; retorno de callbacks não rearma. Novo goal apaga a intenção anterior e
+exige stamp posterior à transição. WAITING mantém saída zero; COMPLETE e
+CANCELLED desabilitam, FAULT trava. Publicador concorrente/troca de origem
+exige reiniciar a sessão. O cliente publica lease com prazo monotônico,
+cancelamento finito e guarda contra resposta tardia de aceitação da action.
+Uma action continuar ativa sem cliente não pode manter a saída do gate.
+
+Gate/cliente `sim_command_gate`/`mission_runner` existentes mantêm seus guards
+sim-only. A v0.9 não cria API física, não altera TF/URDF nem libera os perfis
+reais. Tolerâncias físicas e adaptação de supervisor continuam nas revisões
+e gates pendentes de 13/14/15.
 
 O perfil `mapping_sim.launch.py` da Sprint 8 implementa a composição proposta
 abaixo, validada em simulação: SLAM é o único produtor de `map` e `map -> odom`;

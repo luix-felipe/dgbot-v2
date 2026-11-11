@@ -49,6 +49,14 @@ colcon test-result --verbose
 
 ## Dependências Python e ROS
 
+Para preparar outra máquina Ubuntu 24.04 nativa ou WSL2, use o
+[instalador explícito apt/rosdep](installation.md). Check e dry-run não instalam;
+build e testes continuam sem instalação implícita.
+O script é autônomo, sem clone ou leitura implícita deste repositório. O
+ambiente geral é o padrão; `--workspace /caminho/ros2_ws` acrescenta a resolução
+de manifestos de qualquer projeto. Os alvos `install-*` do Make passam a raiz
+do DGBOT e `artifacts/install/` explicitamente para preservar o fluxo local.
+
 O [requirements.txt](../../requirements.txt) declara as dependências Python
 externas diretas: NumPy para validação numérica, pytest para testes e PyYAML
 para configuração/exportação. Ele não instala o workspace ROS, drivers,
@@ -104,10 +112,11 @@ grafo e prontidão. Não há lógica de driver ou safety no Makefile.
 
 | Grupo | Alvos |
 |---|---|
-| Ambiente | `help`, `doctor`, `list` |
+| Ambiente | `help`, `install-check`, `install-plan`, `install-deps`, `doctor`, `list` |
 | Build/teste local | `build`, `test`, `test-results`, `test-tools` |
 | Perfis | `description`, `base`, `sim`, `localization`, `slam`, `navigation`, `mission`, `commissioning` |
 | Sensores sintéticos | `sensors-offline`, `sensors-replay` |
+| Autonomia sintética | `autonomy-offline` |
 | Consulta/encerramento | `status`, `health`, `shutdown` |
 | CI | `ci`, `ci-build`, `ci-static`, `ci-mock`, `ci-motion-sim`, `ci-simulation` |
 
@@ -130,7 +139,8 @@ apaga o código de erro anterior. `test-results` apenas consulta o build local.
 Variáveis exportadas: `ROS_SETUP` (padrão `/opt/ros/jazzy/setup.bash`), `OVERLAY`
 (`install/setup.bash`, relativo à raiz ou absoluto), `BUILD_TYPE`, `PACKAGES`,
 `BACKEND`, `GUI`, `HEADLESS`, `RVIZ`, `PAYLOAD`, `AUTO_ARM`, `MAP`, `PARAMS_FILE`,
-`MISSION_FILE` e `BAG`. Booleanos usam `true`/`false`; seleção de pacote usa nomes
+`MISSION_FILE`, `BAG` e `INSTALL_YES` (padrão `false`, apenas no instalador).
+Booleanos usam `true`/`false`; seleção de pacote usa nomes
 separados por espaços. Arquivos de navegação são passados como argumentos
 individuais, sem `eval`. Não há encaminhamento genérico de `LAUNCH_ARGS`.
 
@@ -144,8 +154,10 @@ não comprova a conclusão da sequência nem parada física.
 
 `commissioning` não aceita troca para transporte físico. Alvos `real`,
 `hybrid` e `real-sensors` falham explicitamente, sem fallback. Não há `clean`,
-`setup`, instalação com sudo, reset de falhas ou serviço de armamento nos
-atalhos. Usar os procedimentos de cada sprint para ações físicas.
+reset de falhas ou serviço de armamento nos atalhos. Somente `install-deps`
+solicita instalação apt/rosdep com sudo, após confirmação; `install-plan` e
+`install-check` não alteram o sistema. Usar os procedimentos de cada sprint
+para ações físicas, que o instalador não autoriza.
 
 `ROS_DOMAIN_ID=191 make sensors-offline` inicia apenas instrumentação sintética,
 inicialmente inválida, em domínio exclusivo de 1 a 232 com descoberta local.
@@ -154,16 +166,83 @@ bag sintético com manifest/hashes e allowlist de dados; não reproduz comandos,
 serviços ou TF da base. Detalhes e limites em
 [validação de sensores](../validation/sensors.md). `real-sensors` continua bloqueado.
 
+`ROS_DOMAIN_ID=192 make autonomy-offline` aplica o mesmo isolamento de domínio
+e inicia apenas gate sintético desabilitado + cliente C++ IDLE, sem servidor
+de action, controlador, driver ou missão automática. `AUTO_ARM`, `BACKEND`
+ou `LAUNCH_ARGS` não habilitam essa bancada: BACKEND é recusado e argumentos
+arbitrários não são encaminhados. Contratos/procedimento em
+[autonomia offline](../validation/autonomy.md). Os launches `*_real` continuam
+bloqueados; não existem aliases Make que contornem seus gates.
+
 Build/testes locais usam `build/`, `install/` e `log/`; os alvos `ci-*` usam o
 overlay próprio de `scripts/ci.sh`, que continua escolhendo o underlay Jazzy e
 respeitando `DGBOT_CI_DIR`, `DGBOT_CI_WORKERS` e `DGBOT_CI_DOMAIN_ID`. Não
 confundir os dois overlays: `make build` não prepara `make ci-static`; para
 isso executar `make ci-build`. Um override de `ROS_SETUP` não reconfigura a CI.
 
+### Evidências independentes da CI
+
+Cada tentativa, inclusive build ou recusa de gate, recebe um diretório novo
+`artifacts/ci/results/<modo>.<id>/` (ou sob `DGBOT_CI_DIR`). Nele ficam:
+
+- `snapshot.json`: revisão Git, estado do worktree, caminhos, hashes e modos;
+- `sources.tar.gz`: bytes das fontes rastreadas e não ignoradas daquela tentativa,
+  incluindo arquivos novos; exclusões de arquivos rastreados ficam no manifest;
+- `packages.tsv`: versões apt locais; logs, XML e configuração gráfica do gate;
+- `result.json`: código de saída, build associado, duração, alterações detectadas
+  nas fontes e hashes dos artefatos. `physical_release` permanece falso.
+
+`last-build.json` é somente um ponteiro substituível ao último build tentado.
+Iniciar outro build invalida imediatamente o anterior; falha não permite voltar
+silenciosamente ao overlay antigo. Gates exigem esse build aprovado, seus
+metadados/arquivo de fontes íntegros e as mesmas entradas em `src/` e `maps/`
+(exceto Markdown). Mudanças documentais/de orquestração têm snapshot próprio,
+sem exigir recompilação dos pacotes. Overlays legados sem esse vínculo exigem
+novo `make ci-build`. Evidências antigas não são sobrescritas ou reinterpretadas.
+
+O coordenador mantém o lock do diretório de CI e executa cópias capturadas do
+worker Bash, política gráfica e wrapper de movimento. Alterações nas fontes
+detectadas entre captura e encerramento reprovam a tentativa. Isso evita um
+runner truncado durante edição, mas **não** é execução hermética: módulos ROS
+com symlink-install ainda usam o workspace. Não editar fontes durante gates.
+Não detecta alterações transitórias revertidas entre as duas verificações e
+não protege contra processos hostis ou adulteração externa do overlay.
+
+O arquivo contém somente entradas elegíveis do Git, sem a árvore de execução,
+e recusa symlinks, `.env` (exceto `.env.example`) e diretórios privados conhecidos.
+Isso não é um detector de segredos em conteúdo: não adicionar credenciais,
+configurações físicas locais ou bags ao conjunto versionável. Os arquivos podem
+conter CAD; observar esse conteúdo antes de compartilhar os artefatos da CI.
+
+`ci-motion-sim` chama o preflight compartilhado em modo estrito: domínio local
+explícito, socket funcional, lock comum ao bringup e grafo vazio, inclusive de
+nós/tópicos de dados desconhecidos. Só então inicia o comando fixo `backend:=sim`.
+O wrapper mantém o lock até encerrar seu grupo de processos, com prazo de 150 s
+para o ensaio e teardown limitado. Não aceita backend ou bypass por argumento.
+O lock é cooperativo; não prova isolamento físico nem impede peers hostis ou
+uma autoridade que apareça depois da descoberta inicial.
+
 `.NOTPARALLEL` impede que `make -j` execute alvos simultâneos neste arquivo;
 um lock também rejeita build/test local de outra invocação. Isso não altera
 o paralelismo interno do compilador. Perfis ROS continuam usando seus locks
 de domínio; executar somente um perfil completo por domínio DDS.
+
+A CI usa `DGBOT_CI_RENDERING=software` por padrão, definindo
+`LIBGL_ALWAYS_SOFTWARE=1`. `DGBOT_CI_RENDERING=native` remove somente essa
+forçagem e permite a seleção gráfica explícita do host; não troca backend
+ROS, não instala drivers e não escolhe fornecedor automaticamente. Valores
+inválidos são recusados. No WSL com suporte D3D12 já verificado:
+
+```bash
+DGBOT_CI_RENDERING=native GALLIUM_DRIVER=d3d12 make ci-simulation
+```
+
+Confirmar o renderizador nos logs do Ogre; disponibilidade em `glxinfo` não
+aprova uma execução Gazebo. Se renderização causar pausas acima dos
+watchdogs, preservar a reprovação e investigar o ambiente, sem ampliar
+watchdogs, reduzir sensores ou afrouxar dinâmica. Não editar/recompilar o
+runner/fontes durante um gate ativo; finalizar a execução e guardar suas
+evidências antes de preparar a próxima revisão.
 
 `make test-tools` usa ferramentas falsas em diretórios temporários, sem ROS,
 DDS, Gazebo ou dispositivos. O gate `ci-static` também executa esses testes e

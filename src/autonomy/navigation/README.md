@@ -1,5 +1,9 @@
 # DGBOT Navigation — Sprint 9
 
+Além da navegação simulada, contém instrumentação C++ de autonomia/lease
+**exclusivamente sintética** da Sprint 15. Comandos e limites:
+[validação central de autonomia](../../../docs/validation/autonomy.md).
+
 Perfil **exclusivo de simulação** com AMCL Omni, NavFn A*, DWB holonômico,
 costmaps, BT de replanning/recovery, velocity smoother e collision monitor.
 O EKF continua dono de `odom -> base_footprint`; AMCL é dono de `map -> odom`.

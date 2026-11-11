@@ -115,11 +115,13 @@ class Rig:
                                     f'port:={self.port}',
                                     *[f'{key}:={value}' for key, value in arguments.items()]])
 
-    def monitor(self, map_file=None, include_policy=True, **parameters):
+    def monitor(self, map_file=None, include_policy=True, node_name=None, **parameters):
         values = dict(host='127.0.0.1', port=self.port, map_file=str(map_file or self.map_file),
                       transport='mock_tcp')
         values.update(parameters)
         command = ['ros2', 'run', 'dgbot_hardware', 'plc_monitor', '--ros-args']
+        if node_name is not None:
+            command += ['-r', '__node:='+node_name]
         if include_policy:
             command += ['--params-file', str(self.policy)]
         for key, value in values.items():
@@ -265,15 +267,24 @@ def test_frozen_heartbeat_never_healthy_on_startup_or_reconnection(rig):
                       frozen_reconnected_value_never_healthy=True)
 
 
-def test_robot_profile_refuses_unlocked_commissioning_node(rig):
-    monitor = rig.monitor()
+@pytest.mark.parametrize('monitor_name', ['plc_monitor', 'renamed_commissioning_monitor'])
+def test_robot_profile_refuses_unlocked_commissioning_node(rig, monitor_name):
+    monitor = rig.monitor(node_name=monitor_name)
     rig.probe.wait(lambda: len(rig.probe.monitor) == 5)
     process = rig.start('robot_profile', ['ros2', 'launch', 'dgbot_bringup', 'base.launch.py', 'backend:=mock'])
     rig.probe.wait(lambda: process.poll() is not None)
     assert process.returncode != 0 and monitor.poll() is None
-    assert 'graph already occupied' in (rig.path/'robot_profile.log').read_text()
+    output = (rig.path/'robot_profile.log').read_text()
+    assert 'graph already occupied' in output
+    assert 'process started with pid' not in output
+    snapshot = next(line.split('DGBOT preflight: ', 1)[1] for line in output.splitlines()
+                    if line.startswith('DGBOT preflight: '))
+    snapshot = json.loads(snapshot)
+    assert snapshot['state'] == 'occupied'
+    assert snapshot['requested_domain'] == snapshot['actual_domain'] == int(rig.env['ROS_DOMAIN_ID'])
+    assert monitor_name in snapshot['occupied'] or '/hardware/plc/health' in snapshot['services']
     assert 'controller_manager' not in rig.probe.get_node_names()
-    rig.report.update(result='PASS', robot_profile_refuses_unlocked_monitor=True)
+    rig.report.update(result='PASS', robot_profile_refuses_unlocked_monitor=True, preflight=snapshot)
 
 
 @pytest.mark.parametrize('mutation', ['write_function', 'unapproved_map', 'bad_scale',

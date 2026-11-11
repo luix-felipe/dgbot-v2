@@ -1,17 +1,115 @@
 # Validação da Localização e do EKF
 
+## Diagnóstico passivo e correlação temporal
+
+Instrumentação da prioridade 3, separada do aceite de dinâmica. Não inicia
+Gazebo, drivers, EKF ou movimento e não altera os watchdogs. Para anexar o
+gravador a um ensaio simulado **já autorizado e isolado**, com domínio local
+explicitamente definido pelo operador:
+
+```bash
+make ci-build
+source /opt/ros/jazzy/setup.bash
+source artifacts/ci/install/setup.bash
+: "${ROS_DOMAIN_ID:?Informe o mesmo domínio do ensaio simulado}"
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+unset ROS_LOCALHOST_ONLY
+mkdir -p artifacts/timing
+ros2 run dgbot_localization timing_recorder --ros-args \
+  -p source_mode:=sim -p duration_s:=120.0 \
+  -p output_file:="$PWD/artifacts/timing/execucao-nova.jsonl"
+# Depois de encerrar o gravador; usar um nome novo a cada execução:
+python3 scripts/analyze_timing.py artifacts/timing/execucao-nova.jsonl \
+  --output artifacts/timing/execucao-nova-summary.json
+```
+
+Ctrl+C fecha o arquivo com `reason=observer_stopped`; prazo vencido usa
+`duration_elapsed`. Encerrar a captura não solicita parada do robô. Arquivo
+existente, symlink final, modo físico e `use_sim_time=true` são recusados.
+O observador não toma o lock de perfil: ele não é outra composição do robô;
+as fixtures que publicam dados e os backends continuam exigindo isolamento.
+`source_mode` é rótulo de configuração, não autenticação de um equipamento.
+
+Parâmetros: `source_mode=sim|fixture`, `output_file` obrigatório,
+`duration_s` de 0,05 a 1800 (padrão 1800), `max_records` de 32 a 2.000.000
+(padrão 1.000.000) e `max_bytes` de 16 KiB a 256 MiB (padrão 64 MiB).
+Os registros de início/assinaturas/footer também usam esse orçamento. Há
+reserva para footer de limite, `truncated=true`, e saída de processo **3**;
+não há sobrescrita ou crescimento ilimitado. Falha de IO/validação sai **2**;
+SIGKILL/queda pode deixar arquivo sem footer, que o analisador marca incompleto.
+
+| Registro JSONL v1 | Interpretação |
+|---|---|
+| `start`, `subscription`, `observer_ready` | Modo, limites, origens steady/system e nomes efetivamente resolvidos dos tópicos; `physical_release=false` |
+| `sample` | Stamp em ns ou null se malformado, gap de callback, delta de stamp, idade desde avanço e contadores de repetição/regressão/malformados; zero não comprova aquisição aceita |
+| `diagnostic` | Componente, nível, motivo, stamp do relatório e lista de KeyValue, preservando duplicatas; campos de decisão do monitor permanecem na origem |
+| `readiness` | Valor Bool e chegada, com `headerless=true` e `retained_possible=true`; não confirma horário da decisão ou parada |
+| `tick` | Gap do próprio timer e idades de chegada/avanço do relógio, mesmo sem callbacks de `/clock` |
+| `end` | Motivo, flag de limite e quantidade de registros anteriores; sua presença não aprova saúde ou dinâmica |
+
+Eventos têm sequência de arquivo, `arrival_steady_ns`, `arrival_system_ns`,
+último `/clock` observado (`clock_ns`, null se ausente/inválido) e
+`clock_epoch`, incrementado em regressão. Zero é diferente de relógio ausente.
+`stamp_age_ns` compara somente com o último `/clock` recebido pelo observador;
+valor negativo não basta para condenar um produtor como futuro. Não subtrair
+steady de máquinas diferentes para inferir latência; relógio system pode
+sofrer ajuste independente. Reinício do monitor reinicia sua sequência e
+muda `monitor_start_steady_ns`, não o relógio do gravador.
+
+Tópicos padrão: `/clock`, `/odom/raw`, `/imu/data`, `/odometry/filtered`,
+`/scan/slam`, `/tf`, `/diagnostics`, `/system/diagnostics` e os três Bools de
+prontidão. Cada assinatura aceita `<stream>_topic` imutável; as linhas
+`subscription` documentam o nome final. TFs só incluem `odom→base_footprint`
+e `map→odom`, configuráveis por `odom_frame`, `base_frame` e `map_frame`.
+Não grava imagens, ranges completos, poses ou comandos. Medições/diagnósticos
+usam QoS best-effort/volatile; Bools usam reliable/transient-local. Não garante
+capturar todos os pacotes, e ausência no arquivo não prova ausência no produtor.
+
+Lotes TF/diagnóstico e strings têm limites, com omissões marcadas, inclusive
+`input_truncated`, `values_omitted` e `text_truncated`. O analisador é finito
+(arquivo até 256 MiB, linha até 64 KiB), janela de 0 a 2 s (padrão 0,5 s),
+até 64 perdas de prontidão e até 128 diagnósticos por contexto. Limites de
+arquivo/correlação, omissões ou footer ausente não viram aprovação silenciosa;
+CLI sai 3 para captura/análise parcial. `window_complete=false` avisa quando
+o fim da captura não cobriu a janela posterior. A saída é correlação, não
+veredicto de causa ou autorização operacional.
+
+Os harnesses simulados geram automaticamente `timing.jsonl` e
+`timing-summary.json`, após o preflight e antes de lançar o backend. O
+gravador é encerrado por último. Uma falha de captura fica em `timing_capture`
+sem apagar a asserção original ou retomar a rota. A instrumentação dos
+harnesses será exercitada no host de simulação; esta entrega não executa
+novamente os gates Gazebo nem aprova suas reprovações anteriores.
+
+## Contexto dos gates de dinâmica
+
 Este roteiro valida a Sprint 7 somente em simulação. Ele não autoriza movimento
 do AMR físico. O gate automatizado usa o Gazebo real e o EKF oficial, sem
 interfaces gráficas. Os testes manuais permanecem disponíveis para inspeção.
 
 Resultado da execução: [relatório de 17/09/2026](sprint7-report.md).
+Revalidação de 03/11/2026: os dois casos de localização passaram após separar
+tempo simulado e de parede no harness. Isso não aprova os demais gates de
+SLAM/Nav2; situação atual na [consolidação de autonomia](autonomy.md#revalidação-local--consolidada-em-06112026).
 
 ## Gate automatizado completo
 
-Depois de compilar os quatro pacotes:
+O caminho preferido executa localização junto dos demais gates simulados,
+em overlay de CI separado e sem instalar dependências implicitamente:
 
 ```bash
-build
+make ci-build
+make ci-static
+make ci-mock
+make ci-simulation
+```
+
+Para selecionar somente localização, após compilar/carregar o overlay local:
+
+```bash
+make build PACKAGES=dgbot_localization
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
 python3 -m pytest -q -s \
   src/autonomy/localization/validation/test_localization_runtime.py
 ```
@@ -88,6 +186,26 @@ Cada movimento começa após `1,5 s` de estabilização. O comando inicial e o
 relógio de medição começam juntos. A condição de parada considera velocidades
 filtradas, juntas e ground truth: rodas paradas não provam que o chassi deixou
 de se mover. Esses cuidados não alteram as tolerâncias.
+
+### Orçamento de execução e relógios
+
+O validador mede durações, erro e parada em **tempo simulado**. O antigo
+timeout de 100 s de parede da orquestração podia interromper uma execução
+válida em hosts que renderizam abaixo do tempo real: somente estabilização
+e excitação exigem `16 × (1,5 + 1,0) = 40 s` simulados.
+
+O harness agora deriva um orçamento de `52,4 s` simulados do perfil existente:
+16 casos vezes estabilização, excitação, parada máxima e três transições de
+timer a 20 Hz, mais 2 s de margem inicial/final. Mantém ainda teto absoluto
+de **240 s de parede** para a sequência e falha se o relógio não avançar por
+**10 s de parede**, regredir ou for inválido. O CTest reserva 420 s para os
+dois casos, partida e teardown. Nenhum desses orçamentos muda os watchdogs
+do robô, as tolerâncias da tabela ou a exigência de 16 medições aprovadas.
+
+`summary.json` registra duração em ambos os relógios e fator de tempo real
+observado. Essa razão mede desempenho do ensaio, não precisão física.
+O núcleo de tempo possui testes sem ROS, incluindo progresso a 0,3×,
+congelamento/regressão e expiração dos limites simulado e absoluto.
 
 ## 1. Build e launch
 

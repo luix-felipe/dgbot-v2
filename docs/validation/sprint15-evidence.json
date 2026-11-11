@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "kind": "local_offline_execution",
+  "execution_date": "2026-11-03",
+  "base_commit": "1cc6f6b825686279db4a05065cb5d6b6180e39fa",
+  "uncommitted_changes_at_execution": true,
+  "initial_user_changes_preserved": [
+    "README.md",
+    "docs/README.md",
+    "docs/architecture/localization.md",
+    "docs/architecture/navigation.md",
+    "docs/references.md",
+    "docs/sprints.md"
+  ],
+  "status": "partial_15A_and_15B_software_only",
+  "report": "docs/validation/autonomy.md",
+  "build": {
+    "command": "make build PACKAGES=dgbot_bringup",
+    "packages": 7,
+    "result": "PASS",
+    "followup": "make build PACKAGES=dgbot_navigation: six dependencies/packages passed after explicit runtime dependency declarations"
+  },
+  "static": {
+    "command": "make test",
+    "cases": 362,
+    "ctest_wrappers_not_additional_cases": 30,
+    "colcon_summary_including_wrappers": 392,
+    "packages": {
+      "dgbot_bringup": {
+        "cases": 23,
+        "junit": [
+          {
+            "path": "build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml",
+            "sha256": "8ba8790e1bd61a2e033ae268735a8806e528e5adedb9339ad9639f13af90bac1",
+            "cases": 23,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_description": {
+        "cases": 30,
+        "junit": [
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_description.xunit.xml",
+            "sha256": "6c6ef32d3d3147dbd0aed2c902adc4c73a5934ec1ab506b7aae1d76b3d658c4a",
+            "cases": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_model_description.xunit.xml",
+            "sha256": "f7f52ceaff0c964bc3297c120ca3af2be3508e4216e2c208270a9b8d503b3d5d",
+            "cases": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_description/test_results/dgbot_description/test_simulation.xunit.xml",
+            "sha256": "a1015f362646eef469e9558138d518d88cc277cb9dc78f6228f807f9768d70de",
+            "cases": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_hardware": {
+        "cases": 95,
+        "junit": [
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_config.xunit.xml",
+            "sha256": "a53ca6dbbbe1c8f14ed45e5948ba3079c7c6bd251ca095c74e5632d2508b1619",
+            "cases": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_description.xunit.xml",
+            "sha256": "0fc497eed0df6c2125f4b7cadeacb803e97f26b652288205c75ffc84f0c4fc14",
+            "cases": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_control_launch.xunit.xml",
+            "sha256": "1bfbe5efe5755f36e4377d6943a6aba48316d03922dea8d24979595337342f88",
+            "cases": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_geometry_contract.xunit.xml",
+            "sha256": "ad8b437f537f3d08847ae8d4acbb1bc52d1058ff58c5234b8971d130bfd3e0d8",
+            "cases": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_launch.xunit.xml",
+            "sha256": "8c8b23c1e61a1f7391d77e69c6e77dbddfd13d772a0aef793f5c086bc07cd281",
+            "cases": 21,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_map.gtest.xml",
+            "sha256": "3c5c3283a104cf16b7bc19c9191f8399347ec79de3955a7ce0ecbb1994c62a06",
+            "cases": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml",
+            "sha256": "89a6f8a2d3a81bde619b5a7068032a0ff078d2748065ba7e30378c81f4f00c27",
+            "cases": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_hardware/test_results/dgbot_hardware/test_traction.gtest.xml",
+            "sha256": "420a3acf24462acd0bf7534516acbd19d91568862c8a203a8b858c417119a246",
+            "cases": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_localization": {
+        "cases": 63,
+        "junit": [
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml",
+            "sha256": "5d58abc64912c217dde0467e8edfa692e8f1e932299e279c1fe6052217046726",
+            "cases": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml",
+            "sha256": "ee52a31e1c9152f1d3b6049692f22cd58a3fabb00fdc2262a53505f6ba689609",
+            "cases": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml",
+            "sha256": "a3041dcd4b0db05e30b63cb03397d3b8160abdf1c90231e9e4269b6116f63417",
+            "cases": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml",
+            "sha256": "f079d9f86ae711453d32498b61d00e81c23d34cc09bcd3dd25db26014922bd23",
+            "cases": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml",
+            "sha256": "f8448d36e4a1254b075781ad6c9a905feb9b41e2bd9a1c426e2aef35917a222a",
+            "cases": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml",
+            "sha256": "54d1b19c27c0152338e2a7c5c879d7f4833a6ff7558031e03194aca90f6f4349",
+            "cases": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml",
+            "sha256": "0f3a88e96bf2e01d90fe24cf712f600467dc8eff9d59153faafd435288884f9d",
+            "cases": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml",
+            "sha256": "a9745af3806484e417e494dbeed60a86eb4f33593bda24a25fd869757a3204b4",
+            "cases": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_navigation": {
+        "cases": 55,
+        "junit": [
+          {
+            "path": "build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml",
+            "sha256": "89ff376de9548d5a84697a444b592abc40242ec6b007b517cfa4d989e2389c0c",
+            "cases": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml",
+            "sha256": "741a59796c64d732c54564de9eb6c980345d17020f5da0082db8647c27e6cdc1",
+            "cases": 25,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml",
+            "sha256": "d49344d80db3dc1cc30da600b310299470985952fa76539a7b74d3bb4be3c2fa",
+            "cases": 19,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_safety": {
+        "cases": 5,
+        "junit": [
+          {
+            "path": "build/dgbot_safety/test_results/dgbot_safety/test_safety_contract.xunit.xml",
+            "sha256": "80fd4544d3d2b98893d100fad299939d8e9add564593e4f872b6ac342509b475",
+            "cases": 5,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      },
+      "dgbot_sensors": {
+        "cases": 91,
+        "junit": [
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml",
+            "sha256": "ec819d8c0671bd208ee2be2b1c40b5d4a04b5545d468c0a7771231124a41a21d",
+            "cases": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml",
+            "sha256": "de33630cb11ec218ff64dfb1136441719b2502023da49986d38480175d1d6b28",
+            "cases": 48,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml",
+            "sha256": "b5641366e074440be8e636a3c76d951cb3b74f9115bebb959cb286f7e60ba379",
+            "cases": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml",
+            "sha256": "d70972bcb45a84ce5a739ac9910674b113680d42f70ecb39cc76245aaae01753",
+            "cases": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml",
+            "sha256": "fbe0c9f2aee3671093864a155275842197dedc7ab2fa4236e98e5bc9f67d6ca9",
+            "cases": 26,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "path": "build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml",
+            "sha256": "59d1886e43609a38522ee60193e7ffe35c59d2d64df01d3770870679cf57283c",
+            "cases": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ]
+      }
+    },
+    "followup": "make test PACKAGES=dgbot_navigation: passed; package-local JUnit replaced with latest run, aggregate unchanged"
+  },
+  "tools": {
+    "command": "make test-tools",
+    "path": "artifacts/sprint15-tools.xml",
+    "sha256": "576f5a0bde77f89550ce07cc908360d079530b641dba9eeba7bd0640e00aa7ef",
+    "cases": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "offline_runtime": {
+    "command": "source /opt/ros/jazzy/setup.bash; source install/setup.bash; python3 -m pytest src/autonomy/navigation/validation/test_autonomy_runtime.py -q -x --junitxml=$DGBOT_VALIDATION_DIR/autonomy.xml",
+    "permission": "local DDS sockets; isolated graph checked before launch; no physical endpoints",
+    "path": "artifacts/sprint15-runtime.bgtKRo/autonomy.xml",
+    "sha256": "cdf5950a05bc4dd711367f007db5f7c0ca96c76d683c93465d21f67d44cf6bdf",
+    "cases": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gazebo_regression": {
+    "trajectories": {
+      "command": "python3 -m pytest src/autonomy/localization/validation/test_localization_runtime.py -q -x",
+      "status": "FAIL: validator did not exit within existing 100s wall deadline",
+      "path": "artifacts/sprint15-localization-sim.pu1fdM/localization.xml",
+      "sha256": "44df29d8132d185bc4d31fb8571fd33acfcd81e8ced6329bec66799c79d5dc63",
+      "cases": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "completed_motion_measurements": 10,
+      "expected_motion_measurements": 16,
+      "diagnostics_at_timeout": "all four localization inputs fresh and valid; not proof of complete regression",
+      "logs": {
+        "artifacts/sprint15-localization-sim.pu1fdM/motion.log": "31432f478b2bdfcb40837574958b746589018917435636de9f04287c9d8781b1",
+        "artifacts/sprint15-localization-sim.pu1fdM/simulation.log": "2b281a0abf4ed4972b06800cb22ab80c5ac537ef008f1f8099c3aa57b5175df9",
+        "artifacts/sprint15-localization-sim.pu1fdM/summary.json": "8a4479854d180a6f4c526ae1161b197a2b04230b2a0a7e76fd39a3179c467f5e"
+      }
+    },
+    "faults_and_restart": {
+      "command": "python3 -m pytest src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_faults_and_restart -q",
+      "status": "PASS: selected case only",
+      "path": "artifacts/sprint15-localization-faults.HEwdL3/localization.xml",
+      "sha256": "2332807d69fd4a835c94316c1e0275e9a2117302c4ce030d8a1bab2a84d322ff",
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "summary_path": "artifacts/sprint15-localization-faults.HEwdL3/summary.json",
+      "summary_sha256": "2726eeea3827e34eec454993f343f6d0dda89c4802359806c4c4f49b237d77fa",
+      "summary": {
+        "payload_mass_kg": 0,
+        "duplicate_tf_detection": "PASS: target-transform publisher GIDs monitored",
+        "loss_imu": {
+          "prediction_continues": true,
+          "variance_before": 0.00045003999839988507,
+          "variance_after": 0.06550003999839989
+        },
+        "loss_odom": {
+          "prediction_continues": true,
+          "variance_before": 0.0038012544336970275,
+          "variance_after": 0.40689697793000423
+        },
+        "delay_imu_600ms": "PASS: diagnosed as stale",
+        "delay_odom_600ms": "PASS: diagnosed as stale",
+        "bad_covariance": "PASS: invalid input diagnosed",
+        "bad_frame": "PASS: invalid input diagnosed",
+        "complete_loss_physical_timeout_stop_s": 0.27,
+        "complete_loss_physical_timeout_stop_pass": true,
+        "max_position_step_including_faults_m": 0.009957749852144707,
+        "max_yaw_step_including_faults_rad": 0.00011952381605961905,
+        "fault_recovery_continuity_pass": true,
+        "restored_ekf_restart": {
+          "position_jump_m": 0,
+          "yaw_jump_rad": 9.368907960549541e-7
+        },
+        "restored_restart_pass": true,
+        "faults_and_restart_pass": true,
+        "result": "FAIL"
+      },
+      "legacy_summary_note": "result=FAIL because unselected trajectory flag is required by aggregate fixture; JUnit selected case passed; stop time is simulated"
+    }
+  },
+  "planner_probe": {
+    "path": "artifacts/sprint15-runtime.bgtKRo/test_installed_navfn_and_omni_0/planner-results.json",
+    "sha256": "491310bb530555c7d26b2092c3ce8c578e0516c9f3fc212ed97b28e97bc7a9c2",
+    "counting": "six planner trials within ONE of the 12 offline runtime JUnit cases",
+    "geometry": "hypothetical 0.8 x 0.3 m rectangle, 0.4 m corridor; not DGBOT physical geometry",
+    "validation_limit": "sampled footprint, not continuous swept volume or physical planner approval",
+    "result": {
+      "kind": "synthetic_planner_smoke_benchmark",
+      "physical_release": false,
+      "results": [
+        {
+          "scenario": 0,
+          "planner": "NavFn",
+          "poses": 338,
+          "sampled_footprint_valid": true,
+          "wall_seconds": 0.000630885,
+          "length_m": 8.48528719,
+          "error": ""
+        },
+        {
+          "scenario": 0,
+          "planner": "LatticeOmni",
+          "poses": 153,
+          "sampled_footprint_valid": true,
+          "wall_seconds": 0.005437629,
+          "length_m": 8.48931027,
+          "error": ""
+        },
+        {
+          "scenario": 1,
+          "planner": "NavFn",
+          "poses": 238,
+          "sampled_footprint_valid": true,
+          "wall_seconds": 0.000194338,
+          "length_m": 6,
+          "error": ""
+        },
+        {
+          "scenario": 1,
+          "planner": "LatticeOmni",
+          "poses": 106,
+          "sampled_footprint_valid": true,
+          "wall_seconds": 0.001184524,
+          "length_m": 6,
+          "error": ""
+        },
+        {
+          "scenario": 2,
+          "planner": "NavFn",
+          "poses": 238,
+          "sampled_footprint_valid": false,
+          "wall_seconds": 0.000230898,
+          "length_m": 6,
+          "error": ""
+        },
+        {
+          "scenario": 2,
+          "planner": "LatticeOmni",
+          "poses": 0,
+          "sampled_footprint_valid": false,
+          "wall_seconds": 0.000500638,
+          "length_m": 0,
+          "error": "planner_rejected_fixture"
+        }
+      ],
+      "primitives_sha256": "814733962e71376dada74193b7aa911b91f0c71b2b867f83994a6eefc0d0ee4b",
+      "primitives_metadata": {
+        "motion_model": "omni",
+        "turning_radius": 0.5,
+        "grid_resolution": 0.05,
+        "stopping_threshold": 5,
+        "num_of_headings": 16,
+        "heading_angles": [
+          0,
+          0.4636476090008061,
+          0.7853981633974483,
+          1.1071487177940904,
+          1.5707963267948966,
+          2.0344439357957027,
+          2.356194490192345,
+          2.677945044588987,
+          3.141592653589793,
+          3.6052402625905993,
+          3.9269908169872414,
+          4.2487413713838835,
+          4.71238898038469,
+          5.176036589385496,
+          5.497787143782138,
+          5.81953769817878
+        ],
+        "number_of_trajectories": 144
+      }
+    }
+  },
+  "versions": {
+    "ros-jazzy-nav2-costmap-2d": "1.3.13-1noble.20260921.024946",
+    "ros-jazzy-nav2-navfn-planner": "1.3.13-1noble.20260921.031752",
+    "ros-jazzy-nav2-smac-planner": "1.3.13-1noble.20260921.031850",
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260911.105434",
+    "ros-jazzy-rclcpp-action": "28.1.22-1noble.20260912.162328",
+    "ros-jazzy-robot-localization": "3.8.3-1noble.20260915.182602",
+    "ros-jazzy-slam-toolbox": "2.8.5-1noble.20260915.204151"
+  },
+  "source_hash_scope": "Modified/new code, tests, build/dependency/launch policies, Make/orchestration and contracts. Documentation and raw artifacts are separately referenced; no self hash.",
+  "source_sha256": {
+    "Makefile": "07611daccb02866ce745cf44fe81b7c57154859d78e0d2c49b100fd2f07fea49",
+    "docs/contracts.md": "d6d7c6eee95c591761755f71e870cbeb3ac78c9f3d970ba64967c9b94bf50930",
+    "scripts/ci.sh": "cc2f2f10be6f78c7cf1190eb220e2a3aa58055f87043837e664d315fd5f6ad32",
+    "scripts/test_ws.py": "71f650bcc8a15b55d4d6c05807b365933b640b1b6c6f68045702ed6bce893545",
+    "scripts/ws.sh": "4a405d98e4cbbadd5c3813fa571d42b41b9d514bfd5ab19b8026cc78ddf6a6c6",
+    "src/autonomy/localization/CMakeLists.txt": "2869eda55b3a285fda491b05e530b8141bec68bbbecaacd6da1cb84c20800b65",
+    "src/autonomy/localization/include/dgbot_localization/acquisition.hpp": "938a634232416b7d628b45863beb6886694f33d7d981d0d8e9529d1ec0180541",
+    "src/autonomy/localization/package.xml": "eb4f3672b8923dd0e9c06e99b0f0f6106f91f7943f68daa7665ef7a7abf92f0b",
+    "src/autonomy/localization/src/localization_health_monitor.cpp": "d41cd9fbf7566a69968be5ba9cefedd49fa8ca482c30b94d1d5fbef77e58855a",
+    "src/autonomy/localization/test/test_acquisition.cpp": "eb9d22d918d4ea0dd96e30697b59319e1835b2d6b7c6ab3134f27ed594e4143c",
+    "src/autonomy/navigation/CMakeLists.txt": "2229682377eddae203c5bf36c6e99141c1fe406932c159e234764577b333db0b",
+    "src/autonomy/navigation/config/offline_autonomy.yaml": "768f49a56ecab5ba9c05a5856b1c14cddf6421fa853620c8da9e04bb90afe949",
+    "src/autonomy/navigation/dgbot_navigation/__init__.py": "770dc669032eb56e817045e8169141380d06ecedcbed2527dc4f1388d7d3ee52",
+    "src/autonomy/navigation/dgbot_navigation/offline.py": "7cd77d605d4bec1e53f2126133b2f70456202d0d2f36c6517670d58fb117e01a",
+    "src/autonomy/navigation/include/dgbot_navigation/offline_guard.hpp": "b50b399e66d02e2a7613ea03d8a524a78cf91e93832a1665911f96a1266b58b8",
+    "src/autonomy/navigation/include/dgbot_navigation/offline_ros.hpp": "4aeb89665ad6d1e571857b9a977b554bd3ddb65500174c9f42aa1882e0cf7af0",
+    "src/autonomy/navigation/launch/autonomy_offline.launch.py": "bea69dca72ac0733d228d3921ef673ba4101455cc81ead224be7ef72aad7774d",
+    "src/autonomy/navigation/package.xml": "b4f54d3a5850b32575bde951459ed01d57b1b2ae2ed524cc596dd0f7ebbef613",
+    "src/autonomy/navigation/src/offline_guard.cpp": "6643f02ea26ba469256fc69c9a9adec5a0809cd4ff2537d7861c38f4a5900caf",
+    "src/autonomy/navigation/src/offline_mission_runner.cpp": "bab99f6e5b44ab19e0946b5c348ffd0d5c87c2ccf765b2d13bb3168504cc0934",
+    "src/autonomy/navigation/src/offline_navigation_guard.cpp": "7657d7b20b0afc9e2ee97aac5177748ca9d9a7154285ed5441d36dc91c59a042",
+    "src/autonomy/navigation/test/test_offline_autonomy.py": "ddb877490f324159e5b2d9ffc582d5acd8b17ed9e4e24cee3ef524ec44141a8d",
+    "src/autonomy/navigation/test/test_offline_guard.cpp": "c8a697b6d1cad910d553fbe77472a481610261ac7db69d2b5b63aa01e082884e",
+    "src/autonomy/navigation/validation/planner_probe.cpp": "46ddcb7a821106e6fea818784042a9ed23e800448f9dfe9eddcdab9ed268eed9",
+    "src/autonomy/navigation/validation/test_autonomy_runtime.py": "84013cc9ba1d53ba9253896f23d4be9603fe7b8186bd35a1f35a0a58725a2529",
+    "src/robot/hardware/launch/industrial_readonly.launch.py": "9e8409b9ca5e84af9c7ea5d6a014621d959692e26b390d0e72cd5ac85fbc79b0",
+    "src/robot/sensors/dgbot_sensors/bench.py": "adcbd2ea4f93e6e714de4cea5c297577f52131d041679963e67ec50ef7b5b303",
+    "src/system/bringup/dgbot_bringup/profiles.py": "ee71d1863c04bf0f4415de6dddaf9850cac48f6f1666bd61167431467094df33",
+    "src/system/bringup/launch/localization_real.launch.py": "b2b13403c90a57c20306ac9208c1ab02a2c349bc403d26f757d93a60f7cb5201",
+    "src/system/bringup/launch/mapping_real.launch.py": "6f3b1ab2d82625846e3d9e8296f37e51a382d614315b41476e51f5d712c112c1",
+    "src/system/bringup/launch/mission_real.launch.py": "268bff7ac5e7b209b442abf85070b55bcc6c955098af7927fc24d6955ecc42a2",
+    "src/system/bringup/launch/navigation_real.launch.py": "614ae1445e09b767f91eac335d87127f28d932a9db5a8c74905c4e4c08167d45"
+  },
+  "failed_attempts_before_final_offline_pass": [
+    "DDS socket EPERM rejected before discovery in sandbox",
+    "Python fixture int quaternion fields aborted generated C converter; corrected to float64 and only exact owned leftover monitor stopped"
+  ],
+  "limits": {
+    "physical_release": false,
+    "physical_devices_accessed": false,
+    "physical_gates_13_14_15_approved": false,
+    "remote_ci_executed": false,
+    "whole_ci_runner_executed": false,
+    "full_gazebo_regression_passed": false,
+    "real_runtime_profiles_implemented": false,
+    "approved_map_or_robot_model_changed": false,
+    "pending": [
+      "physical traction supervisor/permissives 13",
+      "sensor manuals/calibration/acquisition provenance 14",
+      "remaining 15A/B physical contracts and replay/export infrastructure",
+      "15C through 15G",
+      "complete simulation and CI regression"
+    ]
+  }
+}

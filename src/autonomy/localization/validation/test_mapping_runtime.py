@@ -11,10 +11,15 @@ from pathlib import Path
 import re
 import signal
 import subprocess
+import sys
 import time
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]/'scripts'))
+from timing_capture import start_capture, note_capture_state, summarize_capture
+
 from ament_index_python.packages import get_package_share_directory
+from diagnostic_msgs.msg import DiagnosticArray
 from geometry_msgs.msg import TransformStamped, TwistStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 import numpy as np
@@ -95,6 +100,8 @@ class Probe(Node):
         self.grid = self.truth = self.scan = self.filtered = None
         self.slam_scan = None
         self.healthy = False
+        self.diagnostic_faults = []
+        self.diagnostic_state = {}
         self.scan_stamps = []
         self.buffer = Buffer(node=self)
         self.listener = TransformListener(self.buffer, self)
@@ -104,6 +111,7 @@ class Probe(Node):
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(OccupancyGrid, '/map', self.on_map, latched)
         self.create_subscription(Bool, '/localization/healthy', self.on_health, latched)
+        self.create_subscription(DiagnosticArray, '/diagnostics', self.on_diagnostics, 10)
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
         self.create_subscription(Odometry, '/odometry/filtered', self.on_filtered, 10)
 
@@ -145,6 +153,20 @@ class Probe(Node):
     def on_health(self, msg):
         self.healthy = msg.data
 
+    def on_diagnostics(self, message):
+        for status in message.status:
+            if not status.name.startswith('dgbot_localization/'):
+                continue
+            level = status.level[0] if isinstance(status.level, bytes) else int(status.level)
+            state = (level, status.message)
+            if self.diagnostic_state.get(status.name) != state and level != 0:
+                self.diagnostic_faults.append(dict(
+                    component=status.name, level=level, reason=status.message,
+                    sim_s=self.get_clock().now().nanoseconds * 1e-9,
+                    values={item.key: item.value for item in status.values}))
+                self.diagnostic_faults = self.diagnostic_faults[-256:]
+            self.diagnostic_state[status.name] = state
+
     def wait(self, predicate, timeout=30):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
@@ -183,7 +205,7 @@ class Probe(Node):
                 assert time.monotonic() < deadline, 'Simulation clock stalled'
                 rclpy.spin_once(self, timeout_sec=0.01)
                 now = self.get_clock().now().nanoseconds
-                assert self.healthy, 'Localization unhealthy: abort simulated route'
+                assert self.healthy, f'Localization unhealthy: abort simulated route; {self.diagnostic_faults[-4:]}'
                 assert self.scan is not None and now * 1e-9 - seconds(self.scan.header.stamp) < 0.5
                 assert self.slam_scan is not None and now * 1e-9 - seconds(self.slam_scan.header.stamp) < 0.5
                 transform = self.transform()
@@ -242,17 +264,26 @@ class Rig:
             return
 
     def close(self):
+        note_capture_state(self)
         try:
             if self.motion_started and rclpy.ok():
                 self.probe.send()
+            # Motion has already been inhibited by drive()'s finally block.
+            # Collect the companion diagnostic queued after a false Bool;
+            # this cannot resume the route or turn a failed assertion green.
+            deadline = time.monotonic() + 0.25
+            while rclpy.ok() and time.monotonic() < deadline:
+                rclpy.spin_once(self.probe, timeout_sec=0.01)
         finally:
             # Ctrl-C may invalidate rclpy before teardown; always reap our groups.
             for proc in reversed(self.processes):
                 self.stop(proc)
+            summarize_capture(self)
             self.probe.destroy_node()
             rclpy.try_shutdown()
             for handle in self.handles:
                 handle.close()
+            self.report['localization_faults'] = self.probe.diagnostic_faults
             (self.path / 'summary.json').write_text(json.dumps(self.report, indent=2) + '\n')
 
 
@@ -278,6 +309,7 @@ def rig(tmp_path, request):
         while time.monotonic() < end:
             rclpy.spin_once(instance.probe, timeout_sec=0.01)
         assert instance.probe.get_node_names() == ['sprint8_probe'], 'DDS domain occupied'
+        start_capture(instance)
         yield instance
     finally:
         instance.close()

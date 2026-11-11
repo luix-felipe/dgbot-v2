@@ -15,6 +15,7 @@
 #include "sensor_msgs/msg/imu.hpp"
 #include "std_msgs/msg/bool.hpp"
 #include "tf2_msgs/msg/tf_message.hpp"
+#include "dgbot_localization/acquisition.hpp"
 
 namespace dgbot_localization
 {
@@ -46,6 +47,9 @@ public:
       !std::isfinite(startup_grace_) || startup_grace_ < 0.0)
     {
       throw std::invalid_argument("Localization health timing parameters are invalid");
+    }
+    for (auto & input : inputs_) {
+      input.watchdog = std::make_unique<Acquisition>(max_age_, max_wall_age_, future_tolerance_);
     }
 
     diagnostics_ = create_publisher<diagnostic_msgs::msg::DiagnosticArray>("/diagnostics", 10);
@@ -125,6 +129,7 @@ private:
     bool valid{false};
     builtin_interfaces::msg::Time stamp;
     SteadyClock::time_point arrival;
+    std::unique_ptr<Acquisition> watchdog;
   };
 
   static bool positive(double value) {return std::isfinite(value) && value > 0.0;}
@@ -136,12 +141,19 @@ private:
            std::isfinite(t.angular.y) && std::isfinite(t.angular.z);
   }
 
-  static void record(Input & input, const builtin_interfaces::msg::Time & stamp, bool valid)
+  void record(Input & input, const builtin_interfaces::msg::Time & stamp, bool valid)
   {
+    const auto wall = SteadyClock::now();
+    const auto nanoseconds = stamp.nanosec < 1000000000U ?
+      static_cast<std::int64_t>(stamp.sec)*1000000000LL+stamp.nanosec : 0;
+    input.watchdog->observe(nanoseconds, now().nanoseconds(),
+      std::chrono::duration<double>(wall.time_since_epoch()).count(), valid);
     input.received = true;
     input.valid = valid;
     input.stamp = stamp;
-    input.arrival = SteadyClock::now();
+    // A callback carrying cached acquisition must not refresh the watchdog.
+    input.arrival = SteadyClock::time_point(std::chrono::duration_cast<SteadyClock::duration>(
+      std::chrono::duration<double>(input.watchdog->arrival())));
   }
 
   static void value(
@@ -184,7 +196,7 @@ private:
           diagnostic_msgs::msg::DiagnosticStatus::ERROR;
         all_healthy = false;
       } else {
-        const double age = (stamp - rclcpp::Time(input.stamp, get_clock()->get_clock_type())).seconds();
+        const double age = (stamp - rclcpp::Time(input.watchdog->stamp(), get_clock()->get_clock_type())).seconds();
         const double wall_age = std::chrono::duration<double>(wall_now - input.arrival).count();
         value(status, "message_age_s", std::to_string(age));
         value(status, "wall_age_s", std::to_string(wall_age));
@@ -194,26 +206,58 @@ private:
         } else if (!input.valid) {
           status.message = "Invalid frame, value or covariance";
           status.level = diagnostic_msgs::msg::DiagnosticStatus::ERROR;
-        } else if (age < -future_tolerance_ || age > max_age_ || wall_age > max_wall_age_) {
-          status.message = "Stale input, future timestamp or stopped stream";
+        } else if (const auto problem = input.watchdog->problem(stamp.nanoseconds(),
+          std::chrono::duration<double>(wall_now.time_since_epoch()).count()); !problem.empty()) {
+          status.message = problem;
           status.level = diagnostic_msgs::msg::DiagnosticStatus::ERROR;
         }
         all_healthy &= status.level == diagnostic_msgs::msg::DiagnosticStatus::OK;
       }
       value(status, "received", input.received ? "true" : "false");
       value(status, "valid", input.valid ? "true" : "false");
+      // Additive decision evidence only: do not renew acquisition or change
+      // health because a recorder is present. Zero count means no accepted data.
+      value(status, "received_stamp_ns", std::to_string(
+          static_cast<std::int64_t>(input.stamp.sec)*1000000000LL+input.stamp.nanosec));
+      value(status, "received_stamp_syntax_valid",
+        input.stamp.sec >= 0 && input.stamp.nanosec < 1000000000U ? "true" : "false");
+      value(status, "accepted_stamp_ns", std::to_string(input.watchdog->stamp()));
+      value(status, "accepted_count", std::to_string(input.watchdog->count()));
       if (i == 3) {
         value(status, "active_publishers", std::to_string(tf_publishers_.size()));
       }
+      // Log at the decision point: Bool and DiagnosticArray callbacks can be
+      // delivered in either order to observers. Do not change health/recovery.
+      const auto signature = std::to_string(status.level) + ":" + status.message;
+      if (signature != previous_status_[i] &&
+        status.level == diagnostic_msgs::msg::DiagnosticStatus::ERROR)
+      {
+        RCLCPP_WARN(get_logger(), "%s: %s [ROS now=%.9f received=%d.%09u accepted=%.9f]",
+          status.name.c_str(), status.message.c_str(), stamp.seconds(),
+          input.stamp.sec, input.stamp.nanosec, input.watchdog->stamp() * 1e-9);
+      }
+      previous_status_[i] = signature;
       report.status.push_back(status);
     }
     std_msgs::msg::Bool state;
     state.data = all_healthy;
+    ++decision_sequence_;
+    for (auto & status : report.status) {
+      value(status, "decision_sequence", std::to_string(decision_sequence_));
+      value(status, "monitor_start_steady_ns", std::to_string(
+          std::chrono::duration_cast<std::chrono::nanoseconds>(started_.time_since_epoch()).count()));
+      value(status, "decision_ros_ns", std::to_string(stamp.nanoseconds()));
+      value(status, "decision_steady_ns", std::to_string(
+          std::chrono::duration_cast<std::chrono::nanoseconds>(wall_now.time_since_epoch()).count()));
+      value(status, "decision_healthy", all_healthy ? "true" : "false");
+    }
     healthy_->publish(state);
     diagnostics_->publish(report);
   }
 
   std::array<Input, 4> inputs_;
+  std::array<std::string, 4> previous_status_;
+  std::uint64_t decision_sequence_{};
   std::map<std::string, SteadyClock::time_point> tf_publishers_;
   std::string odom_frame_, base_frame_, imu_frame_;
   double max_age_, max_wall_age_, future_tolerance_, startup_grace_;

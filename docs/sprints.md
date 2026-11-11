@@ -63,8 +63,8 @@ aplicáveis.
 | 11 | Bringup explícito para cada perfil | 7, 9, 10 | Concluída |
 | 12 | Comunicação industrial somente leitura | 10, 11 | Em andamento |
 | 13 | Tração real controlada | 12 | Em andamento |
-| 14 | Sensores físicos calibrados | 11 | Planejada |
-| 15 | Localização e navegação reais | 13, 14 | Planejada |
+| 14 | Sensores físicos calibrados | 11 | Em andamento (offline parcial) |
+| 15 | Localização e navegação reais | 13, 14 | Em andamento (offline parcial) |
 | 16 | Cloud e telemetria desacopladas | 11 | Planejada |
 | 17 | Comissionamento operacional | 15, 16 | Planejada |
 
@@ -87,6 +87,16 @@ aplicáveis.
 - estrutura e comandos básicos estão documentados.
 
 **Estado:** Concluída.
+
+Complemento de infraestrutura em 10/11/2026: instalador explícito para
+Ubuntu 24.04 nativo/WSL2, com check, plano e preparação apt/rosdep. Fluxos
+validados por fixtures e check no ambiente existente, não por instalação
+real em uma máquina nova. [Procedimento e limites](development/installation.md).
+Não altera o aceite simulado ou os gates físicos das demais sprints.
+Na revisão de propósito geral, o arquivo passou a ser autônomo, incluindo
+stacks usuais de desenvolvimento/controle/autonomia sem manifestos do DGBOT.
+A leitura de dependências de qualquer projeto é opt-in por `--workspace`;
+os alvos Make continuam selecionando explicitamente este workspace.
 
 ## Sprint 1 — Contratos e interfaces
 
@@ -1062,25 +1072,294 @@ libera instalação/início de drivers por suposição.
 
 ## Sprint 15 — Localização e navegação reais
 
-**Objetivo:** mapear, localizar e navegar no ambiente físico com segurança.
+**Objetivo:** integrar odometria física, IMU, SLAM/localização e Nav2
+holonômico para uma missão A → B → A em área controlada, com rastreabilidade
+da estimativa e reação a falhas, sem substituir a proteção física do AMR.
 
-**Entregas**
+**Estado:** Em execução **offline parcial em 03/11/2026**. Implementados o
+contrato sintético v0.9, watchdog C++ de avanço de aquisição, gate offline
+travado em falha, cliente C++ com lease/partida explícita, entradas físicas
+bloqueadas e benchmark sintético dos planners instalados. O subescopo de
+software de 15A e parte de 15B não encerram a sprint; 15C–15G físicos não
+foram executados. Procedimento e evidências em
+[validação de autonomia](validation/autonomy.md).
 
-- EKF e parâmetros reais;
-- mapa aprovado e perfil de localização;
-- footprint e costmaps medidos;
-- AMCL ou solução de localização escolhida;
-- missão A → B → A e procedimentos de recuperação.
+Preparação local antes da migração: a primeira prioridade reforça a
+rastreabilidade de 15B com snapshots independentes por tentativa, vínculo ao
+build aprovado e preflight/lock estrito em `ci-motion-sim`. Não modifica
+dinâmica, sensores ou watchdogs, nem encerra as reprovações do gate integrado.
+Detalhes em [evidências da CI](development/conventions.md#evidências-independentes-da-ci).
 
-**Critério de saída**
+A segunda prioridade amplia a matriz de falhas da missão sintética de 15B,
+sem mudar a API v0.9 ou iniciar simulação/hardware: rejeição/erro de action,
+prazos, respostas tardias, perda de prontidão, cancelamento recusado e reinício
+do cliente. Cobertura e limitações em
+[instrumentação sintética](architecture/navigation.md#instrumentação-sintética--execução-parcial-de-15b).
+Validação inicial de 06/11: 24 casos de autonomia e 475 estáticos aprovados;
+mock geral com 84/85 principais e cinco de bringup aprovados. A falha de
+recusa de commissioning motivou uma correção posterior do preflight, sem
+ampliar o prazo de descoberta ou remover guards. A nova rodada aprovou
+504 estáticos e 86 mock principais, além dos cinco de bringup; as três
+reprovações simuladas e os gates físicos permanecem pendentes. Evidências no
+[relatório da prioridade 2](validation/autonomy.md#prioridade-2-antes-da-migração--06112026).
+Detalhes da [correção de recusa](validation/bringup.md#recusa-de-commissioning-reforçada--06112026).
 
-- repetibilidade de pose e metas atende tolerâncias definidas;
-- obstáculo, perda de localização e perda de sensor levam à parada ou
-  recuperação aprovada;
-- não existe bypass da cadeia de safety;
-- ensaio é repetido em condições operacionais representativas.
+A prioridade 3 adiciona registro temporal C++ passivo e correlação offline
+de relógio, stamps e prontidão, com captura limitada e sem alterar watchdogs.
+Os harnesses simulados ficam instrumentados para a próxima rodada no NUC;
+isso não encerra suas três reprovações. Procedimento em
+[diagnóstico passivo](validation/localization.md#diagnóstico-passivo-e-correlação-temporal).
+Validação local: 541 casos estáticos e 91 mock principais aprovados, mais
+cinco de bringup; os 29 de autonomia estão incluídos nos 91. Captura e
+correlação foram testadas com DDS sintético; integração dos harnesses com
+Gazebo continua para o host de simulação. Evidências e limites no
+[relatório da prioridade 3](validation/autonomy.md#prioridade-3-antes-da-migração--06112026).
 
-**Estado:** Planejada.
+O plano foi registrado em **28/10/2026**, sobre `1cc6f6b`, após estudo das
+[fontes técnicas](references.md#estudo-direcionado-à-sprint-15), sem alterar
+runtime naquela revisão. A Sprint 13 continua parcial e a 14 possui somente
+instrumentação sintética de parte de 14B, não aceite físico.
+
+### Dependências e fronteira de autorização
+
+15A e a preparação **sintética** de 15B podem avançar enquanto se fecham as
+dependências. A operação física e os ensaios com movimento de 15C–15G exigem:
+
+- gates físicos da Sprint 13, incluindo revisão de 13A/G0, feedback dos quatro
+  encoders, escalas/sinais/geometria, envelopes, ACK, permissivos, reação local
+  a falhas e integração do supervisor real aprovados;
+- 14A–14F com LiDAR OLEI LR-1BS5H, D455 e fonte de IMU efetivamente
+  caracterizados, frames/calibração por unidade, tempo/QoS, perdas e recuperação
+  aprovados. Modelos informados não equivalem a drivers ou medições liberados;
+- proteção física funcional e procedimento de ensaio independente do ROS,
+  com área isolada, responsável, observador, critérios de aborto e retorno
+  ao estado sem torque. Não postergar esses requisitos à Sprint 17;
+- revisão do footprint/carga, trajetos, cobertura sensorial e limites
+  quantitativos antes de cada gate físico. Os 20 kg simulados não são uma
+  classe de carga já aprovada para o AMR.
+
+O [inventário da Sprint 14](validation/sensors-inventory.yaml) e as
+[pendências industriais](validation/industrial.md#entrega-e-pendências-físicas)
+continuam bloqueantes. `real`, `hybrid` e sensores físicos não são liberados
+por este plano. Testes sintéticos não podem satisfazer permissivos físicos.
+
+### Base reutilizável e lacunas observadas
+
+| Base atual | Uso na Sprint 15 / cuidado obrigatório |
+|---|---|
+| EKF de `dgbot_localization` | Reutilizar o filtro oficial, não seus pesos/limites simulados; revisar controle preditivo e calibração temporal |
+| `localization_health_monitor` | Avanço de aquisição passou a ser verificado por núcleo C++ testado; callbacks com stamp repetido não renovam chegada. Origem/sessão física e calibração continuam pendentes |
+| SLAM Toolbox e exportador de mapas | Reutilizar algoritmo e conceito de bundle; `save_mapping_bundle.py` recusa mapeamento não simulado e precisa de extensão explícita, não remoção do guard |
+| AMCL Omni, DWB e costmaps | Referência funcional holonômica; footprint, ruído, metas, margens e limites atuais são do Gazebo |
+| `sim_command_gate.cpp` | Exige `backend=sim` e tempo simulado; não convertê-lo em gate físico apagando essa condição |
+| `mission_runner.cpp` | Também recusa tempo real; exige núcleo reutilizável com entrada física validada e supervisão de missão |
+| `system_supervisor` | Hoje aceita somente mock/sim e não implementa sessão/permissivos de tração real; essa fronteira deve ser fechada na Sprint 13 |
+| `sensors_health_monitor` e replay | Aceitam apenas `synthetic-v1`/`fixture_*`; não remapear suas saídas para fingir sensores físicos saudáveis |
+
+### Estratégia técnica recomendada
+
+**Estimação local.** Começar com um EKF planar (`two_d_mode=true`),
+`world_frame=odom` e `base_link_frame=base_footprint`. O controlador Mecanum
+gera `/odom/raw` a partir do feedback de juntas; não a partir de referências
+enviadas. Fundir inicialmente `vx` e `vy` das rodas com `angular_velocity.z`
+da IMU, após transformação pelo TF calibrado. Preservar `vy` medido: a
+restrição `vy=0` de robôs diferenciais não se aplica ao Mecanum.
+
+Não fundir simultaneamente pose e velocidade derivadas dos mesmos encoders.
+Manter yaw/yaw rate das rodas, orientação absoluta e aceleração da IMU fora
+do primeiro baseline, reabrindo a seleção somente com ensaio comparativo.
+A IMU candidata da D455 não fornece yaw absoluto apenas por unificar accel/gyro;
+bias do giroscópio precisa de caracterização própria. O EKF não elimina
+automaticamente bias, derrapagem ou erro de escala sistemático.
+
+Proposta inicial física: `use_control=false`, para medir a contribuição das
+medições sem herdar o modelo preditivo simulado. Avaliar controle preditivo
+depois, somente com resposta dos atuadores identificada e teste A/B. Ganhos,
+covariâncias, frequências, filas e timeouts serão fixados a partir de dados
+reais; maior confiança no eixo lateral não será presumida por ajuste de YAML.
+Saída de EKF frequente não prova correções recentes: monitorar cada entrada.
+
+**Autoridades TF e localização global.** O EKF deve ser o único publisher
+de `odom -> base_footprint`; desabilitar o TF de odometria do controlador.
+SLAM durante mapeamento **ou** AMCL durante navegação será a única autoridade
+de `map -> odom`. Não devolver a pose AMCL/SLAM ao mesmo EKF local sem uma
+nova análise de correlação e arquitetura. Correções globais não devem resetar
+a continuidade de `odom`; reinício do EKF exige inibição e procedimento explícito.
+
+Preferência inicial: SLAM Toolbox para criar o mapa e AMCL com
+`nav2_amcl::OmniMotionModel` para localizar no raster aprovado. Localização
+pelo grafo SLAM é alternativa condicionada a comparação e revisão, nunca
+segunda autoridade simultânea. Pose inicial precisa de referência/covariância
+válidas: não herdar `(0,0,0)` do spawn nem a última pose de outra sessão.
+Convergência com covariância pequena, sozinha, não comprova localização correta.
+
+**Planejamento e controle.** Manter DWB holonômico como candidato inicial de
+controle, com X/Y positivos e negativos, limite da norma planar e envelope
+acoplado das quatro rodas compatíveis com a Sprint 13. Não importar parâmetros
+que silenciem a lateralidade nem introduzir um segundo controlador de rodas.
+
+Comparar em 15B o NavFn atual com **Smac State Lattice e primitivas omni**,
+candidato preferencial de estudo para o footprint não circular. NavFn planeja
+em 2D e não resolve por si só colisões orientadas do polígono completo;
+Lattice só será escolhido após conferir primitivas/resolução, lateralidade,
+ré/rotação permitidas, footprint e custo de CPU na versão Jazzy instalada.
+Não usar seu conjunto Ackermann padrão por omissão. Congelar a escolha antes
+de 15F. MPPI Omni fica como alternativa se um benchmark justificar a troca,
+não como mudança simultânea obrigatória durante a primeira integração física.
+
+Medir footprint com sensores/carga/saliências, envolvente de rotação e folgas
+reais. Validar costmaps local/global, inflation e colisões de trajetória; uma
+rota global válida não garante passagem do AMR em corredor estreito. Partir
+de ambiente conhecido, sem permitir unknown por conveniência. Medir também
+buracos de cobertura, obstáculos fora do plano do LiDAR, auto-oclusões e pontos
+cegos laterais/traseiros. Máscara de chassi e ausência de retorno não criam
+observação de espaço livre.
+
+Avaliar o velocity smoother em malha fechada somente se a odometria tiver
+taxa/latência adequadas; não presumir que `CLOSED_LOOP` seja sempre superior.
+Compatibilizar limites, deadbands e saturações de Nav2, safety, controlador,
+CLP e drives. O smoother/Collision Monitor não pode renovar a validade de uma
+intenção expirada ou mascarar a morte do produtor original; testar timestamps
+e chegada em cada fronteira, inclusive a opção de restamping do Jazzy.
+
+**Cadeia operacional proposta**, ainda não implementada para o físico:
+
+```text
+Nav2/behaviors -> smoother -> Collision Monitor -> gate de navegação físico
+  -> cmd_vel/nav -> dgbot_safety -> cmd_vel/safe -> Mecanum -> backend aprovado
+                                               supervisor -> sessão/enable do drive
+```
+
+Preservar `TwistStamped` em `base_footprint` e `dgbot_safety` como autoridade
+única da saída segura. O gate físico exige proveniência de entradas, aquisição
+atual, TF/calibração, localização, costmaps/lifecycle, permissivos e estado
+do drive válidos; diagnósticos latched também precisam expirar no consumidor.
+Não pode aceitar `fixture_*`, ground truth, `/clock` de bag ou fallback mock.
+
+`auto_arm=false`, fonte de teste bloqueada e missão desabilitada serão
+propostas obrigatórias para os novos perfis físicos. Configurar/ativar nós
+Nav2 não habilita torque. Solicitação operacional, enable confirmado e
+comando novo são passos distintos; recuperação de sensor/USB/CLP não rearma.
+Collision Monitor é defesa adicional, não E-stop certificado. Zonas e
+timeouts precisam refletir aquisição, pior latência medida, frenagem/carga
+e cobertura por direção; não copiar a caixa ou os 50 ms do Gazebo.
+
+Inicialmente permitir apenas recuperação sem deslocamento, cancelamento e
+replanejamento autorizado. `Spin`, `BackUp`, limpeza de costmap e retomada
+automática do BT atual exigem revisão física: limpar obstáculos não confirma
+que desapareceram, e ré/rotação não são seguras onde não há cobertura aprovada.
+
+### Etapas e gates de execução
+
+| Etapa | Entrega | Gate de saída |
+|---|---|---|
+| **15A — Contratos e critérios** | Matriz de prontidão por modo, revisão de API/TF/tempo, perfil físico, footprint/carga, condições de operação e tolerâncias | Revisão documentada; dependências físicas identificadas sem aprovação presumida |
+| **15B — Infraestrutura e aceite offline** | Núcleos C++ de monitor/gate/missão, composição separada, fixtures/replay, benchmark de planner e regressão mock/sim | Falhas, origem e combinações inválidas recusadas; nenhuma atuação física; pendências 13/14 continuam bloqueadas |
+| **15C — Odometria e EKF físicos** | Odometrias bruta/fundida comparadas, IMU calibrada, TF local único e política de reinício | Gates físicos prévios aprovados; ensaios por eixo/combinados com referência externa, sem drift/erros acima dos limites acordados |
+| **15D — SLAM e mapa físico** | Mapeamento conduzido sob controle manual aprovado, fechamento de loop, exportação e reload | Mapa medido/revisado, fronteiras/cobertura verificadas, hashes e calibração vinculados; não aprovado automaticamente pelo salvamento |
+| **15E — Localização em mapa** | AMCL Omni, inicialização explícita, perda/relocalização com base inibida | Repetibilidade e consistência scan/map/TF aprovadas em múltiplas poses e reinícios; sem SLAM concorrente |
+| **15F — Navegação controlada** | Planejamento primeiro sem atuação; depois metas individuais, lateralidade/rotação e obstáculos sob liberação | Planner/controller escolhidos e envelopes aprovados; parada/inibição e folgas passam antes de missão automática |
+| **15G — Missão e entrega** | A → B → A, lease de missão, cancelamento, reinício e matriz de falhas | Repetições e cenários de falha aprovados; evidências revisadas e entrega à Sprint 17, sem declaração de certificação |
+
+Cada gate físico começa com revisão da bancada/área e das configurações da
+sessão. Falha exige investigação; não aumentar tolerâncias depois do ensaio
+para torná-lo aprovado. SLAM/Nav2 não são ferramentas de identificação de
+sentido de motor ou de teste inicial de permissivos industriais.
+
+### Organização prevista e trabalho offline permitido
+
+Reutilizar os pacotes existentes, sem diretórios/READMEs por etapa. Os nomes
+de arquivos abaixo são propostas, **não recursos executáveis já disponíveis**:
+
+| Domínio | Trabalho previsto |
+|---|---|
+| `dgbot_localization` | `config/ekf_real.yaml`, SLAM/filtro físicos separados, monitor com avanço de aquisição e perfil de replay; composição local e exportador físico explicitamente validados |
+| `dgbot_navigation` | `config/nav2_real.yaml`, BT físico restritivo, matriz de footprint/carga e missão ligada ao mapa; núcleo C++ de gate e cliente de missão com política física própria |
+| `dgbot_bringup` | Entradas físicas de localização, mapeamento, navegação e missão separadas; preflight, sessão/armamento e shutdown aprovados, sem apagar os guards de simulação |
+| `dgbot_safety`, hardware e sensores | Consumir os contratos físicos aprovados de 13/14; alterações necessárias retornam à revisão do domínio, sem drivers duplicados no pacote de navegação |
+| `maps/`, `docs/validation/`, `scripts/` | Bundles sim/real distintos, dados locais controlados, relatório/manifest e atalhos Make somente após implementação/aceite dos respectivos perfis |
+
+Runtime e supervisão próprios em C++; launches Python. Python continua
+permitido para testes, análise finita e exportação, não para substituir
+drivers/controle por conveniência. Não criar `dgbot_interfaces` sem necessidade
+contratual comprovada. A v0.9 acrescenta somente contratos sintéticos de
+autonomia; APIs físicas novas só entram em revisão futura, antes da
+implementação correspondente. Os arquivos físicos propostos acima ainda
+não são perfis operacionais; launches `*_real` implementam apenas recusas.
+
+15B pode testar núcleo de validação, monitores e estado com dados sintéticos,
+em grafo isolado, sem iniciar drivers. Replay de dados físicos requer extensão
+revisada do contrato de provenance/allowlist, após os gates de captura da
+Sprint 14: o replay atual aceita **apenas bags sintéticos de sensores**, sem
+odometria real ou TF de localização. Na futura reprodução de EKF, consumir
+medições e TF estático e regenerar `odom -> base_footprint`; não reproduzir
+também a saída/TF do filtro avaliado. Resultado de SLAM/AMCL gravado não vira
+entrada autorreferente de validação nem prontidão física.
+
+### Medições, falhas e evidências exigidas
+
+| Área | Ensaio / critério a preencher e congelar em 15A |
+|---|---|
+| Odometria/EKF | Erro longitudinal/lateral/angular e drift por distância/tempo; trajetória externa independente; vieses, covariâncias e continuidade em parada, retomada e reinício |
+| Mapa/AMCL | Escala/distâncias conhecidas, fechamento de loop, erro de pose e tempo de convergência/relocalização, simetria/ambiguidade de corredores e mapa errado |
+| Nav2 holonômico | Frente/trás, lateral, diagonal, rotação e combinação; erro de meta/yaw, folga mínima do polígono, ausência de oscilação e limites por eixo/vetor/roda |
+| Tempo/recursos | Idade/jitter P95/P99 e máximos observados de aquisição/TF/comando, deadlines de detecção, CPU/memória/rede/disco e efeito da gravação |
+| Proteção operacional | Distância/tempo de parada medidos por condição de carga/piso/direção, cobertura e resultado de cada falha, revisados pelos responsáveis |
+| Repetibilidade | Proposta: três sessões independentes, com aquecimento/duração definidos antes, nas classes de carga/piso efetivamente aprovadas; não herdar os cenários de 0/20 kg do simulador |
+
+Ensaiar primeiro em fixtures: perda/congelamento de encoder/IMU/scan,
+stamp repetido/regressivo/futuro, publisher duplicado, TF divergente,
+salto/reset do EKF, mapa/calibração trocados, costmap/lifecycle indisponível,
+USB/TCP interrompido, restart do CLP, atraso de ACK e excesso de comandos.
+No físico, repetir apenas falhas e procedimentos aprovados para a área/energia
+do ensaio; desconhecimento de estado implica inibição, não confirmação de parada.
+
+Acrescentar morte do cliente de missão com goal ainda ativo, morte do gate,
+supervisor ou produtor, cancelamento sem resposta e shutdown sem confirmação.
+Exigir **lease operacional explícita da missão**, acompanhada independentemente
+pelo supervisor/gate: o action server pode continuar executando a meta mesmo
+sem o cliente. Sua API e temporização precisam de revisão em 15A; sucesso
+de `cancel` ou de serviço não prova parada física. Não permitir retomada
+automática após recuperação, troca de mapa, reinício ou falha latched.
+
+Waypoints A/B pertencem ao mapa físico versionado, nunca às coordenadas do
+world ou aos waypoints de `sim-v001`. Cada meta deve caber com o footprint e
+folgas aprovadas; `SUCCEEDED` só é um resultado do action server, não medição
+externa de erro final nem prova de rodas paradas.
+
+Preservar revisão/dirty/hashes, versões, arquivos efetivos de parâmetros,
+calibração/unidade, mapa/footprint/carga, QoS/tempo, bags limitados e resumo
+por cenário. Raster YAML/PGM e grafo SLAM têm finalidades distintas; manter
+ambos quando exigidos, com exportação/reload e aprovação humana. Não sobrescrever
+o mapa aprovado nem versionar plantas/capturas/identidades sem revisão de acesso.
+
+**Saída da sprint:** gates 15A–15G aprovados; perfil físico sem bypass, estimativa,
+mapa/localização e missão reproduzíveis nas condições liberadas, com recuperação
+documentada e evidência de parada revisada. Não libera operação produtiva,
+docking, cloud, navegação 3D ou certificação de proteção física; o comissionamento
+operacional completo continua na Sprint 17.
+
+**Primeiro passo de execução:** 15A e preparação sintética de 15B: fechar a
+matriz de contratos/aceite e desenhar os núcleos C++/testes sem abrir endpoints
+físicos. Em paralelo, concluir os gates pendentes de 13/14; nenhuma execução
+física de navegação começa apenas porque o planejamento está pronto.
+
+**Entrega parcial de 03/11:** núcleo compartilhado `Acquisition`,
+`offline_navigation_guard`, `offline_mission_runner`, launch/Make offline,
+testes de action/lease/aquisição e probe de NavFn/Lattice Omni sobre mapas
+hipotéticos. O `nav2_sim.yaml`, os guards sim-only e o modelo/TF do robô
+permanecem preservados. Não houve promoção de fixtures, replay de dados
+físicos, exportação de mapa real ou homologação de planner/footprint/carga.
+A bancada offline passou nos 12 casos. O timeout inicial de 100 s de parede
+da localização foi corrigido por orçamento simulado com tetos de parede e
+detecção de congelamento; trajetórias e falhas/reinício passaram sem mudar
+limites de dinâmica. A consolidação de **06/11/2026**, com execuções de 03/11,
+registra 438 casos estáticos, 73 + 5 mock e 22 medições de movimento aprovados.
+A última rodada integrada nativa ficou em **16/19**, com reprovações nos dois
+circuitos SLAM e na missão Nav2 com 20 kg simulados por perda de prontidão.
+Um caso SLAM posterior, com duas voltas/exportação/reload, passou; não elimina
+as reprovações integradas. A estabilidade simulada continua pendente, além dos
+gates físicos. Detalhes no [relatório de autonomia](validation/autonomy.md#revalidação-local--consolidada-em-06112026).
 
 ## Sprint 16 — Cloud e telemetria
 

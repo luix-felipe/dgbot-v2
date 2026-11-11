@@ -37,7 +37,7 @@ ainda não contêm pacotes ROS 2.
 
 ## Estado atual
 
-Resumo revisado em 28/10/2026; as datas e os escopos dos ensaios permanecem
+Resumo revisado em 06/11/2026; as datas e os escopos dos ensaios permanecem
 nos respectivos relatórios, sem implicar nova execução nesta revisão.
 
 - Infraestrutura inicial do repositório criada.
@@ -70,10 +70,57 @@ nos respectivos relatórios, sem implicar nova execução nesta revisão.
   continuam pendentes; nenhum driver físico ou calibração foi liberado.
 - Interfaces próprias e cloud permanecem reservados.
 
+A [Sprint 15](docs/sprints.md#sprint-15--localização-e-navegação-reais) tem
+execução offline parcial: watchdog de aquisição, gate e cliente C++ com lease
+de missão, testes de action e benchmark sintético NavFn/Lattice Omni.
+[Procedimento e limites](docs/validation/autonomy.md). Execução física continua
+condicionada aos gates de tração/sensores das Sprints 13 e 14.
+
+A [revalidação local](docs/validation/autonomy.md#revalidação-local--consolidada-em-06112026)
+corrigiu o timeout do harness de localização, sem afrouxar dinâmica ou safety.
+Naquela rodada, build, testes estáticos/mock e movimento passaram. O gate
+integrado ainda tem três reprovações na última rodada; o SLAM isolado posterior passou, mas
+não substitui esse aceite. Portanto também há estabilidade simulada pendente,
+não somente integrações físicas.
+
+A [prioridade 2](docs/validation/autonomy.md#prioridade-2-antes-da-migração--06112026)
+ampliou a bancada de autonomia para 24 casos aprovados. Uma reprovação na
+recusa de commissioning motivou o
+[reforço do preflight](docs/validation/bringup.md#recusa-de-commissioning-reforçada--06112026).
+Na rodada posterior da correção, passaram 504 casos estáticos, 86 mock
+principais e cinco de bringup. As reprovações anteriores permanecem nos
+relatórios; esse aceite local não encerra o gate integrado Gazebo ou os físicos.
+
+A [prioridade 3](docs/validation/autonomy.md#prioridade-3-antes-da-migração--06112026)
+acrescentou gravador C++ passivo, campos de decisão do monitor e correlação
+offline, sem alterar watchdogs. A entrega aprovou 541 estáticos e 91 mock
+principais, mais cinco de bringup. Os harnesses estão preparados para capturar
+as próximas falhas no host de simulação; não houve novo aceite Gazebo aqui.
+
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
 CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
 `real`, `hybrid` e o perfil de sensores físicos continuam bloqueados; êxito
 offline/simulado não comprova permissivos, encoders ou parada física.
+
+## Instalação em outra máquina
+
+Ubuntu 24.04/noble, amd64 ou arm64, nativo ou WSL2:
+
+```bash
+bash scripts/install.sh --dry-run
+bash scripts/install.sh --install
+bash scripts/install.sh --check
+# Opcional: acrescentar dependências específicas deste workspace.
+bash scripts/install.sh --install --workspace "$PWD"
+```
+
+O arquivo `install.sh` pode ser copiado sozinho: não depende deste repositório
+nem de clone GitHub. Prepara Jazzy/RViz, Gazebo Harmonic, ros2_control, Nav2,
+SLAM Toolbox, EKF e ferramentas de desenvolvimento. Só lê `package.xml` com
+`--workspace` explícito; os atalhos Make de instalação já passam esta opção.
+Solicita confirmação/sudo, não inicia o robô nem compila automaticamente.
+Outros sistemas são recusados. Preparação do WSL, opções, logs e limites:
+[guia de instalação](docs/development/installation.md).
 
 ## Atalhos com Make
 
@@ -105,7 +152,8 @@ Também estão disponíveis `description`, `base`, `localization`, `slam`,
 `navigation`, `mission`, `commissioning`, `status`, `health` e `shutdown`.
 Somente `mission` solicita a missão automática, exclusivamente no Gazebo.
 `commissioning` é sempre sintético; `real`, `hybrid` e `real-sensors` continuam
-bloqueados. Não há atalhos de armamento/reset, instalação automática ou limpeza
+bloqueados. A instalação só ocorre pelo alvo explícito `install-deps`, nunca
+como efeito de build/teste. Não há atalhos de armamento/reset ou limpeza
 destrutiva. CI, variáveis e limites estão nas
 [convenções de desenvolvimento](docs/development/conventions.md#atalhos-do-workspace-com-make).
 
@@ -113,6 +161,11 @@ Sensores sem hardware: `ROS_DOMAIN_ID=191 make sensors-offline` inicia somente
 o monitor passivo; sem dados ele fica inválido. `sensors-replay BAG=...` aceita
 apenas bags sintéticos identificados, em domínio exclusivo, não bags físicos
 nem comandos. Procedimento: [validação de sensores](docs/validation/sensors.md).
+
+`ROS_DOMAIN_ID=192 make autonomy-offline` inicia somente gate desabilitado e
+cliente de missão IDLE no namespace `/autonomy/offline`; não inicia Nav2,
+servidor de fixture, fontes de medição ou missão automática. Sem fixtures,
+prontidão falsa é o comportamento esperado. Não acessa atuadores.
 
 ## Uso básico sem Make
 
