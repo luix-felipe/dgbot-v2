@@ -13,6 +13,19 @@ o URDF/XACRO existente e as malhas usadas por ele foram preservados.
 - Gazebo Harmonic
 - `colcon`
 
+## Continuar no NUC
+
+O destino informado é um NUC11TNHi7/Core i7-1165G7, 32 GB dual-channel;
+o ambiente e o hardware ainda precisam ser conferidos no próprio destino.
+Para retomar, comece por [AGENTS.md](AGENTS.md#retomada-no-nuc) e pelo
+[ponto de passagem da migração](docs/development/installation.md#ponto-de-passagem-em-19112026).
+
+Leve também as alterações locais e a documentação atual, não apenas um
+clone da base histórica ou os binários do WSL. Os testes aprovados na origem
+não dispensam reconstrução e validação no NUC. A próxima prioridade é
+reproduzir os gates e investigar as três falhas simuladas pendentes,
+sem iniciar integração ou movimento físicos.
+
 ## Estrutura
 
 ```text
@@ -37,7 +50,7 @@ ainda não contêm pacotes ROS 2.
 
 ## Estado atual
 
-Resumo revisado em 06/11/2026; as datas e os escopos dos ensaios permanecem
+Resumo revisado em 19/11/2026; as datas e os escopos dos ensaios permanecem
 nos respectivos relatórios, sem implicar nova execução nesta revisão.
 
 - Infraestrutura inicial do repositório criada.
@@ -96,6 +109,18 @@ acrescentou gravador C++ passivo, campos de decisão do monitor e correlação
 offline, sem alterar watchdogs. A entrega aprovou 541 estáticos e 91 mock
 principais, mais cinco de bringup. Os harnesses estão preparados para capturar
 as próximas falhas no host de simulação; não houve novo aceite Gazebo aqui.
+
+A preparação pré-NUC acrescenta [replay C++ sintético em memória](docs/validation/localization.md#replay-sintético-em-memória--pré-nuc)
+do núcleo EKF, sem DDS/GPU ou mudança dos YAMLs operacionais. Ele não substitui
+o caminho ROS/TF nem encerra os gates de simulação ou hardware. A instalação,
+reconstrução e ordem dos ensaios no destino estão no
+[roteiro de migração para o NUC](docs/development/installation.md#migração-do-dgbot-para-o-nuc).
+
+A [regressão local de 19/11](docs/validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026)
+aprovou build do zero dos sete pacotes, 620 estáticos e 91 mock principais,
+mais cinco casos de bringup, em overlay isolado. Foi corrigida a descoberta
+de pacotes do runner para considerar só `src/`, preservando as evidências.
+Não houve novo gate Gazebo, acesso ao NUC ou liberação de hardware físico.
 
 As dimensões e extrínsecas atuais formam um baseline de software derivado do
 CAD. A calibração contra o AMR físico continua obrigatória antes da tração real.
@@ -171,8 +196,8 @@ prontidão falsa é o comportamento esperado. Não acessa atuadores.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-colcon list
-colcon build --symlink-install
+colcon list --base-paths src
+colcon build --base-paths src --symlink-install
 source install/setup.bash
 ```
 

@@ -72,7 +72,7 @@ damping e resposta dos atuadores serão calibrados no backend `sim`. O valor de
 
 | Item | Informação registrada | Situação |
 |---|---|---|
-| Computador | Intel NUC como host ROS 2 | Modelo, sistema de alimentação e interfaces ainda não inventariados |
+| Computador | Intel NUC11TNHi7, Core i7-1165G7, 32 GB RAM dual-channel, informado pelo responsável | Confirmar identificação/SO/armazenamento no destino; alimentação e interfaces ainda não inventariadas |
 | CLP | Delta AS228T | Arquitetura alvo confirmada documentalmente; programa e mapa de I/O não recuperados |
 | NUC → CLP | Ethernet / Modbus TCP | Cliente somente leitura validado offline na Sprint 12; sem mapa/ensaio físico aprovado |
 | CLP → drives | CANopen / CiA 402 | Planejado; modelos dos drives e objetos a confirmar nos manuais aprovados |

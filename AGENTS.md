@@ -17,6 +17,48 @@ e aceite físico são níveis de evidência distintos.
 - `docs/`: documentação central; não recriar pastas/READMEs por sprint.
 - `scripts/`: orquestração e ferramentas de teste; não implementa drivers ROS.
 
+## Retomada no NUC
+
+Ponto de passagem atualizado em **19/11/2026**. Antes de continuar em outra
+máquina, leia o [roteiro de migração](docs/development/installation.md#migração-do-dgbot-para-o-nuc)
+e o [último aceite local](docs/validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026).
+
+- Destino informado: Intel NUC11TNHi7/Core i7-1165G7, 32 GB dual-channel;
+  Ubuntu 24.04 nativo é a plataforma planejada. Confirme o ambiente de fato;
+  não presuma que está no NUC, nem que o inventário está aprovado.
+- A origem WSL aprovou build do zero dos sete pacotes, 620 casos estáticos
+  e 91 mock principais + cinco de bringup. Isso **não** é aceite no NUC.
+  `93f55b6` é a base histórica com alterações locais, não uma release que
+  necessariamente contém toda a entrega. Preserve e confira as mudanças
+  existentes em ambos os computadores antes de copiar, atualizar ou compilar.
+- Transfira fontes, recursos e documentação atual, incluindo este arquivo,
+  o teste `src/autonomy/localization/test/test_ekf_replay.cpp` e a correção
+  de descoberta `--base-paths` em `scripts/ci_gate.sh`. Os snapshots da CI
+  são evidência do código ensaiado e podem anteceder a documentação final.
+- Não reutilize `build/`, `install/`, `log/`, `.venv/` ou caches de CMake
+  da origem. Não copie o home/configurações globais do editor, caminhos
+  Windows, `GALLIUM_DRIVER=d3d12` ou variáveis gráficas do WSL para o NUC.
+  Resolva os caminhos pela raiz real do checkout, não por `/home/lfelipe`.
+- No destino, comece por inspeção, instalação **explícita** se necessária,
+  `make install-check` e `make doctor`. Depois execute `make ci-build` em
+  overlay novo, `make ci-static` e `make ci-mock`; só então `ci-motion-sim`
+  e `ci-simulation`, em domínio local exclusivo. Use o mesmo
+  `DGBOT_CI_DIR` novo em todos os gates dessa rodada;
+  os identificadores de diretórios da origem não são pré-requisitos locais.
+- A prioridade seguinte é investigar as três reprovações integradas ainda
+  abertas: dois casos SLAM e a missão Nav2 com 20 kg simulados. Não concluir
+  que hardware mais potente resolveu o problema sem repetir o gate completo;
+  não ampliar watchdogs ou alterar massa/sensores/tolerâncias para passar.
+- O NUC também será o computador do AMR: estar nele não autoriza conectar,
+  consultar ou habilitar CLP/drives/sensores físicos. `make status` é consulta
+  do grafo, não autorização. `health`/`shutdown` chamam serviços: usá-los
+  somente no perfil conhecido e sob controle do ensaio. Perfis físicos e
+  gates de 13/14/15 continuam pendentes; não implementar liberações por conveniência.
+- Registre no destino revisão/mudanças, versões e resultados próprios.
+  Compare com a origem; versões antigas documentadas são evidência, não
+  instrução de downgrade. Este handoff não autoriza commit, push ou ações
+  físicas e não dispensa os invariantes abaixo.
+
 ## Implementação
 
 - Priorize C++ para nós, drivers, plugins e supervisão; launches são Python.

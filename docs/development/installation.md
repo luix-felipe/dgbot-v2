@@ -213,6 +213,204 @@ credenciais, firewall ou permissivos. Também não inicia Gazebo, publishers,
 serviços ROS, comandos de movimento, build ou testes automaticamente.
 Perfis físicos continuam bloqueados e os gates existentes permanecem pendentes.
 
+## Migração do DGBOT para o NUC
+
+Roteiro preparado em 18/11 e atualizado para o handoff em **19/11/2026**,
+**não executado no NUC**. O responsável
+informou NUC11TNHi7/Core i7-1165G7, 32 GB dual-channel. São informações de
+planejamento; confirmar sistema, armazenamento, refrigeração e alimentação
+no destino. Não é inventário físico aprovado do AMR.
+
+### Ponto de passagem em 19/11/2026
+
+Este é o estado para o operador/agente que receber as fontes. Ler também
+[AGENTS.md](../../AGENTS.md#retomada-no-nuc),
+[contratos](../contracts.md) e o
+[relatório final da origem](../validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026).
+Não iniciar uma nova sprint ou liberar hardware por assumir que mudar de
+computador encerrou as validações.
+
+| Área | Evidência na origem | Próxima ação no destino |
+|---|---|---|
+| Fontes | Base `93f55b6` com alterações locais; não é uma release nova publicada | Conferir a revisão realmente recebida e preservar mudanças antigas do NUC |
+| Build/estático/mock | Sete pacotes, 620 estáticos e 91 mock principais + cinco de bringup aprovados | Repetir em overlay novo no NUC; não herdar esse aceite automaticamente |
+| Replay EKF | 17 casos C++ em memória, incluídos nos 620; sem DDS/GPU | Reexecutar como teste numérico, não como prova do caminho ROS/TF ou calibração |
+| Simulação integrada | Último gate ainda tem dois casos SLAM e missão Nav2 com 20 kg simulados reprovados | Reproduzir com captura temporal e investigar; causa não demonstrada |
+| Hardware físico | Gates 13/14/15 pendentes; real/hybrid/sensores reais bloqueados | Não conectar, consultar, habilitar ou calibrar dispositivos por efeito desta migração |
+
+As versões observadas na origem foram robot_localization 3.8.4, rclcpp
+28.1.23, ros2_control 4.50.0, mecanum_drive_controller 4.43.1 e libmodbus
+3.1.10. Servem para comparação, **não** para pin/downgrade automático. No
+destino, registrar versões de fato e conferir headers/APIs antes de adaptar
+código. Nenhum desses números é medida ou especificação do AMR.
+
+### Recebimento das fontes e dos documentos
+
+- Se já houver desenvolvimento no NUC, inspecionar seu `git status` antes de
+  copiar/atualizar. Não sobrescrever esse checkout nem usar reset/clean para
+  fazer a migração caber; preferir uma nova pasta, preservando ambas as árvores.
+- Com Git, conferir commit **e** alterações locais na origem e no destino.
+  Um clone só leva o que foi publicado; o teste novo e os ajustes locais de
+  CMake, scripts e documentos não aparecem por partir apenas de `93f55b6`.
+  Commit/push exigem solicitação do responsável; não são etapa automática.
+- Levar `AGENTS.md`, README, docs, Makefile, scripts, src, mapas e demais
+  recursos de fonte, inclusive arquivos novos intencionais. Conferir ao menos
+  `src/autonomy/localization/test/test_ekf_replay.cpp` e o argumento
+  `--base-paths` do teste em `scripts/ci_gate.sh`. Nunca substituir CAD/malhas
+  ou configurações por versões antigas para resolver uma diferença de cópia.
+- Os artefatos `artifacts/ci-nuc.SsKS8X/`, seus resultados e
+  `migration-validation.json` são **locais à origem e ignorados pelo Git**.
+  Sua ausência em um clone não é falha do código e não deve virar link
+  obrigatório de startup. O relatório central preserva os IDs/resultados;
+  se forem necessários os logs completos, copiá-los separadamente como evidência.
+- O snapshot aprovado `results/mock.khvs3qvs/sources.tar.gz`, dentro daquela
+  raiz de artefatos, contém as fontes ensaiadas e a correção do runner, mas
+  **precede** o fechamento documental e esta atualização de `AGENTS.md`.
+  Não usá-lo sozinho como se contivesse o handoff mais recente. Preferir a
+  cópia atual das fontes/documentos; se reconstruir por snapshot, conferir
+  seu SHA-256 e atualizar os documentos de handoff separadamente, sem
+  reinterpretar o snapshot antigo como nova evidência de teste.
+- Não levar o home do WSL, configurações globais do VS Code, caches,
+  overlays ou variáveis gráficas Windows/D3D12. No editor do NUC, selecionar
+  o Python Linux 3.12 do sistema, não um caminho `C:\...\python.exe`.
+  Para a CLI ROS, usar Make ou carregar o underlay/overlay reconstruído.
+- Mapas versionados atuais são de simulação; geometria e extrínsecas CAD
+  são baseline de software. Não transformá-los em mapa/calibração física
+  nem promover registradores sintéticos/históricos a mapa do CLP.
+
+Conferência inicial, a partir da raiz recebida, sem iniciar o robô:
+
+```bash
+pwd
+# Quando a cópia tiver histórico Git:
+git rev-parse HEAD
+git status --short
+git diff --check
+
+cat /etc/os-release
+uname -r
+/usr/bin/python3 --version
+bash scripts/install.sh --dry-run --workspace "$PWD"
+```
+
+Os comandos acima são um roteiro, não resultados observados no NUC. Não
+versionar IPs, seriais, credenciais ou dumps de configuração local. Antes de
+qualquer runtime, confirmar domínio DDS exclusivo, grafo local conhecido e
+ausência de perfis físicos concorrentes; preflight/lock não são barreiras
+físicas. Se faltar dependência ou permissão de sockets/renderização, registrar
+o bloqueio e solicitar a ação necessária, sem instalar ou remover guardas
+implicitamente.
+
+### Ordem de execução no destino
+
+1. **Preservar a revisão de software.** Registrar `git rev-parse HEAD` e
+   `git status --short` na origem. Transferir a mesma revisão e mudanças
+   intencionais ainda não commitadas, quando existirem, incluindo código,
+   configuração, CAD/malhas e mapas versionados. Não copiar o home inteiro,
+   credenciais, configurações locais de dispositivos, `.venv/`, `build/`,
+   `install/`, `log/` ou artefatos para reutilizar como instalação. Conservar
+   as evidências antigas separadamente: a nova máquina gera rodadas novas.
+   O Git não transfere automaticamente mudanças locais não publicadas.
+2. **Preparar o Ubuntu 24.04 nativo.** Usar usuário comum e Python 3.12 do
+   sistema. Na raiz transferida, executar explicitamente o instalador com
+   `--workspace`, depois `make install-check` e `make doctor`. Não executar
+   o instalador como efeito de build/teste e não instalar driver físico por
+   suposição. Apt/rosdep não são um lock de versões; comparar os manifests.
+3. **Primeiro aceite sem runtime.** Em workspace novo, compilar/testar
+   localização com os comandos abaixo. Os gates Gazebo são OFF no build
+   local padrão; não reutilizar um CMakeCache antigo com runtime habilitado.
+   O replay numérico testa a biblioteca upstream sem DDS/GPU, não a física.
+4. **Aceite DDS sintético.** Só em domínio local exclusivo e ambiente de
+   bancada, executar `ci-build`, `ci-static`, `ci-mock`, em sequência. Os
+   preflights/locks e processos pertencem ao ensaio. Não rodar contra um
+   grafo desconhecido, redirecionar fixture TCP ou confundir localhost com
+   aprovação física. Não conectar/autorizar CLP, drives, USB/sensores reais
+   como parte desta migração; gates de 13/14/15 continuam necessários.
+5. **Aceite simulado no destino.** Após o anterior, conferir o renderizador
+   real nos logs Ogre e executar `ci-motion-sim` e `ci-simulation`. No NUC
+   nativo, não transportar `GALLIUM_DRIVER=d3d12` do WSL nem forçar fabricante
+   automaticamente. Renderização nativa é seleção explícita, não garantia
+   de desempenho. Não ampliar watchdogs, alterar massa/sensores ou tolerâncias
+   para esconder falha. As três reprovações integradas anteriores permanecem
+   abertas até uma nova rodada integrada aprovada.
+
+Comandos do roteiro, para o operador no destino — não executados aqui:
+
+```bash
+# Na raiz do workspace transferido; revisar o plano antes da instalação.
+bash scripts/install.sh --dry-run --workspace "$PWD"
+bash scripts/install.sh --install --workspace "$PWD"
+make install-check
+make doctor
+
+# Primeiro, núcleo/contratos em build local novo, sem testes de runtime ON.
+CMAKE_BUILD_PARALLEL_LEVEL=2 make build PACKAGES=dgbot_localization
+make test PACKAGES=dgbot_localization
+make test-tools
+
+# Em seguida, overlay independente e próprio da CI.
+# Domínio de exemplo: confirmar exclusividade no destino antes de usar.
+export DGBOT_CI_DOMAIN_ID=166
+DGBOT_CI_WORKERS=2 make ci-build
+make ci-static
+make ci-mock
+
+# Gates pesados SOMENTE no host de simulação preparado e isolado.
+DGBOT_CI_RENDERING=native make ci-motion-sim
+DGBOT_CI_RENDERING=native make ci-simulation
+```
+
+Não iniciar perfis em paralelo, nem editar fontes durante um gate. A política
+gráfica default da CI continua software; `native` é opt-in nos dois comandos
+acima, sem trocar o backend simulado. `DGBOT_CI_WORKERS=2` limita os workers
+de CI, não calibra desempenho do NUC. Ajustes de recursos devem preservar
+as regras do ensaio e ser registrados nas evidências.
+
+Se já existir um overlay de CI nesse checkout, escolher um diretório novo
+por `DGBOT_CI_DIR`, sem apagar o anterior, e manter essa variável igual em
+todos os gates da nova rodada. O nome `artifacts/ci-nuc.SsKS8X` identifica
+somente o ensaio da origem: não deve ser copiado nem exigido no destino.
+O build local e o build de CI continuam separados. Todo comando que depender
+do ambiente ou caminhos da origem deve ser revisto, não contornado por symlink.
+
+Na falha de simulação, preservar primeiro `summary.json`, `timing.jsonl`,
+`timing-summary.json`, logs, XML, renderizador observado e versões. Não usar
+aprovação isolada, ausência de mensagens ou retorno a zero como fechamento
+do gate ou prova de parada física. A renderização deve ser observada no
+destino; não forçar D3D12 no Linux nativo ou atribuir a causa ao peso/GPU
+sem evidência. Não mudar tolerâncias, watchdogs, massa ou sensores para
+produzir aprovação.
+
+Cada rodada de CI já preserva revisão/fontes, versões dpkg, logs e XML em
+`artifacts/ci/results/`; localização/SLAM/Nav2 também têm captura temporal
+da prioridade 3. Guardar os resultados reprovados e comparar versões,
+relógio, renderizador e razões de prontidão. Consultar
+[replay numérico](../validation/localization.md#replay-sintético-em-memória--pré-nuc),
+[diagnóstico temporal](../validation/localization.md#diagnóstico-passivo-e-correlação-temporal)
+e [situação da autonomia](../validation/autonomy.md).
+
+Build/estático/mock aprovados significam NUC preparado para iniciar a
+validação simulada, não simulação aprovada. Nem um gate Gazebo aprovado
+libera sensores físicos, tração, firmware, E-stop, CLP ou mapa de registradores.
+
+### Registro da nova rodada e ponto de parada
+
+Registrar no relatório central de autonomia, sem recriar READMEs por sprint:
+
+- revisão/mudanças recebidas, data, ambiente observado e versões;
+- raiz de CI usada, comandos, resultados finais e tentativas reprovadas ou
+  incompletas, sem contabilizar wrappers e testes repetidos;
+- renderizador e evidência temporal quando houver simulação, com motivo
+  de cada perda de prontidão e sem inferir causalidade só por correlação;
+- quais gates foram executados **no NUC**, quais ainda não e quais ações
+  físicas continuam sem autorização.
+
+Se os três gates sem Gazebo passarem, avançar somente para a validação
+simulada. Se os gates simulados passarem, atualizar a evidência, mas manter
+a integração física condicionada aos responsáveis e gates de 13/14/15.
+Esta atualização documental não executou comandos no destino nem repetiu
+os testes registrados em 19/11.
+
 ## Evidências e limites da verificação
 
 Cada tentativa de instalação confirmada guarda `install.log`, `platform.txt`,

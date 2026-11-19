@@ -81,6 +81,59 @@ sem apagar a asserção original ou retomar a rota. A instrumentação dos
 harnesses será exercitada no host de simulação; esta entrega não executa
 novamente os gates Gazebo nem aprova suas reprovações anteriores.
 
+## Replay sintético em memória — pré-NUC
+
+`test_ekf_replay` roda a biblioteca C++ oficial, não um EKF reimplementado.
+É registrado no CTest normal com `BUILD_TESTING=ON` e no `ci-static`, sem
+opt-in de runtime. Não exige Gazebo, GPU, socket DDS ou processo ROS. Na
+compilação local padrão, com gates de runtime desligados:
+
+```bash
+make build PACKAGES=dgbot_localization
+make test PACKAGES=dgbot_localization
+```
+
+Para a regressão ampla, usar `make ci-build` antes de `make ci-static`.
+O JUnit/GTest preserva cada caso e propriedades `scope`,
+`physical_release=false`, controle desabilitado na fixture e versão da
+biblioteca. Não somar wrappers CTest aos casos. Os YAMLs operacionais são
+lidos pelo parser de parâmetros do rclcpp, sem mudar seus valores; os
+caminhos compilados exigem reconstruir o workspace em outra máquina.
+
+Critérios definidos para esta bancada numérica, **não tolerâncias físicas**:
+
+| Verificação | Entrada e critério |
+|---|---|
+| Translação/rotação | 9 casos: frente/ré, esquerda/direita, dois giros, duas diagonais e arco; até 0,1 m/s por eixo e 0,25 rad/s, dois segundos sintéticos |
+| Oráculo | Solução analítica de velocidade corporal constante; erro planar < 0,005 m, yaw até 0,01 rad e velocidades até 0,005 nas unidades correspondentes |
+| Amostras | 101 instantes a 50 Hz; rodas e IMU por instante, 202 atualizações; nenhum sleep ou tempo de parede do host |
+| Covariâncias | Estado/matriz finitos, assimetria < 1e-10 e autovalor mínimo >= -1e-10 nos cenários verificados |
+| Repetição | Mesma sequência interna duas vezes; diferença de traço < 1e-12, não promessa de identidade bit a bit entre CPUs/versões |
+| Variáveis excluídas | Pose/yaw e yaw rate falsos das rodas, yaw absoluto e aceleração falsos da IMU não alteram o traço selecionado |
+| Perdas | Dropout individual e total deixam aquisição inválida mesmo com estimativa disponível; incertezas não observadas crescem |
+| Stamp congelado | IMU repetida não aumenta contagem aceita; rodas continuam e dado novo pode recuperar aquisição, sem armar nada |
+| Relógio congelado | Sem novos dados/tempo ROS, o avanço steady hipotético além do prazo de health produz arrival_timeout |
+
+Variâncias de medidas são hipóteses sintéticas: rodas vx=0,02 e vy=0,08,
+IMU wz=0,001; restrições planares usam variância 1e-6. Não são calibração
+da D455 ou dos encoders. Process noise, matriz inicial e máscaras vêm do
+YAML atual. Controle preditivo não é configurado na fixture; o perfil
+simulado continua com `use_control=true`, sem alteração.
+
+A implementação usa headers e biblioteca instalados; referências:
+[API Ekf upstream](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.4/include/robot_localization/ekf.hpp)
+e [RosFilter upstream](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.4/src/ros_filter.cpp).
+A biblioteca é BSD-3-Clause; a fixture é código próprio, sem copiar o
+algoritmo. O pré-processamento planar numérico não substitui o RosFilter:
+não valida TF, QoS, fila de callbacks, conteúdo de mensagens ROS, replay de
+bag, reset automático ou integração com safety. Monitor e EKF permanecem
+independentes; o watchdog não vira um filtro de medidas do EKF.
+
+Aceite local de 18/11/2026: 17 casos do replay aprovados, incluídos nos
+113 casos novos do pacote; 179 testes de ferramentas aprovados separadamente.
+Versões, artefatos, falha de link inicial e exclusões da contagem:
+[relatório da prioridade 4](autonomy.md#prioridade-4-antes-da-migração--18112026).
+
 ## Contexto dos gates de dinâmica
 
 Este roteiro valida a Sprint 7 somente em simulação. Ele não autoriza movimento

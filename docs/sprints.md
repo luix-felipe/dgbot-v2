@@ -1115,6 +1115,26 @@ correlação foram testadas com DDS sintético; integração dos harnesses com
 Gazebo continua para o host de simulação. Evidências e limites no
 [relatório da prioridade 3](validation/autonomy.md#prioridade-3-antes-da-migração--06112026).
 
+A prioridade 4, em 18/11/2026, acrescenta replay C++ finito do núcleo EKF
+oficial com medidas sintéticas em memória, sem DDS, Gazebo, comandos ou
+leitura de bags físicos. Máscaras/matrizes e prazos são lidos dos YAMLs
+existentes; controle fica desabilitado só na fixture. Não altera TF, tuning
+ou watchdogs de produção. O caminho ROS/TF e as três reprovações integradas
+continuam pendentes. Procedimento do
+[replay numérico](validation/localization.md#replay-sintético-em-memória--pré-nuc)
+e [migração para o NUC](development/installation.md#migração-do-dgbot-para-o-nuc).
+Aceite local: build de cinco pacotes, 113 casos novos de localização
+(incluindo os 17 do replay) e 179 de ferramentas aprovados. Não equivale
+a novo aceite geral de CI/DDS/Gazebo. Evidências e versões no
+[relatório da prioridade 4](validation/autonomy.md#prioridade-4-antes-da-migração--18112026).
+
+Complemento de 19/11: regressão local em overlay novo aprovou build de sete
+pacotes, 620 casos estáticos e 91 mock principais, mais cinco de bringup.
+Uma falha de descoberta de pacote arquivado foi corrigida no runner com
+escopo explícito `src/`, sem apagar evidências ou afrouxar critérios.
+O NUC e os gates Gazebo/físicos não foram executados nesta rodada.
+[Resultados e tentativas preservadas](validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026).
+
 O plano foi registrado em **28/10/2026**, sobre `1cc6f6b`, após estudo das
 [fontes técnicas](references.md#estudo-direcionado-à-sprint-15), sem alterar
 runtime naquela revisão. A Sprint 13 continua parcial e a 14 possui somente

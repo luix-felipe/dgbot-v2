@@ -153,3 +153,26 @@ no resumo e não mudam o resultado original da dinâmica. A integração desses
 harnesses ainda exige execução no host de simulação; não equivale a fechar as
 três reprovações integradas anteriores. Procedimento e esquema:
 [diagnóstico passivo](../validation/localization.md#diagnóstico-passivo-e-correlação-temporal).
+
+## Replay sintético do núcleo EKF
+
+A preparação pré-NUC acrescenta `test_ekf_replay`, GTest C++ que liga a
+biblioteca oficial `robot_localization::Ekf` e usa máscaras, matrizes e
+sensor_timeout de `ekf.yaml`, mais os prazos de `health.yaml`. Não altera
+esses arquivos. Reproduz sequências finitas de medidas hipotéticas **em
+memória**, sem importar bags ou medições físicas, chamar `rclcpp::init`,
+criar nós, DDS, TF, controle ou serviços. É teste do algoritmo, não um novo
+launch de localização e não um player de arquivos do usuário.
+
+O ensaio não configura controle preditivo: o núcleo permanece sem controle,
+embora `use_control=true` continue no perfil simulado. As medidas já estão
+em coordenadas corporais/planares e incluem restrições planas de fixture;
+conversões de frames, filas/stamps do RosFilter, publicação e reset por
+salto de relógio não são exercitados. A biblioteca upstream não foi copiada.
+
+O watchdog `Acquisition` observa as mesmas sequências independentemente;
+não filtra entradas para o EKF. Estimativa/predição continuar disponível
+durante dropout não renova aquisição nem concede prontidão física. O teste
+de relógio congelado usa tempos ROS/steady numéricos, não interrompe o
+relógio de um nó real. Limites e oráculos:
+[replay em memória](../validation/localization.md#replay-sintético-em-memória--pré-nuc).

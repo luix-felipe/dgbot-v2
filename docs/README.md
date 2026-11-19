@@ -6,7 +6,10 @@ sem restaurar drivers/configurações antigos nem tratá-los como calibração a
 
 ## Por onde começar
 
+- **Retomada no NUC:** [instruções para o agente](../AGENTS.md#retomada-no-nuc)
+  e [estado da entrega/recebimento](development/installation.md#ponto-de-passagem-em-19112026).
 - [Ambiente ROS 2 independente e workspace: Ubuntu nativo e WSL2](development/installation.md).
+- [Roteiro de migração para o NUC](development/installation.md#migração-do-dgbot-para-o-nuc).
 - [Uso e atalhos Make](../README.md#atalhos-com-make), [Makefile](../Makefile) e
   [convenções de desenvolvimento](development/conventions.md).
 - [Orientações para agentes](../AGENTS.md) e
@@ -27,6 +30,13 @@ separados dos gates físicos ainda pendentes de 13/14/15.
 A [revalidação consolidada em 06/11](validation/autonomy.md#revalidação-local--consolidada-em-06112026)
 fecha o timeout da localização, mas mantém o gate integrado pendente: três
 reprovações na rodada nativa, apesar do aceite posterior de um caso SLAM isolado.
+
+Ponto de passagem de 19/11/2026: a
+[regressão sem Gazebo na origem](validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026)
+aprovou sete pacotes, 620 estáticos e 91 mock principais + cinco de bringup.
+O destino ainda não foi validado nesta entrega. O instalador, o replay
+numérico do EKF, a instrumentação temporal e o roteiro estão disponíveis;
+as três reprovações simuladas e os gates físicos permanecem abertos.
 
 ## Índice
 

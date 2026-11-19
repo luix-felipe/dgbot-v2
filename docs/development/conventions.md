@@ -42,8 +42,8 @@ Cada etapa deve incluir:
 Antes de integrar:
 
 ```bash
-colcon build --symlink-install
-colcon test
+colcon build --base-paths src --symlink-install
+colcon test --base-paths src
 colcon test-result --verbose
 ```
 
@@ -191,6 +191,12 @@ Cada tentativa, inclusive build ou recusa de gate, recebe um diretório novo
 - `packages.tsv`: versões apt locais; logs, XML e configuração gráfica do gate;
 - `result.json`: código de saída, build associado, duração, alterações detectadas
   nas fontes e hashes dos artefatos. `physical_release` permanece falso.
+
+Build e teste do runner usam `--base-paths src`: snapshots expandidos em
+`artifacts/` podem conter `package.xml`, mas não são pacotes do workspace.
+Gitignore não delimita a descoberta do colcon. Duplicatas dentro do `src/`
+continuam sendo erro. A correção e a regressão completa estão no
+[aceite local pré-NUC de 19/11](../validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026).
 
 `last-build.json` é somente um ponteiro substituível ao último build tentado.
 Iniciar outro build invalida imediatamente o anterior; falha não permite voltar

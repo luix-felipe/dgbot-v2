@@ -488,6 +488,136 @@ anteriores permanecem: a instrumentação está pronta para a investigação no
 host de simulação, mas não demonstrou a causa ou a correção dessas falhas.
 Nenhum hardware, mapa físico, firmware ou liberação de tração foi alterado.
 
+## Prioridade 4 antes da migração — 18/11/2026
+
+Implementado `test_ekf_replay` C++: replay determinístico de medidas
+hipotéticas em memória, ligado à biblioteca oficial do robot_localization,
+sem `rclcpp::init`, nós, DDS, GPU, Gazebo, comandos ou leitura de bags.
+Lê máscaras/matrizes de `ekf.yaml` e prazos de `health.yaml` sem alterá-los.
+Controle não é configurado na fixture; o perfil simulado conserva
+`use_control=true`. Escopo e limites em
+[replay numérico](localization.md#replay-sintético-em-memória--pré-nuc).
+
+Os nove movimentos cobrem frente/ré, lateral, giros, diagonais e arco, com
+oráculo analítico e tolerâncias declaradas antes da execução. Os demais
+casos exercitam repetição, variáveis excluídas, perda individual/total de
+medidas, IMU com stamp congelado e avanço steady com relógio ROS hipotético
+congelado. `Acquisition` permanece observador independente, não filtro das
+entradas do EKF. Não é validação do RosFilter/TF/QoS, dos drivers ou de
+replay rosbag. Não publica nem concede qualquer prontidão física.
+
+Resultados locais, sobre `93f55b6` com alterações de trabalho:
+
+| Comando/escopo | Resultado observado |
+|---|---|
+| `CMAKE_BUILD_PARALLEL_LEVEL=2 make build PACKAGES=dgbot_localization` final | Cinco pacotes compilados, sem instalar dependências |
+| `make test PACKAGES=dgbot_localization` | **113 casos novos de XML desta execução**, zero erros/falhas/skips; runtime Gazebo/MAPPING OFF no cache |
+| Novo `test_ekf_replay` | **17 casos**, incluídos nos 113; 0,049 s reportados pelo GTest, sem ser benchmark de hardware |
+| `make test-tools` repetido após a interrupção | **179 casos aprovados** em 160,63 s; ferramentas falsas, sem runtime ROS/Gazebo |
+
+O resumo global do colcon mostrou 445, incluindo resultados existentes de
+outros pacotes e wrappers. **Não** são 445 casos novos: o resumo desta
+entrega usa somente os XML de `dgbot_localization/test_results` modificados
+depois do marcador da rodada. Os 17 novos não devem ser somados novamente
+aos 113. Evidências em `artifacts/priority4/run.nD9hk8/`: `summary.json`,
+XML copiados, build/log, versões dpkg, fontes/configurações do ensaio e SHA-256.
+São artefatos locais, não uma rodada completa ou remota da CI.
+
+No arco, os erros registrados foram aproximadamente 0,000564 m e
+0,000050 rad, abaixo de 0,005 m e 0,01 rad. As propriedades XML arredondam
+as métricas a seis casas; zero registrado não significa erro físico nulo.
+Os casos de repetição usam diferença de traço < 1e-12 na mesma execução;
+não provam reprodução bit a bit entre hosts/compiladores/versões.
+
+Após a interrupção, a integração CMake revelou símbolos indefinidos do
+núcleo: o export moderno upstream disponibilizava interfaces ROS, não
+`rl_lib`. O teste agora liga explicitamente `robot_localization_LIBRARIES`,
+sem fallback, biblioteca copiada ou remoção de verificações. A reprovação
+está preservada em `initial-link-failure.log`. A revisão também retirou
+uma leitura do buffer de controle sem contrato de inicialização e verificou
+estado inicial, matriz inicial e sensor_timeout, sem ampliar tolerâncias.
+
+Versões observadas em 18/11: robot_localization **3.8.4**, rclcpp **28.1.23**
+e Eigen **3.4.0**. Diferem do robot_localization 3.8.3 de ensaios históricos;
+esses resultados antigos não foram reinterpretados como aprovação do novo
+ambiente. O caso é registrado no CTest normal e entrará no próximo
+`ci-static`, mas `ci-build`, `ci-static`, `ci-mock` e gates Gazebo completos
+**não foram repetidos nesta prioridade**.
+
+O [roteiro de migração](../development/installation.md#migração-do-dgbot-para-o-nuc)
+separa instalação, reconstrução limpa, aceite sem runtime, DDS sintético e
+simulação no destino. O NUC e suas interfaces não foram acessados; inventário
+de CPU/RAM é somente informado pelo responsável. As três reprovações
+integradas anteriores e os gates físicos de 13/14/15 continuam pendentes.
+Conferência final: `git diff --check`, hashes das cinco entradas arquivadas e
+154 links/âncoras locais nos nove documentos revisados aprovados. Configuração
+operacional do EKF/health, descrição do robô e código/configuração de safety
+não possuem alterações nesta entrega.
+
+## Regressão local antes do NUC — consolidada em 19/11/2026
+
+Regressão **sem Gazebo**, sobre `93f55b6` com alterações locais preservadas.
+Primeiro passou o build incremental em `artifacts/ci/results/build.v3rczix2/`.
+Para não depender de artefatos compilados antes das atualizações Jazzy,
+o aceite final usou overlay novo em `artifacts/ci-nuc.SsKS8X/`, sem apagar
+o overlay anterior. Os três gates foram sequenciais e vinculados ao mesmo
+build aprovado; não houve instalação de dependências, commit, push ou acesso
+ao NUC/hardware físico.
+
+| Gate | Resultado observado | Tentativa sob `artifacts/ci-nuc.SsKS8X/results/` |
+|---|---|---|
+| `ci-build` do zero, dois workers | Sete pacotes aprovados em 485,723 s | `build.b7v222jw/` |
+| `ci-static` | **620 casos**, zero erros/falhas/skips, em 147,079 s | `static.kmdn5yea/` |
+| `ci-mock` principal | **91 casos**, zero erros/falhas/skips | `mock.khvs3qvs/xml/` |
+| Bringup separado do mesmo gate mock | **Cinco aprovados**, cinco de simulação fora da seleção, em 56,36 s | `mock.khvs3qvs/bringup.xml` |
+
+O gate mock completo levou 438,594 s. Os 179 de ferramentas e 17 do replay
+EKF estão **dentro** dos 620 estáticos; os 29 de autonomia e 17 industriais
+estão **dentro** dos 91 principais. Não somar os três casos dirigidos do
+teste de orquestração novamente nem contar wrappers CTest. A contagem foi
+conferida pelos elementos `testcase` dos XML novos, separando bringup.
+Nos três resultados finais, `exit_code=0`, `source_changes=[]` e
+`physical_release=false`; os hashes de todos os artefatos registrados foram
+recalculados e conferidos. As listas dpkg dos gates correspondem à do build.
+
+### Recusa inicial de descoberta e correção do runner
+
+A primeira rodada estática `static.x3u81e4a` aprovou as 179 ferramentas,
+mas falhou antes dos testes dos pacotes: o colcon descobriu tanto o pacote
+em `src/autonomy/localization` quanto sua cópia arquivada em
+`artifacts/priority4/run.nD9hk8/source/`. O runner de testes ainda varria
+a raiz, enquanto o build já restringia a descoberta a `src/`.
+
+`ci_gate.sh` agora passa `--base-paths "$ci_repo/src"` também no teste.
+Isso mantém todos os pacotes reais e continua recusando duplicatas dentro
+de `src/`; não oculta testes, remove validações ou apaga evidências. Três
+casos existentes de `scripts/test_ci.py` passaram a criar um manifesto
+duplicado no arquivo de evidências e conferir o argumento; passaram no
+ensaio dirigido e dentro dos 179 da nova rodada estática. Comandos manuais
+da documentação também delimitam `src/` para evitar a mesma ambiguidade.
+
+O reteste `static.r0rm4d2l` encerrou sem `result.json`; seus logs foram
+preservados e ele **não foi aceito** como gate concluído. A rodada final
+`static.kmdn5yea` foi repetida integralmente. A falha inicial continua no
+histórico e não foi reinterpretada como aprovação.
+
+O sandbox recusou sockets locais na conferência preliminar; o `ci-mock`
+foi executado com permissão explícita para DDS local e fixtures TCP em
+loopback. Não houve redirecionamento para CLP ou dispositivo. A seleção
+permaneceu mock/sintética e preservou preflights e locks.
+
+Versões do ambiente: robot_localization 3.8.4, rclcpp 28.1.23,
+ros2_control 4.50.0, mecanum_drive_controller 4.43.1 e libmodbus 3.1.10.
+O snapshot de fontes de `mock.khvs3qvs/sources.tar.gz` contém as alterações
+locais e a correção do runner; seu manifest e resultados ficam ao lado.
+É fonte para reconstrução, **não** um overlay binário para copiar ao NUC.
+O arquivo precede esta atualização documental de fechamento.
+
+Resultado: regressão local sem Gazebo aprovada para esta preparação de
+transferência. **Não** é execução remota de GitHub Actions, teste no NUC,
+aceite físico ou fechamento da Sprint 15. As três reprovações do último
+gate integrado Gazebo e os gates físicos de 13/14/15 permanecem pendentes.
+
 ## Pendências para encerrar a sprint
 
 - fechar gates físicos de 13/14, a matriz física de 15A, supervisor/permissivos,

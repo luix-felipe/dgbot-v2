@@ -36,6 +36,20 @@ option(DGBOT_ENABLE_MAPPING_TESTS "Register the isolated headless Sprint 8 gate"
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+  find_package(robot_localization REQUIRED)
+  find_package(Eigen3 REQUIRED)
+  # Deterministic in-memory replay of the upstream filter; never creates a ROS
+  # context, node, socket, TF authority, command source or external bag reader.
+  ament_add_gtest(test_ekf_replay test/test_ekf_replay.cpp TIMEOUT 30)
+  target_include_directories(test_ekf_replay PRIVATE include)
+  ament_target_dependencies(test_ekf_replay rclcpp robot_localization)
+  # Jazzy exports rl_lib through LIBRARIES, whereas its modern targets only
+  # cover generated ROS interfaces. Link the upstream core export explicitly.
+  target_link_libraries(test_ekf_replay Eigen3::Eigen ${robot_localization_LIBRARIES})
+  target_compile_definitions(test_ekf_replay PRIVATE
+    DGBOT_EKF_CONFIG="${CMAKE_CURRENT_SOURCE_DIR}/config/ekf.yaml"
+    DGBOT_HEALTH_CONFIG="${CMAKE_CURRENT_SOURCE_DIR}/config/health.yaml"
+    DGBOT_RL_VERSION="${robot_localization_VERSION}")
   ament_add_gtest(test_acquisition test/test_acquisition.cpp)
   target_include_directories(test_acquisition PRIVATE include)
   ament_add_gtest(test_timing_trace test/test_timing_trace.cpp)

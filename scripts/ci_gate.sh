@@ -56,7 +56,7 @@ case "$ci_mode" in
   mock) ci_filter=(-R '^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$') ;;
   simulation) ci_filter=(-R '^test_(localization|mapping|navigation|bringup)_runtime$') ;;
 esac
-colcon --log-base "$DGBOT_VALIDATION_DIR/colcon-log" test --build-base "$ci_dir/build" \
+colcon --log-base "$DGBOT_VALIDATION_DIR/colcon-log" test --base-paths "$ci_repo/src" --build-base "$ci_dir/build" \
   --install-base "$ci_dir/install" --executor sequential \
   --event-handlers console_direct+ --return-code-on-test-failure \
   --ctest-args --output-on-failure -j1 "${ci_filter[@]}" \

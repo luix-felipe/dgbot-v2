@@ -216,6 +216,13 @@ def test_interruption_is_recorded_as_failure_and_releases_lock(tree):
 def test_real_worker_preserves_filters_logs_fresh_xml_and_failures(tree, monkeypatch,
                                                                  fresh, status, expected):
     repo, runtime = tree
+    # Archived sources are evidence, not another workspace. Keep the duplicate
+    # manifest in place: a worker scanning the repo root must fail this fixture.
+    package = repo / 'src/pkg'
+    archived = repo / 'artifacts/previous-run/source/pkg'
+    for directory in (package, archived):
+        directory.mkdir(parents=True)
+        (directory/'package.xml').write_text('<package><name>pkg</name></package>\n')
     # Only this disposable copy substitutes the ROS underlay. Production has
     # no skip-preflight, fake-colcon or alternate-underlay switch.
     setup = repo / 'underlay.bash'
@@ -231,6 +238,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import xml.etree.ElementTree as ET
 args = sys.argv[1:]
 run = Path(os.environ['DGBOT_VALIDATION_DIR'])
 with (run/'commands.jsonl').open('a') as stream:
@@ -241,6 +249,10 @@ if 'build' in args:
     (install/'setup.bash').write_text('# fixture overlay\\n')
     Path(args[args.index('--build-base')+1]).mkdir(parents=True, exist_ok=True)
 if 'test' in args:
+    base = Path(args[args.index('--base-paths')+1]) if '--base-paths' in args else Path.cwd()
+    names = [ET.parse(path).getroot().findtext('name') for path in base.rglob('package.xml')]
+    if len(names) != len(set(names)):
+        sys.exit(73)  # Faithfully reject duplicate package names, never skip them.
     if os.environ['FIXTURE_FRESH'] == '1':
         result = Path(args[args.index('--build-base')+1])/'pkg/test_results/pkg'
         result.mkdir(parents=True, exist_ok=True)
@@ -256,6 +268,7 @@ if 'test' in args:
     run = attempt(runtime, 'simulation')
     commands = [json.loads(line) for line in (run / 'commands.jsonl').read_text().splitlines()]
     assert commands[0][commands[0].index('--log-base')+1] == str(run / 'colcon-log')
+    assert commands[0][commands[0].index('--base-paths')+1] == str(repo / 'src')
     assert commands[0][-1] == '^test_(localization|mapping|navigation|bringup)_runtime$'
     assert bool(list((run / 'xml').rglob('test.xml'))) is fresh
     assert (run / 'test-results.log').exists()

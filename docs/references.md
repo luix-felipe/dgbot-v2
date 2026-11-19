@@ -53,6 +53,7 @@ de safety de outro robô.
 | [Nav2 map I/O 1.3.13](https://github.com/ros-navigation/navigation2/blob/1.3.13/nav2_map_server/src/map_io.cpp) | raster trinary, origem, resolução e limiares de recarregamento; consultado em 17/09/2026 |
 | [robot_localization Jazzy](https://docs.ros.org/en/ros2_packages/jazzy/api/robot_localization/) | EKF, frames, variáveis fundidas e covariâncias |
 | [Configuração oficial robot_localization 3.8.3](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.3/params/ekf.yaml) | Entrada `use_control` na predição, timeout e limites/ganhos de resposta; versão instalada consultada em 17/09/2026 |
+| [API Ekf 3.8.4](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.4/include/robot_localization/ekf.hpp) e [RosFilter 3.8.4](https://github.com/cra-ros-pkg/robot_localization/blob/3.8.4/src/ros_filter.cpp) | Replay C++ sintético em memória antes do NUC, conferido com headers e biblioteca instalados em 18/11/2026. Biblioteca BSD-3-Clause ligada, sem copiar o algoritmo; não executa nem valida o wrapper ROS/TF |
 | [Guia oficial de configuração do robot_localization](https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/doc/configuring_robot_localization.rst) | Evitar duplicar pose/velocidade dos encoders e selecionar variáveis no frame correto |
 
 Antes de usar uma interface, conferir a documentação da versão instalada. Um
