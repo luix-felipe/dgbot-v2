@@ -471,9 +471,18 @@ def test_tf_probe_rejects_duplicate_authorities(rig):
     transform = TransformStamped()
     transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
     transform.transform.rotation.w = 1.0
-    for publisher in publishers:
-        publisher.publish(TFMessage(transforms=[transform]))
-    rig.probe.wait(lambda: observer.poll() is not None)
+
+    # Graph discovery can report the matched subscriptions shortly before the
+    # DDS writer/reader association is ready to deliver data. Keep both fake
+    # authorities active during the finite wait instead of relying on a single
+    # publication at that boundary. The observer must still identify two
+    # distinct publisher GIDs and terminate with failure.
+    def publish_until_rejected():
+        for publisher in publishers:
+            publisher.publish(TFMessage(transforms=[transform]))
+        return observer.poll() is not None
+
+    rig.probe.wait(publish_until_rejected)
     assert observer.returncode != 0
     assert 'TF_AUTHORITY_FAIL map->odom=2' in (rig.path / 'tf_duplicate.log').read_text()
     rig.report.update(result='PASS', duplicate_tf_rejected=True)

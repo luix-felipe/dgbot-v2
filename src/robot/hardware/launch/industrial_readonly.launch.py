@@ -8,6 +8,7 @@ import fcntl
 import math
 import os
 from pathlib import Path
+import socket
 import tempfile
 import time
 
@@ -82,25 +83,44 @@ def _preflight(start_mock):
         descriptor.close()
         raise RuntimeError('Commissioning domain already occupied') from error
     _locks.append(descriptor)
+    # Some RMWs can leave an empty-looking graph when socket creation fails.
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.bind(('127.0.0.1', 0))
+    except OSError as error:
+        raise RuntimeError('Local DDS sockets unavailable; isolation cannot be verified') from error
     import rclpy
+    from geometry_msgs.msg import TwistStamped
     from rclpy.executors import SingleThreadedExecutor
+    from rclpy.qos import qos_profile_sensor_data
     context = rclpy.context.Context()
-    rclpy.init(args=[], context=context)
+    rclpy.init(args=[], context=context, domain_id=int(domain))
     node = rclpy.create_node('_industrial_preflight', context=context, use_global_arguments=False)
     executor = SingleThreadedExecutor(context=context)
     executor.add_node(node)
     try:
-        deadline = time.monotonic() + 3.0
-        while time.monotonic() < deadline:
-            executor.spin_once(timeout_sec=0.05)
+        if context.get_domain_id() != int(domain):
+            raise RuntimeError('Preflight DDS domain differs from the requested commissioning domain')
+        # Observe DDS endpoint matching independently of the ROS graph cache.
+        # Best effort matches both reliable and best-effort publishers.
+        command = node.create_subscription(TwistStamped, '/cmd_vel/safe',
+                                           lambda _: None, qos_profile_sensor_data)
         forbidden = {'plc_monitor', 'system_supervisor', 'controller_manager', 'command_safety',
                      'robot_state_publisher', 'ekf_filter_node', 'amcl', 'slam_toolbox',
                      'sensors_health_monitor', 'offline_navigation_guard', 'offline_mission_runner'}
         if start_mock:
             forbidden.add('plc_mock_server')
-        if forbidden.intersection(node.get_node_names()) or any(
-                node.get_publishers_info_by_topic(topic) for topic in ('/clock', '/cmd_vel/safe')):
-            raise RuntimeError('Commissioning requires an isolated domain without actuator/simulation authorities')
+        deadline = time.monotonic() + 3.0
+        while True:
+            names = node.get_node_names()
+            if command.get_publisher_count() or forbidden.intersection(names) or any(
+                    node.get_publishers_info_by_topic(topic) for topic in ('/clock', '/cmd_vel/safe')):
+                raise RuntimeError('Commissioning requires an isolated domain without actuator/simulation authorities')
+            if time.monotonic() >= deadline:
+                if node.get_name() not in names:
+                    raise RuntimeError('DDS discovery unverified: preflight node missing from its own graph')
+                return
+            executor.spin_once(timeout_sec=0.05)
     finally:
         executor.shutdown()
         node.destroy_node()

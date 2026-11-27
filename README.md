@@ -20,11 +20,10 @@ o ambiente e o hardware ainda precisam ser conferidos no próprio destino.
 Para retomar, comece por [AGENTS.md](AGENTS.md#retomada-no-nuc) e pelo
 [ponto de passagem da migração](docs/development/installation.md#ponto-de-passagem-em-19112026).
 
-Leve também as alterações locais e a documentação atual, não apenas um
-clone da base histórica ou os binários do WSL. Os testes aprovados na origem
-não dispensam reconstrução e validação no NUC. A próxima prioridade é
-reproduzir os gates e investigar as três falhas simuladas pendentes,
-sem iniciar integração ou movimento físicos.
+Leve também as alterações locais e a documentação atual. O clone da base
+histórica não inclui as correções ensaiadas. Consulte os
+[resultados da rodada no NUC](docs/validation/autonomy.md#regressão-integrada-no-nuc),
+incluindo a aprovação do `ci-simulation` e do `ci-mock` completo.
 
 ## Estrutura
 
@@ -50,7 +49,7 @@ ainda não contêm pacotes ROS 2.
 
 ## Estado atual
 
-Resumo revisado em 19/11/2026; as datas e os escopos dos ensaios permanecem
+Resumo revisado em 27/11/2026; as datas e os escopos dos ensaios permanecem
 nos respectivos relatórios, sem implicar nova execução nesta revisão.
 
 - Infraestrutura inicial do repositório criada.
@@ -91,10 +90,10 @@ condicionada aos gates de tração/sensores das Sprints 13 e 14.
 
 A [revalidação local](docs/validation/autonomy.md#revalidação-local--consolidada-em-06112026)
 corrigiu o timeout do harness de localização, sem afrouxar dinâmica ou safety.
-Naquela rodada, build, testes estáticos/mock e movimento passaram. O gate
-integrado ainda tem três reprovações na última rodada; o SLAM isolado posterior passou, mas
-não substitui esse aceite. Portanto também há estabilidade simulada pendente,
-não somente integrações físicas.
+Naquela rodada, build, testes estáticos/mock e movimento passaram. As três
+reprovações então observadas no gate integrado em modo nativo não se
+repetiram na [rodada de 27/11 no NUC](docs/validation/autonomy.md#regressão-integrada-no-nuc),
+que aprovou os 19 casos de localização, mapeamento, navegação e bringup.
 
 A [prioridade 2](docs/validation/autonomy.md#prioridade-2-antes-da-migração--06112026)
 ampliou a bancada de autonomia para 24 casos aprovados. Uma reprovação na

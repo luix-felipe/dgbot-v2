@@ -17,6 +17,7 @@ from geometry_msgs.msg import PoseWithCovarianceStamped, TwistStamped
 from geometry_msgs.msg import TransformStamped
 from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
+from nav2_msgs.srv import ManageLifecycleNodes
 from nav_msgs.msg import OccupancyGrid, Odometry
 import numpy as np
 import pytest
@@ -80,6 +81,8 @@ class Probe(Node):
         self.create_subscription(OccupancyGrid, '/local_costmap/costmap', self.on_local, latched)
         self.enable = self.create_client(SetBool, '/navigation/set_enabled')
         self.shutdown_system = self.create_client(Trigger, '/system/shutdown')
+        self.shutdown_navigation = self.create_client(
+            ManageLifecycleNodes, '/lifecycle_manager_navigation/manage_nodes')
         self.arm_system = self.create_client(Trigger, '/system/arm')
         self.action = ActionClient(self, NavigateToPose, '/navigate_to_pose')
 
@@ -283,7 +286,8 @@ class Rig:
         try:
             if rclpy.ok() and self.probe.enable.service_is_ready():
                 self.probe.set_enabled(False)
-            if os.environ.get('DGBOT_USE_BRINGUP') == 'true' and \
+            bringup = os.environ.get('DGBOT_USE_BRINGUP') == 'true'
+            if bringup and \
                     hasattr(self, 'sim') and self.sim.poll() is None and \
                     self.probe.shutdown_system.service_is_ready():
                 future = self.probe.shutdown_system.call_async(Trigger.Request())
@@ -293,6 +297,22 @@ class Rig:
                     self.report['coordinated_shutdown'] = self.sim.returncode == 0
                 except AssertionError:
                     self.report['coordinated_shutdown'] = False
+            elif not bringup and \
+                    hasattr(self, 'sim') and self.sim.poll() is None and \
+                    self.probe.shutdown_navigation.service_is_ready():
+                # Transition Nav2 in its executor before signalling the launch process.
+                # A process-wide SIGINT can otherwise race lifecycle cleanup against a
+                # queued velocity callback in collision_monitor.
+                request = ManageLifecycleNodes.Request()
+                request.command = ManageLifecycleNodes.Request.SHUTDOWN
+                future = self.probe.shutdown_navigation.call_async(request)
+                try:
+                    self.probe.wait(future.done, 15)
+                    response = future.result()
+                    self.report['nav2_lifecycle_shutdown'] = bool(
+                        response is not None and response.success)
+                except AssertionError:
+                    self.report['nav2_lifecycle_shutdown'] = False
         except Exception as error:
             self.report['cleanup_error'] = str(error)
         finally:
@@ -328,6 +348,9 @@ def rig(tmp_path, request):
         if os.environ.get('DGBOT_USE_BRINGUP') == 'true' and \
                 instance.report['result'] == 'PASS' and hasattr(instance, 'sim'):
             assert instance.report.get('coordinated_shutdown'), 'Bringup did not finish its shutdown sequence'
+        elif instance.report['result'] == 'PASS' and hasattr(instance, 'sim'):
+            assert instance.report.get('nav2_lifecycle_shutdown'), \
+                'Standalone Nav2 did not complete its lifecycle shutdown sequence'
 
 
 @pytest.mark.parametrize('payload', [0.0, 20.0])

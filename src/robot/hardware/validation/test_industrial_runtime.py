@@ -80,16 +80,19 @@ class Probe(Node):
 class Rig:
     counter = 0
 
-    def __init__(self, path):
+    def __init__(self, path, monkeypatch):
         self.path = path
         path.mkdir(parents=True, exist_ok=False)
         Rig.counter += 1
+        monkeypatch.delenv('ROS_LOCALHOST_ONLY', raising=False)
+        # Keep test DDS ports below the Linux ephemeral range (32768–60999).
+        monkeypatch.setenv('ROS_DOMAIN_ID', str(30+(os.getpid()+Rig.counter*19) % 55))
+        monkeypatch.setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST')
+        # Announce more than once inside the launch's bounded discovery window.
+        discovery_profile = Path(__file__).with_name('industrial_fastdds.xml').resolve(strict=True)
+        monkeypatch.setenv('FASTRTPS_DEFAULT_PROFILES_FILE', str(discovery_profile))
+        monkeypatch.setenv('ROS_LOG_DIR', str(path/'ros'))
         self.env = os.environ.copy()
-        self.env.pop('ROS_LOCALHOST_ONLY', None)
-        self.env.update(ROS_DOMAIN_ID=str(30+(os.getpid()+Rig.counter*19) % 150),
-                        ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST', ROS_LOG_DIR=str(path/'ros'))
-        os.environ.pop('ROS_LOCALHOST_ONLY', None)
-        os.environ.update(self.env)
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
             self.port = listener.getsockname()[1]
@@ -98,7 +101,7 @@ class Rig:
         self.policy = self.share/'config/industrial_readonly.yaml'
         self.processes, self.logs = [], []
         self.report = dict(result='FAIL', transport='loopback-only', ros_domain_id=self.env['ROS_DOMAIN_ID'])
-        rclpy.init()
+        rclpy.init(domain_id=int(self.env['ROS_DOMAIN_ID']))
         self.probe = Probe()
         assert self.probe.context.get_domain_id() == int(self.env['ROS_DOMAIN_ID'])
 
@@ -114,6 +117,15 @@ class Rig:
         return self.start('launch', ['ros2', 'launch', 'dgbot_bringup', 'commissioning.launch.py',
                                     f'port:={self.port}',
                                     *[f'{key}:={value}' for key, value in arguments.items()]])
+
+    def wait_for_preflight_refusal(self, process, label):
+        log = self.path/f'{label}.log'
+        started = 'process started with pid'
+        self.probe.wait(lambda: process.poll() is not None or started in log.read_text())
+        output = log.read_text()
+        assert started not in output, 'Preflight allowed child processes to start'
+        assert process.returncode not in (None, 0)
+        return output
 
     def monitor(self, map_file=None, include_policy=True, node_name=None, **parameters):
         values = dict(host='127.0.0.1', port=self.port, map_file=str(map_file or self.map_file),
@@ -160,9 +172,9 @@ class Rig:
 
 
 @pytest.fixture
-def rig(tmp_path, request):
+def rig(tmp_path, request, monkeypatch):
     base = Path(os.environ.get('DGBOT_VALIDATION_DIR', str(tmp_path)))
-    instance = Rig(base/request.node.name)
+    instance = Rig(base/request.node.name, monkeypatch)
     try:
         yield instance
     finally:
@@ -270,13 +282,12 @@ def test_frozen_heartbeat_never_healthy_on_startup_or_reconnection(rig):
 @pytest.mark.parametrize('monitor_name', ['plc_monitor', 'renamed_commissioning_monitor'])
 def test_robot_profile_refuses_unlocked_commissioning_node(rig, monitor_name):
     monitor = rig.monitor(node_name=monitor_name)
-    rig.probe.wait(lambda: len(rig.probe.monitor) == 5)
+    # Verify the service that identifies the monitor even after a rename.
+    rig.probe.wait(lambda: len(rig.probe.monitor) == 5 and rig.probe.health.service_is_ready())
     process = rig.start('robot_profile', ['ros2', 'launch', 'dgbot_bringup', 'base.launch.py', 'backend:=mock'])
-    rig.probe.wait(lambda: process.poll() is not None)
-    assert process.returncode != 0 and monitor.poll() is None
-    output = (rig.path/'robot_profile.log').read_text()
+    output = rig.wait_for_preflight_refusal(process, 'robot_profile')
+    assert monitor.poll() is None
     assert 'graph already occupied' in output
-    assert 'process started with pid' not in output
     snapshot = next(line.split('DGBOT preflight: ', 1)[1] for line in output.splitlines()
                     if line.startswith('DGBOT preflight: '))
     snapshot = json.loads(snapshot)
@@ -359,6 +370,7 @@ def test_commissioning_refuses_actuator_authority(rig):
     witness.create_subscription(TwistStamped, '/cmd_vel/safe', lambda msg: None, 10)
     try:
         deadline = time.monotonic()+10
+
         def visible():
             return publisher.get_subscription_count() > 0 and \
                 len(witness.get_publishers_info_by_topic('/cmd_vel/safe')) == 1
@@ -368,9 +380,8 @@ def test_commissioning_refuses_actuator_authority(rig):
             rclpy.spin_once(rig.probe, timeout_sec=.02)
         assert visible(), 'Fixture was not advertised to another participant graph'
         process = rig.launch()
-        rig.probe.wait(lambda: process.poll() is not None)
-        assert process.returncode != 0
-        assert 'isolated domain' in (rig.path/'launch.log').read_text()
+        output = rig.wait_for_preflight_refusal(process, 'launch')
+        assert 'isolated domain' in output
         assert not {'plc_monitor', 'plc_mock_server'}.intersection(rig.probe.get_node_names())
     finally:
         witness.destroy_node()

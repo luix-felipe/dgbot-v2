@@ -75,13 +75,14 @@ private:
     terminal_ = true;
     exit_code_ = success ? 0 : 1;
     terminal_wall_ = steady();
+    terminal_status_ = (success ? "SUCCEEDED: " : "FAILED: ") + reason;
     if (handle_) {client_->async_cancel_goal(handle_);}
     if (enable_->service_is_ready()) {
       auto req = std::make_shared<std_srvs::srv::SetBool::Request>();
       req->data = false;
       enable_->async_send_request(req);
     }
-    publish((success ? "SUCCEEDED: " : "FAILED: ") + reason);
+    publish(terminal_status_);
   }
   void send_goal()
   {
@@ -118,8 +119,14 @@ private:
   }
   void tick()
   {
-    if (terminal_) {return;}
     const double wall = steady();
+    if (terminal_) {
+      // DDS graph discovery may precede the writer/reader association. Keep
+      // the terminal state observable during the existing one-second linger
+      // instead of relying on a single publication at that boundary.
+      publish(terminal_status_);
+      return;
+    }
     const bool healthy = ready_ && wall - ready_wall_ < 1.0;
     if (!started_) {
       if (wall - born_ > startup_) {finish(false, "Startup timeout"); return;}
@@ -144,6 +151,7 @@ private:
   bool ready_{false}, started_{false}, pending_{false}, terminal_{false};
   int exit_code_{1};
   std::size_t index_{0};
+  std::string terminal_status_;
   Handle::SharedPtr handle_;
   rclcpp_action::Client<Action>::SharedPtr client_;
   rclcpp::Client<std_srvs::srv::SetBool>::SharedPtr enable_;

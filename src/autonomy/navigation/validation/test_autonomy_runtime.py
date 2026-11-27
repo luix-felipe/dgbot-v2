@@ -53,6 +53,7 @@ class Rig:
         self.requested_total = 0; self.rejected_total = 0; self.cancel_requests = 0
         self.reject_at = None; self.cancel_response = CancelResponse.ACCEPT
         self.result_mode = 'success'; self.completed_total = 0
+        self.release_result = None
         self.events = []; self.born = time.monotonic(); self.process_counts = {}
         self.server_errors = []
         self.bad_provenance = False
@@ -147,6 +148,7 @@ class Rig:
 
     def start_mission(self):
         self.wait(lambda: self.lease is not None and self.status is not None)
+        self.wait(lambda: self.intents.get_subscription_count() > 0)
         self.call('set_enabled', SetBool.Request(data=True)); self.wait(lambda: self.ready)
         self.call('mission/start', Trigger.Request())
 
@@ -184,7 +186,9 @@ class Rig:
             self.record('goal_accepted', goal_id=identifier)
             start = time.monotonic(); matching_since = None
             try:
-                while not self.stop and time.monotonic()-start < self.goal_hold:
+                while not self.stop:
+                    if self.release_result is None and time.monotonic()-start >= self.goal_hold:
+                        break
                     if handle.is_cancel_requested:
                         handle.canceled(); self.canceled_total += 1
                         self.record('goal_canceled', goal_id=identifier)
@@ -198,6 +202,8 @@ class Rig:
                         msg = TwistStamped(); msg.header.frame_id = 'fixture_base'
                         msg.header.stamp = self.node.get_clock().now().to_msg(); msg.twist.linear.y = 0.1
                         self.intents.publish(msg); self.intent_count += 1
+                        if self.release_result is not None and self.release_result.is_set():
+                            break
                     time.sleep(0.025)
                 result = NavigateToPose.Result()
                 if self.stop or self.result_mode == 'abort':
@@ -271,7 +277,8 @@ class Rig:
 
 @pytest.fixture
 def rig(monkeypatch, tmp_path):
-    monkeypatch.setenv('ROS_DOMAIN_ID', str(180+os.getpid()%40))
+    # Reserve a separate fixture range below the Linux ephemeral ports.
+    monkeypatch.setenv('ROS_DOMAIN_ID', str(85+os.getpid()%15))
     monkeypatch.setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'LOCALHOST')
     monkeypatch.delenv('ROS_LOCALHOST_ONLY', raising=False)
     monkeypatch.setenv('FASTDDS_BUILTIN_TRANSPORTS', 'UDPv4')
@@ -341,9 +348,7 @@ def test_complete_offline_launch_starts_disarmed_and_idle(rig):
 def test_client_death_expires_lease_while_action_keeps_intent(rig):
     rig.server(); rig.goal_hold = 10
     with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner') as client:
-        rig.wait(lambda: rig.lease is not None)
-        rig.call('set_enabled', SetBool.Request(data=True)); rig.wait(lambda: rig.ready)
-        rig.call('mission/start', Trigger.Request()); rig.wait(rig.moving)
+        rig.start_mission(); rig.wait(rig.moving)
         os.killpg(client.pid, signal.SIGKILL); client.wait(timeout=5)
         intents = rig.intent_count
         rig.wait(lambda: rig.status.message == 'mission_lease_expired', timeout=2)
@@ -406,9 +411,14 @@ def test_rejected_goal_faults_without_sending_the_remaining_route(rig, reject_at
 
 @pytest.mark.parametrize('mode', ['abort', 'error_code'])
 def test_abort_or_nonzero_result_faults_without_advancing_route(rig, mode):
-    rig.result_mode = mode; rig.goal_hold = 0.4; rig.server()
+    rig.result_mode = mode
+    rig.release_result = threading.Event()
+    rig.server()
     with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
         rig.start_mission(); rig.wait(rig.moving)
+        # Trigger the action result only after the guard has accepted intent.
+        # The server publishes fresh intent just before returning that result.
+        rig.release_result.set()
         rig.assert_terminal('FAULT')
         assert rig.completed_total == 1 and rig.requested_total == 1
         assert rig.status.message == 'mission_reported_failure'

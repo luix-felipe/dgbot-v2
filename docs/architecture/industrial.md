@@ -50,7 +50,11 @@ para uma bancada externa; não usar redirecionamento de porta para um CLP.
 
 Antes da partida, um lock por usuário/domínio DDS e descoberta finita rejeitam
 outra sessão ou autoridades de movimento/simulação. O lock é compartilhado
-com os perfis da Sprint 11. Configuração do monitor é imutável; mudar destino,
+com os perfis da Sprint 11. O preflight de commissioning confere o domínio
+efetivo e a disponibilidade de sockets locais. Durante a janela de três
+segundos, ele procura publishers no grafo e também verifica o pareamento DDS
+de uma assinatura passiva em `/cmd_vel/safe`, sem consumir comandos no monitor.
+Configuração do monitor é imutável; mudar destino,
 mapa, relógio ou política exige reinício. `backend:=real`/`hybrid` continuam
 bloqueados nos launches de movimento.
 Descoberta DDS finita é uma verificação de partida, não prova de ausência de

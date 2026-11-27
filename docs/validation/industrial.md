@@ -89,6 +89,35 @@ etapa da Sprint 12; isso permanece na Sprint 13 e seus próprios gates.
 Arquitetura: [comunicação industrial](../architecture/industrial.md).
 Resultado: [relatório da Sprint 12](sprint12-report.md).
 
+## Revisão documental da Sprint 13A
+
+Em 27/11/2026, a revisão do inventário, do contrato e da orientação histórica
+do CLP confirmou a lacuna de evidência do G0. O AS228T está documentado como
+alvo, mas o repositório só contém mapa e protocolo sintéticos para ensaio.
+A orientação histórica prevê envio de referências ao CLP e retorno de
+estado. A interface instalada e a divisão da cinemática ainda dependem
+do projeto vigente da automação.
+[Inventário físico](../hardware.md#controle-industrial-e-potência) e
+[contratos a fechar em 13A](../sprints.md#13a--contratos-que-precisam-ser-fechados-antes-do-driver).
+
+Ordem da coleta documental:
+
+1. **Programa e mapa.** Solicitar à automação uma cópia já exportada do
+   projeto vigente, com identificação da versão em uso, e a tabela de
+   registradores/variáveis correspondente. Verificar se a entrada prevista
+   recebe quatro referências por roda ou um comando de corpo. Marcar quais
+   estados são medidos, quais são referências e o que caracteriza um ACK.
+2. **Eixos e permissivos.** Vincular cada junta à identificação do drive,
+   motor, encoder e redutor. Para os permissivos, obter o diagrama elétrico
+   vigente e as condições documentadas de habilitação, perda de comunicação,
+   parada e rearme, com revisão da automação e da elétrica/safety.
+3. **Critérios de bancada.** A equipe responsável precisa aprovar o método
+   independente de impedir torque, as condições de ensaio e os critérios
+   de aborto e retorno ao estado seguro antes dos gates físicos.
+
+Esta revisão usa documentação existente. G0 e o aceite físico de 13A
+continuam pendentes.
+
 ## Tração offline — Sprint 13
 
 O protocolo de teste e suas fronteiras estão em

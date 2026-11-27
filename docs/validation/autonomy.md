@@ -615,8 +615,106 @@ O arquivo precede esta atualização documental de fechamento.
 
 Resultado: regressão local sem Gazebo aprovada para esta preparação de
 transferência. **Não** é execução remota de GitHub Actions, teste no NUC,
-aceite físico ou fechamento da Sprint 15. As três reprovações do último
-gate integrado Gazebo e os gates físicos de 13/14/15 permanecem pendentes.
+aceite físico ou fechamento da Sprint 15. As três reprovações do gate
+integrado daquela rodada foram reavaliadas no NUC em 27/11.
+
+## Regressão integrada no NUC
+
+Em **27/11/2026**, no NUC11TNHi7 com Ubuntu 24.04.5, ROS 2 Jazzy e Gazebo
+Harmonic, `DGBOT_CI_RENDERING=native make ci-simulation` aprovou **19 casos,
+zero erros, falhas ou skips**, em 11 min 55 s na contagem do colcon. Os XML
+registram dois casos de localização, três de mapeamento, quatro de navegação
+e dez de bringup. O aviso de `stderr` dos quatro demais pacotes corresponde
+a `No tests were found` para o filtro deste gate.
+
+Evidências em `artifacts/ci-nuc-20261126/results/simulation.e9ohc4id/`,
+vinculadas ao `ci-build` incremental `build.2hp_iz04/`, que aprovou sete
+pacotes. O snapshot tem base `348ab3d` com três arquivos modificados:
+o teste de TF republica as duas autoridades sintéticas até o observador
+detectá-las, `mission_runner` republica o estado terminal durante o segundo
+de espera já existente e o teste Nav2 standalone pede o desligamento ao
+lifecycle manager antes de sinalizar o launch. O registro final contém
+`exit_code=0`, `source_changes=[]` e `physical_release=false`. Os hashes
+dos 802 artefatos registrados foram conferidos. Versões do ensaio:
+`robot_localization` 3.8.4, SLAM Toolbox 2.8.5, Nav2 Collision Monitor 1.3.14
+e `gz_ros2_control` 1.2.20.
+
+Os dois circuitos SLAM passaram com exportação e recarga do mapa, e a missão
+A → B → A passou com 0 e 20 kg simulados. Os três ensaios standalone que
+iniciam Nav2 registraram `nav2_lifecycle_shutdown=true`; o caso de bringup
+de navegação registrou encerramento coordenado. O SLAM Toolbox encerrou
+normalmente nos dois circuitos e no bringup de SLAM. Os logs desta rodada
+registram algumas saídas `-2` durante o `SIGINT` do teardown e nenhuma
+recorrência observada de `SIGSEGV` ou `SIGABRT`.
+
+No mesmo NUC, as rodadas anteriores já haviam aprovado `ci-static` (620
+casos em `static.fugytsx5/`) e `ci-motion-sim` (`motion-sim.di06927t/`).
+O `ci-mock` anterior do NUC (`mock.h75nc6wq/`) registrou quatro falhas entre
+91 casos principais: duas em testes industriais sintéticos e duas na
+autonomia offline. Os cinco casos de bringup da seleção mock passaram. Os
+gates físicos de 13/14/15 continuam pendentes.
+
+### Revalidação dirigida do mock no NUC
+
+No reteste de 27/11/2026, as quatro falhas originais passaram isoladamente.
+Em rodadas seguintes, os preflights industriais ainda aceitaram de forma
+intermitente o grafo com monitor sintético ou publisher de movimento. Isso
+também ocorreu com domínios fora da faixa efêmera do Linux. Exemplos em
+`mock-focus-after.dlnQ8F/` e `mock-focus-verified.SFCidm/`, sob
+`artifacts/ci-nuc-20261126/results/`.
+
+Em `mock-focus-verified.SFCidm/`, o preflight do caso com monitor renomeado
+declarou o grafo livre e iniciou a base mock indevidamente. O teste reprovou
+e enviou `SIGINT` durante a inicialização. `robot_state_publisher` e
+`ros2_control_node` abortaram com `SIGABRT` ao tentar criar, respectivamente,
+uma assinatura e um publisher depois de o contexto ROS ser invalidado. Os
+PIDs do `robot_profile.log` coincidem com os relatórios do Apport. No reteste
+`mock-affected-suites.EePY4U/`, esse caso recusou o grafo antes de iniciar
+os processos da base.
+
+O preflight de commissioning passou a confirmar o domínio e os sockets
+locais, além de consultar o pareamento passivo de `/cmd_vel/safe` durante a
+mesma janela de três segundos. A fixture industrial usa Fast DDS com
+anúncios de descoberta a cada 250 ms. Essa configuração fica no teste.
+Os três casos de recusa, contando as duas variantes do monitor, passaram
+em cinco rodadas consecutivas com o perfil de diagnóstico em
+`mock-dds-discovery.ldIApM/`. O resultado mostra o efeito do perfil no ensaio.
+A causa da perda de descoberta com a configuração anterior segue incerta.
+[Configuração de descoberta do Fast DDS](https://fast-dds.docs.eprosima.com/en/2.14.x/fastdds/xml_configuration/domainparticipant.html).
+
+A fixture de autonomia espera o pareamento do publisher de intenção antes
+de iniciar a missão. No caso de aborto ou código de erro, o servidor só
+libera o resultado depois de o teste observar intenção aprovada. Os prazos
+do guard e as asserções de parada, motivo da falha e avanço de rota foram
+preservados.
+
+Com as mudanças finais, `ci-build` aprovou sete pacotes em `build.9_h938j8/`.
+O reteste em `mock-affected-suites.EePY4U/` aprovou **38 casos industriais**
+(21 estáticos e 17 de runtime) e **seis casos dirigidos de autonomia**.
+
+### Gate mock completo no NUC
+
+Em **27/11/2026**, `make ci-mock` aprovou **91 casos principais e cinco
+casos de bringup** no NUC. Os cinco casos de simulação de bringup ficaram fora
+da seleção mock. O colcon levou 5 min 15 s, a seleção separada de bringup
+levou 40,29 s e o runner registrou cerca de 5 min 58 s no total.
+
+A tentativa `artifacts/ci-nuc-20261126/results/mock.57rdw9o1/` está vinculada
+ao build `build.9_h938j8/` e registrou `exit_code=0`, `source_changes=[]`
+e `physical_release=false`. A conferência dos XML e dos 538 hashes do
+registro foi aprovada. As mensagens de `stderr` de `dgbot_bringup`,
+`dgbot_description` e `dgbot_localization` informam que o filtro CTest dessa
+etapa não selecionou casos desses pacotes. O bringup foi validado na etapa
+separada. Os logs e relatórios de crash não registraram novos abortos na rodada.
+
+### Gate estático no mesmo build
+
+Em **27/11/2026**, `make ci-static` aprovou **620 casos**, sem erros, falhas
+ou skips, no mesmo build `build.9_h938j8/` usado pelo `ci-mock` aprovado.
+O colcon registrou 18,4 s e o runner completo, 49,94 s. Em
+`artifacts/ci-nuc-20261126/results/static.6rzcgjk_/`, os 35 XMLs e os
+84 hashes registrados foram conferidos. O resultado contém `exit_code=0`,
+`source_changes=[]` e `physical_release=false`.
 
 ## Pendências para encerrar a sprint
 
@@ -629,8 +727,6 @@ gate integrado Gazebo e os gates físicos de 13/14/15 permanecem pendentes.
   nenhuma recusa `*_real` equivale a um desses perfis;
 - executar 15C–15G e medir mapa, localização, geometria, trajetórias, paradas
   e recuperação com referência externa e responsáveis pelo ensaio;
-- fechar as três reprovações/intermitências do último gate integrado antes
-  de promover a entrega; aceite isolado não substitui regressão integrada;
 - executar CI remota quando autorizada; os ensaios relatados são locais,
   não comissionamento nem homologação de hardware.
 

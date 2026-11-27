@@ -1135,6 +1135,13 @@ escopo explícito `src/`, sem apagar evidências ou afrouxar critérios.
 O NUC e os gates Gazebo/físicos não foram executados nesta rodada.
 [Resultados e tentativas preservadas](validation/autonomy.md#regressão-local-antes-do-nuc--consolidada-em-19112026).
 
+Em 27/11, a regressão integrada no NUC aprovou os 19 casos de
+`ci-simulation` com renderização nativa, incluindo os dois circuitos SLAM e
+a missão com 20 kg simulados. Após a revalidação das quatro falhas de mock,
+o `ci-mock` completo aprovou 91 casos principais e cinco de bringup. Os gates
+físicos de 13/14/15 continuam pendentes.
+[Evidências do NUC](validation/autonomy.md#regressão-integrada-no-nuc).
+
 O plano foi registrado em **28/10/2026**, sobre `1cc6f6b`, após estudo das
 [fontes técnicas](references.md#estudo-direcionado-à-sprint-15), sem alterar
 runtime naquela revisão. A Sprint 13 continua parcial e a 14 possui somente
@@ -1375,11 +1382,13 @@ da localização foi corrigido por orçamento simulado com tetos de parede e
 detecção de congelamento; trajetórias e falhas/reinício passaram sem mudar
 limites de dinâmica. A consolidação de **06/11/2026**, com execuções de 03/11,
 registra 438 casos estáticos, 73 + 5 mock e 22 medições de movimento aprovados.
-A última rodada integrada nativa ficou em **16/19**, com reprovações nos dois
-circuitos SLAM e na missão Nav2 com 20 kg simulados por perda de prontidão.
-Um caso SLAM posterior, com duas voltas/exportação/reload, passou; não elimina
-as reprovações integradas. A estabilidade simulada continua pendente, além dos
-gates físicos. Detalhes no [relatório de autonomia](validation/autonomy.md#revalidação-local--consolidada-em-06112026).
+A rodada integrada nativa daquela consolidação ficou em **16/19**, com
+reprovações nos dois circuitos SLAM e na missão Nav2 com 20 kg simulados por
+perda de prontidão.
+Um caso SLAM posterior passou isoladamente, com duas voltas, exportação e
+recarga. A regressão integrada no NUC aprovou os 19 casos em 27/11. Os gates
+físicos continuam pendentes.
+[Consolidação de 06/11](validation/autonomy.md#revalidação-local--consolidada-em-06112026).
 
 ## Sprint 16 — Cloud e telemetria
 
