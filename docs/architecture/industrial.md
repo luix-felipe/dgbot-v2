@@ -4,9 +4,11 @@ A seção inicial documenta o cliente **somente leitura** da Sprint 12, que
 permanece inalterado. O [protótipo de tração](#tração--protótipo-offline-da-sprint-13)
 ao final usa protocolo e transporte separados, exclusivamente sintéticos.
 
-O perfil de comissionamento observa dados, não controla rodas. O modelo alvo
-continua NUC -> Modbus TCP -> Delta AS228T -> CANopen/CiA 402 -> quatro drives.
-Nenhum endereço do CLP ou objeto dos drives foi inferido dessa arquitetura.
+O perfil de comissionamento observa dados, não controla rodas. O caminho
+planejado é NUC → Modbus TCP → Delta AS228P → CANopen/CiA 402 → quatro eixos.
+O frontal do CLP indica AS228P. A variante completa, o programa, o barramento
+implantado e o mapa de dados dependem da revisão do projeto de automação.
+[Inventário físico](../hardware.md#controle-industrial-e-potência).
 
 ## Componentes
 
@@ -181,7 +183,7 @@ Os números do arquivo são apenas de teste. Não os promover para operação;
 endereço loopback também não autoriza túnel/proxy para hardware. O protocolo
 sintético não oferece autenticação e não deve ser exposto em rede industrial.
 
-### Wire contract de ensaio — não é mapa AS228T
+### Protocolo de ensaio sintético
 
 Endereços abaixo são PDU zero-based **inventados para testes**. Todos os
 valores de 32 bits usam MSW primeiro e bytes big-endian; valores assinados são

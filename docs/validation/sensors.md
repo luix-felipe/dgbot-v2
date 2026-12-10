@@ -2,20 +2,175 @@
 
 ## Estado e limites
 
-Em 28/10/2026, o responsável informou **OLEI LR-1BS5H e RealSense D455**,
-com detalhes a confirmar. O [inventário de 14A](sensors-inventory.yaml) registra
-o que falta; não contém endereços, seriais, aprovação de torque ou calibração.
-IMU integrada da D455 continua candidata, não seleção validada.
+Em 28/10/2026, o responsável informou **OLEI LR-1BS5H e RealSense D455**.
+A foto recebida em 27/11/2026 confirma a etiqueta do LiDAR. Firmware, driver
+e protocolo aplicável à unidade permanecem pendentes. A IMU integrada da
+D455 continua candidata.
+[Inventário de 14A](sensors-inventory.yaml) e
+[ficha do LiDAR no inventário físico](../hardware.md#sensores-físicos).
 
 A entrega de software implementa **parte de 14B**: monitor C++ passivo,
-política sintética, preflight, fixtures e replay restrito. Não implementa
-parser/protocolo OLEI, driver físico, composição RealSense, extrínsecas reais,
-gravação de bancada física ou aceite 14C–14F. Não instala SDKs/drivers e não
-abre USB/Ethernet do AMR. A Sprint 14 não está concluída.
+política sintética, preflight, fixtures e replay restrito. A revisão de
+01/12/2026 acrescenta um [parser offline OLEI](#parser-offline-do-lidar-olei).
+Driver e composição físicos, extrínsecas reais, gravação em bancada e
+gates 14C–14F continuam pendentes.
 
 `dgbot_bringup/real_sensors.launch.py` recusa execução antes de iniciar nós.
 O Makefile conserva `real-sensors`, `real` e `hybrid` bloqueados. Não remover
 esses gates para experimentar o hardware ou usar a fixture como substituto.
+
+## Parser offline do LiDAR OLEI
+
+`olei_packet` é uma biblioteca C++17 em `dgbot_sensors` que decodifica
+datagramas já disponíveis em memória. O formato de referência tem 1.240 bytes
+em little-endian e usa a revisão de protocolo `0x0200`. A implementação foi
+escrita a partir da especificação e conferida com a documentação histórica do
+DGBOT em `faa4ae8`, sem reutilizar o driver Python legado. A referência cobre
+a família LR-1F/LR-1BS. A aplicação exata ao firmware da unidade LR-1BS5H
+instalada fica pendente de confirmação.
+[Protocolo OLEI CPEN-1F/1BS-202012](https://cdn.robotshop.com/rbm/54696a9c-3d36-46d3-9713-0702899f1a68/0/00abc3ea-dc41-4ca6-965a-96bd5c9bb4aa/ce0c44e2_cpen-1f1bs-202012-2d.pdf).
+
+Os PDFs recebidos em 01/12/2026 descrevem dois layouts distintos. O protocolo
+de família `CPEN-1F/1BS-202404` mantém os 1.240 bytes e `0xFEF0010F`. O guia
+`QSCN-LR-1BSXH` descreve tamanho variável, identificador `0xFAF0`, cabeçalho de
+20 bytes, blocos de três bytes e CRC32. Os dois documentos indicam valor de
+versão `0x0200` no pacote. O parser atual aceita o primeiro layout. A seção
+web do guia XH cita o LR-1BS5D-C1. A captura parcial descrita abaixo orienta
+a escolha do decoder para a unidade do DGBOT.
+[Protocolo de família v2.1](../datasheets/20240416082058_5048.pdf) e
+[guia rápido LR-1BSXH](../datasheets/20240416081751_7883.pdf).
+
+O decoder valida tamanho, identificador, versão, escala de distância, faixa
+do relógio do dispositivo e ângulo. Preserva as 150 posições dos blocos,
+a hora bruta do dispositivo em milissegundos, os campos de identificação e
+o byte de falhas. Um bloco marcado inválido no protocolo fica vazio na
+estrutura decodificada. Uma amostra presente com distância bruta zero fica
+representada como dado bruto para interpretação posterior. Em erro estrutural,
+o retorno identifica a falha e a saída anterior permanece intacta.
+
+`test_olei_packet` usa datagramas construídos em memória, incluindo entrada
+malformada, versão incompatível, bloco ausente e limites de ângulo, distância
+e relógio. Montagem da varredura, identificação de perda entre datagramas,
+sincronização do relógio e publicação de `LaserScan` ficam para a próxima
+etapa. O parser não abre sockets ou dispositivos.
+
+No NUC, em 01/12/2026, `make build PACKAGES=dgbot_sensors` compilou o pacote
+e suas dependências. `make test PACKAGES=dgbot_sensors` aprovou os 100 casos
+estáticos do pacote, incluindo os nove do parser. A contagem usa os casos
+dos XMLs do pacote.
+
+### Primeira evidência de bancada do LiDAR
+
+Em 02/12/2026, o operador apresentou uma captura passiva de cinco datagramas
+na Ethernet do NUC. Cada um anunciou 1.240 bytes de carga UDP e mostrou o
+identificador `0xFEF0010F`, versão `0x0200`, escala de 1 mm por unidade e o
+código de modelo `LR-1BS5` transmitido no protocolo. A etiqueta fotografada
+da unidade registra `LR-1BS5H`. Os campos observados correspondem ao layout
+esperado pelo parser atual.
+
+O limite de 64 bytes por quadro deixou visíveis só os 22 primeiros bytes
+da carga UDP. O tempo do sensor, o estado de rotação e os blocos dos raios
+ficaram fora dessa primeira amostra.
+
+Na captura seguinte, o operador registrou 40 quadros completos. O ensaio
+offline extraiu as cargas UDP do PCAP e as passou à biblioteca C++ compilada
+`libolei_packet.a`. O decoder aceitou **40 de 40 datagramas** sem erro
+estrutural. Todos informaram escala de 1 mm por unidade, valor de rotação
+600 e byte de falhas zero. Foram decodificados 5.800 blocos com ângulo e
+200 marcadores de bloco inválido, preservados como ausentes.
+
+Entre quatro cruzamentos de zero, a amostra contém **três voltas completas**
+de 1.600 ângulos distintos, com passos alternados de 0,22° e 0,23°. A janela
+bruta de 45° a 315° contém 1.201 raios em cada volta. Os intervalos entre
+os pacotes que contêm os cruzamentos ficaram próximos de 100 ms, coerentes
+com aproximadamente 10 Hz. O arquivo bruto permanece em artefato local.
+
+Esse resultado valida a decodificação de uma amostra real em memória. A
+montagem da varredura e o ensaio com alvos conhecidos ainda precisam tratar
+perdas/reordenação, a semântica de distâncias zeradas e o tempo do primeiro
+raio. A publicação de `/scan` e o aceite físico de 14C continuam pendentes.
+
+### Inspeção visual do fluxo de bancada
+
+Na pasta local de artefatos do ensaio, a ferramenta de inspeção pode ler um
+fluxo PCAP Ethernet fornecido pelo operador em stdin (`--fluxo-pcap`). Nesse
+modo não repete as três voltas salvas, não abre a interface do LiDAR e não
+envia tráfego para o equipamento. O decoder C++ é reutilizado. Só são
+exibidas voltas completas no padrão angular observado nessa unidade; falta
+de uma volta válida por 1 s limpa a nuvem e aparece no terminal. A nuvem
+`PointCloud2` e os frames de bancada ficam em um domínio ROS local separado
+do AMR. O ângulo continua relativo, sem calibração de direção ou montagem.
+
+Em ensaio local com dados em memória, o PCAP original produziu três voltas;
+com um datagrama removido, a volta incompleta foi descartada. Em tela
+virtual, uma segunda sequência com distâncias modificadas em 1 m alterou
+a nuvem renderizada pelo RViz. A interrupção do fluxo removeu os pontos da
+tela. Isso valida a ferramenta de inspeção; não é ensaio ao vivo no sensor,
+driver para `real_sensors` ou liberação do gate 14C.
+
+O inicializador local de bancada `run_olei_live.sh` usa captura passiva com
+`tcpdump --immediate-mode` e `-U`, para evitar a entrega em rajadas ao
+visualizador. O primeiro reduz a espera na captura; o segundo libera cada
+registro PCAP para o pipeline. O inicializador não altera a rotação do
+sensor. A regularidade deve ser medida no tópico de bancada depois de
+reiniciar a captura com esse inicializador.
+
+### Alvo fixo a uma distância medida
+
+O operador considerou validada a inspeção visual ao vivo no RViz e no
+terminal. O painel confirmou a configuração de 1.200 RPM (20 Hz nominais).
+Isso não mede a exatidão das distâncias nem confirma por si só a regularidade
+da nuvem depois da habilitação do modo imediato.
+
+Primeiro caso: com a tração inibida, manter o LiDAR e um painel fosco
+imóveis. Posicionar o centro do painel na altura do plano de medição, com
+a face perpendicular à linha até o sensor e sem objetos à frente. Medir
+com trena da origem óptica até a face; se a origem não estiver marcada,
+registrar o ponto físico de referência e o possível desvio. Conferir antes,
+no RViz ou no terminal, que o setor escolhido está contido no painel.
+O zero de bancada é relativo ao recorte e não equivale à frente do robô.
+
+Na pasta local da bancada, `run_olei_target.sh DISTANCIA_M ANGULO MEIA_LARGURA`
+faz uma captura passiva de 12 s. Cada execução grava um novo diretório em
+`artifacts/` com PCAP, log do capturador e relatório JSON. Para um alvo
+centrado a 1,00 m, usar `1.00 0 2`; se o painel estiver em outro ângulo,
+usar o ângulo observado. Enviar o relatório e anotar material do alvo, a
+referência usada na trena e a posição do painel.
+
+O relatório usa a mediana dos retornos por volta dentro do setor. Compara
+essa distância à referência sem escolher pontos por proximidade à leitura
+esperada. Reporta cobertura, erro mediano, P95 do erro absoluto por volta e
+intervalos entre voltas completas pelos timestamps do host no PCAP. Essa
+cadência não é a latência até o RViz. Repetir em 0,5 m e 2 m depois de
+avaliar a primeira captura; não aprovar precisão com alvo/fundo misturados
+ou origem da trena desconhecida. O gate 14C continua pendente.
+
+### LaserScan real em bancada, antes do SLAM
+
+Com a tração inibida e a visualização anterior encerrada, o operador pode
+iniciar `run_olei_live.sh --scan` na pasta local do ensaio. A captura
+continua passiva. O teste publica somente `/olei/bancada/scan`
+(`sensor_msgs/msg/LaserScan`, SensorDataQoS, domínio DDS local 195), com
+TF estática dos frames de bancada. Não inicia SLAM/Nav2, não emite odometria
+e não publica no `/scan` operacional. No RViz, conferir os alvos primeiro em
+posição conhecida e depois em lados opostos. A orientação é relativa ao
+recorte, não calibrada no chassi.
+
+Cada mensagem representa uma volta completa no padrão observado, recortada
+em 1.201 posições de −135° a +135°, com passo nominal de 0,225°. O parser
+recusa uma volta com perda angular; retornos zero ou fora da faixa de
+bancada são desconhecidos (`NaN`), não evidência de espaço livre. O timestamp
+é o de recepção no host do pacote que contém o primeiro raio do recorte,
+uma aproximação da aquisição. O período vem dos cruzamentos de zero bruto;
+`time_increment` usa o período dividido por 1.600, não por 1.200.
+Sincronização do relógio do sensor e odometria ainda não foram validadas.
+
+Em teste offline no NUC, as duas aquisições existentes geraram 3 e 238
+scans, com período mediano de 100 e 50 ms, respectivamente. A remoção de
+um datagrama descartou a volta incompleta. Em tela virtual, o RViz recebeu
+e renderizou scans do PCAP, removeu os pontos após interrupção do fluxo e
+não apareceu publicador em `/scan` nem em `/cmd_vel/safe`. Isso não
+constitui novo ensaio físico nem aprovação para SLAM ou tração.
 
 ## Instrumentação de 14B
 

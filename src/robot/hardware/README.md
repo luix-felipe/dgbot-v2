@@ -31,7 +31,7 @@ sem controladores ou armamento. O runtime é C++; somente launches e testes
 offline usam Python. Dependências: `libmodbus-dev` e `libyaml-cpp-dev`.
 Arquitetura, schema do mapa e barreiras: `docs/architecture/industrial.md`.
 Reprodução e pré-requisitos físicos: `docs/validation/industrial.md`, na raiz.
-Nenhum endereço da fixture deve ser usado no Delta AS228T por suposição.
+Os endereços da fixture são exclusivos da bancada sintética.
 
 ## Organização
 

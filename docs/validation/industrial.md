@@ -92,13 +92,22 @@ Resultado: [relatório da Sprint 12](sprint12-report.md).
 ## Revisão documental da Sprint 13A
 
 Em 27/11/2026, a revisão do inventário, do contrato e da orientação histórica
-do CLP confirmou a lacuna de evidência do G0. O AS228T está documentado como
-alvo, mas o repositório só contém mapa e protocolo sintéticos para ensaio.
+do CLP confirmou a lacuna de evidência do G0. A foto recebida indica AS228P
+no frontal, corrigindo a referência anterior ao AS228T. O repositório só
+contém mapa e protocolo sintéticos para ensaio.
 A orientação histórica prevê envio de referências ao CLP e retorno de
 estado. A interface instalada e a divisão da cinemática ainda dependem
 do projeto vigente da automação.
 [Inventário físico](../hardware.md#controle-industrial-e-potência) e
 [contratos a fechar em 13A](../sprints.md#13a--contratos-que-precisam-ser-fechados-antes-do-driver).
+
+Em 01/12/2026, o catálogo e o manual de hardware com cobertura do AS228P-A
+foram localizados no workspace. O manual interno de integração usa AS228T
+e fornece material para confrontar com a versão exportada do projeto. O
+manual do conjunto Mecanum descreve redução 20:1 e roda de 101,6 mm para
+`TZMW04-100-20-C`. A correspondência desse modelo com os quatro eixos do AMR
+e a escala de feedback no CLP continuam pendentes.
+[Documentação recebida](../hardware.md#documentação-recebida).
 
 Ordem da coleta documental:
 

@@ -18,6 +18,11 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+add_library(olei_packet src/olei_packet.cpp)
+target_include_directories(olei_packet PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+
 add_library(sensor_health src/health.cpp)
 target_include_directories(sensor_health PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -43,6 +48,8 @@ ament_target_dependencies(
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   find_package(ament_cmake_pytest REQUIRED)
+  ament_add_gtest(test_olei_packet test/test_olei_packet.cpp)
+  target_link_libraries(test_olei_packet olei_packet)
   ament_add_gtest(test_sensor_health test/test_sensor_health.cpp)
   target_link_libraries(test_sensor_health sensor_health)
   ament_add_pytest_test(test_sensor_bench test/test_sensor_bench.py)
@@ -83,7 +90,7 @@ install(
   DESTINATION lib/${PROJECT_NAME}
 )
 
-install(TARGETS sensor_health ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)
+install(TARGETS olei_packet sensor_health ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include)
 
 ament_package()

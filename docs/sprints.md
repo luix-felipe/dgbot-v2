@@ -612,7 +612,7 @@ cinemática no `mecanum_drive_controller`, conforme os
 ```text
 intenções → dgbot_safety → /cmd_vel/safe (TwistStamped)
   → mecanum_drive_controller → quatro comandos de junta (rad/s)
-  → dgbot_hardware/DgbotSystem → Modbus TCP → Delta AS228T
+  → dgbot_hardware/DgbotSystem → Modbus TCP → Delta AS228P
   → CANopen/CiA 402 → quatro drives → motores/encoders
 ```
 
@@ -633,7 +633,8 @@ São exigidos:
 - encerramento das pendências físicas da Sprint 12, incluindo leitura
   repetível sem torque e revisão conjunta de software, elétrica, CLP e safety;
 - inventário dos quatro drives/motores/encoders, modelos, firmware, manuais
-  e EDS; confirmar variante do AS228T, projeto/versão do CLP, rede CAN e IDs;
+  e EDS; confirmar código completo do AS228P identificado no frontal,
+  projeto/versão do CLP, rede CAN e IDs;
 - backup e identificação verificável do programa do CLP e mapa oficial R/W,
   com responsáveis pela alteração, revisão e autorização;
 - diagrama elétrico e procedimento de parada independente aprovados,
@@ -845,6 +846,12 @@ atalhos também aprovados. Casos novos já estão nos seus respectivos totais;
 ver [relatório e limitações](validation/sensors.md#execução-local--28102026).
 Isso não conclui 14B físico nem autoriza 14C.
 
+Em 01/12/2026, a preparação de 14B ganhou um parser C++ em memória para o
+formato de referência OLEI LR-1F/LR-1BS v2.0. Os testes usam datagramas
+sintéticos. O driver, a montagem de scans e a confirmação de compatibilidade
+com a unidade instalada ainda estão pendentes.
+[Escopo e validação do parser](validation/sensors.md#parser-offline-do-lidar-olei).
+
 ### Escopo e dependências
 
 O perfil `real_sensors` será uma **bancada sem autoridade de movimento**:
@@ -864,7 +871,7 @@ físicas, não apenas de seus testes offline.
 
 | Item | Recomendação | Confirmação necessária |
 |---|---|---|
-| LiDAR | Identificar o instalado; OLEI LR-1BS5H é evidência histórica, não seleção aprovada | Placa/modelo/firmware, manual de protocolo, interface e montagem |
+| LiDAR | OLEI LR-1BS5H identificado pela etiqueta fotografada | Firmware, manual de protocolo aplicável, interface configurada e montagem/calibração |
 | Driver LiDAR | Preferir driver mantido e compatível; `sick_scan_xd` somente para modelo SICK suportado | Build Jazzy e teste do modelo/release escolhido; um driver OLEI de outro modelo não comprova compatibilidade |
 | OLEI, se confirmado | Parser/reassembler C++ testável fora do ROS, caso não haja driver adequado | Manual e capturas autorizadas para validar o protocolo legado; licença antes de reutilizar código externo |
 | RGB-D | `realsense2_camera`, selecionando unidade explícita, sem escolher a primeira câmera disponível | D455/variante, serial, firmware, USB 3, perfis anunciados e combinação wrapper/SDK |

@@ -4,20 +4,19 @@ Este documento resgata o que estava registrado antes do reinício do workspace.
 Ele é a referência documental para o hardware físico nesta nova base; não
 restaura drivers, parâmetros ou autorização para movimentar o AMR.
 
-As informações abaixo foram consolidadas do commit histórico `faa4ae8`. Cada
-item é classificado pelo nível de evidência para evitar que uma configuração
-antiga vire especificação aprovada por acidente.
+O inventário combina o histórico do commit `faa4ae8` com a identificação
+fotográfica recebida em 27/11/2026. Cada item indica o nível de evidência.
 
 ## Estado resumido
 
 | Área | Situação herdada | Estado na base atual |
 |---|---|---|
 | Chassi e rodas Mecanum | Modelo e malhas existiam | Precisam de medição e validação |
-| Motores e redutores | Parâmetros configurados no XACRO/YAML | Não validados fisicamente |
-| CLP Delta AS228T | Arquitetura alvo documentada | Cliente somente leitura testado offline; mapa e aceite físicos pendentes |
-| Drives e encoders | Quatro eixos previstos via CANopen/CiA 402 | Modelo, objetos e feedback a confirmar |
-| E-stop e cadeia de potência | Obrigatórios no desenho | Circuito e testes não documentados |
-| LiDAR OLEI LR-1BS5H | Observado em bancada | Revalidação necessária |
+| Motores e redutores | Parâmetros configurados no XACRO/YAML | Etiqueta `42AIM30H` fotografada em um conjunto. Redução e demais eixos a verificar |
+| CLP Delta AS228P | O planejamento citava AS228T | Frontal fotografado indica AS228P. Código completo, programa e mapa físico pendentes |
+| Drives e encoders | Quatro eixos previstos via CANopen/CiA 402 | Tampa de um conjunto marcada CANopen e motor marcado `EN:32768p`. Variante, objetos e feedback a confirmar |
+| E-stop e cadeia de potência | Obrigatórios no desenho | Módulo Schmersal PROTECT SRB 301MC visível. Circuito e testes pendentes |
+| LiDAR OLEI LR-1BS5H | Observado em bancada | Modelo confirmado pela etiqueta. Firmware, protocolo e revalidação pendentes |
 | RealSense D455 | Observada em bancada | Montagem e TF final pendentes |
 | IMU física | Nenhuma fonte confirmada | Pendente de seleção e integração |
 
@@ -41,9 +40,9 @@ implementados. Veja [Comunicação industrial](architecture/industrial.md).
 | Item | Informação registrada | Evidência | Situação |
 |---|---|---|---|
 | Locomoção | Quatro rodas Mecanum | URDF/XACRO e malhas | Geometria física precisa ser medida |
-| Motor de tração | `42AIM30H`, 3.000 rpm, 0,48 N·m nominal | YAML antigo | Dados de catálogo/configuração; confirmar modelo e placa do motor |
+| Motor de tração | `42AIM30H`, 100 W, 24–36 V, 4,4 A, **2.500 rpm**, 0,48 N·m, `EN:32768p` | Etiqueta de um motor em foto recebida em 27/11/2026 | Confirmar ficha da variante, significado de `32768p` e identificação dos outros eixos |
 | Redutor | Relação 25:1, eficiência 0,85 | YAML antigo | Confirmar relação e eficiência efetiva |
-| Saída calculada | 12,57 rad/s e 10,20 N·m por conjunto | Derivada dos parâmetros acima | Não é limite aprovado de operação |
+| Saída calculada no legado | 12,57 rad/s e 10,20 N·m por conjunto | Derivada dos 3.000 rpm e da redução/eficiência do YAML antigo | Baseline histórico de software. Limites físicos pendentes |
 | Raio da roda | 0,0475 m | Modelo CAD promovido em 18/08/2026 | Medir raio efetivo da roda real sob carga |
 | Largura da roda | 0,05188 m | XACRO preservado | Medir e confirmar |
 | Wheelbase | 0,453 m | XACRO preservado | Medir entre eixos reais |
@@ -53,6 +52,24 @@ implementados. Veja [Comunicação industrial](architecture/industrial.md).
 As dimensões acima foram consolidadas como baseline do modelo na Sprint 2. Elas
 não são calibração física e não devem virar limites de operação ou cálculos de
 segurança antes de uma medição registrada no AMR.
+
+A etiqueta informa 2.500 rpm, contra 3.000 rpm no YAML antigo. A combinação
+de 0,48 N·m com 2.500 rpm corresponde a cerca de 126 W mecânicos se ambos
+forem do mesmo ponto de operação. A etiqueta também lista 100 W. A ficha
+da variante deve esclarecer as condições de cada valor. O manual recebido do
+conjunto `TZMW04-100-20-C` distingue 2.500 rpm nominais e 3.000 rpm máximos.
+Ele descreve encoder absoluto de 15 bits com 32.768 pulsos por volta,
+redução 20:1 e roda de 101,6 mm. A redução e o diâmetro divergem dos 25:1
+do legado e dos 95 mm nominais do CAD. O código do conjunto montado e a
+escala entregue ao CLP continuam pendentes. O manual fornece uma hipótese
+para interpretar `EN:32768p` na etiqueta.
+[Manual do conjunto Mecanum](datasheets/Mecanum%20Wheel%20User%20Manual%202023.11.30.pdf).
+
+A foto da tampa mostra a marca MOVING e as inscrições `CANopen` e `DB9`.
+Identificar a variante do acionamento e vincular manual/EDS a cada eixo pelo
+projeto do CLP. As inscrições são evidência de interface anunciada pelo
+conjunto fotografado. O barramento em uso, os objetos, a configuração e a
+escala de feedback continuam pendentes.
 
 ### Rastreio de torque e damping
 
@@ -73,16 +90,16 @@ damping e resposta dos atuadores serão calibrados no backend `sim`. O valor de
 | Item | Informação registrada | Situação |
 |---|---|---|
 | Computador | Intel NUC11TNHi7, Core i7-1165G7, 32 GB RAM dual-channel, informado pelo responsável | Confirmar identificação/SO/armazenamento no destino; alimentação e interfaces ainda não inventariadas |
-| CLP | Delta AS228T | Arquitetura alvo confirmada documentalmente; programa e mapa de I/O não recuperados |
+| CLP | Delta AS228P no frontal. O catálogo Delta lista AS228P-A na família AS228 | Confirmar código completo e firmware. Programa e mapa de I/O pendentes |
 | NUC → CLP | Ethernet / Modbus TCP | Cliente somente leitura validado offline na Sprint 12; sem mapa/ensaio físico aprovado |
 | CLP → drives | CANopen / CiA 402 | Planejado; modelos dos drives e objetos a confirmar nos manuais aprovados |
 | Eixos | Quatro drives, quatro motores e encoders | Feedback, resolução, escala, sentido e falhas ainda não confirmados |
-| Segurança física | E-stop, parada do CLP e cadeia de potência | Obrigatórios antes da tração; circuito, categoria e testes não documentados |
+| Segurança física | Schmersal PROTECT SRB 301MC identificado no painel | Diagrama do circuito, função efetiva, rearme e ensaios pendentes |
 
 O desenho de referência é:
 
 ```text
-ROS 2 no NUC → Modbus TCP → CLP Delta AS228T → CANopen/CiA 402 → 4 drives → rodas
+ROS 2 no NUC → Modbus TCP → CLP Delta AS228P → CANopen/CiA 402 → 4 eixos → rodas
                          ← estado, encoder, falhas e permissões ←
 ```
 
@@ -90,6 +107,13 @@ Isso descreve uma arquitetura pretendida, não uma interface industrial já
 aprovada. Em especial, ainda não está decidido se a cinemática Mecanum será
 calculada no ROS 2, no CLP ou em uma divisão explicitamente especificada entre
 ambos.
+
+A Delta documenta Ethernet, Modbus TCP e CANopen na família AS228 e saídas
+PNP para o AS228P-A. A identificação do módulo Schmersal é evidência de
+inventário. A função de parada na máquina depende do diagrama e do ensaio
+do circuito completo.
+[Catálogo Delta AS](https://filecenter.deltaww.com/Products/download/06/060301/Catalogue/DELTA_IA-PLC_AS_C_EN_20250107.pdf)
+e [manual Schmersal SRB 301MC](https://products.schmersal.com/upload/orig/10/00/20/08/DOC_MAN_MEC_ace-mrl-srb-301mc-br-en-es_SPT-BR_AIN_V2.pdf).
 
 ### Sensores físicos
 
@@ -100,10 +124,40 @@ ambos.
 | IMU | Existia apenas sensor simulado | Selecionar sensor físico, driver, frame e política de timestamp |
 | LiDAR via `sick_scan_xd` | Não há evidência histórica de equipamento SICK | Só integrar após confirmar o modelo físico compatível |
 
-O registro histórico do OLEI não decide a compra ou a integração futura. Ele
-apenas confirma que havia uma unidade OLEI em bancada. A Sprint 14 deve iniciar
-com a identificação do LiDAR efetivamente instalado e então escolher o driver
-compatível.
+A foto recebida em 27/11/2026 confirma a marcação `LR-1BS5H`. A ficha desse modelo
+informa varredura 2D de 270°, Ethernet de 100 Mb/s, 10–25 Hz e resolução
+angular de 0,225°. O alcance de 25 m é especificado para alvos com alta
+refletividade. A ficha cita um driver ROS. O pacote, a licença, a versão do
+protocolo e a compatibilidade com Jazzy permanecem pendentes.
+[Ficha OLEI LR-1BS5H, DSEN-LR-1BS5H-202304](datasheets/LR-1BS5H-DATASHEET.pdf).
+
+Na figura 2, o guia da família LR-1BSXH indica pino 1 para alimentação DC,
+pino 3 para `GND` e pinos 2, 4 e 5 sem conexão. O guia identifica os pinos
+e deixa as cores dos fios em aberto. A correspondência entre pino e fio no
+chicote instalado deve ser confirmada com a alimentação desligada. A ficha
+do LR-1BS5H indica 12–30 V DC, faixa mais restrita que os 12–32 V do guia.
+[Guia rápido LR-1BSXH](datasheets/20240416081751_7883.pdf).
+
+### Documentação recebida
+
+Os PDFs de `docs/datasheets/` foram identificados em 01/12/2026, incluindo
+três referências novas da OLEI. A aplicabilidade depende do modelo e da
+revisão instalados.
+
+| Material local | Escopo conferido |
+|---|---|
+| [Ficha LR-1BS5H](datasheets/LR-1BS5H-DATASHEET.pdf) | Ficha do modelo exato fotografado. Protocolo e firmware continuam em revisão |
+| [Manual LR-1BS35](datasheets/LR-1BS_MANUAL.pdf) | `OMEN-1BS35-202012`. A capa restringe o escopo a LR-1BS3/3D/5/5D. A aplicação à variante `H` segue pendente |
+| [Guia rápido LR-1BSXH](datasheets/20240416081751_7883.pdf) | `QSCN-LR-1BSXH`. Pinagem por número e descrição de um datagrama de tamanho variável com identificador `0xFAF0`. A seção web cita LR-1BS5D-C1, então a aplicação do formato ao firmware instalado ainda precisa de confirmação |
+| [Manual LR-1BS35 de 2024](datasheets/20240416081904_3868.pdf) | `OMEN-1BS35-202404`. A capa lista LR-1BS3/3D/5/5D. A tabela de cores pertence a esses modelos |
+| [Protocolo LR-1F/LR-1BS v2.1](datasheets/20240416082058_5048.pdf) | `CPEN-1F/1BS-202404`. Mantém o formato de 1.240 bytes e identificador `0xFEF0010F` usado como referência pelo parser offline |
+| [Catálogo Delta AS](datasheets/Delta-AS-Series-PLC-Catalog.pdf) e [manual de hardware Delta](datasheets/AS300_AS200_HM_EN_20180209.pdf) | Ambos incluem AS228P-A. São referências da família do CLP, com o código completo da unidade ainda a confirmar |
+| [Manual de integração AS228T](datasheets/Manual_Modbus_TCP_CANopen_AS228T_Mecanum.pdf) | `MAN-AS228T-CANOPEN-001`, rev. 1.0, marcado como uso interno. Inclui exemplos de rede e um mapa de referência para AS228T. O projeto vigente e o mapa do AS228P instalado continuam pendentes |
+| [Manual do conjunto Mecanum](datasheets/Mecanum%20Wheel%20User%20Manual%202023.11.30.pdf) | Modelo `TZMW04-100-20-C`. Descreve modos CANopen, objetos e encoder. A equivalência com os quatro conjuntos do AMR e o arquivo EDS ainda precisam de confirmação |
+| [Guia de Node ID](datasheets/can-nodeid-guide.pdf) | Nota de parametrização CANopen. Os IDs configurados no AMR ainda precisam ser conferidos no projeto da automação |
+
+O manual do Schmersal SRB 301MC permanece referenciado pelo link do fabricante
+na seção de controle industrial e potência.
 
 ## O que já estava encaminhado
 

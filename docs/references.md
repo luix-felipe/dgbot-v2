@@ -556,7 +556,7 @@ As referências complementam, sem alterar, os [contratos locais](contracts.md):
    e apenas SLAM **ou** AMCL como autoridade de `map → odom`;
 5. preservar o caminho industrial documentado em
    [comunicação industrial](architecture/industrial.md): NUC → Modbus TCP →
-   Delta AS228T → CANopen/CiA 402 → drives. UART/STM32 e CAN genérico dos
+   Delta AS228P → CANopen/CiA 402 → drives. UART/STM32 e CAN genérico dos
    exemplos não aprovam mapas, comandos ou limites do AMR físico;
 6. manter a Sprint 12 somente leitura até validação física e autorização
    apropriadas; exemplos externos não aprovam acionamento nem segurança NR-12.

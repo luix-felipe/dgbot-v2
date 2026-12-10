@@ -1,16 +1,37 @@
 # Gate 14A inventory, not runtime configuration or an approved physical map.
 schema_version: 1
-review_date: '2026-10-28'
-source: 'Modelos informados pelo responsável nesta sessão; detalhes a confirmar.'
+review_date: '2026-12-02'
+source: 'Modelos informados em 28/10/2026. Foto da etiqueta do LiDAR recebida em 27/11/2026.'
 physical_release: false
 bench_torque_isolation_approved: false
 lidar:
   model: OLEI LR-1BS5H
   model_reported_by_owner: true
+  model_verified_by_photo: true
+  datasheet_document: DSEN-LR-1BS5H-202304
+  datasheet_path: docs/datasheets/LR-1BS5H-DATASHEET.pdf
+  series_manual_reference_path: docs/datasheets/LR-1BS_MANUAL.pdf
+  xh_quick_start_reference_path: docs/datasheets/20240416081751_7883.pdf
+  family_protocol_reference_path: docs/datasheets/20240416082058_5048.pdf
   manual_protocol_revision: null
   firmware: null
   driver_release: null
-  packet_capture_reviewed: false
+  partial_datagram_header_review:
+    date: '2026-12-02'
+    datagrams: 5
+    udp_payload_size_bytes: 1240
+    observed_payload_prefix_bytes: 22
+    frame_identifier: '0xFEF0010F'
+    protocol_version: '0x0200'
+    reported_model_code: LR-1BS5
+  packet_capture_reviewed: true
+  offline_datagram_decode:
+    date: '2026-12-02'
+    datagrams: 40
+    decoded_without_error: 40
+    complete_turns_observed: 3
+    rays_per_complete_turn: 1600
+    rays_in_270_degree_window: 1201
   mounting_calibration: null
 camera:
   model: RealSense D455

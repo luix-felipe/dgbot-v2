@@ -124,6 +124,11 @@ pendências. A entrega parcial de 14B acrescenta monitor C++, preflight e replay
 [validação de sensores](../validation/sensors.md). A entrada `real_sensors`
 recusa execução antes de iniciar nós; não existe fallback para a fixture.
 
+`olei_packet` decodifica em memória o formato de referência OLEI v2.0. A
+biblioteca separa a leitura de bytes da futura montagem do `LaserScan` e do
+relógio ROS. Seu aceite usa datagramas sintéticos.
+[Parser offline](../validation/sensors.md#parser-offline-do-lidar-olei).
+
 Confirmar documentação/versões/perfis das unidades e avaliar a IMU integrada da D455.
 A proposta de TF físico deixa montagem no chassi com o URDF e extrínsecas
 internas calibradas da câmera com o driver, sem duplicação. O frame nativo
