@@ -1,0 +1,50 @@
+[0.017s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.022s]    Site: dgbot-NUC11TNHi7
+[0.023s]    Build name: (empty)
+[0.023s]  Add coverage exclude regular expressions.
+[0.023s] Create new tag: 20261127-1410 - Experimental
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.023s] Constructing a list of tests
+[0.023s] Done constructing a list of tests
+[0.023s] Updating test list for fixtures
+[0.023s] Added 0 tests to meet fixture requirements
+[0.023s] Checking test dependency graph...
+[0.023s] Checking test dependency graph end
+[0.023s] test 4
+[0.023s]     Start 4: test_autonomy_runtime
+[0.023s] 
+[0.024s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+[0.024s] 4: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.024s] 4: Test timeout computed to be: 240
+[0.066s] 4: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+[0.066s] 4:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml --junit-prefix=dgbot_navigation
+[0.357s] 4: ============================= test session starts ==============================
+[0.357s] 4: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.361s] 4: cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache
+[0.361s] 4: rootdir: /home/dgbot/dgbot-v2
+[0.361s] 4: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.885s] 4: collected 29 items
+[0.885s] 4: 
+[6.082s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py . [  3%]
+[129.805s] 4: ............................                                             [100%]
+[129.805s] 4: 
+[129.806s] 4: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml -
+[129.806s] 4: ======================== 29 passed in 129.45s (0:02:09) ========================
+[130.005s] 4: -- run_test.py: return code 0
+[130.005s] 4: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml'
+[130.020s] 1/1 Test #4: test_autonomy_runtime ............   Passed  130.00 sec
+[130.020s] 
+[130.020s] The following tests passed:
+[130.020s] 	test_autonomy_runtime
+[130.020s] 
+[130.020s] 100% tests passed, 0 tests failed out of 1
+[130.020s] 
+[130.020s] Label Time Summary:
+[130.021s] pytest    = 130.00 sec*proc (1 test)
+[130.021s] 
+[130.021s] Total Test time (real) = 130.00 sec
+[130.024s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation' returned '0': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$

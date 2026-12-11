@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/rgbd_point_cloud_corrector" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/sensors_health_monitor" "TARGETS" "rgbd_point_cloud_corrector" "sensors_health_monitor" "DESTINATION" "lib/dgbot_sensors")

@@ -1,0 +1,66 @@
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/xml/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml: 10 tests, 0 errors, 4 failures, 0 skipped
+- dgbot_bringup.src.system.bringup.validation.test_bringup_runtime test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+  <<< failure message
+    AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+    assert 0 is None
+     +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>>()
+     +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>.poll
+  >>>
+- dgbot_bringup.src.system.bringup.validation.test_bringup_runtime test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+  <<< failure message
+    AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+    assert 0 is None
+     +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>>()
+     +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>.poll
+  >>>
+- dgbot_bringup.src.system.bringup.validation.test_bringup_runtime test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+  <<< failure message
+    AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+    assert 0 is None
+     +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>>()
+     +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>.poll
+  >>>
+- dgbot_bringup.src.system.bringup.validation.test_bringup_runtime test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+  <<< failure message
+    AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+    assert 0 is None
+     +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>>()
+     +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>.poll
+  >>>
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/xml/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml: 2 tests, 0 errors, 2 failures, 0 skipped
+- dgbot_localization.src.autonomy.localization.validation.test_localization_runtime test_sprint7_trajectories
+  <<< failure message
+    AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+  >>>
+- dgbot_localization.src.autonomy.localization.validation.test_localization_runtime test_sprint7_faults_and_restart
+  <<< failure message
+    AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+  >>>
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/xml/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml: 3 tests, 0 errors, 3 failures, 0 skipped
+- dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime test_mapping_closed_route_export_reload[1]
+  <<< failure message
+    AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+  >>>
+- dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime test_mapping_closed_route_export_reload[2]
+  <<< failure message
+    AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+  >>>
+- dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime test_tf_probe_rejects_duplicate_authorities
+  <<< failure message
+    AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+  >>>
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/xml/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml: 4 tests, 0 errors, 3 failures, 0 skipped
+- dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime test_aba_mission[0.0]
+  <<< failure message
+    AssertionError: Timeout: ready=False, pose=None, TF=None
+  >>>
+- dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime test_aba_mission[20.0]
+  <<< failure message
+    AssertionError: Timeout: ready=False, pose=None, TF=None
+  >>>
+- dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime test_cancel_scan_loss_obstacle_and_mission_timeout
+  <<< failure message
+    AssertionError: Timeout: ready=False, pose=None, TF=None
+  >>>
+
+Summary: 19 tests, 0 errors, 12 failures, 0 skipped

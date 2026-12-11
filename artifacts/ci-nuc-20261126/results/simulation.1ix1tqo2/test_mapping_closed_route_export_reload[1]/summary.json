@@ -1,0 +1,173 @@
+{
+  "result": "FAIL",
+  "loops": [],
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "localization_faults": [
+    {
+      "component": "dgbot_localization/wheel_odometry",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "9406172609026",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/imu",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "9406172609026",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/ekf_output",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "9406172609026",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/tf_authority",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "active_publishers": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "9406172609026",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/imu",
+      "level": 2,
+      "reason": "arrival_timeout",
+      "sim_s": 0.002,
+      "values": {
+        "message_age_s": "0.000000",
+        "wall_age_s": "1.078870",
+        "received": "true",
+        "valid": "true",
+        "received_stamp_ns": "2000000",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "2000000",
+        "accepted_count": "1",
+        "decision_sequence": "37",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "2000000",
+        "decision_steady_ns": "9409772629983",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/wheel_odometry",
+      "level": 2,
+      "reason": "No messages received",
+      "sim_s": 0.002,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "50",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "2000000",
+        "decision_steady_ns": "9411072584467",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/ekf_output",
+      "level": 2,
+      "reason": "No messages received",
+      "sim_s": 0.002,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "50",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "2000000",
+        "decision_steady_ns": "9411072584467",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/tf_authority",
+      "level": 2,
+      "reason": "No messages received",
+      "sim_s": 0.002,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "active_publishers": "0",
+        "decision_sequence": "50",
+        "monitor_start_steady_ns": "9406063397311",
+        "decision_ros_ns": "2000000",
+        "decision_steady_ns": "9411072584467",
+        "decision_healthy": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "transport": "loopback-only",
+  "ros_domain_id": "44",
+  "intentional_write_probes_rejected": [
+    6,
+    16,
+    23
+  ],
+  "fragmented_tcp_read_passed": true,
+  "physical_io": false,
+  "diagnostic_history": [],
+  "last_mock_status": {
+    "fault": "nominal",
+    "values": {
+      "requests": "4",
+      "write_or_unsupported_requests": "3",
+      "connections": "1",
+      "fc_3": "1",
+      "fc_6": "1",
+      "fc_16": "1",
+      "fc_23": "1"
+    }
+  },
+  "all_managed_processes_exited": true
+}

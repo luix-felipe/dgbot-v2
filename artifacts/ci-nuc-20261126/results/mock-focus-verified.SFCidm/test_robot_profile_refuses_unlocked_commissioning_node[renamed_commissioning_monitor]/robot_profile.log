@@ -1,0 +1,79 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock-focus-verified.SFCidm/test_robot_profile_refuses_unlocked_commissioning_node[renamed_commissioning_monitor]/ros/2026-11-27-09-52-51-736532-dgbot-NUC11TNHi7-73747
+[INFO] [launch]: Default logging verbosity is set to INFO
+DGBOT preflight: {"state": "clear", "requested_domain": 56, "actual_domain": 56, "nodes": ["_dgbot_bringup_preflight", "industrial_test_probe"], "occupied": [], "topics": [], "services": []}
+[INFO] [launch.user]: DGBOT bringup: mode=base, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+[INFO] [system_supervisor-1]: process started with pid [73797]
+[INFO] [command_safety-2]: process started with pid [73798]
+[INFO] [robot_state_publisher-3]: process started with pid [73799]
+[INFO] [ros2_control_node-4]: process started with pid [73800]
+[INFO] [spawner-5]: process started with pid [73801]
+[INFO] [spawner-6]: process started with pid [73802]
+[command_safety-2] [INFO] [1795787575.217337007] [command_safety]: Command safety active: test_source=blocked estop_heartbeat=not-required output=50.0 Hz
+[ros2_control_node-4] [INFO] [1795787575.226767049] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[robot_state_publisher-3] [INFO] [1795787575.228555753] [robot_state_publisher]: Robot initialized
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [spawner-6]: sending signal 'SIGINT' to process[spawner-6]
+[INFO] [spawner-5]: sending signal 'SIGINT' to process[spawner-5]
+[INFO] [ros2_control_node-4]: sending signal 'SIGINT' to process[ros2_control_node-4]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+[ERROR] [spawner-5]: process has died [pid 73801, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 30.0 --ros-args'].
+[INFO] [system_supervisor-1]: sending signal 'SIGINT' to process[system_supervisor-1]
+[ros2_control_node-4] [INFO] [1795787575.231331608] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[system_supervisor-1] [INFO] [1795787575.231337358] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1795787575.231351080] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[spawner-5] Traceback (most recent call last):
+[spawner-5]   File "/opt/ros/jazzy/lib/controller_manager/spawner", line 10, in <module>
+[spawner-5]     from importlib.metadata import distribution
+[spawner-5]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 19, in <module>
+[spawner-5]     from . import _adapters, _meta
+[spawner-5]   File "/usr/lib/python3.12/importlib/metadata/_adapters.py", line 5, in <module>
+[spawner-5]     import email.message
+[spawner-5]   File "/usr/lib/python3.12/email/message.py", line 15, in <module>
+[spawner-5]     from email import utils
+[spawner-5]   File "/usr/lib/python3.12/email/utils.py", line 33, in <module>
+[spawner-5]     from email._parseaddr import quote
+[spawner-5]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+[spawner-5]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+[spawner-5]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+[spawner-5]   File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+[spawner-5]   File "<frozen importlib._bootstrap_external>", line 1087, in get_code
+[spawner-5]   File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+[spawner-5] KeyboardInterrupt
+[command_safety-2] [INFO] [1795787575.231468918] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[spawner-6] Traceback (most recent call last):
+[spawner-6]   File "/opt/ros/jazzy/lib/controller_manager/spawner", line 10, in <module>
+[spawner-6]     from importlib.metadata import distribution
+[spawner-6]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 19, in <module>
+[spawner-6]     from . import _adapters, _meta
+[spawner-6]   File "/usr/lib/python3.12/importlib/metadata/_adapters.py", line 5, in <module>
+[spawner-6]     import email.message
+[spawner-6]   File "/usr/lib/python3.12/email/message.py", line 15, in <module>
+[spawner-6]     from email import utils
+[spawner-6]   File "/usr/lib/python3.12/email/utils.py", line 33, in <module>
+[spawner-6]     from email._parseaddr import quote
+[spawner-6]   File "/usr/lib/python3.12/email/_parseaddr.py", line 16, in <module>
+[robot_state_publisher-3] terminate called after throwing an instance of 'rclcpp::exceptions::RCLError'
+[robot_state_publisher-3]   what():  could not create subscription: rcl node's context is invalid, at ./src/rcl/node.c:404
+[ros2_control_node-4] terminate called after throwing an instance of 'rclcpp::exceptions::RCLError'
+[ros2_control_node-4]   what():  could not create publisher: rcl node's context is invalid, at ./src/rcl/node.c:404
+[ros2_control_node-4] Stack trace (most recent call last):
+[spawner-6]     import time, calendar
+[spawner-6]   File "/usr/lib/python3.12/calendar.py", line 59, in <module>
+[spawner-6]     class Month(IntEnum):
+[spawner-6]   File "/usr/lib/python3.12/enum.py", line 596, in __new__
+[spawner-6]   File "/usr/lib/python3.12/enum.py", line 287, in __set_name__
+[spawner-6]     enum_member.__init__(*args)
+[spawner-6]   File "/usr/lib/python3.12/enum.py", line 1185, in __init__
+[spawner-6]     def __init__(self, *args, **kwds):
+[spawner-6] 
+[spawner-6] KeyboardInterrupt
+[spawner-6] Error calling __set_name__ on '_proto_member' instance 'DECEMBER' in 'Month'
+[ros2_control_node-4] [INFO] [1795787575.236680503] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[command_safety-2] [INFO] [1795787575.237985929] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[system_supervisor-1] [INFO] [1795787575.238755672] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[system_supervisor-1] [FATAL] [1795787575.242109828] [system_supervisor]: Couldn't initialize rcl timer handle: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:67
+[ERROR] [spawner-6]: process has died [pid 73802, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner mecanum_drive_controller --controller-manager /controller_manager --controller-manager-timeout 30.0 --controller-ros-args --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true --ros-args'].
+[ros2_control_node-4] #21   Object "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", at 0xffffffffffffffff, in 
+[INFO] [command_safety-2]: process has finished cleanly [pid 73798]
+[ERROR] [system_supervisor-1]: process has died [pid 73797, exit code 1, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/dgbot_bringup/system_supervisor --ros-args -r __node:=system_supervisor --params-file /tmp/launch_params_ct1z3kj4'].

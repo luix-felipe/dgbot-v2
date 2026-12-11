@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_environment_hooks/local_setup.bash

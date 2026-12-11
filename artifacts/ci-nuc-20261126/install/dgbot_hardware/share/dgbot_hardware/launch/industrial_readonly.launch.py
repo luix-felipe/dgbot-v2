@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/src/robot/hardware/launch/industrial_readonly.launch.py

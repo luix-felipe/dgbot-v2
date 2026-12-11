@@ -1,0 +1,4 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.h75nc6wq/test_robot_profile_refuses_unlocked_commissioning_node[plc_monitor]/ros/2026-11-26-10-07-19-416729-dgbot-NUC11TNHi7-80575
+[INFO] [launch]: Default logging verbosity is set to INFO
+DGBOT preflight: {"state": "occupied", "requested_domain": 177, "actual_domain": 177, "nodes": ["_dgbot_bringup_preflight", "industrial_test_probe", "plc_monitor"], "occupied": ["plc_monitor"], "topics": [], "services": ["/hardware/plc/health"]}
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Robot graph already occupied: nodes=['plc_monitor'], topics=[], services=['/hardware/plc/health']

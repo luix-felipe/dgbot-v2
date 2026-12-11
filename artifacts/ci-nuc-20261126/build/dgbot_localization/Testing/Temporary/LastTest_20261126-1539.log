@@ -1,0 +1,108 @@
+Start testing: Nov 26 11:39 -04
+----------------------------------------------------------
+12/13 Testing: test_localization_runtime
+12/13 Test: test_localization_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--junit-prefix=dgbot_localization"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+"test_localization_runtime" start time: Nov 26 11:39 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 2 items
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py . [ 50%]
+.                                                                        [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml -
+========================= 2 passed in 80.86s (0:01:20) =========================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml'
+<end of output>
+Test time =  81.37 sec
+----------------------------------------------------------
+Test Passed.
+"test_localization_runtime" end time: Nov 26 11:40 -04
+"test_localization_runtime" time elapsed: 00:01:21
+----------------------------------------------------------
+
+13/13 Testing: test_mapping_runtime
+13/13 Test: test_mapping_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--junit-prefix=dgbot_localization"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+"test_mapping_runtime" start time: Nov 26 11:40 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py . [ 33%]
+.F                                                                       [100%]
+
+=================================== FAILURES ===================================
+_________________ test_tf_probe_rejects_duplicate_authorities __________________
+
+rig = <test_mapping_runtime.Rig object at 0x7882dc8609b0>
+
+    def test_tf_probe_rejects_duplicate_authorities(rig):
+        observer = rig.start('tf_duplicate', [
+            'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+        ])
+        publishers = [rig.probe.create_publisher(TFMessage, '/tf', 10) for _ in range(2)]
+        rig.probe.wait(lambda: all(pub.get_subscription_count() >= 2 for pub in publishers))
+        transform = TransformStamped()
+        transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
+        transform.transform.rotation.w = 1.0
+        for publisher in publishers:
+            publisher.publish(TFMessage(transforms=[transform]))
+>       rig.probe.wait(lambda: observer.poll() is not None)
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_mapping_runtime.Probe object at 0x7882e17b6450>
+predicate = <function test_tf_probe_rejects_duplicate_authorities.<locals>.<lambda> at 0x7882dc401e40>
+timeout = 30
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+>       raise AssertionError(
+            f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+            f'healthy={self.healthy}, TF={self.transform() is not None}, '
+            f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_tf_probe_rejects_duplicate_authorities
+=================== 1 failed, 2 passed in 424.27s (0:07:04) ====================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml'
+<end of output>
+Test time = 424.75 sec
+----------------------------------------------------------
+Test Failed.
+"test_mapping_runtime" end time: Nov 26 11:47 -04
+"test_mapping_runtime" time elapsed: 00:07:04
+----------------------------------------------------------
+
+End testing: Nov 26 11:47 -04
+
+pytest = 506.12 sec*proc
+

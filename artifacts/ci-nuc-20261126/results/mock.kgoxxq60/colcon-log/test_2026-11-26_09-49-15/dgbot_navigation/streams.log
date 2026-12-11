@@ -1,0 +1,304 @@
+[0.016s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s]    Site: dgbot-NUC11TNHi7
+[0.023s]    Build name: (empty)
+[0.023s]  Add coverage exclude regular expressions.
+[0.023s] Create new tag: 20261126-1352 - Experimental
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.024s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.024s] Constructing a list of tests
+[0.024s] Done constructing a list of tests
+[0.024s] Updating test list for fixtures
+[0.024s] Added 0 tests to meet fixture requirements
+[0.024s] Checking test dependency graph...
+[0.024s] Checking test dependency graph end
+[0.024s] test 4
+[0.024s]     Start 4: test_autonomy_runtime
+[0.024s] 
+[0.024s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+[0.024s] 4: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.024s] 4: Test timeout computed to be: 240
+[0.079s] 4: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+[0.079s] 4:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml --junit-prefix=dgbot_navigation
+[0.324s] 4: ============================= test session starts ==============================
+[0.324s] 4: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.328s] 4: cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache
+[0.328s] 4: rootdir: /home/dgbot/dgbot-v2
+[0.329s] 4: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.804s] 4: collected 29 items
+[0.804s] 4: 
+[14.769s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py F [  3%]
+[148.117s] 4: ...........FFF..............                                             [100%]
+[148.118s] 4: 
+[148.119s] 4: =================================== FAILURES ===================================
+[148.119s] 4: __________________ test_explicit_start_aba_and_terminal_zero ___________________
+[148.119s] 4: 
+[148.119s] 4: rig = <test_autonomy_runtime.Rig object at 0x715c98444560>
+[148.119s] 4: 
+[148.120s] 4:     def test_explicit_start_aba_and_terminal_zero(rig):
+[148.120s] 4:         rig.server(); rig.goal_hold = 0.35
+[148.120s] 4:         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
+[148.120s] 4:             rig.wait(lambda: rig.lease is not None and rig.status is not None)
+[148.120s] 4:             assert not rig.ready and rig.active_goals == 0
+[148.120s] 4:             rig.call('mission/start', Trigger.Request(), success=False)
+[148.120s] 4:             rig.call('set_enabled', SetBool.Request(data=True)); rig.wait(lambda: rig.ready)
+[148.120s] 4:             rig.call('mission/start', Trigger.Request())
+[148.121s] 4: >           rig.wait(rig.moving)
+[148.121s] 4: 
+[148.121s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:310: 
+[148.121s] 4: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[148.121s] 4: 
+[148.121s] 4: self = <test_autonomy_runtime.Rig object at 0x715c98444560>
+[148.121s] 4: predicate = <bound method Rig.moving of <test_autonomy_runtime.Rig object at 0x715c98444560>>
+[148.121s] 4: timeout = 10, feed = True
+[148.121s] 4: 
+[148.121s] 4:     def wait(self, predicate, timeout=10, feed=True):
+[148.121s] 4:         deadline = time.monotonic()+timeout
+[148.122s] 4:         while time.monotonic() < deadline:
+[148.122s] 4:             if feed:
+[148.122s] 4:                 self.tick()
+[148.122s] 4:             if predicate():
+[148.122s] 4:                 return
+[148.122s] 4:             time.sleep(0.025)
+[148.122s] 4: >       raise AssertionError(f'Timeout: ready={self.ready}, status={self.status}')
+[148.122s] 4: E       AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='waiting_for_new_intent_timeout', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='waiting_for_new_intent_timeout'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+[148.122s] 4: 
+[148.123s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:131: AssertionError
+[148.123s] 4: _ test_deadline_fault_survives_rejected_cancel_and_late_success[goal_deadline] _
+[148.123s] 4: 
+[148.123s] 4: rig = <test_autonomy_runtime.Rig object at 0x715c941ceb40>, deadline = 'goal'
+[148.123s] 4: goal_timeout = 0.6, mission_timeout = 3.0, hold = 1.2, goals = 1
+[148.123s] 4: 
+[148.123s] 4:     @pytest.mark.parametrize('deadline,goal_timeout,mission_timeout,hold,goals', [
+[148.123s] 4:         ('goal', 0.6, 3.0, 1.2, 1),
+[148.123s] 4:         ('mission', 1.2, 1.5, 0.9, 2),
+[148.123s] 4:     ], ids=['goal_deadline', 'whole_mission_deadline'])
+[148.123s] 4:     def test_deadline_fault_survives_rejected_cancel_and_late_success(
+[148.123s] 4:             rig, deadline, goal_timeout, mission_timeout, hold, goals):
+[148.123s] 4:         rig.goal_hold = hold; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.123s] 4:         params = {'goal_timeout': goal_timeout, 'mission_timeout': mission_timeout}
+[148.124s] 4:         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner', params):
+[148.124s] 4:             rig.start_mission(); rig.wait(rig.moving)
+[148.124s] 4:             rig.wait(lambda: rig.lease.status[0].message == 'FAULT')
+[148.124s] 4:             assert rig.accepted_total == goals, f'Wrong deadline triggered: {deadline}'
+[148.124s] 4:             rig.wait(lambda: rig.cancel_requests >= 1)
+[148.124s] 4:             intents = rig.intent_count
+[148.124s] 4:             rig.wait(lambda: rig.intent_count > intents+2)
+[148.124s] 4:             rig.wait(lambda: rig.completed_total == goals)
+[148.124s] 4:             rig.assert_terminal('FAULT')
+[148.124s] 4:             assert rig.canceled_total == 0 and rig.requested_total == goals
+[148.124s] 4: >           assert rig.status.message == 'mission_reported_failure'
+[148.124s] 4: E           AssertionError: assert 'intent_expired' == 'mission_reported_failure'
+[148.124s] 4: E             - mission_reported_failure
+[148.124s] 4: E             + intent_expired
+[148.124s] 4: 
+[148.125s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:459: AssertionError
+[148.125s] 4: _ test_deadline_fault_survives_rejected_cancel_and_late_success[whole_mission_deadline] _
+[148.125s] 4: 
+[148.125s] 4: rig = <test_autonomy_runtime.Rig object at 0x715c94280650>, deadline = 'mission'
+[148.125s] 4: goal_timeout = 1.2, mission_timeout = 1.5, hold = 0.9, goals = 2
+[148.125s] 4: 
+[148.125s] 4:     @pytest.mark.parametrize('deadline,goal_timeout,mission_timeout,hold,goals', [
+[148.125s] 4:         ('goal', 0.6, 3.0, 1.2, 1),
+[148.125s] 4:         ('mission', 1.2, 1.5, 0.9, 2),
+[148.125s] 4:     ], ids=['goal_deadline', 'whole_mission_deadline'])
+[148.125s] 4:     def test_deadline_fault_survives_rejected_cancel_and_late_success(
+[148.125s] 4:             rig, deadline, goal_timeout, mission_timeout, hold, goals):
+[148.125s] 4:         rig.goal_hold = hold; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.125s] 4:         params = {'goal_timeout': goal_timeout, 'mission_timeout': mission_timeout}
+[148.125s] 4:         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner', params):
+[148.125s] 4:             rig.start_mission(); rig.wait(rig.moving)
+[148.125s] 4:             rig.wait(lambda: rig.lease.status[0].message == 'FAULT')
+[148.125s] 4: >           assert rig.accepted_total == goals, f'Wrong deadline triggered: {deadline}'
+[148.125s] 4: E           AssertionError: Wrong deadline triggered: mission
+[148.125s] 4: E           assert 1 == 2
+[148.126s] 4: E            +  where 1 = <test_autonomy_runtime.Rig object at 0x715c94280650>.accepted_total
+[148.126s] 4: 
+[148.126s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:452: AssertionError
+[148.126s] 4: _ test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success __
+[148.126s] 4: 
+[148.126s] 4: rig = <test_autonomy_runtime.Rig object at 0x715c942833b0>
+[148.126s] 4: 
+[148.126s] 4:     def test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success(rig):
+[148.126s] 4:         rig.goal_hold = 1.2; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.126s] 4:         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
+[148.126s] 4: >           rig.start_mission(); rig.wait(rig.moving)
+[148.126s] 4: 
+[148.126s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:465: 
+[148.126s] 4: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[148.126s] 4: 
+[148.126s] 4: self = <test_autonomy_runtime.Rig object at 0x715c942833b0>
+[148.126s] 4: predicate = <bound method Rig.moving of <test_autonomy_runtime.Rig object at 0x715c942833b0>>
+[148.126s] 4: timeout = 10, feed = True
+[148.126s] 4: 
+[148.126s] 4:     def wait(self, predicate, timeout=10, feed=True):
+[148.126s] 4:         deadline = time.monotonic()+timeout
+[148.126s] 4:         while time.monotonic() < deadline:
+[148.127s] 4:             if feed:
+[148.127s] 4:                 self.tick()
+[148.127s] 4:             if predicate():
+[148.127s] 4:                 return
+[148.127s] 4:             time.sleep(0.025)
+[148.127s] 4: >       raise AssertionError(f'Timeout: ready={self.ready}, status={self.status}')
+[148.127s] 4: E       AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='waiting_for_new_intent_timeout', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='waiting_for_new_intent_timeout'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+[148.127s] 4: 
+[148.127s] 4: ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:131: AssertionError
+[148.127s] 4: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml -
+[148.127s] 4: =========================== short test summary info ============================
+[148.127s] 4: FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_explicit_start_aba_and_terminal_zero
+[148.127s] 4: FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_deadline_fault_survives_rejected_cancel_and_late_success[goal_deadline]
+[148.127s] 4: FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_deadline_fault_survives_rejected_cancel_and_late_success[whole_mission_deadline]
+[148.127s] 4: FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success
+[148.127s] 4: =================== 4 failed, 25 passed in 147.80s (0:02:27) ===================
+[148.328s] 4: -- run_test.py: return code 1
+[148.328s] 4: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml'
+[148.339s] 1/1 Test #4: test_autonomy_runtime ............***Failed  148.32 sec
+[148.339s] -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+[148.340s]  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml --junit-prefix=dgbot_navigation
+[148.340s] ============================= test session starts ==============================
+[148.340s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[148.340s] cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache
+[148.340s] rootdir: /home/dgbot/dgbot-v2
+[148.340s] plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[148.340s] collected 29 items
+[148.340s] 
+[148.340s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py F [  3%]
+[148.340s] ...........FFF..............                                             [100%]
+[148.340s] 
+[148.340s] =================================== FAILURES ===================================
+[148.340s] __________________ test_explicit_start_aba_and_terminal_zero ___________________
+[148.340s] 
+[148.341s] rig = <test_autonomy_runtime.Rig object at 0x715c98444560>
+[148.341s] 
+[148.341s]     def test_explicit_start_aba_and_terminal_zero(rig):
+[148.341s]         rig.server(); rig.goal_hold = 0.35
+[148.341s]         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
+[148.341s]             rig.wait(lambda: rig.lease is not None and rig.status is not None)
+[148.341s]             assert not rig.ready and rig.active_goals == 0
+[148.341s]             rig.call('mission/start', Trigger.Request(), success=False)
+[148.341s]             rig.call('set_enabled', SetBool.Request(data=True)); rig.wait(lambda: rig.ready)
+[148.342s]             rig.call('mission/start', Trigger.Request())
+[148.342s] >           rig.wait(rig.moving)
+[148.342s] 
+[148.342s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:310: 
+[148.342s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[148.342s] 
+[148.342s] self = <test_autonomy_runtime.Rig object at 0x715c98444560>
+[148.343s] predicate = <bound method Rig.moving of <test_autonomy_runtime.Rig object at 0x715c98444560>>
+[148.343s] timeout = 10, feed = True
+[148.343s] 
+[148.343s]     def wait(self, predicate, timeout=10, feed=True):
+[148.343s]         deadline = time.monotonic()+timeout
+[148.343s]         while time.monotonic() < deadline:
+[148.343s]             if feed:
+[148.344s]                 self.tick()
+[148.344s]             if predicate():
+[148.344s]                 return
+[148.344s]             time.sleep(0.025)
+[148.344s] >       raise AssertionError(f'Timeout: ready={self.ready}, status={self.status}')
+[148.344s] E       AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='waiting_for_new_intent_timeout', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='waiting_for_new_intent_timeout'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+[148.345s] 
+[148.345s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:131: AssertionError
+[148.345s] _ test_deadline_fault_survives_rejected_cancel_and_late_success[goal_deadline] _
+[148.345s] 
+[148.345s] rig = <test_autonomy_runtime.Rig object at 0x715c941ceb40>, deadline = 'goal'
+[148.345s] goal_timeout = 0.6, mission_timeout = 3.0, hold = 1.2, goals = 1
+[148.346s] 
+[148.346s]     @pytest.mark.parametrize('deadline,goal_timeout,mission_timeout,hold,goals', [
+[148.346s]         ('goal', 0.6, 3.0, 1.2, 1),
+[148.346s]         ('mission', 1.2, 1.5, 0.9, 2),
+[148.346s]     ], ids=['goal_deadline', 'whole_mission_deadline'])
+[148.346s]     def test_deadline_fault_survives_rejected_cancel_and_late_success(
+[148.346s]             rig, deadline, goal_timeout, mission_timeout, hold, goals):
+[148.346s]         rig.goal_hold = hold; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.346s]         params = {'goal_timeout': goal_timeout, 'mission_timeout': mission_timeout}
+[148.347s]         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner', params):
+[148.347s]             rig.start_mission(); rig.wait(rig.moving)
+[148.347s]             rig.wait(lambda: rig.lease.status[0].message == 'FAULT')
+[148.347s]             assert rig.accepted_total == goals, f'Wrong deadline triggered: {deadline}'
+[148.347s]             rig.wait(lambda: rig.cancel_requests >= 1)
+[148.347s]             intents = rig.intent_count
+[148.347s]             rig.wait(lambda: rig.intent_count > intents+2)
+[148.347s]             rig.wait(lambda: rig.completed_total == goals)
+[148.347s]             rig.assert_terminal('FAULT')
+[148.347s]             assert rig.canceled_total == 0 and rig.requested_total == goals
+[148.347s] >           assert rig.status.message == 'mission_reported_failure'
+[148.347s] E           AssertionError: assert 'intent_expired' == 'mission_reported_failure'
+[148.348s] E             - mission_reported_failure
+[148.348s] E             + intent_expired
+[148.348s] 
+[148.348s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:459: AssertionError
+[148.348s] _ test_deadline_fault_survives_rejected_cancel_and_late_success[whole_mission_deadline] _
+[148.348s] 
+[148.348s] rig = <test_autonomy_runtime.Rig object at 0x715c94280650>, deadline = 'mission'
+[148.348s] goal_timeout = 1.2, mission_timeout = 1.5, hold = 0.9, goals = 2
+[148.348s] 
+[148.348s]     @pytest.mark.parametrize('deadline,goal_timeout,mission_timeout,hold,goals', [
+[148.348s]         ('goal', 0.6, 3.0, 1.2, 1),
+[148.348s]         ('mission', 1.2, 1.5, 0.9, 2),
+[148.349s]     ], ids=['goal_deadline', 'whole_mission_deadline'])
+[148.349s]     def test_deadline_fault_survives_rejected_cancel_and_late_success(
+[148.349s]             rig, deadline, goal_timeout, mission_timeout, hold, goals):
+[148.349s]         rig.goal_hold = hold; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.349s]         params = {'goal_timeout': goal_timeout, 'mission_timeout': mission_timeout}
+[148.349s]         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner', params):
+[148.349s]             rig.start_mission(); rig.wait(rig.moving)
+[148.349s]             rig.wait(lambda: rig.lease.status[0].message == 'FAULT')
+[148.349s] >           assert rig.accepted_total == goals, f'Wrong deadline triggered: {deadline}'
+[148.349s] E           AssertionError: Wrong deadline triggered: mission
+[148.349s] E           assert 1 == 2
+[148.349s] E            +  where 1 = <test_autonomy_runtime.Rig object at 0x715c94280650>.accepted_total
+[148.349s] 
+[148.350s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:452: AssertionError
+[148.350s] _ test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success __
+[148.350s] 
+[148.350s] rig = <test_autonomy_runtime.Rig object at 0x715c942833b0>
+[148.350s] 
+[148.350s]     def test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success(rig):
+[148.350s]         rig.goal_hold = 1.2; rig.cancel_response = CancelResponse.REJECT; rig.server()
+[148.350s]         with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
+[148.350s] >           rig.start_mission(); rig.wait(rig.moving)
+[148.350s] 
+[148.350s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:465: 
+[148.350s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[148.351s] 
+[148.351s] self = <test_autonomy_runtime.Rig object at 0x715c942833b0>
+[148.351s] predicate = <bound method Rig.moving of <test_autonomy_runtime.Rig object at 0x715c942833b0>>
+[148.351s] timeout = 10, feed = True
+[148.351s] 
+[148.351s]     def wait(self, predicate, timeout=10, feed=True):
+[148.351s]         deadline = time.monotonic()+timeout
+[148.351s]         while time.monotonic() < deadline:
+[148.351s]             if feed:
+[148.351s]                 self.tick()
+[148.351s]             if predicate():
+[148.351s]                 return
+[148.352s]             time.sleep(0.025)
+[148.352s] >       raise AssertionError(f'Timeout: ready={self.ready}, status={self.status}')
+[148.352s] E       AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='waiting_for_new_intent_timeout', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='waiting_for_new_intent_timeout'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+[148.352s] 
+[148.352s] ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:131: AssertionError
+[148.352s] - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml -
+[148.352s] =========================== short test summary info ============================
+[148.352s] FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_explicit_start_aba_and_terminal_zero
+[148.352s] FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_deadline_fault_survives_rejected_cancel_and_late_success[goal_deadline]
+[148.352s] FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_deadline_fault_survives_rejected_cancel_and_late_success[whole_mission_deadline]
+[148.352s] FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_cancel_request_is_not_stop_confirmation_or_permission_for_late_success
+[148.352s] =================== 4 failed, 25 passed in 147.80s (0:02:27) ===================
+[148.353s] -- run_test.py: return code 1
+[148.353s] -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml'
+[148.353s] 
+[148.353s] 
+[148.353s] 0% tests passed, 1 tests failed out of 1
+[148.353s] 
+[148.353s] Label Time Summary:
+[148.353s] pytest    = 148.32 sec*proc (1 test)
+[148.353s] 
+[148.353s] Total Test time (real) = 148.32 sec
+[148.353s] 
+[148.353s] The following tests FAILED:
+[148.353s] 	  4 - test_autonomy_runtime (Failed)
+[148.354s] Errors while running CTest
+[148.354s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation' returned '8': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$

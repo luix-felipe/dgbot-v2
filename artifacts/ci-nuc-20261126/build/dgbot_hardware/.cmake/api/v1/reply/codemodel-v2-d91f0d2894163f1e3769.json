@@ -1,0 +1,229 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-RelWithDebInfo-63dab6517a1b6cd5ff51.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-RelWithDebInfo-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						2,
+						3
+					]
+				}
+			],
+			"name" : "RelWithDebInfo",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "dgbot_hardware",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "dgbot_hardware_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dgbot_hardware_uninstall-RelWithDebInfo-e244e2eee21c06410c76.json",
+					"name" : "dgbot_hardware_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "dgbot_system::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dgbot_system-RelWithDebInfo-529bfd820aff81b8d007.json",
+					"name" : "dgbot_system",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-RelWithDebInfo-2531794a31e880903686.json",
+					"name" : "gtest",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-RelWithDebInfo-29018f2de8072ef738f7.json",
+					"name" : "gtest_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "industrial_readonly::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-industrial_readonly-RelWithDebInfo-f64073238638c2e89649.json",
+					"name" : "industrial_readonly",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "motion_validator::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-motion_validator-RelWithDebInfo-53a287dc18249a5abbb5.json",
+					"name" : "motion_validator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "plc_mock_server::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-plc_mock_server-RelWithDebInfo-9aa143db080ef2909ab2.json",
+					"name" : "plc_mock_server",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "plc_monitor::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-plc_monitor-RelWithDebInfo-5e6cd1bd371da45704b4.json",
+					"name" : "plc_monitor",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_dgbot_system_runtime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_dgbot_system_runtime-RelWithDebInfo-3aca588e289d8709e195.json",
+					"name" : "test_dgbot_system_runtime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_industrial_map::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_industrial_map-RelWithDebInfo-3b73ba6a4077ff94b148.json",
+					"name" : "test_industrial_map",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_motion_expectations::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_motion_expectations-RelWithDebInfo-29676617639085edace6.json",
+					"name" : "test_motion_expectations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_traction::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_traction-RelWithDebInfo-7ef12e9f0fa2c5ea49d7.json",
+					"name" : "test_traction",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_traction_runtime::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_traction_runtime-RelWithDebInfo-0bca41db606f8c07f3b1.json",
+					"name" : "test_traction_runtime",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "traction::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-traction-RelWithDebInfo-4affe223ac88d340f91a.json",
+					"name" : "traction",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "traction_fixture::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-traction_fixture-RelWithDebInfo-f591b971bc34f72840f0.json",
+					"name" : "traction_fixture",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-RelWithDebInfo-0e56121cf409f8e5531f.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware",
+		"source" : "/home/dgbot/dgbot-v2/src/robot/hardware"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

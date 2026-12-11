@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261126-1720-Experimental"
+	Name="dgbot-NUC11TNHi7"
+	Generator="ctest-3.28.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="13.3.0"
+	OSName="Linux"
+	Hostname="dgbot-NUC11TNHi7"
+	OSRelease="7.0.0-31-generic"
+	OSVersion="#31~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 10 09:38:02 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="140"
+	ProcessorCacheSize="12288"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="8191"
+	TotalPhysicalMemory="31748"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="2799.61"
+	>
+	<Testing>
+		<StartDateTime>Nov 26 13:20 -04</StartDateTime>
+		<StartTestTime>1795713612</StartTestTime>
+		<TestList>
+			<Test>./test_ekf_replay</Test>
+			<Test>./test_acquisition</Test>
+			<Test>./test_timing_trace</Test>
+			<Test>./test_ekf_config</Test>
+			<Test>./test_localization_launch</Test>
+			<Test>./test_localization_rviz</Test>
+			<Test>./test_localization_health</Test>
+			<Test>./test_harness_timing</Test>
+			<Test>./test_mapping_config</Test>
+			<Test>./test_mapping_bundle</Test>
+			<Test>./test_mapping_runner</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_ekf_replay</Name>
+			<Path>.</Path>
+			<FullName>./test_ekf_replay</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_ekf_replay.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.092971</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_ekf_replay.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 17 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 8 tests from EkfReplay
+[ RUN      ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem
+[       OK ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem (0 ms)
+[ RUN      ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance
+[       OK ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance (3 ms)
+[ RUN      ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion
+[       OK ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion (3 ms)
+[ RUN      ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition
+[       OK ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition (1 ms)
+[ RUN      ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates
+[       OK ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates (1 ms)
+[ RUN      ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData
+[       OK ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData (1 ms)
+[ RUN      ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition
+[       OK ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition (0 ms)
+[ RUN      ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime
+[       OK ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime (0 ms)
+[----------] 8 tests from EkfReplay (11 ms total)
+
+[----------] 9 tests from Synthetic/HolonomicReplay
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc (1 ms)
+[----------] 9 tests from Synthetic/HolonomicReplay (15 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 2 test suites ran. (27 ms total)
+[  PASSED  ] 17 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_acquisition</Name>
+			<Path>.</Path>
+			<FullName>./test_acquisition</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_acquisition.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.0546854</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_acquisition.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Acquisition
+[ RUN      ] Acquisition.RequiresExplicitFiniteDeadlines
+[       OK ] Acquisition.RequiresExplicitFiniteDeadlines (0 ms)
+[ RUN      ] Acquisition.StartsUnknown
+[       OK ] Acquisition.StartsUnknown (0 ms)
+[ RUN      ] Acquisition.AcceptsAdvancingData
+[       OK ] Acquisition.AcceptsAdvancingData (0 ms)
+[ RUN      ] Acquisition.RepeatedStampCannotRefreshArrival
+[       OK ] Acquisition.RepeatedStampCannotRefreshArrival (0 ms)
+[ RUN      ] Acquisition.RegressionCannotResetEpochSilently
+[       OK ] Acquisition.RegressionCannotResetEpochSilently (0 ms)
+[ RUN      ] Acquisition.InvalidContentDoesNotRenewData
+[       OK ] Acquisition.InvalidContentDoesNotRenewData (0 ms)
+[ RUN      ] Acquisition.RejectsStaleFutureAndZeroStamps
+[       OK ] Acquisition.RejectsStaleFutureAndZeroStamps (0 ms)
+[ RUN      ] Acquisition.FrozenRosTimeStillExpiresByWallClock
+[       OK ] Acquisition.FrozenRosTimeStillExpiresByWallClock (0 ms)
+[ RUN      ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently
+[       OK ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently (0 ms)
+[ RUN      ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything
+[       OK ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything (0 ms)
+[----------] 10 tests from Acquisition (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 10 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_timing_trace</Name>
+			<Path>.</Path>
+			<FullName>./test_timing_trace</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_timing_trace.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.0525233</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_timing_trace.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 15 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from TimingHistory
+[ RUN      ] TimingHistory.FirstSampleHasUnknownGap
+[       OK ] TimingHistory.FirstSampleHasUnknownGap (0 ms)
+[ RUN      ] TimingHistory.RepeatedStampDoesNotRenewProgress
+[       OK ] TimingHistory.RepeatedStampDoesNotRenewProgress (0 ms)
+[ RUN      ] TimingHistory.CallbackGapAndProgressAreIndependent
+[       OK ] TimingHistory.CallbackGapAndProgressAreIndependent (0 ms)
+[ RUN      ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress
+[       OK ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress (0 ms)
+[ RUN      ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp
+[       OK ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp (0 ms)
+[ RUN      ] TimingHistory.ZeroClockIsDistinctFromMissingClock
+[       OK ] TimingHistory.ZeroClockIsDistinctFromMissingClock (0 ms)
+[----------] 6 tests from TimingHistory (0 ms total)
+
+[----------] 3 tests from TimingJson
+[ RUN      ] TimingJson.EscapesQuotesBackslashesAndControls
+[       OK ] TimingJson.EscapesQuotesBackslashesAndControls (0 ms)
+[ RUN      ] TimingJson.PreservesUtf8
+[       OK ] TimingJson.PreservesUtf8 (0 ms)
+[ RUN      ] TimingJson.ReplacesTruncatedUtf8
+[       OK ] TimingJson.ReplacesTruncatedUtf8 (0 ms)
+[----------] 3 tests from TimingJson (0 ms total)
+
+[----------] 6 tests from TimingFile
+[ RUN      ] TimingFile.ExistingFileIsNeverOverwritten
+[       OK ] TimingFile.ExistingFileIsNeverOverwritten (0 ms)
+[ RUN      ] TimingFile.RefusesSymlink
+[       OK ] TimingFile.RefusesSymlink (0 ms)
+[ RUN      ] TimingFile.FooterMarksNormalClosure
+[       OK ] TimingFile.FooterMarksNormalClosure (0 ms)
+[ RUN      ] TimingFile.CapacityIsExplicitAndReservesFooter
+[       OK ] TimingFile.CapacityIsExplicitAndReservesFooter (0 ms)
+[ RUN      ] TimingFile.ByteLimitCannotBeExceededByPayload
+[       OK ] TimingFile.ByteLimitCannotBeExceededByPayload (0 ms)
+[ RUN      ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete
+[       OK ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete (0 ms)
+[----------] 6 tests from TimingFile (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 3 test suites ran. (0 ms total)
+[  PASSED  ] 15 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_ekf_config</Name>
+			<Path>.</Path>
+			<FullName>./test_ekf_config</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.363929</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_config.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 5 items
+
+../../../../src/autonomy/localization/test/test_ekf_config.py .....      [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml -
+============================== 5 passed in 0.03s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_localization_launch</Name>
+			<Path>.</Path>
+			<FullName>./test_localization_launch</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_launch.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.37865</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_launch.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_launch.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 5 items
+
+../../../../src/autonomy/localization/test/test_localization_launch.py . [ 20%]
+....                                                                     [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml -
+============================== 5 passed in 0.02s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_localization_rviz</Name>
+			<Path>.</Path>
+			<FullName>./test_localization_rviz</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_rviz.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.340442</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_rviz.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_rviz.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 1 item
+
+../../../../src/autonomy/localization/test/test_localization_rviz.py .   [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml -
+============================== 1 passed in 0.02s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_localization_health</Name>
+			<Path>.</Path>
+			<FullName>./test_localization_health</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_health.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.34877</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_health.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_health.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+../../../../src/autonomy/localization/test/test_localization_health.py . [ 33%]
+..                                                                       [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml -
+============================== 3 passed in 0.01s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_harness_timing</Name>
+			<Path>.</Path>
+			<FullName>./test_harness_timing</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_runtime_timing.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.380705</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_runtime_timing.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_runtime_timing.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 18 items
+
+../../../../src/autonomy/localization/test/test_runtime_timing.py ...... [ 33%]
+............                                                             [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml -
+============================== 18 passed in 0.02s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_mapping_config</Name>
+			<Path>.</Path>
+			<FullName>./test_mapping_config</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.479079</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_config.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 7 items
+
+../../../../src/autonomy/localization/test/test_mapping_config.py ...... [ 85%]
+.                                                                        [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml -
+============================== 7 passed in 0.14s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_mapping_bundle</Name>
+			<Path>.</Path>
+			<FullName>./test_mapping_bundle</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_bundle.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.505787</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_bundle.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_bundle.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 26 items
+
+../../../../src/autonomy/localization/test/test_mapping_bundle.py ...... [ 23%]
+....................                                                     [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml -
+============================== 26 passed in 0.16s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_mapping_runner</Name>
+			<Path>.</Path>
+			<FullName>./test_mapping_runner</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_runner.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.728587</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_runner.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_runner.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 6 items
+
+../../../../src/autonomy/localization/test/test_mapping_runner.py ...... [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml -
+============================== 6 passed in 0.34s ===============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 26 13:20 -04</EndDateTime>
+		<EndTestTime>1795713616</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

@@ -1,0 +1,312 @@
+[0.017s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(localization|mapping|navigation|bringup)_runtime$
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s]    Site: dgbot-NUC11TNHi7
+[0.023s]    Build name: (empty)
+[0.023s]  Add coverage exclude regular expressions.
+[0.023s] Create new tag: 20261126-1729 - Experimental
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+[0.023s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.024s] Constructing a list of tests
+[0.024s] Done constructing a list of tests
+[0.024s] Updating test list for fixtures
+[0.024s] Added 0 tests to meet fixture requirements
+[0.024s] Checking test dependency graph...
+[0.024s] Checking test dependency graph end
+[0.024s] test 5
+[0.024s]     Start 5: test_navigation_runtime
+[0.024s] 
+[0.024s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+[0.024s] 5: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+[0.024s] 5: Test timeout computed to be: 600
+[0.066s] 5: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+[0.066s] 5:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml --junit-prefix=dgbot_navigation
+[0.304s] 5: ============================= test session starts ==============================
+[0.304s] 5: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.309s] 5: cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache
+[0.309s] 5: rootdir: /home/dgbot/dgbot-v2
+[0.309s] 5: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.775s] 5: collected 4 items
+[0.775s] 5: 
+[42.505s] 5: ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py . [ 25%]
+[118.916s] 5: .F.                                                                      [100%]
+[118.917s] 5: 
+[118.917s] 5: =================================== FAILURES ===================================
+[118.917s] 5: ______________ test_cancel_scan_loss_obstacle_and_mission_timeout ______________
+[118.917s] 5: 
+[118.917s] 5: rig = <test_navigation_runtime.Rig object at 0x7a7664d397f0>
+[118.917s] 5: 
+[118.917s] 5:     def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+[118.917s] 5:         rig.launch()
+[118.917s] 5:         probe = rig.probe
+[118.917s] 5:         handle = probe.goal()
+[118.917s] 5:         probe.wait(lambda: probe.nonzero > 5)
+[118.917s] 5:         canceled = handle.cancel_goal_async()
+[118.917s] 5:         probe.wait(canceled.done)
+[118.917s] 5:         assert canceled.result().goals_canceling
+[118.917s] 5:         end = handle.get_result_async()
+[118.918s] 5:         probe.wait(end.done)
+[118.918s] 5:         assert end.result().status == 5  # action_msgs CANCELED
+[118.918s] 5:         probe.wait(probe.stopped, 5)
+[118.918s] 5:         # Start another genuine Nav2 goal, then cut the scan relay only in our domain.
+[118.918s] 5:         before = probe.nonzero
+[118.918s] 5:         handle = probe.goal()
+[118.918s] 5:         probe.wait(lambda: probe.nonzero > before+5)
+[118.918s] 5:         loss = probe.get_clock().now().nanoseconds*1e-9
+[118.918s] 5:         probe.relay = False
+[118.918s] 5:         probe.wait(lambda: not probe.ready and probe.stopped(), 5)
+[118.918s] 5:         stop_time = probe.get_clock().now().nanoseconds*1e-9-loss
+[118.918s] 5:         assert stop_time <= 0.65
+[118.918s] 5:         cancel = handle.cancel_goal_async()
+[118.918s] 5:         probe.wait(cancel.done)
+[118.918s] 5:         probe.relay = True
+[118.919s] 5:         probe.wait(lambda: probe.ready, 15)
+[118.919s] 5:         probe.wait(probe.stopped, 5)
+[118.919s] 5:         if os.environ.get('DGBOT_USE_BRINGUP') == 'true':
+[118.919s] 5:             assert not probe.system_ready, 'Bringup silently rearmed after scan loss'
+[118.919s] 5:             future = probe.arm_system.call_async(Trigger.Request())
+[118.919s] 5:             probe.wait(future.done)
+[118.919s] 5:             assert future.result().success, future.result().message
+[118.919s] 5:             probe.wait(lambda: probe.system_ready, 5)
+[118.919s] 5:             rig.report['explicit_rearm_after_scan_loss'] = True
+[118.919s] 5:         gt = probe.truth.pose.pose.position
+[118.919s] 5:         heading = yaw(probe.truth.pose.pose.orientation)
+[118.919s] 5:         # Place ahead of the laser in body coordinates, outside the footprint.
+[118.919s] 5:         # A side placement can be occluded by the robot itself; the body mask
+[118.919s] 5:         # removes those returns but cannot recover rays blocked by the chassis.
+[118.920s] 5:         obstacle_x = gt.x+math.cos(heading)*0.55-math.sin(heading)*0.10
+[118.920s] 5:         obstacle_y = gt.y+math.sin(heading)*0.55+math.cos(heading)*0.10
+[118.920s] 5:         obstacle = (f'<sdf version="1.8"><model name="sprint9_obstacle"><static>true</static>'
+[118.920s] 5:                     '<pose>0 0 0 0 0 0</pose><link name="box">'
+[118.920s] 5:                     '<collision name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></collision>'
+[118.920s] 5:                     '<visual name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></visual>'
+[118.920s] 5:                     '</link></model></sdf>')
+[118.920s] 5:         spawn = rig.start('obstacle_spawn', ['ros2', 'run', 'ros_gz_sim', 'create', '-world',
+[118.920s] 5:                                            'factory_floor', '-name', 'sprint9_obstacle', '-string', obstacle,
+[118.920s] 5:                                            '-x', str(obstacle_x), '-y', str(obstacle_y), '-z', '0.5'])
+[118.920s] 5:         probe.wait(lambda: spawn.poll() is not None)
+[118.921s] 5:         assert spawn.returncode == 0
+[118.921s] 5:         rig.report['obstacle_world_request'] = [obstacle_x, obstacle_y, 0.5]
+[118.921s] 5:         inspect = rig.start('obstacle_pose', ['gz', 'model', '-m', 'sprint9_obstacle', '-p'])
+[118.921s] 5:         probe.wait(lambda: inspect.poll() is not None)
+[118.921s] 5:         sensor = rig.start('lidar_pose', ['gz', 'model', '-m', 'dgbot', '-l', 'base_footprint', '-s', 'lidar'])
+[118.921s] 5:         probe.wait(lambda: sensor.poll() is not None)
+[118.921s] 5:         # Require the obstacle in the *actual* Gazebo scan before testing its stop.
+[118.921s] 5:         def obstacle_seen():
+[118.921s] 5:             if not probe.raw_scan:
+[118.921s] 5:                 return False
+[118.921s] 5:             return sum(math.isfinite(v) and 0.10 < v < 0.8 for v in probe.raw_scan.ranges) >= 3
+[118.921s] 5:         try:
+[118.921s] 5:             probe.wait(obstacle_seen)
+[118.921s] 5:         finally:
+[118.921s] 5:             scan = probe.raw_scan
+[118.921s] 5:             rig.report['scan_nearest'] = sorted(
+[118.921s] 5:                 [float(distance), scan.angle_min+i*scan.angle_increment]
+[118.921s] 5:                 for i, distance in enumerate(scan.ranges) if math.isfinite(distance))[:20]
+[118.922s] 5:             gt = probe.truth.pose.pose
+[118.922s] 5:             rig.report['robot_world'] = [gt.position.x, gt.position.y, gt.position.z, yaw(gt.orientation)]
+[118.922s] 5:         initial = (probe.truth.pose.pose.position.x, probe.truth.pose.pose.position.y)
+[118.922s] 5:         handle = probe.goal()
+[118.922s] 5:         start = probe.get_clock().now().nanoseconds*1e-9
+[118.922s] 5:         probe.wait(lambda: probe.get_clock().now().nanoseconds*1e-9-start >= 3.0)
+[118.922s] 5:         assert probe.stopped(), 'Collision monitor did not stop at the simulated obstacle'
+[118.922s] 5:         assert math.hypot(probe.truth.pose.pose.position.x-initial[0],
+[118.922s] 5:                           probe.truth.pose.pose.position.y-initial[1]) <= 0.03
+[118.922s] 5:         # Verify costmap marking near the obstacle, using the current SE(2) alignment.
+[118.922s] 5:         tf = probe.buffer.lookup_transform('odom', 'base_footprint', Time())
+[118.922s] 5:         base = tf.transform.translation
+[118.922s] 5:         heading = yaw(tf.transform.rotation)
+[118.922s] 5:         world_heading = yaw(probe.truth.pose.pose.orientation)
+[118.922s] 5:         dx, dy = obstacle_x-probe.truth.pose.pose.position.x, obstacle_y-probe.truth.pose.pose.position.y
+[118.922s] 5:         relative_x = math.cos(world_heading)*dx+math.sin(world_heading)*dy
+[118.922s] 5:         relative_y = -math.sin(world_heading)*dx+math.cos(world_heading)*dy
+[118.922s] 5:         ox = base.x+math.cos(heading)*relative_x-math.sin(heading)*relative_y
+[118.922s] 5:         oy = base.y+math.sin(heading)*relative_x+math.cos(heading)*relative_y
+[118.922s] 5:         def marked():
+[118.922s] 5:             grid = probe.local
+[118.923s] 5:             ix = int((ox-grid.info.origin.position.x)/grid.info.resolution)
+[118.923s] 5:             iy = int((oy-grid.info.origin.position.y)/grid.info.resolution)
+[118.923s] 5:             values = np.asarray(grid.data).reshape(grid.info.height, grid.info.width)
+[118.923s] 5:             return np.max(values[max(0,iy-3):iy+4, max(0,ix-3):ix+4]) >= 99
+[118.923s] 5:         probe.wait(marked)
+[118.923s] 5:         cancel = handle.cancel_goal_async()
+[118.923s] 5:         probe.wait(cancel.done)
+[118.923s] 5:         remove = rig.start('obstacle_remove', ['gz', 'service', '-s', '/world/factory_floor/remove',
+[118.923s] 5:                          '--reqtype', 'gz.msgs.Entity', '--reptype', 'gz.msgs.Boolean', '--timeout', '5000',
+[118.923s] 5:                          '--req', 'name: "sprint9_obstacle" type: MODEL'])
+[118.923s] 5:         probe.wait(lambda: remove.poll() is not None)
+[118.923s] 5:         assert remove.returncode == 0
+[118.923s] 5:         # Force a finite mission timeout on a real accepted Nav2 goal.
+[118.923s] 5:         mission_params = {'mission_runner': {'ros__parameters': dict(
+[118.923s] 5:             use_sim_time=True, waypoint_names=['B'], waypoint_x=[-0.5], waypoint_y=[1.5],
+[118.923s] 5:             waypoint_yaw=[0.0], goal_timeout=0.6, mission_timeout=20.0, startup_timeout=30.0)}}
+[118.923s] 5:         path = rig.path/'timeout_mission.yaml'
+[118.923s] 5:         path.write_text(yaml.safe_dump(mission_params))
+[118.923s] 5:         mission = rig.start('mission_timeout', ['ros2', 'run', 'dgbot_navigation', 'mission_runner',
+[118.923s] 5:                                               '--ros-args', '--params-file', str(path)])
+[118.923s] 5:         probe.wait(lambda: mission.poll() is not None, 35)
+[118.923s] 5:         assert mission.returncode == 1
+[118.923s] 5: >       assert any('FAILED: Goal timeout' in entry['status'] for entry in probe.status)
+[118.924s] 5: E       assert False
+[118.924s] 5: E        +  where False = any(<generator object test_cancel_scan_loss_obstacle_and_mission_timeout.<locals>.<genexpr> at 0x7a766052a190>)
+[118.924s] 5: 
+[118.924s] 5: ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:487: AssertionError
+[118.924s] 5: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml -
+[118.924s] 5: =========================== short test summary info ============================
+[118.924s] 5: FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_cancel_scan_loss_obstacle_and_mission_timeout
+[118.924s] 5: =================== 1 failed, 3 passed in 118.61s (0:01:58) ====================
+[119.133s] 5: -- run_test.py: return code 1
+[119.133s] 5: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml'
+[119.141s] 1/1 Test #5: test_navigation_runtime ..........***Failed  119.12 sec
+[119.141s] -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+[119.141s]  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml --junit-prefix=dgbot_navigation
+[119.141s] ============================= test session starts ==============================
+[119.142s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[119.142s] cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache
+[119.142s] rootdir: /home/dgbot/dgbot-v2
+[119.142s] plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[119.142s] collected 4 items
+[119.142s] 
+[119.142s] ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py . [ 25%]
+[119.142s] .F.                                                                      [100%]
+[119.142s] 
+[119.142s] =================================== FAILURES ===================================
+[119.142s] ______________ test_cancel_scan_loss_obstacle_and_mission_timeout ______________
+[119.142s] 
+[119.142s] rig = <test_navigation_runtime.Rig object at 0x7a7664d397f0>
+[119.142s] 
+[119.142s]     def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+[119.142s]         rig.launch()
+[119.142s]         probe = rig.probe
+[119.142s]         handle = probe.goal()
+[119.142s]         probe.wait(lambda: probe.nonzero > 5)
+[119.142s]         canceled = handle.cancel_goal_async()
+[119.143s]         probe.wait(canceled.done)
+[119.143s]         assert canceled.result().goals_canceling
+[119.143s]         end = handle.get_result_async()
+[119.143s]         probe.wait(end.done)
+[119.143s]         assert end.result().status == 5  # action_msgs CANCELED
+[119.143s]         probe.wait(probe.stopped, 5)
+[119.143s]         # Start another genuine Nav2 goal, then cut the scan relay only in our domain.
+[119.143s]         before = probe.nonzero
+[119.143s]         handle = probe.goal()
+[119.143s]         probe.wait(lambda: probe.nonzero > before+5)
+[119.143s]         loss = probe.get_clock().now().nanoseconds*1e-9
+[119.143s]         probe.relay = False
+[119.143s]         probe.wait(lambda: not probe.ready and probe.stopped(), 5)
+[119.143s]         stop_time = probe.get_clock().now().nanoseconds*1e-9-loss
+[119.143s]         assert stop_time <= 0.65
+[119.143s]         cancel = handle.cancel_goal_async()
+[119.143s]         probe.wait(cancel.done)
+[119.143s]         probe.relay = True
+[119.143s]         probe.wait(lambda: probe.ready, 15)
+[119.143s]         probe.wait(probe.stopped, 5)
+[119.144s]         if os.environ.get('DGBOT_USE_BRINGUP') == 'true':
+[119.144s]             assert not probe.system_ready, 'Bringup silently rearmed after scan loss'
+[119.144s]             future = probe.arm_system.call_async(Trigger.Request())
+[119.144s]             probe.wait(future.done)
+[119.144s]             assert future.result().success, future.result().message
+[119.144s]             probe.wait(lambda: probe.system_ready, 5)
+[119.144s]             rig.report['explicit_rearm_after_scan_loss'] = True
+[119.144s]         gt = probe.truth.pose.pose.position
+[119.144s]         heading = yaw(probe.truth.pose.pose.orientation)
+[119.144s]         # Place ahead of the laser in body coordinates, outside the footprint.
+[119.144s]         # A side placement can be occluded by the robot itself; the body mask
+[119.144s]         # removes those returns but cannot recover rays blocked by the chassis.
+[119.144s]         obstacle_x = gt.x+math.cos(heading)*0.55-math.sin(heading)*0.10
+[119.144s]         obstacle_y = gt.y+math.sin(heading)*0.55+math.cos(heading)*0.10
+[119.144s]         obstacle = (f'<sdf version="1.8"><model name="sprint9_obstacle"><static>true</static>'
+[119.144s]                     '<pose>0 0 0 0 0 0</pose><link name="box">'
+[119.145s]                     '<collision name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></collision>'
+[119.145s]                     '<visual name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></visual>'
+[119.145s]                     '</link></model></sdf>')
+[119.145s]         spawn = rig.start('obstacle_spawn', ['ros2', 'run', 'ros_gz_sim', 'create', '-world',
+[119.145s]                                            'factory_floor', '-name', 'sprint9_obstacle', '-string', obstacle,
+[119.145s]                                            '-x', str(obstacle_x), '-y', str(obstacle_y), '-z', '0.5'])
+[119.145s]         probe.wait(lambda: spawn.poll() is not None)
+[119.145s]         assert spawn.returncode == 0
+[119.145s]         rig.report['obstacle_world_request'] = [obstacle_x, obstacle_y, 0.5]
+[119.145s]         inspect = rig.start('obstacle_pose', ['gz', 'model', '-m', 'sprint9_obstacle', '-p'])
+[119.145s]         probe.wait(lambda: inspect.poll() is not None)
+[119.145s]         sensor = rig.start('lidar_pose', ['gz', 'model', '-m', 'dgbot', '-l', 'base_footprint', '-s', 'lidar'])
+[119.145s]         probe.wait(lambda: sensor.poll() is not None)
+[119.145s]         # Require the obstacle in the *actual* Gazebo scan before testing its stop.
+[119.145s]         def obstacle_seen():
+[119.145s]             if not probe.raw_scan:
+[119.146s]                 return False
+[119.146s]             return sum(math.isfinite(v) and 0.10 < v < 0.8 for v in probe.raw_scan.ranges) >= 3
+[119.146s]         try:
+[119.146s]             probe.wait(obstacle_seen)
+[119.146s]         finally:
+[119.146s]             scan = probe.raw_scan
+[119.146s]             rig.report['scan_nearest'] = sorted(
+[119.146s]                 [float(distance), scan.angle_min+i*scan.angle_increment]
+[119.146s]                 for i, distance in enumerate(scan.ranges) if math.isfinite(distance))[:20]
+[119.146s]             gt = probe.truth.pose.pose
+[119.146s]             rig.report['robot_world'] = [gt.position.x, gt.position.y, gt.position.z, yaw(gt.orientation)]
+[119.146s]         initial = (probe.truth.pose.pose.position.x, probe.truth.pose.pose.position.y)
+[119.146s]         handle = probe.goal()
+[119.146s]         start = probe.get_clock().now().nanoseconds*1e-9
+[119.146s]         probe.wait(lambda: probe.get_clock().now().nanoseconds*1e-9-start >= 3.0)
+[119.146s]         assert probe.stopped(), 'Collision monitor did not stop at the simulated obstacle'
+[119.146s]         assert math.hypot(probe.truth.pose.pose.position.x-initial[0],
+[119.147s]                           probe.truth.pose.pose.position.y-initial[1]) <= 0.03
+[119.147s]         # Verify costmap marking near the obstacle, using the current SE(2) alignment.
+[119.147s]         tf = probe.buffer.lookup_transform('odom', 'base_footprint', Time())
+[119.147s]         base = tf.transform.translation
+[119.147s]         heading = yaw(tf.transform.rotation)
+[119.147s]         world_heading = yaw(probe.truth.pose.pose.orientation)
+[119.147s]         dx, dy = obstacle_x-probe.truth.pose.pose.position.x, obstacle_y-probe.truth.pose.pose.position.y
+[119.147s]         relative_x = math.cos(world_heading)*dx+math.sin(world_heading)*dy
+[119.147s]         relative_y = -math.sin(world_heading)*dx+math.cos(world_heading)*dy
+[119.147s]         ox = base.x+math.cos(heading)*relative_x-math.sin(heading)*relative_y
+[119.147s]         oy = base.y+math.sin(heading)*relative_x+math.cos(heading)*relative_y
+[119.147s]         def marked():
+[119.147s]             grid = probe.local
+[119.147s]             ix = int((ox-grid.info.origin.position.x)/grid.info.resolution)
+[119.147s]             iy = int((oy-grid.info.origin.position.y)/grid.info.resolution)
+[119.147s]             values = np.asarray(grid.data).reshape(grid.info.height, grid.info.width)
+[119.147s]             return np.max(values[max(0,iy-3):iy+4, max(0,ix-3):ix+4]) >= 99
+[119.148s]         probe.wait(marked)
+[119.148s]         cancel = handle.cancel_goal_async()
+[119.148s]         probe.wait(cancel.done)
+[119.148s]         remove = rig.start('obstacle_remove', ['gz', 'service', '-s', '/world/factory_floor/remove',
+[119.148s]                          '--reqtype', 'gz.msgs.Entity', '--reptype', 'gz.msgs.Boolean', '--timeout', '5000',
+[119.148s]                          '--req', 'name: "sprint9_obstacle" type: MODEL'])
+[119.148s]         probe.wait(lambda: remove.poll() is not None)
+[119.148s]         assert remove.returncode == 0
+[119.148s]         # Force a finite mission timeout on a real accepted Nav2 goal.
+[119.148s]         mission_params = {'mission_runner': {'ros__parameters': dict(
+[119.148s]             use_sim_time=True, waypoint_names=['B'], waypoint_x=[-0.5], waypoint_y=[1.5],
+[119.148s]             waypoint_yaw=[0.0], goal_timeout=0.6, mission_timeout=20.0, startup_timeout=30.0)}}
+[119.149s]         path = rig.path/'timeout_mission.yaml'
+[119.149s]         path.write_text(yaml.safe_dump(mission_params))
+[119.149s]         mission = rig.start('mission_timeout', ['ros2', 'run', 'dgbot_navigation', 'mission_runner',
+[119.149s]                                               '--ros-args', '--params-file', str(path)])
+[119.149s]         probe.wait(lambda: mission.poll() is not None, 35)
+[119.149s]         assert mission.returncode == 1
+[119.149s] >       assert any('FAILED: Goal timeout' in entry['status'] for entry in probe.status)
+[119.149s] E       assert False
+[119.149s] E        +  where False = any(<generator object test_cancel_scan_loss_obstacle_and_mission_timeout.<locals>.<genexpr> at 0x7a766052a190>)
+[119.150s] 
+[119.150s] ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:487: AssertionError
+[119.150s] - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml -
+[119.150s] =========================== short test summary info ============================
+[119.150s] FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_cancel_scan_loss_obstacle_and_mission_timeout
+[119.150s] =================== 1 failed, 3 passed in 118.61s (0:01:58) ====================
+[119.150s] -- run_test.py: return code 1
+[119.150s] -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml'
+[119.150s] 
+[119.150s] 
+[119.150s] 0% tests passed, 1 tests failed out of 1
+[119.150s] 
+[119.150s] Label Time Summary:
+[119.150s] pytest    = 119.12 sec*proc (1 test)
+[119.150s] 
+[119.150s] Total Test time (real) = 119.12 sec
+[119.151s] 
+[119.151s] The following tests FAILED:
+[119.151s] 	  5 - test_navigation_runtime (Failed)
+[119.151s] Errors while running CTest
+[119.151s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation' returned '8': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(localization|mapping|navigation|bringup)_runtime$

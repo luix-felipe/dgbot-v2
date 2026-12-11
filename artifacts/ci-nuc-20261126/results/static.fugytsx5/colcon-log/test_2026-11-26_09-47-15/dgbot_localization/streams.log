@@ -1,0 +1,375 @@
+[0.016s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -E runtime
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s]    Site: dgbot-NUC11TNHi7
+[0.022s]    Build name: (empty)
+[0.022s]  Add coverage exclude regular expressions.
+[0.022s] Create new tag: 20261126-1347 - Experimental
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.022s] Constructing a list of tests
+[0.023s] Done constructing a list of tests
+[0.023s] Updating test list for fixtures
+[0.023s] Added 0 tests to meet fixture requirements
+[0.023s] Checking test dependency graph...
+[0.023s] Checking test dependency graph end
+[0.023s] test 1
+[0.023s]       Start  1: test_ekf_replay
+[0.023s] 
+[0.023s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_ekf_replay.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml"
+[0.023s] 1: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.023s] 1: Test timeout computed to be: 30
+[0.070s] 1: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.070s] 1:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml
+[0.085s] 1: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[0.085s] 1: [==========] Running 17 tests from 2 test suites.
+[0.085s] 1: [----------] Global test environment set-up.
+[0.085s] 1: [----------] 8 tests from EkfReplay
+[0.085s] 1: [ RUN      ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem
+[0.085s] 1: [       OK ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem (0 ms)
+[0.085s] 1: [ RUN      ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance
+[0.090s] 1: [       OK ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance (4 ms)
+[0.090s] 1: [ RUN      ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion
+[0.094s] 1: [       OK ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion (4 ms)
+[0.094s] 1: [ RUN      ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition
+[0.096s] 1: [       OK ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition (1 ms)
+[0.096s] 1: [ RUN      ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates
+[0.097s] 1: [       OK ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates (1 ms)
+[0.097s] 1: [ RUN      ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData
+[0.098s] 1: [       OK ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData (0 ms)
+[0.098s] 1: [ RUN      ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition
+[0.098s] 1: [       OK ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition (0 ms)
+[0.098s] 1: [ RUN      ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime
+[0.098s] 1: [       OK ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime (0 ms)
+[0.098s] 1: [----------] 8 tests from EkfReplay (13 ms total)
+[0.098s] 1: 
+[0.099s] 1: [----------] 9 tests from Synthetic/HolonomicReplay
+[0.099s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward
+[0.100s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward (1 ms)
+[0.100s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse
+[0.102s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse (1 ms)
+[0.102s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left
+[0.103s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left (1 ms)
+[0.103s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right
+[0.105s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right (1 ms)
+[0.105s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw
+[0.107s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw (1 ms)
+[0.107s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw
+[0.109s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw (1 ms)
+[0.109s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal
+[0.110s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal (1 ms)
+[0.110s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal
+[0.112s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal (1 ms)
+[0.112s] 1: [ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc
+[0.115s] 1: [       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc (2 ms)
+[0.115s] 1: [----------] 9 tests from Synthetic/HolonomicReplay (16 ms total)
+[0.115s] 1: 
+[0.115s] 1: [----------] Global test environment tear-down
+[0.115s] 1: [==========] 17 tests from 2 test suites ran. (29 ms total)
+[0.115s] 1: [  PASSED  ] 17 tests.
+[0.116s] 1: -- run_test.py: return code 0
+[0.116s] 1: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'
+[0.116s] 1: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'
+[0.126s]  1/11 Test  #1: test_ekf_replay ..................   Passed    0.10 sec
+[0.126s] test 2
+[0.126s]       Start  2: test_acquisition
+[0.126s] 
+[0.126s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_acquisition.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml"
+[0.126s] 2: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.126s] 2: Test timeout computed to be: 60
+[0.169s] 2: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.169s] 2:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml
+[0.171s] 2: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[0.171s] 2: [==========] Running 10 tests from 1 test suite.
+[0.171s] 2: [----------] Global test environment set-up.
+[0.171s] 2: [----------] 10 tests from Acquisition
+[0.171s] 2: [ RUN      ] Acquisition.RequiresExplicitFiniteDeadlines
+[0.171s] 2: [       OK ] Acquisition.RequiresExplicitFiniteDeadlines (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.StartsUnknown
+[0.171s] 2: [       OK ] Acquisition.StartsUnknown (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.AcceptsAdvancingData
+[0.171s] 2: [       OK ] Acquisition.AcceptsAdvancingData (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.RepeatedStampCannotRefreshArrival
+[0.171s] 2: [       OK ] Acquisition.RepeatedStampCannotRefreshArrival (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.RegressionCannotResetEpochSilently
+[0.171s] 2: [       OK ] Acquisition.RegressionCannotResetEpochSilently (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.InvalidContentDoesNotRenewData
+[0.171s] 2: [       OK ] Acquisition.InvalidContentDoesNotRenewData (0 ms)
+[0.171s] 2: [ RUN      ] Acquisition.RejectsStaleFutureAndZeroStamps
+[0.172s] 2: [       OK ] Acquisition.RejectsStaleFutureAndZeroStamps (0 ms)
+[0.172s] 2: [ RUN      ] Acquisition.FrozenRosTimeStillExpiresByWallClock
+[0.172s] 2: [       OK ] Acquisition.FrozenRosTimeStillExpiresByWallClock (0 ms)
+[0.172s] 2: [ RUN      ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently
+[0.172s] 2: [       OK ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently (0 ms)
+[0.172s] 2: [ RUN      ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything
+[0.172s] 2: [       OK ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything (0 ms)
+[0.172s] 2: [----------] 10 tests from Acquisition (0 ms total)
+[0.172s] 2: 
+[0.172s] 2: [----------] Global test environment tear-down
+[0.172s] 2: [==========] 10 tests from 1 test suite ran. (0 ms total)
+[0.172s] 2: [  PASSED  ] 10 tests.
+[0.172s] 2: -- run_test.py: return code 0
+[0.172s] 2: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'
+[0.172s] 2: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'
+[0.178s]  2/11 Test  #2: test_acquisition .................   Passed    0.05 sec
+[0.178s] test 3
+[0.178s]       Start  3: test_timing_trace
+[0.178s] 
+[0.178s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_gtest/test_timing_trace.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml"
+[0.178s] 3: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.178s] 3: Test timeout computed to be: 60
+[0.221s] 3: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.221s] 3:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml
+[0.222s] 3: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[0.222s] 3: [==========] Running 15 tests from 3 test suites.
+[0.222s] 3: [----------] Global test environment set-up.
+[0.222s] 3: [----------] 6 tests from TimingHistory
+[0.222s] 3: [ RUN      ] TimingHistory.FirstSampleHasUnknownGap
+[0.223s] 3: [       OK ] TimingHistory.FirstSampleHasUnknownGap (0 ms)
+[0.223s] 3: [ RUN      ] TimingHistory.RepeatedStampDoesNotRenewProgress
+[0.223s] 3: [       OK ] TimingHistory.RepeatedStampDoesNotRenewProgress (0 ms)
+[0.223s] 3: [ RUN      ] TimingHistory.CallbackGapAndProgressAreIndependent
+[0.223s] 3: [       OK ] TimingHistory.CallbackGapAndProgressAreIndependent (0 ms)
+[0.223s] 3: [ RUN      ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress
+[0.223s] 3: [       OK ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress (0 ms)
+[0.223s] 3: [ RUN      ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp
+[0.223s] 3: [       OK ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp (0 ms)
+[0.223s] 3: [ RUN      ] TimingHistory.ZeroClockIsDistinctFromMissingClock
+[0.223s] 3: [       OK ] TimingHistory.ZeroClockIsDistinctFromMissingClock (0 ms)
+[0.223s] 3: [----------] 6 tests from TimingHistory (0 ms total)
+[0.223s] 3: 
+[0.223s] 3: [----------] 3 tests from TimingJson
+[0.223s] 3: [ RUN      ] TimingJson.EscapesQuotesBackslashesAndControls
+[0.223s] 3: [       OK ] TimingJson.EscapesQuotesBackslashesAndControls (0 ms)
+[0.223s] 3: [ RUN      ] TimingJson.PreservesUtf8
+[0.224s] 3: [       OK ] TimingJson.PreservesUtf8 (0 ms)
+[0.224s] 3: [ RUN      ] TimingJson.ReplacesTruncatedUtf8
+[0.224s] 3: [       OK ] TimingJson.ReplacesTruncatedUtf8 (0 ms)
+[0.224s] 3: [----------] 3 tests from TimingJson (0 ms total)
+[0.224s] 3: 
+[0.224s] 3: [----------] 6 tests from TimingFile
+[0.224s] 3: [ RUN      ] TimingFile.ExistingFileIsNeverOverwritten
+[0.224s] 3: [       OK ] TimingFile.ExistingFileIsNeverOverwritten (0 ms)
+[0.224s] 3: [ RUN      ] TimingFile.RefusesSymlink
+[0.224s] 3: [       OK ] TimingFile.RefusesSymlink (0 ms)
+[0.224s] 3: [ RUN      ] TimingFile.FooterMarksNormalClosure
+[0.224s] 3: [       OK ] TimingFile.FooterMarksNormalClosure (0 ms)
+[0.224s] 3: [ RUN      ] TimingFile.CapacityIsExplicitAndReservesFooter
+[0.224s] 3: [       OK ] TimingFile.CapacityIsExplicitAndReservesFooter (0 ms)
+[0.224s] 3: [ RUN      ] TimingFile.ByteLimitCannotBeExceededByPayload
+[0.224s] 3: [       OK ] TimingFile.ByteLimitCannotBeExceededByPayload (0 ms)
+[0.224s] 3: [ RUN      ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete
+[0.225s] 3: [       OK ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete (0 ms)
+[0.225s] 3: [----------] 6 tests from TimingFile (0 ms total)
+[0.225s] 3: 
+[0.225s] 3: [----------] Global test environment tear-down
+[0.225s] 3: [==========] 15 tests from 3 test suites ran. (0 ms total)
+[0.225s] 3: [  PASSED  ] 15 tests.
+[0.225s] 3: -- run_test.py: return code 0
+[0.225s] 3: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'
+[0.225s] 3: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'
+[0.231s]  3/11 Test  #3: test_timing_trace ................   Passed    0.05 sec
+[0.231s] test 4
+[0.231s]       Start  4: test_ekf_config
+[0.231s] 
+[0.231s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml" "--junit-prefix=dgbot_localization"
+[0.232s] 4: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.232s] 4: Test timeout computed to be: 60
+[0.276s] 4: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.276s] 4:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_config.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml --junit-prefix=dgbot_localization
+[0.511s] 4: ============================= test session starts ==============================
+[0.512s] 4: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.516s] 4: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_ekf_config/.cache
+[0.516s] 4: rootdir: /home/dgbot/dgbot-v2
+[0.516s] 4: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.518s] 4: collected 5 items
+[0.518s] 4: 
+[0.544s] 4: ../../../../src/autonomy/localization/test/test_ekf_config.py .....      [100%]
+[0.544s] 4: 
+[0.544s] 4: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml -
+[0.544s] 4: ============================== 5 passed in 0.03s ===============================
+[0.588s] 4: -- run_test.py: return code 0
+[0.588s] 4: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_config.xunit.xml'
+[0.597s]  4/11 Test  #4: test_ekf_config ..................   Passed    0.37 sec
+[0.597s] test 5
+[0.597s]       Start  5: test_localization_launch
+[0.597s] 
+[0.597s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_launch.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml" "--junit-prefix=dgbot_localization"
+[0.597s] 5: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.597s] 5: Test timeout computed to be: 60
+[0.641s] 5: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.642s] 5:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_launch.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml --junit-prefix=dgbot_localization
+[0.914s] 5: ============================= test session starts ==============================
+[0.914s] 5: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.914s] 5: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_launch/.cache
+[0.914s] 5: rootdir: /home/dgbot/dgbot-v2
+[0.914s] 5: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.925s] 5: collected 5 items
+[0.925s] 5: 
+[0.931s] 5: ../../../../src/autonomy/localization/test/test_localization_launch.py . [ 20%]
+[0.937s] 5: ....                                                                     [100%]
+[0.937s] 5: 
+[0.937s] 5: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml -
+[0.937s] 5: ============================== 5 passed in 0.04s ===============================
+[0.982s] 5: -- run_test.py: return code 0
+[0.982s] 5: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_launch.xunit.xml'
+[0.993s]  5/11 Test  #5: test_localization_launch .........   Passed    0.40 sec
+[0.993s] test 6
+[0.993s]       Start  6: test_localization_rviz
+[0.993s] 
+[0.993s] 6: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_rviz.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml" "--junit-prefix=dgbot_localization"
+[0.993s] 6: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.993s] 6: Test timeout computed to be: 60
+[1.040s] 6: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[1.040s] 6:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_rviz.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml --junit-prefix=dgbot_localization
+[1.282s] 6: ============================= test session starts ==============================
+[1.282s] 6: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[1.286s] 6: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_rviz/.cache
+[1.286s] 6: rootdir: /home/dgbot/dgbot-v2
+[1.286s] 6: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[1.288s] 6: collected 1 item
+[1.288s] 6: 
+[1.298s] 6: ../../../../src/autonomy/localization/test/test_localization_rviz.py .   [100%]
+[1.298s] 6: 
+[1.298s] 6: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml -
+[1.298s] 6: ============================== 1 passed in 0.02s ===============================
+[1.341s] 6: -- run_test.py: return code 0
+[1.341s] 6: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_rviz.xunit.xml'
+[1.349s]  6/11 Test  #6: test_localization_rviz ...........   Passed    0.36 sec
+[1.349s] test 7
+[1.349s]       Start  7: test_localization_health
+[1.349s] 
+[1.349s] 7: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_health.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml" "--junit-prefix=dgbot_localization"
+[1.349s] 7: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[1.349s] 7: Test timeout computed to be: 60
+[1.394s] 7: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[1.394s] 7:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_localization_health.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml --junit-prefix=dgbot_localization
+[1.637s] 7: ============================= test session starts ==============================
+[1.637s] 7: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[1.642s] 7: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_health/.cache
+[1.642s] 7: rootdir: /home/dgbot/dgbot-v2
+[1.642s] 7: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[1.643s] 7: collected 3 items
+[1.644s] 7: 
+[1.649s] 7: ../../../../src/autonomy/localization/test/test_localization_health.py . [ 33%]
+[1.651s] 7: ..                                                                       [100%]
+[1.651s] 7: 
+[1.651s] 7: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml -
+[1.651s] 7: ============================== 3 passed in 0.01s ===============================
+[1.695s] 7: -- run_test.py: return code 0
+[1.695s] 7: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_health.xunit.xml'
+[1.703s]  7/11 Test  #7: test_localization_health .........   Passed    0.35 sec
+[1.703s] test 8
+[1.703s]       Start  8: test_harness_timing
+[1.703s] 
+[1.703s] 8: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_runtime_timing.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml" "--junit-prefix=dgbot_localization"
+[1.703s] 8: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[1.703s] 8: Test timeout computed to be: 60
+[1.747s] 8: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[1.748s] 8:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_runtime_timing.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml --junit-prefix=dgbot_localization
+[2.025s] 8: ============================= test session starts ==============================
+[2.025s] 8: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[2.029s] 8: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_harness_timing/.cache
+[2.030s] 8: rootdir: /home/dgbot/dgbot-v2
+[2.030s] 8: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[2.036s] 8: collected 18 items
+[2.036s] 8: 
+[2.045s] 8: ../../../../src/autonomy/localization/test/test_runtime_timing.py ...... [ 33%]
+[2.052s] 8: ............                                                             [100%]
+[2.053s] 8: 
+[2.053s] 8: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml -
+[2.053s] 8: ============================== 18 passed in 0.03s ==============================
+[2.098s] 8: -- run_test.py: return code 0
+[2.098s] 8: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_harness_timing.xunit.xml'
+[2.106s]  8/11 Test  #8: test_harness_timing ..............   Passed    0.40 sec
+[2.106s] test 9
+[2.106s]       Start  9: test_mapping_config
+[2.106s] 
+[2.106s] 9: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml" "--junit-prefix=dgbot_localization"
+[2.106s] 9: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[2.106s] 9: Test timeout computed to be: 60
+[2.152s] 9: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[2.152s] 9:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_config.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml --junit-prefix=dgbot_localization
+[2.397s] 9: ============================= test session starts ==============================
+[2.397s] 9: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[2.401s] 9: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_config/.cache
+[2.401s] 9: rootdir: /home/dgbot/dgbot-v2
+[2.401s] 9: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[2.404s] 9: collected 7 items
+[2.404s] 9: 
+[2.418s] 9: ../../../../src/autonomy/localization/test/test_mapping_config.py ...... [ 85%]
+[2.547s] 9: .                                                                        [100%]
+[2.547s] 9: 
+[2.547s] 9: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml -
+[2.547s] 9: ============================== 7 passed in 0.15s ===============================
+[2.605s] 9: -- run_test.py: return code 0
+[2.605s] 9: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_config.xunit.xml'
+[2.614s]  9/11 Test  #9: test_mapping_config ..............   Passed    0.51 sec
+[2.614s] test 10
+[2.614s]       Start 10: test_mapping_bundle
+[2.614s] 
+[2.614s] 10: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_bundle.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml" "--junit-prefix=dgbot_localization"
+[2.614s] 10: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[2.614s] 10: Test timeout computed to be: 60
+[2.660s] 10: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[2.660s] 10:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_bundle.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml --junit-prefix=dgbot_localization
+[2.903s] 10: ============================= test session starts ==============================
+[2.903s] 10: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[2.907s] 10: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_bundle/.cache
+[2.908s] 10: rootdir: /home/dgbot/dgbot-v2
+[2.908s] 10: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[2.913s] 10: collected 26 items
+[2.914s] 10: 
+[3.016s] 10: ../../../../src/autonomy/localization/test/test_mapping_bundle.py ...... [ 23%]
+[3.066s] 10: ....................                                                     [100%]
+[3.067s] 10: 
+[3.067s] 10: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml -
+[3.067s] 10: ============================== 26 passed in 0.16s ==============================
+[3.113s] 10: -- run_test.py: return code 0
+[3.113s] 10: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_bundle.xunit.xml'
+[3.122s] 10/11 Test #10: test_mapping_bundle ..............   Passed    0.51 sec
+[3.122s] test 11
+[3.122s]       Start 11: test_mapping_runner
+[3.122s] 
+[3.122s] 11: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_runner.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml" "--junit-prefix=dgbot_localization"
+[3.122s] 11: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[3.122s] 11: Test timeout computed to be: 60
+[3.169s] 11: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[3.169s] 11:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/test/test_mapping_runner.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml --junit-prefix=dgbot_localization
+[3.409s] 11: ============================= test session starts ==============================
+[3.409s] 11: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[3.413s] 11: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runner/.cache
+[3.413s] 11: rootdir: /home/dgbot/dgbot-v2
+[3.413s] 11: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[3.724s] 11: collected 6 items
+[3.724s] 11: 
+[3.742s] 11: ../../../../src/autonomy/localization/test/test_mapping_runner.py ...... [100%]
+[3.743s] 11: 
+[3.743s] 11: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml -
+[3.743s] 11: ============================== 6 passed in 0.33s ===============================
+[3.814s] 11: -- run_test.py: return code 0
+[3.814s] 11: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runner.xunit.xml'
+[3.822s] 11/11 Test #11: test_mapping_runner ..............   Passed    0.70 sec
+[3.822s] 
+[3.822s] The following tests passed:
+[3.822s] 	test_ekf_replay
+[3.822s] 	test_acquisition
+[3.822s] 	test_timing_trace
+[3.822s] 	test_ekf_config
+[3.823s] 	test_localization_launch
+[3.823s] 	test_localization_rviz
+[3.823s] 	test_localization_health
+[3.823s] 	test_harness_timing
+[3.823s] 	test_mapping_config
+[3.823s] 	test_mapping_bundle
+[3.823s] 	test_mapping_runner
+[3.823s] 
+[3.823s] 100% tests passed, 0 tests failed out of 11
+[3.823s] 
+[3.823s] Label Time Summary:
+[3.823s] gtest     =   0.21 sec*proc (3 tests)
+[3.823s] pytest    =   3.59 sec*proc (8 tests)
+[3.823s] 
+[3.824s] Total Test time (real) =   3.80 sec
+[3.825s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization' returned '0': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -E runtime

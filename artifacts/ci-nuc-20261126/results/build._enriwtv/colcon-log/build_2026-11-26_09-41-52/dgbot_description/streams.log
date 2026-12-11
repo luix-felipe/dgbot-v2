@@ -1,0 +1,86 @@
+[0.014s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/dgbot/dgbot-v2/src/robot/description -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SENSOR_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON -DDGBOT_ENABLE_AUTONOMY_TESTS=ON -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description
+[0.170s] -- The C compiler identification is GNU 13.3.0
+[0.307s] -- The CXX compiler identification is GNU 13.3.0
+[0.326s] -- Detecting C compiler ABI info
+[0.407s] -- Detecting C compiler ABI info - done
+[0.415s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.415s] -- Detecting C compile features
+[0.416s] -- Detecting C compile features - done
+[0.424s] -- Detecting CXX compiler ABI info
+[0.499s] -- Detecting CXX compiler ABI info - done
+[0.506s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.506s] -- Detecting CXX compile features
+[0.507s] -- Detecting CXX compile features - done
+[0.534s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.657s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.723s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.764s] -- Found ament_cmake_pytest: 2.5.7 (/opt/ros/jazzy/share/ament_cmake_pytest/cmake)
+[1.779s] -- Configuring done (1.8s)
+[1.782s] -- Generating done (0.0s)
+[1.782s] [33mCMake Warning:
+[1.782s]   Manually-specified variables were not used by the project:
+[1.782s] 
+[1.782s]     DGBOT_ENABLE_AUTONOMY_TESTS
+[1.782s]     DGBOT_ENABLE_BRINGUP_TESTS
+[1.782s]     DGBOT_ENABLE_INDUSTRIAL_TESTS
+[1.782s]     DGBOT_ENABLE_MAPPING_TESTS
+[1.782s]     DGBOT_ENABLE_MECANUM_TESTS
+[1.783s]     DGBOT_ENABLE_NAVIGATION_TESTS
+[1.783s]     DGBOT_ENABLE_SAFETY_MOTION_TESTS
+[1.783s]     DGBOT_ENABLE_SAFETY_TESTS
+[1.783s]     DGBOT_ENABLE_SENSOR_TESTS
+[1.783s]     DGBOT_ENABLE_SIM_TESTS
+[1.783s]     DGBOT_ENABLE_TRACTION_TESTS
+[1.783s] 
+[1.783s] [0m
+[1.784s] -- Build files have been written to: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description
+[1.788s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/dgbot/dgbot-v2/src/robot/description -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SENSOR_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON -DDGBOT_ENABLE_AUTONOMY_TESTS=ON -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description
+[1.789s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description -- -j8 -l8
+[1.798s] gmake[1]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description'
+[1.821s] gmake[1]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description'
+[1.823s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description -- -j8 -l8
+[1.831s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description
+[1.838s] -- Install configuration: "RelWithDebInfo"
+[1.839s] -- Execute custom install script
+[1.839s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/launch/simulation.launch.py
+[1.847s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/launch/view_model.launch.py
+[1.854s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/chassis.stl
+[1.861s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/component_2.stl
+[1.868s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/component_3.stl
+[1.875s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/front_left_wheel.stl
+[1.881s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/front_right_wheel.stl
+[1.888s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/lidar.stl
+[1.895s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/rear_left_wheel.stl
+[1.902s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/meshes/model/rear_right_wheel.stl
+[1.910s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/rviz/description.rviz
+[1.919s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/camera.xacro
+[1.927s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/dgbot.urdf.xacro
+[1.933s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/imu.xacro
+[1.940s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/chassis.xacro
+[1.948s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/components.xacro
+[1.955s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/lidar.xacro
+[1.962s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/materials.xacro
+[1.968s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/mechanical.urdf.xacro
+[1.975s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/motors.xacro
+[1.981s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/onboard_systems.xacro
+[1.988s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/properties.xacro
+[1.995s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/top_cover.xacro
+[2.001s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/urdf/model/wheels.xacro
+[2.008s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+[2.015s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/minimal_world.sdf
+[2.021s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/ament_index/resource_index/package_run_dependencies/dgbot_description
+[2.028s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/ament_index/resource_index/parent_prefix_path/dgbot_description
+[2.035s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/environment/ament_prefix_path.sh
+[2.042s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/environment/ament_prefix_path.dsv
+[2.049s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/environment/path.sh
+[2.056s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/environment/path.dsv
+[2.063s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/local_setup.bash
+[2.069s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/local_setup.sh
+[2.076s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/local_setup.zsh
+[2.083s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/local_setup.dsv
+[2.089s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/package.dsv
+[2.097s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/ament_index/resource_index/packages/dgbot_description
+[2.103s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/cmake/dgbot_descriptionConfig.cmake
+[2.111s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/cmake/dgbot_descriptionConfig-version.cmake
+[2.117s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/package.xml
+[2.126s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_description

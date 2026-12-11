@@ -1,0 +1,25 @@
+[INFO] [1795780030.097031580] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795780031.127542320] [collision_monitor]: Configuring
+[INFO] [1795780031.133977713] [collision_monitor]: [laser]: Creating Scan
+[INFO] [1795780031.136895752] [collision_monitor]: [StopZone]: Creating Polygon
+[INFO] [1795780036.447927755] [collision_monitor]: Activating
+[INFO] [1795780036.448032217] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[WARN] [1795780037.886272923] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.321000 seconds. Ignoring the source.
+[WARN] [1795780037.886853074] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[WARN] [1795780037.936348429] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.370000 seconds. Ignoring the source.
+[WARN] [1795780037.986949690] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.420000 seconds. Ignoring the source.
+[INFO] [1795780038.077506572] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795780041.476805945] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1795780050.067130317] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795780051.834815799] [collision_monitor]: Deactivating
+[INFO] [1795780051.834871983] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1795780053.219816687] [collision_monitor]: Cleaning up
+[INFO] [1795780053.231597025] [collision_monitor]: [StopZone]: Destroying Polygon
+[INFO] [1795780053.232291165] [collision_monitor]: [laser]: Destroying Scan
+[INFO] [1795780053.740716262] [collision_monitor]: Shutting down
+[INFO] [1795780053.795202831] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795780053.795254203] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1795780053.795283533] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

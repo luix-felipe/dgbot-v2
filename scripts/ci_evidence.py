@@ -53,7 +53,7 @@ def inventory(repo, runtime):
         path = repo / relative
         if relative.is_absolute() or '..' in relative.parts:
             raise RuntimeError('Nonlocal source path')
-        if path.is_relative_to(runtime):
+        if relative.is_relative_to('artifacts') or path.is_relative_to(runtime):
             continue
         if PRIVATE.intersection(relative.parts) or any(
                 part.startswith('.env') and part != '.env.example' for part in relative.parts):

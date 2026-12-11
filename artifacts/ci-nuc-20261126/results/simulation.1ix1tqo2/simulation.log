@@ -1,0 +1,224 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/ros/2026-11-26-11-23-55-295091-dgbot-NUC11TNHi7-112533
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+[INFO] [gazebo-1]: process started with pid [112557]
+[INFO] [robot_state_publisher-2]: process started with pid [112558]
+[INFO] [create-3]: process started with pid [112559]
+[INFO] [parameter_bridge-4]: process started with pid [112560]
+[INFO] [spawner-5]: process started with pid [112561]
+[INFO] [spawner-6]: process started with pid [112562]
+[INFO] [parameter_bridge-7]: process started with pid [112563]
+[INFO] [rgbd_point_cloud_corrector-8]: process started with pid [112564]
+[INFO] [parameter_bridge-9]: process started with pid [112565]
+[INFO] [localization_health_monitor-10]: process started with pid [112566]
+[INFO] [command_safety-11]: process started with pid [112571]
+[robot_state_publisher-2] [INFO] [1795706635.608115155] [robot_state_publisher]: Robot initialized
+[create-3] [INFO] [1795706635.609567573] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[rgbd_point_cloud_corrector-8] [INFO] [1795706635.658861455] [rgbd_point_cloud_corrector]: Correcting RGB-D cloud axes: /camera/depth/points_raw -> /camera/depth/points (camera_color_optical_frame)
+[parameter_bridge-4] [INFO] [1795706635.665425814] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[command_safety-11] [INFO] [1795706635.685392474] [command_safety]: Command safety active: test_source=allowed estop_heartbeat=not-required output=50.0 Hz
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/factory_floor/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/factory_floor/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/factory_floor/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/factory_floor/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/factory_floor/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/factory_floor/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/factory_floor/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/factory_floor/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/factory_floor/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/factory_floor[0m[1;32m/control], [[0m[1;32m/world/factory_floor[0m[1;32m/control/state] and [[0m[1;32m/world/factory_floor[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[spawner-5] [INFO] [1795706636.432392772] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[create-3] [INFO] [1795706636.452377340] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 112559]
+[parameter_bridge-7] [INFO] [1795706636.650859441] [sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795706636.658446828] [sensor_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795706636.660940029] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/color/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795706636.662814366] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/color/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795706636.664822870] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth/image_rect_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795706636.665800851] [sensor_bridge]: Creating GZ->ROS Bridge: [/camera/points (gz.msgs.PointCloudPacked) -> /camera/depth/points_raw (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1795706636.696764441] [localization_ground_truth_bridge]: Creating GZ->ROS Bridge: [/model/dgbot/ground_truth (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mfactory_floor[0m[1;32m] initialized with [[0m[1;32m1ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/factory_floor[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="dgbot"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="dgbot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1795706637.879375661] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1795706637.887444802] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1795706637.887467483] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1795706637.891959456] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1795706637.891992369] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [WARN] [1795706638.892307248] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[gazebo-1] [INFO] [1795706639.565474016] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1795706639.565689001] [controller_manager]: Enforcing command limits is enabled...
+[gazebo-1] [INFO] [1795706639.569991451] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1795706639.570015102] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.570040572] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1795706639.570045564] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.570054244] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1795706639.570057738] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.570063991] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+[gazebo-1]   has velocity limits: true [12.5664]
+[gazebo-1]   has acceleration limits: false [nan]
+[gazebo-1]   has deceleration limits: false [nan]
+[gazebo-1]   has jerk limits: false [nan]
+[gazebo-1]   has effort limits: true [10.2]
+[gazebo-1]   angle wraparound: true'
+[gazebo-1] [INFO] [1795706639.570067389] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.573851125] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1795706639.573896795] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[gazebo-1] [INFO] [1795706639.573903098] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1795706639.573910456] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1795706639.573916555] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.573923444] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.573930247] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.573933318] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1795706639.573935979] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.573952975] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[gazebo-1] [INFO] [1795706639.573956121] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1795706639.573958991] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1795706639.573962027] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.573965060] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.573967727] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.573970635] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1795706639.573986664] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.573995849] [gz_ros_control]: Loading joint: rear_left_wheel_joint
+[gazebo-1] [INFO] [1795706639.573999152] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1795706639.574001984] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1795706639.574005216] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.574008378] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.574012940] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.574015991] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1795706639.574018578] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.574026336] [gz_ros_control]: Loading joint: rear_right_wheel_joint
+[gazebo-1] [INFO] [1795706639.574029455] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1795706639.574032223] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1795706639.574034740] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.574037753] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.574040371] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1795706639.574043240] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1795706639.574045670] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1795706639.574132924] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1795706639.574136686] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1795706639.574140686] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1795706639.574238679] [controller_manager]: Initialize hardware 'DgbotGazeboSystem' 
+[gazebo-1] [WARN] [1795706639.574255856] [controller_manager.hardware_component.system.DgbotGazeboSystem]: Executor is not available during hardware component initialization for 'DgbotGazeboSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1795706639.574320780] [controller_manager]: Successful initialization of hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.574438858] [controller_manager]: Activating component 'DgbotGazeboSystem'.
+[gazebo-1] [INFO] [1795706639.574448066] [resource_manager]: 'configure' hardware 'DgbotGazeboSystem' 
+[gazebo-1] [INFO] [1795706639.574451929] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1795706639.574456227] [resource_manager]: Successful 'configure' of hardware 'DgbotGazeboSystem'
+[gazebo-1] [INFO] [1795706639.574462391] [resource_manager]: 'activate' hardware 'DgbotGazeboSystem' 
+[gazebo-1] [INFO] [1795706639.574475374] [resource_manager]: Successful 'activate' of hardware 'DgbotGazeboSystem'
+[gazebo-1] [WARN] [1795706639.574542348] [controller_manager]: Component 'DgbotGazeboSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1795706639.574547257] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [WARN] [1795706639.935229109] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-1] [INFO] [1795706639.937430284] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1795706639.937471156] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1795706639.947479902] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1795706639.962520878] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1795706639.963988654] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1795706639.964234520] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+[gazebo-1] [INFO] [1795706639.997303024] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] Stack trace (most recent call last) in thread 112722:
+[gazebo-1] #23   Object "[0xffffffffffffffff]", at 0xffffffffffffffff, in 
+[gazebo-1] #22   Object "/lib/x86_64-linux-gnu/libc.so.6", at 0x7216a3329e8b, in 
+[gazebo-1] #21   Object "/lib/x86_64-linux-gnu/libc.so.6", at 0x7216a329cb63, in 
+[gazebo-1] #20   Object "/lib/x86_64-linux-gnu/libstdc++.so.6", at 0x72169e4ecdb3, in 
+[gazebo-1] #19   Object "/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/libgz-sim-sensors-system.so", at 0x72167c8bd729, in gz::sim::v8::systems::SensorsPrivate::RenderThread()
+[gazebo-1] #18   Object "/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/libgz-sim-sensors-system.so", at 0x72167c8bcd3b, in gz::sim::v8::systems::SensorsPrivate::WaitForInit()
+[gazebo-1] #17   Object "/opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8-rendering.so.8", at 0x72167b97baf9, in gz::sim::v8::RenderUtil::Init()
+[gazebo-1] #16   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x72167b8ccd22, in gz::rendering::v8::RenderEngineManager::Engine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #15   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x72167b8cca6b, in gz::rendering::v8::RenderEngineManagerPrivate::Engine(EngineInfo, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #14   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x72167b8d4d27, in gz::rendering::v8::BaseRenderEngine::Load(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)
+[gazebo-1] #13   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x72165c3ff5e6, in gz::rendering::v8::Ogre2RenderEngine::LoadImpl(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)
+[gazebo-1] #12   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x72165c3fe5d4, in gz::rendering::v8::Ogre2RenderEngine::LoadAttempt()
+[gazebo-1] #11   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x72165c3fc391, in gz::rendering::v8::Ogre2RenderEngine::LoadPlugins()
+[gazebo-1] #10   Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x721640540eac, in Ogre::Root::loadPlugin(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, Ogre::StdMap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const*)
+[gazebo-1] #9    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x72164053f79b, in Ogre::Root::installPlugin(Ogre::Plugin*, Ogre::StdMap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const*)
+[gazebo-1] #8    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/OGRE-Next/RenderSystem_GL3Plus.so", at 0x7216400c325e, in Ogre::GL3PlusPlugin::install(Ogre::StdMap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const*)
+[gazebo-1] #7    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/OGRE-Next/RenderSystem_GL3Plus.so", at 0x7216400c5fa0, in Ogre::GL3PlusRenderSystem::GL3PlusRenderSystem(Ogre::StdMap<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const*)
+[gazebo-1] #6    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/OGRE-Next/RenderSystem_GL3Plus.so", at 0x7216400bc226, in 
+[gazebo-1] #5    Object "/lib/x86_64-linux-gnu/libEGL_mesa.so.0", at 0x72161c4769a7, in 
+[gazebo-1] #4    Object "/lib/x86_64-linux-gnu/libEGL_mesa.so.0", at 0x72161c486f77, in 
+[gazebo-1] #3    Object "/lib/x86_64-linux-gnu/libEGL_mesa.so.0", at 0x72161c487cd8, in 
+[gazebo-1] #2    Object "/lib/x86_64-linux-gnu/libEGL_mesa.so.0", at 0x72161c486708, in 
+[gazebo-1] #1    Object "/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so", at 0x7215f94f4db4, in driCreateNewScreen3
+[gazebo-1] #0    Object "/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so", at 0x7215f94f9c2f, in 
+[gazebo-1] Segmentation fault (Address not mapped to object [0x8])
+[localization_health_monitor-10] [WARN] [1795706640.676216954] [localization_health_monitor]: dgbot_localization/wheel_odometry: No messages received [ROS now=0.002000000 received=0.000000000 accepted=0.000000000]
+[localization_health_monitor-10] [WARN] [1795706640.676511061] [localization_health_monitor]: dgbot_localization/imu: No messages received [ROS now=0.002000000 received=0.000000000 accepted=0.000000000]
+[localization_health_monitor-10] [WARN] [1795706640.676541046] [localization_health_monitor]: dgbot_localization/ekf_output: No messages received [ROS now=0.002000000 received=0.000000000 accepted=0.000000000]
+[localization_health_monitor-10] [WARN] [1795706640.676559931] [localization_health_monitor]: dgbot_localization/tf_authority: No messages received [ROS now=0.002000000 received=0.000000000 accepted=0.000000000]
+[ERROR] [gazebo-1]: process has died [pid 112557, exit code -11, cmd 'gz sim -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf --force-version 8'].
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[INFO] [command_safety-11]: sending signal 'SIGINT' to process[command_safety-11]
+[INFO] [localization_health_monitor-10]: sending signal 'SIGINT' to process[localization_health_monitor-10]
+[INFO] [parameter_bridge-9]: sending signal 'SIGINT' to process[parameter_bridge-9]
+[INFO] [rgbd_point_cloud_corrector-8]: sending signal 'SIGINT' to process[rgbd_point_cloud_corrector-8]
+[INFO] [parameter_bridge-7]: sending signal 'SIGINT' to process[parameter_bridge-7]
+[INFO] [spawner-6]: sending signal 'SIGINT' to process[spawner-6]
+[INFO] [spawner-5]: sending signal 'SIGINT' to process[spawner-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[command_safety-11] [INFO] [1795706645.737369703] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[localization_health_monitor-10] [INFO] [1795706645.738032886] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-9] [INFO] [1795706645.738953511] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rgbd_point_cloud_corrector-8] [INFO] [1795706645.739989778] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-7] [INFO] [1795706645.741051545] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1795706645.746307313] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795706645.747314831] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[spawner-6] [INFO] [1795706645.758360726] [ros2_control_controller_spawner_mecanum_drive_controller]: KeyboardInterrupt received! Exiting....
+[INFO] [spawner-6]: process has finished cleanly [pid 112562]
+[INFO] [rgbd_point_cloud_corrector-8]: process has finished cleanly [pid 112564]
+[INFO] [parameter_bridge-9]: process has finished cleanly [pid 112565]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 112560]
+[INFO] [command_safety-11]: process has finished cleanly [pid 112571]
+[INFO] [localization_health_monitor-10]: process has finished cleanly [pid 112566]
+[INFO] [parameter_bridge-7]: process has finished cleanly [pid 112563]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 112558]
+[spawner-5] [INFO] [1795706650.000298679] [spawner_joint_state_broadcaster]: KeyboardInterrupt received! Exiting....
+[INFO] [spawner-5]: process has finished cleanly [pid 112561]

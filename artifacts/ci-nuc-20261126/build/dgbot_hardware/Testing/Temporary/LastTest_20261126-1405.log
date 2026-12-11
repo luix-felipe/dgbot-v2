@@ -1,0 +1,324 @@
+Start testing: Nov 26 10:05 -04
+----------------------------------------------------------
+2/14 Testing: test_traction_runtime
+2/14 Test: test_traction_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_gtest/test_traction_runtime.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_traction_runtime" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_traction_runtime" start time: Nov 26 10:05 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_traction_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 18 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 10 tests from TractionRuntime
+[ RUN      ] TractionRuntime.StartupOnlyReadsAndDoesNotArm
+[       OK ] TractionRuntime.StartupOnlyReadsAndDoesNotArm (20 ms)
+[ RUN      ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm
+[       OK ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm (73 ms)
+[ RUN      ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand
+[       OK ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand (56 ms)
+[ RUN      ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker
+[       OK ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker (205 ms)
+[ RUN      ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears
+[       OK ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears (159 ms)
+[ RUN      ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease
+[       OK ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease (156 ms)
+[ RUN      ] TractionRuntime.LostEnableApplicationAckReturnsFailure
+[       OK ] TractionRuntime.LostEnableApplicationAckReturnsFailure (156 ms)
+[ RUN      ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm
+[       OK ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm (176 ms)
+[ RUN      ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess
+[       OK ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess (46 ms)
+[ RUN      ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping
+[       OK ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping (51 ms)
+[----------] 10 tests from TractionRuntime (1102 ms total)
+
+[----------] 8 tests from Loopback/TractionFault
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0 (256 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1 (61 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2 (71 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3 (206 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4 (71 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5 (205 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6 (61 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7 (197 ms)
+[----------] 8 tests from Loopback/TractionFault (1132 ms total)
+
+[----------] Global test environment tear-down
+[==========] 18 tests from 2 test suites ran. (2235 ms total)
+[  PASSED  ] 18 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'
+<end of output>
+Test time =   2.30 sec
+----------------------------------------------------------
+Test Passed.
+"test_traction_runtime" end time: Nov 26 10:05 -04
+"test_traction_runtime" time elapsed: 00:00:02
+----------------------------------------------------------
+
+3/14 Testing: test_dgbot_system_runtime
+3/14 Test: test_dgbot_system_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_gtest/test_dgbot_system_runtime.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_dgbot_system_runtime" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_dgbot_system_runtime" start time: Nov 26 10:05 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_dgbot_system_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from DgbotPlugin
+[ RUN      ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms
+[       OK ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms (64 ms)
+[ RUN      ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity
+[       OK ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity (103 ms)
+[ RUN      ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError
+[       OK ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError (33 ms)
+[ RUN      ] DgbotPlugin.PartialWheelClaimsRejected
+[       OK ] DgbotPlugin.PartialWheelClaimsRejected (29 ms)
+[ RUN      ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop
+[       OK ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop (254 ms)
+[ RUN      ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault
+[       OK ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault (39 ms)
+[ RUN      ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery
+[       OK ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery (160 ms)
+[ RUN      ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints
+[WARN] [1795701934.409179457] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[ERROR] [1795701934.409865093] [resource_manager]: Traction initialization denied: Traction writes are restricted to the synthetic loopback fixture; physical G0 not released
+[WARN] [1795701934.410001675] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[ERROR] [1795701934.410084637] [resource_manager]: Traction initialization denied: Wheel joint names do not match DGBOT contract
+[       OK ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints (5 ms)
+[----------] 8 tests from DgbotPlugin (690 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (696 ms total)
+[  PASSED  ] 8 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'
+<end of output>
+Test time =   0.88 sec
+----------------------------------------------------------
+Test Passed.
+"test_dgbot_system_runtime" end time: Nov 26 10:05 -04
+"test_dgbot_system_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/14 Testing: test_traction_chain_runtime
+4/14 Test: test_traction_chain_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime.txt" "--env" "DGBOT_TRACTION_FIXTURE=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/traction_fixture" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_traction_chain_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_traction_chain_runtime" start time: Nov 26 10:05 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: extra environment variables:
+ - DGBOT_TRACTION_FIXTURE=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/traction_fixture
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_traction_chain_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml --junit-prefix=dgbot_hardware
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+../../../../src/robot/hardware/validation/test_traction_chain_runtime.py . [ 33%]
+..                                                                       [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml -
+============================== 3 passed in 20.48s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml'
+<end of output>
+Test time =  20.97 sec
+----------------------------------------------------------
+Test Passed.
+"test_traction_chain_runtime" end time: Nov 26 10:05 -04
+"test_traction_chain_runtime" time elapsed: 00:00:20
+----------------------------------------------------------
+
+7/14 Testing: test_mecanum_runtime
+7/14 Test: test_mecanum_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_mecanum_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_mecanum_runtime" start time: Nov 26 10:05 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_mecanum_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml --junit-prefix=dgbot_hardware
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+../../../../src/robot/hardware/validation/test_mecanum_runtime.py ...    [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml -
+============================== 3 passed in 55.13s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml'
+<end of output>
+Test time =  55.61 sec
+----------------------------------------------------------
+Test Passed.
+"test_mecanum_runtime" end time: Nov 26 10:06 -04
+"test_mecanum_runtime" time elapsed: 00:00:55
+----------------------------------------------------------
+
+10/14 Testing: test_industrial_runtime
+10/14 Test: test_industrial_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_industrial_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_industrial_runtime" start time: Nov 26 10:06 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_industrial_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml --junit-prefix=dgbot_hardware
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 17 items
+
+../../../../src/robot/hardware/validation/test_industrial_runtime.py ... [ 17%]
+.F..........F.                                                           [100%]
+
+=================================== FAILURES ===================================
+_ test_robot_profile_refuses_unlocked_commissioning_node[renamed_commissioning_monitor] _
+
+rig = <test_industrial_runtime.Rig object at 0x7df735ca9940>
+monitor_name = 'renamed_commissioning_monitor'
+
+    @pytest.mark.parametrize('monitor_name', ['plc_monitor', 'renamed_commissioning_monitor'])
+    def test_robot_profile_refuses_unlocked_commissioning_node(rig, monitor_name):
+        monitor = rig.monitor(node_name=monitor_name)
+        rig.probe.wait(lambda: len(rig.probe.monitor) == 5)
+        process = rig.start('robot_profile', ['ros2', 'launch', 'dgbot_bringup', 'base.launch.py', 'backend:=mock'])
+>       rig.probe.wait(lambda: process.poll() is not None)
+
+../../../../src/robot/hardware/validation/test_industrial_runtime.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_industrial_runtime.Probe object at 0x7df7395be150>
+predicate = <function test_robot_profile_refuses_unlocked_commissioning_node.<locals>.<lambda> at 0x7df72c54a840>
+timeout = 12
+
+    def wait(self, predicate, timeout=12):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+>       raise AssertionError(f'Timeout: monitor={self.monitor}, mock={self.mock}')
+E       AssertionError: Timeout: monitor={'dgbot_hardware/plc': {'level': 3, 'message': 'no_sample:TCP connect refused/failed', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'false', 'data_age_s': 'unknown', 'heartbeat_age_s': 'unknown', 'read_attempts': '0', 'successful_cycles': '0', 'connections': '0', 'last_error': 'TCP connect refused/failed', 'plc_heartbeat.valid': 'false', 'plc_heartbeat.value': 'invalid', 'plc_heartbeat.unit': 'count', 'plc_running.valid': 'false', 'plc_running.value': 'invalid', 'plc_running.unit': 'bool', 'supply_voltage.valid': 'false', 'supply_voltage.value': 'invalid', 'supply_voltage.unit': 'V'}}, 'dgbot_hardware/drive/front_left': {'level': 3, 'message': 'no_sample:TCP connect refused/failed', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'false', 'data_age_s': 'unknown', 'heartbeat_age_s': 'unknown', 'read_attempts': '0', 'successful_cycles': '0', 'connections': '0', 'last_error': 'TCP connect refused/failed', 'front_left_ready.valid': 'false', 'front_left_ready.value': 'invalid', 'front_left_ready.unit': 'bool', 'front_left_fault.valid': 'false', 'front_left_fault.value': 'invalid', 'front_left_fault.unit': 'code', 'front_left_velocity.valid': 'false', 'front_left_velocity.value': 'invalid', 'front_left_velocity.unit': 'rad/s', 'front_left_encoder.valid': 'false', 'front_left_encoder.value': 'invalid', 'front_left_encoder.unit': 'count'}}, 'dgbot_hardware/drive/front_right': {'level': 3, 'message': 'no_sample:TCP connect refused/failed', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'false', 'data_age_s': 'unknown', 'heartbeat_age_s': 'unknown', 'read_attempts': '0', 'successful_cycles': '0', 'connections': '0', 'last_error': 'TCP connect refused/failed', 'front_right_ready.valid': 'false', 'front_right_ready.value': 'invalid', 'front_right_ready.unit': 'bool', 'front_right_fault.valid': 'false', 'front_right_fault.value': 'invalid', 'front_right_fault.unit': 'code', 'front_right_velocity.valid': 'false', 'front_right_velocity.value': 'invalid', 'front_right_velocity.unit': 'rad/s', 'front_right_encoder.valid': 'false', 'front_right_encoder.value': 'invalid', 'front_right_encoder.unit': 'count'}}, 'dgbot_hardware/drive/rear_left': {'level': 3, 'message': 'no_sample:TCP connect refused/failed', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'false', 'data_age_s': 'unknown', 'heartbeat_age_s': 'unknown', 'read_attempts': '0', 'successful_cycles': '0', 'connections': '0', 'last_error': 'TCP connect refused/failed', 'rear_left_ready.valid': 'false', 'rear_left_ready.value': 'invalid', 'rear_left_ready.unit': 'bool', 'rear_left_fault.valid': 'false', 'rear_left_fault.value': 'invalid', 'rear_left_fault.unit': 'code', 'rear_left_velocity.valid': 'false', 'rear_left_velocity.value': 'invalid', 'rear_left_velocity.unit': 'rad/s', 'rear_left_encoder.valid': 'false', 'rear_left_encoder.value': 'invalid', 'rear_left_encoder.unit': 'count'}}, 'dgbot_hardware/drive/rear_right': {'level': 3, 'message': 'no_sample:TCP connect refused/failed', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'false', 'data_age_s': 'unknown', 'heartbeat_age_s': 'unknown', 'read_attempts': '0', 'successful_cycles': '0', 'connections': '0', 'last_error': 'TCP connect refused/failed', 'rear_right_ready.valid': 'false', 'rear_right_ready.value': 'invalid', 'rear_right_ready.unit': 'bool', 'rear_right_fault.valid': 'false', 'rear_right_fault.value': 'invalid', 'rear_right_fault.unit': 'code', 'rear_right_velocity.valid': 'false', 'rear_right_velocity.value': 'invalid', 'rear_right_velocity.unit': 'rad/s', 'rear_right_encoder.valid': 'false', 'rear_right_encoder.value': 'invalid', 'rear_right_encoder.unit': 'count'}}}, mock={}
+
+../../../../src/robot/hardware/validation/test_industrial_runtime.py:58: AssertionError
+________________ test_commissioning_refuses_actuator_authority _________________
+
+rig = <test_industrial_runtime.Rig object at 0x7df72c2b8a40>
+
+    def test_commissioning_refuses_actuator_authority(rig):
+        publisher = rig.probe.create_publisher(TwistStamped, '/cmd_vel/safe', 10)
+        # Seeing one's own publisher in a local graph cache does not establish
+        # that another DDS participant can discover the test fixture yet.
+        context = rclpy.context.Context()
+        rclpy.init(context=context, domain_id=int(rig.env['ROS_DOMAIN_ID']))
+        witness = rclpy.create_node('industrial_fixture_witness', context=context)
+        witness.create_subscription(TwistStamped, '/cmd_vel/safe', lambda msg: None, 10)
+        try:
+            deadline = time.monotonic()+10
+            def visible():
+                return publisher.get_subscription_count() > 0 and \
+                    len(witness.get_publishers_info_by_topic('/cmd_vel/safe')) == 1
+    
+            while time.monotonic() < deadline and not visible():
+                rclpy.spin_once(witness, timeout_sec=.02)
+                rclpy.spin_once(rig.probe, timeout_sec=.02)
+            assert visible(), 'Fixture was not advertised to another participant graph'
+            process = rig.launch()
+>           rig.probe.wait(lambda: process.poll() is not None)
+
+../../../../src/robot/hardware/validation/test_industrial_runtime.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_industrial_runtime.Probe object at 0x7df738470a70>
+predicate = <function test_commissioning_refuses_actuator_authority.<locals>.<lambda> at 0x7df72c54be20>
+timeout = 12
+
+    def wait(self, predicate, timeout=12):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+>       raise AssertionError(f'Timeout: monitor={self.monitor}, mock={self.mock}')
+E       AssertionError: Timeout: monitor={'dgbot_hardware/plc': {'level': 0, 'message': 'healthy_read_only', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'true', 'data_age_s': '0.084305319999657513', 'heartbeat_age_s': '0.082697863999783294', 'read_attempts': '510', 'successful_cycles': '85', 'connections': '1', 'last_error': '', 'plc_heartbeat.valid': 'true', 'plc_heartbeat.value': '84', 'plc_heartbeat.unit': 'count', 'plc_running.valid': 'true', 'plc_running.value': '1', 'plc_running.unit': 'bool', 'supply_voltage.valid': 'true', 'supply_voltage.value': '24.5', 'supply_voltage.unit': 'V'}}, 'dgbot_hardware/drive/front_left': {'level': 0, 'message': 'healthy_read_only', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'true', 'data_age_s': '0.084305319999657513', 'heartbeat_age_s': '0.082697863999783294', 'read_attempts': '510', 'successful_cycles': '85', 'connections': '1', 'last_error': '', 'front_left_ready.valid': 'true', 'front_left_ready.value': '1', 'front_left_ready.unit': 'bool', 'front_left_fault.valid': 'true', 'front_left_fault.value': '0', 'front_left_fault.unit': 'code', 'front_left_velocity.valid': 'true', 'front_left_velocity.value': '-1.25', 'front_left_velocity.unit': 'rad/s', 'front_left_encoder.valid': 'true', 'front_left_encoder.value': '-123456', 'front_left_encoder.unit': 'count'}}, 'dgbot_hardware/drive/front_right': {'level': 0, 'message': 'healthy_read_only', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'true', 'data_age_s': '0.084305319999657513', 'heartbeat_age_s': '0.082697863999783294', 'read_attempts': '510', 'successful_cycles': '85', 'connections': '1', 'last_error': '', 'front_right_ready.valid': 'true', 'front_right_ready.value': '1', 'front_right_ready.unit': 'bool', 'front_right_fault.valid': 'true', 'front_right_fault.value': '0', 'front_right_fault.unit': 'code', 'front_right_velocity.valid': 'true', 'front_right_velocity.value': '-1.25', 'front_right_velocity.unit': 'rad/s', 'front_right_encoder.valid': 'true', 'front_right_encoder.value': '-123456', 'front_right_encoder.unit': 'count'}}, 'dgbot_hardware/drive/rear_left': {'level': 0, 'message': 'healthy_read_only', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'true', 'data_age_s': '0.084305319999657513', 'heartbeat_age_s': '0.082697863999783294', 'read_attempts': '510', 'successful_cycles': '85', 'connections': '1', 'last_error': '', 'rear_left_ready.valid': 'true', 'rear_left_ready.value': '1', 'rear_left_ready.unit': 'bool', 'rear_left_fault.valid': 'true', 'rear_left_fault.value': '0', 'rear_left_fault.unit': 'code', 'rear_left_velocity.valid': 'true', 'rear_left_velocity.value': '-1.25', 'rear_left_velocity.unit': 'rad/s', 'rear_left_encoder.valid': 'true', 'rear_left_encoder.value': '-123456', 'rear_left_encoder.unit': 'count'}}, 'dgbot_hardware/drive/rear_right': {'level': 0, 'message': 'healthy_read_only', 'values': {'read_only': 'true', 'motion_permission': 'false', 'transport': 'mock_tcp', 'map_id': 'dgbot_synthetic_v1', 'map_revision': '1', 'map_kind': 'synthetic', 'expected_program_version': 'mock-v1', 'connected': 'true', 'data_age_s': '0.084305319999657513', 'heartbeat_age_s': '0.082697863999783294', 'read_attempts': '510', 'successful_cycles': '85', 'connections': '1', 'last_error': '', 'rear_right_ready.valid': 'true', 'rear_right_ready.value': '1', 'rear_right_ready.unit': 'bool', 'rear_right_fault.valid': 'true', 'rear_right_fault.value': '0', 'rear_right_fault.unit': 'code', 'rear_right_velocity.valid': 'true', 'rear_right_velocity.value': '-1.25', 'rear_right_velocity.unit': 'rad/s', 'rear_right_encoder.valid': 'true', 'rear_right_encoder.value': '-123456', 'rear_right_encoder.unit': 'count'}}}, mock={'fault': 'nominal', 'values': {'requests': '510', 'write_or_unsupported_requests': '0', 'connections': '1', 'fc_3': '425', 'fc_4': '85'}}
+
+../../../../src/robot/hardware/validation/test_industrial_runtime.py:58: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/robot/hardware/validation/test_industrial_runtime.py::test_robot_profile_refuses_unlocked_commissioning_node[renamed_commissioning_monitor]
+FAILED ../../../../src/robot/hardware/validation/test_industrial_runtime.py::test_commissioning_refuses_actuator_authority
+=================== 2 failed, 15 passed in 63.13s (0:01:03) ====================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml'
+<end of output>
+Test time =  63.60 sec
+----------------------------------------------------------
+Test Failed.
+"test_industrial_runtime" end time: Nov 26 10:07 -04
+"test_industrial_runtime" time elapsed: 00:01:03
+----------------------------------------------------------
+
+14/14 Testing: test_safety_motion_runtime
+14/14 Test: test_safety_motion_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_safety_motion_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+"test_safety_motion_runtime" start time: Nov 26 10:07 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_safety_motion_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml --junit-prefix=dgbot_hardware
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 1 item
+
+../../../../src/robot/hardware/validation/test_safety_motion_runtime.py . [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml -
+============================== 1 passed in 11.93s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml'
+<end of output>
+Test time =  12.42 sec
+----------------------------------------------------------
+Test Passed.
+"test_safety_motion_runtime" end time: Nov 26 10:08 -04
+"test_safety_motion_runtime" time elapsed: 00:00:12
+----------------------------------------------------------
+
+End testing: Nov 26 10:08 -04
+
+gtest =   3.18 sec*proc
+
+pytest = 152.60 sec*proc
+

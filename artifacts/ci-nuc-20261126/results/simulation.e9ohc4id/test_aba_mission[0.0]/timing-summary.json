@@ -1,0 +1,2901 @@
+{
+  "schema": 1,
+  "physical_release": false,
+  "correlation_only": true,
+  "capture_closed": true,
+  "truncated": false,
+  "streams": {
+    "clock": {
+      "count": 33366,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 558014578,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    },
+    "scan": {
+      "count": 524,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 356637810,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 4000000,
+      "max_stamp_age_ns": 185000000
+    },
+    "imu": {
+      "count": 1729,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 363918136,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -16000000,
+      "max_stamp_age_ns": 14000000
+    },
+    "tf_local": {
+      "count": 1047,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 349358679,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -5000000,
+      "max_stamp_age_ns": 75000000
+    },
+    "ekf_output": {
+      "count": 1048,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 349215927,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -22000000,
+      "max_stamp_age_ns": 75000000
+    },
+    "tf_global": {
+      "count": 513,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 348830240,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -289000000,
+      "max_stamp_age_ns": -115000000
+    },
+    "wheel_odometry": {
+      "count": 3328,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 40099818,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -3000000,
+      "max_stamp_age_ns": 5000000
+    }
+  },
+  "readiness_losses": [
+    {
+      "stream": "navigation_ready",
+      "arrival_steady_ns": 53087918382995,
+      "clock_ns": 31595000000,
+      "clock_epoch": 0,
+      "window_complete": true,
+      "diagnostic_context_truncated": false,
+      "nearby_diagnostics": [
+        {
+          "sequence": 40033,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31179000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.000000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.000829"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "2953"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "378"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087499837492"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087500353278,
+          "arrival_system_ns": 1795779978279708338,
+          "clock_ns": 31179000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40034,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31179000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.020599"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1558"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "378"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087499837492"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087500862001,
+          "arrival_system_ns": 1795779978280218137,
+          "clock_ns": 31179000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40035,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31179000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.011965"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "935"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "378"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087499837492"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087500887246,
+          "arrival_system_ns": 1795779978280243714,
+          "clock_ns": 31179000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40036,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31179000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.011978"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31160000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "935"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "378"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31179000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087499837492"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087500909820,
+          "arrival_system_ns": 1795779978280266281,
+          "clock_ns": 31179000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40163,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31278000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.008000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.010108"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31270000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31270000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "2962"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "379"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31278000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087599857202"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087601094538,
+          "arrival_system_ns": 1795779978380450787,
+          "clock_ns": 31279000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40164,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31278000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.021148"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1563"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "379"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31278000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087599857202"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087601147141,
+          "arrival_system_ns": 1795779978380503430,
+          "clock_ns": 31279000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40165,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31278000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.012072"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "938"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "379"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31278000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087599857202"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087601162202,
+          "arrival_system_ns": 1795779978380518626,
+          "clock_ns": 31279000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40166,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31278000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.012131"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31260000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "938"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "379"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31278000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087599857202"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087601174189,
+          "arrival_system_ns": 1795779978380530642,
+          "clock_ns": 31279000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40294,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31379000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.009000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.008434"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31370000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31370000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "2972"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "380"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31379000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087699818424"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087700189238,
+          "arrival_system_ns": 1795779978479545704,
+          "clock_ns": 31379000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40295,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31379000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.019565"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1568"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "380"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31379000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087699818424"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087700205119,
+          "arrival_system_ns": 1795779978479561610,
+          "clock_ns": 31379000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40296,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31379000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.010847"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "941"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "380"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31379000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087699818424"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087700214954,
+          "arrival_system_ns": 1795779978479571439,
+          "clock_ns": 31379000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40297,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31379000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.019000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.010874"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31360000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "941"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "380"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31379000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087699818424"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087700226409,
+          "arrival_system_ns": 1795779978479582942,
+          "clock_ns": 31379000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40417,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31478000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.009000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.007912"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31469000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31469000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "2982"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "381"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31478000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087799822948"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087800083465,
+          "arrival_system_ns": 1795779978579439865,
+          "clock_ns": 31478000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40418,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31478000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.018238"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1573"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "381"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31478000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087799822948"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087800259894,
+          "arrival_system_ns": 1795779978579616098,
+          "clock_ns": 31478000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40419,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31478000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.009167"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "944"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "381"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31478000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087799822948"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087800313471,
+          "arrival_system_ns": 1795779978579669970,
+          "clock_ns": 31478000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40420,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31478000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.018000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.009181"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31460000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "944"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "381"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31478000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087799822948"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087800325578,
+          "arrival_system_ns": 1795779978579682126,
+          "clock_ns": 31478000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40542,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31576000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.007000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.006760"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31569000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31569000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "2992"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "382"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31576000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087900265196"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087900584526,
+          "arrival_system_ns": 1795779978679941006,
+          "clock_ns": 31577000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40543,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31576000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.016000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.016799"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1578"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "382"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31576000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087900265196"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087900598610,
+          "arrival_system_ns": 1795779978679955099,
+          "clock_ns": 31577000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40544,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31576000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.016000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.007642"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "947"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "382"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31576000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087900265196"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087900604604,
+          "arrival_system_ns": 1795779978679961178,
+          "clock_ns": 31577000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40545,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31576000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.016000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.007900"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31560000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "947"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "382"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31576000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087900265196"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53087900611538,
+          "arrival_system_ns": 1795779978679968116,
+          "clock_ns": 31577000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40663,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31671000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.002000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.002364"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31669000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31669000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "3002"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "383"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31671000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087999832801"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088000173245,
+          "arrival_system_ns": 1795779978779528794,
+          "clock_ns": 31671000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40664,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31671000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.011000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.012152"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1583"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "383"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31671000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087999832801"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088000217086,
+          "arrival_system_ns": 1795779978779573458,
+          "clock_ns": 31671000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40665,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31671000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.011000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.003117"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "950"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "383"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31671000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087999832801"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088000229526,
+          "arrival_system_ns": 1795779978779586048,
+          "clock_ns": 31671000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40666,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31671000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.011000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.003235"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31660000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "950"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "383"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31671000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53087999832801"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088000267955,
+          "arrival_system_ns": 1795779978779624394,
+          "clock_ns": 31671000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40794,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31770000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.001000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.000416"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31769000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31769000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "3012"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "384"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31770000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088099815840"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088101352322,
+          "arrival_system_ns": 1795779978880708681,
+          "clock_ns": 31771000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40795,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31770000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.010000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.010716"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1588"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "384"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31770000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088099815840"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088101375240,
+          "arrival_system_ns": 1795779978880731574,
+          "clock_ns": 31771000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40796,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31770000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.010000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.001972"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "953"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "384"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31770000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088099815840"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088101406406,
+          "arrival_system_ns": 1795779978880762960,
+          "clock_ns": 31771000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40797,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31770000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.010000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.002184"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31760000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "953"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "384"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31770000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088099815840"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088101416207,
+          "arrival_system_ns": 1795779978880772766,
+          "clock_ns": 31771000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40910,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31867000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.008000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.007358"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31859000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31859000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "3021"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "385"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31867000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088199758084"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088199951621,
+          "arrival_system_ns": 1795779978979308132,
+          "clock_ns": 31867000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40911,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31867000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.007000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.007295"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31860000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31860000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1593"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "385"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31867000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088199758084"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088199961499,
+          "arrival_system_ns": 1795779978979318077,
+          "clock_ns": 31867000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40912,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31867000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.038000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.030887"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31829000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31829000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "955"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "385"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31867000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088199758084"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088199967700,
+          "arrival_system_ns": 1795779978979324282,
+          "clock_ns": 31867000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 40913,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31867000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.038000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.031172"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31829000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31829000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "955"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "385"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31867000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088199758084"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088199988923,
+          "arrival_system_ns": 1795779978979345396,
+          "clock_ns": 31867000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41036,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31965000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.005000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.005149"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31960000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31960000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "3031"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "386"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31965000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088299781346"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088299907427,
+          "arrival_system_ns": 1795779979079263949,
+          "clock_ns": 31965000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41037,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31965000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.005000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.005140"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31960000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31960000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1598"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "386"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31965000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088299781346"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088299916424,
+          "arrival_system_ns": 1795779979079273007,
+          "clock_ns": 31965000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41038,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31965000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.036000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.030127"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31929000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31929000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "958"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "386"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31965000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088299781346"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088299921840,
+          "arrival_system_ns": 1795779979079278423,
+          "clock_ns": 31965000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41039,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 31965000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.036000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.030151"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "31929000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "31929000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "958"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "386"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "31965000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088299781346"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088299928263,
+          "arrival_system_ns": 1795779979079284843,
+          "clock_ns": 31965000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41163,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 32064000000,
+          "component": "dgbot_localization/wheel_odometry",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.004000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.003957"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "32060000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "32060000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "3041"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "387"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "32064000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088399782310"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088399911775,
+          "arrival_system_ns": 1795779979179268168,
+          "clock_ns": 32064000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41164,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 32064000000,
+          "component": "dgbot_localization/imu",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.004000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.003936"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "32060000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "32060000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "1603"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "387"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "32064000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088399782310"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088399930485,
+          "arrival_system_ns": 1795779979179286858,
+          "clock_ns": 32064000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41165,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 32064000000,
+          "component": "dgbot_localization/ekf_output",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.035000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.027685"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "32029000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "32029000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "961"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "387"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "32064000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088399782310"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088399941160,
+          "arrival_system_ns": 1795779979179297621,
+          "clock_ns": 32064000000,
+          "clock_epoch": 0
+        },
+        {
+          "sequence": 41166,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 32064000000,
+          "component": "dgbot_localization/tf_authority",
+          "level": 0,
+          "reason": "Fresh, valid input",
+          "values": [
+            {
+              "key": "message_age_s",
+              "value": "0.035000"
+            },
+            {
+              "key": "wall_age_s",
+              "value": "0.027698"
+            },
+            {
+              "key": "received",
+              "value": "true"
+            },
+            {
+              "key": "valid",
+              "value": "true"
+            },
+            {
+              "key": "received_stamp_ns",
+              "value": "32029000000"
+            },
+            {
+              "key": "received_stamp_syntax_valid",
+              "value": "true"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "32029000000"
+            },
+            {
+              "key": "accepted_count",
+              "value": "961"
+            },
+            {
+              "key": "active_publishers",
+              "value": "1"
+            },
+            {
+              "key": "decision_sequence",
+              "value": "387"
+            },
+            {
+              "key": "monitor_start_steady_ns",
+              "value": "53049656783930"
+            },
+            {
+              "key": "decision_ros_ns",
+              "value": "32064000000"
+            },
+            {
+              "key": "decision_steady_ns",
+              "value": "53088399782310"
+            },
+            {
+              "key": "decision_healthy",
+              "value": "true"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 53088399953466,
+          "arrival_system_ns": 1795779979179309945,
+          "clock_ns": 32064000000,
+          "clock_epoch": 0
+        }
+      ]
+    }
+  ],
+  "max_observer_gap_ns": 105081465,
+  "max_clock_progress_age_ns": 470729793,
+  "dropped_correlation_windows": 0,
+  "analysis_truncated": false,
+  "warnings": [
+    "Observer scheduling/IO and DDS loss can affect measured arrival gaps"
+  ],
+  "source_mode": "sim",
+  "end_reason": "observer_stopped",
+  "records": 44847
+}

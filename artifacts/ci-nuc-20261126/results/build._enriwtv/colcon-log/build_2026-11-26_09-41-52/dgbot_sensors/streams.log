@@ -1,0 +1,167 @@
+[0.007s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/dgbot/dgbot-v2/src/robot/sensors -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SENSOR_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON -DDGBOT_ENABLE_AUTONOMY_TESTS=ON -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors
+[0.048s] -- The C compiler identification is GNU 13.3.0
+[0.092s] -- The CXX compiler identification is GNU 13.3.0
+[0.104s] -- Detecting C compiler ABI info
+[0.171s] -- Detecting C compiler ABI info - done
+[0.178s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.178s] -- Detecting C compile features
+[0.179s] -- Detecting C compile features - done
+[0.187s] -- Detecting CXX compiler ABI info
+[0.258s] -- Detecting CXX compiler ABI info - done
+[0.266s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.266s] -- Detecting CXX compile features
+[0.267s] -- Detecting CXX compile features - done
+[0.270s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.398s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.457s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.490s] -- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.525s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.537s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.550s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.565s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.627s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.630s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.688s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.704s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.721s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.783s] -- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.827s] -- Found diagnostic_msgs: 5.3.8 (/opt/ros/jazzy/share/diagnostic_msgs/cmake)
+[0.841s] -- Found std_srvs: 5.3.8 (/opt/ros/jazzy/share/std_srvs/cmake)
+[0.854s] -- Found tf2_msgs: 0.36.23 (/opt/ros/jazzy/share/tf2_msgs/cmake)
+[0.988s] -- Found ament_cmake_gtest: 2.5.7 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+[0.990s] -- Found ament_cmake_pytest: 2.5.7 (/opt/ros/jazzy/share/ament_cmake_pytest/cmake)
+[0.993s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[0.996s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.061s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.062s] -- Found Threads: TRUE  
+[2.834s] -- Configuring done (2.8s)
+[2.854s] -- Generating done (0.0s)
+[2.855s] [33mCMake Warning:
+[2.855s]   Manually-specified variables were not used by the project:
+[2.856s] 
+[2.856s]     DGBOT_ENABLE_AUTONOMY_TESTS
+[2.856s]     DGBOT_ENABLE_BRINGUP_TESTS
+[2.856s]     DGBOT_ENABLE_INDUSTRIAL_TESTS
+[2.856s]     DGBOT_ENABLE_MAPPING_TESTS
+[2.856s]     DGBOT_ENABLE_MECANUM_TESTS
+[2.856s]     DGBOT_ENABLE_NAVIGATION_TESTS
+[2.856s]     DGBOT_ENABLE_SAFETY_MOTION_TESTS
+[2.856s]     DGBOT_ENABLE_SAFETY_TESTS
+[2.856s]     DGBOT_ENABLE_SIM_TESTS
+[2.856s]     DGBOT_ENABLE_TRACTION_TESTS
+[2.856s] 
+[2.857s] [0m
+[2.860s] -- Build files have been written to: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+[2.871s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors' returned '0': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/dgbot/dgbot-v2/src/robot/sensors -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=ON -DDGBOT_ENABLE_MECANUM_TESTS=ON -DDGBOT_ENABLE_SAFETY_TESTS=ON -DDGBOT_ENABLE_SAFETY_MOTION_TESTS=ON -DDGBOT_ENABLE_INDUSTRIAL_TESTS=ON -DDGBOT_ENABLE_BRINGUP_TESTS=ON -DDGBOT_ENABLE_TRACTION_TESTS=ON -DDGBOT_ENABLE_SENSOR_TESTS=ON -DDGBOT_ENABLE_SIM_TESTS=ON -DDGBOT_ENABLE_MAPPING_TESTS=ON -DDGBOT_ENABLE_NAVIGATION_TESTS=ON -DDGBOT_ENABLE_AUTONOMY_TESTS=ON -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors
+[2.871s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors -- -j8 -l8
+[2.880s] gmake[1]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.896s] gmake[2]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.897s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.898s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.898s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.898s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.898s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.905s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.905s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.905s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.906s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.906s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.906s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.906s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.906s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.907s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.907s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.913s] [ 16%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[2.913s] [ 16%] [32mBuilding CXX object CMakeFiles/rgbd_point_cloud_corrector.dir/src/rgbd_point_cloud_corrector.cpp.o[0m
+[2.914s] [ 25%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[2.914s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.914s] [ 33%] [32mBuilding CXX object CMakeFiles/sensor_health.dir/src/health.cpp.o[0m
+[2.920s] [ 33%] Built target ament_cmake_python_symlink_dgbot_sensors
+[2.922s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.930s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[2.931s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[3.119s] running egg_info
+[3.120s] creating dgbot_sensors.egg-info
+[3.137s] writing dgbot_sensors.egg-info/PKG-INFO
+[3.137s] writing dependency_links to dgbot_sensors.egg-info/dependency_links.txt
+[3.137s] writing top-level names to dgbot_sensors.egg-info/top_level.txt
+[3.137s] writing manifest file 'dgbot_sensors.egg-info/SOURCES.txt'
+[3.190s] reading manifest file 'dgbot_sensors.egg-info/SOURCES.txt'
+[3.191s] writing manifest file 'dgbot_sensors.egg-info/SOURCES.txt'
+[3.212s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[3.219s] [ 33%] Built target ament_cmake_python_build_dgbot_sensors_egg
+[3.801s] [ 41%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[3.846s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[3.857s] [ 41%] Built target gtest_main
+[4.491s] [ 50%] [32m[1mLinking CXX static library libsensor_health.a[0m
+[4.533s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[4.540s] [ 50%] Built target sensor_health
+[4.542s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[4.549s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[4.551s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[4.558s] [ 58%] [32mBuilding CXX object CMakeFiles/sensors_health_monitor.dir/src/sensors_health_monitor.cpp.o[0m
+[12.746s] [ 66%] [32m[1mLinking CXX static library libgtest.a[0m
+[12.846s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[12.854s] [ 66%] Built target gtest
+[12.856s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[12.863s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[12.864s] gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[12.871s] [ 75%] [32mBuilding CXX object CMakeFiles/test_sensor_health.dir/test/test_sensor_health.cpp.o[0m
+[15.530s] [ 83%] [32m[1mLinking CXX executable rgbd_point_cloud_corrector[0m
+[15.712s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[15.719s] [ 83%] Built target rgbd_point_cloud_corrector
+[16.422s] [ 91%] [32m[1mLinking CXX executable test_sensor_health[0m
+[16.551s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[16.559s] [ 91%] Built target test_sensor_health
+[35.082s] [100%] [32m[1mLinking CXX executable sensors_health_monitor[0m
+[35.491s] gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[35.498s] [100%] Built target sensors_health_monitor
+[35.499s] gmake[2]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[35.505s] gmake[1]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors'
+[35.507s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors' returned '0': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors -- -j8 -l8
+[35.508s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+[35.514s] -- Install configuration: "RelWithDebInfo"
+[35.514s] -- Execute custom install script
+[35.515s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/pythonpath.sh
+[35.522s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/pythonpath.dsv
+[35.528s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors-0.0.0-py3.12.egg-info/PKG-INFO
+[35.535s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors-0.0.0-py3.12.egg-info/SOURCES.txt
+[35.541s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors-0.0.0-py3.12.egg-info/dependency_links.txt
+[35.548s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors-0.0.0-py3.12.egg-info/top_level.txt
+[35.555s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors/__init__.py
+[35.561s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors/bench.py
+[35.568s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/README.md
+[35.574s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/config/offline_health.yaml
+[35.581s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/config/replay_qos.yaml
+[35.587s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/config/sim_bridge.yaml
+[35.593s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/launch/factory_sim.launch.py
+[35.600s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/launch/replay_sensors.launch.py
+[35.606s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/launch/sensors_offline.launch.py
+[35.613s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/launch/sim_sensors.launch.py
+[35.620s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/rviz/factory.rviz
+[35.626s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/urdf/dgbot_gazebo_sensors.xacro
+[35.633s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/urdf/dgbot_sim_sensors.urdf.xacro
+[35.639s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/worlds/sensor_world.sdf
+[35.647s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/dgbot_sensors/rgbd_point_cloud_corrector
+[35.653s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/dgbot_sensors/sensors_health_monitor
+[35.695s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/libsensor_health.a
+[35.712s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/include/dgbot_sensors/health.hpp
+[35.721s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/ament_index/resource_index/package_run_dependencies/dgbot_sensors
+[35.729s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/ament_index/resource_index/parent_prefix_path/dgbot_sensors
+[35.736s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/ament_prefix_path.sh
+[35.743s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/ament_prefix_path.dsv
+[35.750s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/path.sh
+[35.756s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/environment/path.dsv
+[35.763s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/local_setup.bash
+[35.769s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/local_setup.sh
+[35.776s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/local_setup.zsh
+[35.783s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/local_setup.dsv
+[35.789s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/package.dsv
+[35.796s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/ament_index/resource_index/packages/dgbot_sensors
+[35.803s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/cmake/dgbot_sensorsConfig.cmake
+[35.809s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/cmake/dgbot_sensorsConfig-version.cmake
+[35.816s] -- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/share/dgbot_sensors/package.xml
+[35.854s] Listing '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors'...
+[35.854s] Compiling '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors/__init__.py'...
+[35.854s] Compiling '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages/dgbot_sensors/bench.py'...
+[35.860s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors' returned '0': AMENT_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors

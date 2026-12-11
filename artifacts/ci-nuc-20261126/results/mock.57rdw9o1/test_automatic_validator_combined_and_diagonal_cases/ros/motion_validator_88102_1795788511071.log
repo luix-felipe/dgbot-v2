@@ -1,0 +1,49 @@
+[INFO] [1795788511.087250401] [motion_validator]: Motion validator initialized: backend=mock, validation=enabled
+[WARN] [1795788511.137438447] [motion_validator]: Waiting for odometry, joint states, ground truth and odom TF
+[WARN] [1795788513.187439640] [motion_validator]: Waiting for odometry, joint states, ground truth and odom TF
+[INFO] [1795788514.887425153] [motion_validator]: Starting 11 cases x 2 repetitions
+[INFO] [1795788515.337443577] [motion_validator]: RUN forward repetition 1/2: vx=0.100 vy=0.000 wz=0.000
+[INFO] [1795788516.437390731] [motion_validator]: PASS forward: expected=0.1000 actual=0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788516.887384015] [motion_validator]: RUN reverse repetition 1/2: vx=-0.100 vy=0.000 wz=0.000
+[INFO] [1795788517.987387418] [motion_validator]: PASS reverse: expected=-0.1000 actual=-0.1060 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788518.437449345] [motion_validator]: RUN left repetition 1/2: vx=0.000 vy=0.100 wz=0.000
+[INFO] [1795788519.537409388] [motion_validator]: PASS left: expected=0.1000 actual=0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788519.987428290] [motion_validator]: RUN right repetition 1/2: vx=0.000 vy=-0.100 wz=0.000
+[INFO] [1795788521.087434206] [motion_validator]: PASS right: expected=-0.1000 actual=-0.1060 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788521.537454521] [motion_validator]: RUN counter_clockwise repetition 1/2: vx=0.000 vy=0.000 wz=0.250
+[INFO] [1795788522.637594131] [motion_validator]: PASS counter_clockwise: expected=0.2500 actual=0.2600 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788523.087387826] [motion_validator]: RUN clockwise repetition 1/2: vx=0.000 vy=0.000 wz=-0.250
+[INFO] [1795788524.187493536] [motion_validator]: PASS clockwise: expected=-0.2500 actual=-0.2650 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788524.637349671] [motion_validator]: RUN diagonal_left repetition 1/2: vx=0.100 vy=0.100 wz=0.000
+[INFO] [1795788525.737493137] [motion_validator]: PASS diagonal_left: expected=0.1414 actual=0.1471 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788526.187552763] [motion_validator]: RUN diagonal_right repetition 1/2: vx=0.100 vy=-0.100 wz=0.000
+[INFO] [1795788527.287374308] [motion_validator]: PASS diagonal_right: expected=0.1414 actual=0.1499 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788527.737362400] [motion_validator]: RUN combined_forward repetition 1/2: vx=0.100 vy=0.050 wz=0.250
+[INFO] [1795788528.837405753] [motion_validator]: PASS combined_forward: expected=0.1115 actual=0.1159 cross_m=0.0045 cross_rad=0.0100 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788529.287322228] [motion_validator]: RUN combined_reverse repetition 1/2: vx=-0.100 vy=-0.050 wz=-0.250
+[INFO] [1795788530.337517058] [motion_validator]: PASS combined_reverse: expected=0.1115 actual=0.1115 cross_m=0.0001 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788530.787447903] [motion_validator]: RUN combined_lateral repetition 1/2: vx=0.000 vy=0.100 wz=-0.250
+[INFO] [1795788531.887425505] [motion_validator]: PASS combined_lateral: expected=0.0997 actual=0.1057 cross_m=0.0060 cross_rad=0.0150 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788532.337414134] [motion_validator]: RUN forward repetition 2/2: vx=0.100 vy=0.000 wz=0.000
+[INFO] [1795788533.437485301] [motion_validator]: PASS forward: expected=0.1000 actual=0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788533.887389637] [motion_validator]: RUN reverse repetition 2/2: vx=-0.100 vy=0.000 wz=0.000
+[INFO] [1795788534.987354026] [motion_validator]: PASS reverse: expected=-0.1000 actual=-0.1060 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788535.437435681] [motion_validator]: RUN left repetition 2/2: vx=0.000 vy=0.100 wz=0.000
+[INFO] [1795788536.537373650] [motion_validator]: PASS left: expected=0.1000 actual=0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788536.987366338] [motion_validator]: RUN right repetition 2/2: vx=0.000 vy=-0.100 wz=0.000
+[INFO] [1795788538.037390746] [motion_validator]: PASS right: expected=-0.1000 actual=-0.1000 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788538.487425057] [motion_validator]: RUN counter_clockwise repetition 2/2: vx=0.000 vy=0.000 wz=0.250
+[INFO] [1795788539.537323768] [motion_validator]: PASS counter_clockwise: expected=0.2500 actual=0.2500 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788539.987450820] [motion_validator]: RUN clockwise repetition 2/2: vx=0.000 vy=0.000 wz=-0.250
+[INFO] [1795788541.087363360] [motion_validator]: PASS clockwise: expected=-0.2500 actual=-0.2650 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788541.487510129] [motion_validator]: RUN diagonal_left repetition 2/2: vx=0.100 vy=0.100 wz=0.000
+[INFO] [1795788542.587372122] [motion_validator]: PASS diagonal_left: expected=0.1414 actual=0.1499 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788543.037508409] [motion_validator]: RUN diagonal_right repetition 2/2: vx=0.100 vy=-0.100 wz=0.000
+[INFO] [1795788544.137435390] [motion_validator]: PASS diagonal_right: expected=0.1414 actual=0.1471 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788544.587333134] [motion_validator]: RUN combined_forward repetition 2/2: vx=0.100 vy=0.050 wz=0.250
+[INFO] [1795788545.637490002] [motion_validator]: PASS combined_forward: expected=0.1115 actual=0.1115 cross_m=0.0001 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788546.087344600] [motion_validator]: RUN combined_reverse repetition 2/2: vx=-0.100 vy=-0.050 wz=-0.250
+[INFO] [1795788547.137503700] [motion_validator]: PASS combined_reverse: expected=0.1115 actual=0.1115 cross_m=0.0001 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788547.587515786] [motion_validator]: RUN combined_lateral repetition 2/2: vx=0.000 vy=0.100 wz=-0.250
+[INFO] [1795788548.687524479] [motion_validator]: PASS combined_lateral: expected=0.0997 actual=0.1057 cross_m=0.0060 cross_rad=0.0150 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[INFO] [1795788548.687612127] [motion_validator]: VALIDATION PASS: all motion criteria passed

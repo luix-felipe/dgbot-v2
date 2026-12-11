@@ -1,0 +1,33 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/ros/2026-11-26-11-44-06-517181-dgbot-NUC11TNHi7-126349
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [126364]
+[map_server-1] [INFO] [1795707846.723121549] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1795707846.723186092] [map_server]: Creating
+[map_server-1] [INFO] [1795707847.229587557] [map_server]: Configuring
+[map_server-1] [INFO] [1795707847.229745635] [map_io]: Loading yaml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.yaml
+[map_server-1] [INFO] [1795707847.230231456] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1795707847.230247627] [map_io]: origin[0]: -1.726
+[map_server-1] [INFO] [1795707847.230254439] [map_io]: origin[1]: -3.979
+[map_server-1] [INFO] [1795707847.230268389] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1795707847.230294912] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1795707847.230301726] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1795707847.230309891] [map_io]: mode: trinary
+[map_server-1] [INFO] [1795707847.230318141] [map_io]: negate: 0
+[map_server-1] [INFO] [1795707847.230609063] [map_io]: Loading image_file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.pgm
+[map_server-1] [INFO] [1795707847.233103561] [map_io]: Read map /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.pgm: 275 X 240 map @ 0.05 m/cell
+[map_server-1] [INFO] [1795707847.239729469] [map_server]: Activating
+[map_server-1] [INFO] [1795707847.239882668] [map_server]: Creating bond (map_server) to lifecycle manager.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[map_server-1] [INFO] [1795707847.571690883] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1795707847.571857242] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1795707847.572020103] [map_server]: Deactivating
+[map_server-1] [INFO] [1795707847.572045692] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1795707847.582331092] [map_server]: Cleaning up
+[map_server-1] [INFO] [1795707847.582359108] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1795707847.582768941] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1795707847.583602045] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 126364]

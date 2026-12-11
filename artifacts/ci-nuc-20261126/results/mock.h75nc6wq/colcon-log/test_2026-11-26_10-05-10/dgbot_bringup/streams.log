@@ -1,0 +1,18 @@
+[0.016s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.022s]    Site: dgbot-NUC11TNHi7
+[0.022s]    Build name: (empty)
+[0.022s]  Add coverage exclude regular expressions.
+[0.022s] Create new tag: 20261126-1411 - Experimental
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.022s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+[0.023s] Constructing a list of tests
+[0.023s] Done constructing a list of tests
+[0.023s] Updating test list for fixtures
+[0.023s] Added 0 tests to meet fixture requirements
+[0.023s] Checking test dependency graph...
+[0.023s] Checking test dependency graph end
+[0.023s] No tests were found!!!
+[0.024s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$

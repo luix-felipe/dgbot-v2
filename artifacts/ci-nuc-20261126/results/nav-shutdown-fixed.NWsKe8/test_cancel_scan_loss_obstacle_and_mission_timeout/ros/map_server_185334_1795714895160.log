@@ -1,0 +1,26 @@
+[INFO] [1795714895.321487521] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795714895.324461039] [map_server]: Creating
+[INFO] [1795714895.995138386] [map_server]: Configuring
+[INFO] [1795714895.995209380] [map_io]: Loading yaml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.yaml
+[INFO] [1795714895.995421232] [map_io]: resolution: 0.05
+[INFO] [1795714895.995427464] [map_io]: origin[0]: -1.704
+[INFO] [1795714895.995429695] [map_io]: origin[1]: -3.96
+[INFO] [1795714895.995432377] [map_io]: origin[2]: 0
+[INFO] [1795714895.995434648] [map_io]: free_thresh: 0.196
+[INFO] [1795714895.995436716] [map_io]: occupied_thresh: 0.65
+[INFO] [1795714895.995439634] [map_io]: mode: trinary
+[INFO] [1795714895.995443393] [map_io]: negate: 0
+[INFO] [1795714895.995560668] [map_io]: Loading image_file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.pgm
+[INFO] [1795714895.996482265] [map_io]: Read map /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.pgm: 274 X 238 map @ 0.05 m/cell
+[INFO] [1795714896.302121224] [map_server]: Activating
+[INFO] [1795714896.302338963] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1795714914.753278886] [map_server]: Deactivating
+[INFO] [1795714914.753343091] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1795714915.372560579] [map_server]: Cleaning up
+[INFO] [1795714915.390567707] [map_server]: Shutting down
+[INFO] [1795714915.431325186] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795714915.431390638] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1795714915.431416741] [map_server]: Destroying bond (map_server) to lifecycle manager.

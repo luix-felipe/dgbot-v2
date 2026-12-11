@@ -1,0 +1,134 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclcpp: 28.1.23 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found diagnostic_msgs: 5.3.8 (/opt/ros/jazzy/share/diagnostic_msgs/cmake)
+-- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+-- Found tf2_msgs: 0.36.23 (/opt/ros/jazzy/share/tf2_msgs/cmake)
+-- Found ament_cmake_gtest: 2.5.7 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Found robot_localization: 3.8.4 (/opt/ros/jazzy/share/robot_localization/cmake)
+-- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found ament_cmake_pytest: 2.5.7 (/opt/ros/jazzy/share/ament_cmake_pytest/cmake)
+-- Configuring done (4.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+gmake[1]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[2]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[  6%] [32mBuilding CXX object CMakeFiles/localization_health_monitor.dir/src/localization_health_monitor.cpp.o[0m
+[ 31%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[ 31%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[ 31%] [32mBuilding CXX object CMakeFiles/tf_authority_probe.dir/validation/tf_authority_probe.cpp.o[0m
+[ 31%] [32mBuilding CXX object CMakeFiles/timing_recorder.dir/src/timing_recorder.cpp.o[0m
+[ 37%] [32m[1mLinking CXX static library libgtest_main.a[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 37%] Built target gtest_main
+[ 43%] [32m[1mLinking CXX static library libgtest.a[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 43%] Built target gtest
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 50%] [32mBuilding CXX object CMakeFiles/test_timing_trace.dir/test/test_timing_trace.cpp.o[0m
+[ 56%] [32mBuilding CXX object CMakeFiles/test_acquisition.dir/test/test_acquisition.cpp.o[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Entrando no diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 62%] [32mBuilding CXX object CMakeFiles/test_ekf_replay.dir/test/test_ekf_replay.cpp.o[0m
+[ 68%] [32m[1mLinking CXX executable tf_authority_probe[0m
+[ 75%] [32m[1mLinking CXX executable test_acquisition[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 75%] Built target test_acquisition
+[ 75%] Built target tf_authority_probe
+[ 81%] [32m[1mLinking CXX executable test_timing_trace[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 81%] Built target test_timing_trace
+[ 87%] [32m[1mLinking CXX executable test_ekf_replay[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 87%] Built target test_ekf_replay
+[ 93%] [32m[1mLinking CXX executable localization_health_monitor[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[ 93%] Built target localization_health_monitor
+[100%] [32m[1mLinking CXX executable timing_recorder[0m
+gmake[3]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+[100%] Built target timing_recorder
+gmake[2]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+gmake[1]: Saindo do diretório '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization'
+-- Install configuration: "RelWithDebInfo"
+-- Execute custom install script
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/lib/dgbot_localization/tf_authority_probe
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/README.md
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/include/dgbot_localization/acquisition.hpp
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/include/dgbot_localization/timing_trace.hpp
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/ekf.yaml
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/ground_truth_bridge.yaml
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/health.yaml
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/slam_mapping.yaml
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/slam_scan_filter.yaml
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/launch/localization_sim.launch.py
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/launch/mapping_sim.launch.py
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/launch/saved_map.launch.py
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/rviz/localization.rviz
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/rviz/mapping.rviz
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/lib/dgbot_localization/localization_health_monitor
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/lib/dgbot_localization/timing_recorder
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/ament_index/resource_index/package_run_dependencies/dgbot_localization
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/ament_index/resource_index/parent_prefix_path/dgbot_localization
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/environment/ament_prefix_path.sh
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/environment/ament_prefix_path.dsv
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/environment/path.sh
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/environment/path.dsv
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/local_setup.bash
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/local_setup.sh
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/local_setup.zsh
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/local_setup.dsv
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/package.dsv
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/ament_index/resource_index/packages/dgbot_localization
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/cmake/dgbot_localizationConfig.cmake
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/cmake/dgbot_localizationConfig-version.cmake
+-- Symlinking: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/package.xml
+-- Installing: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/lib/dgbot_localization/save_mapping_bundle

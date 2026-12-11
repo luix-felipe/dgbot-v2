@@ -1,0 +1,401 @@
+{
+  "result": "PASS",
+  "transport": "loopback-only",
+  "ros_domain_id": "37",
+  "nominal_cycles_at_least": 100,
+  "failures": {
+    "disconnect": {
+      "detected_wall_s": 0.1279574770014733,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+      }
+    },
+    "timeout": {
+      "detected_wall_s": 0.22793264900246868,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out"
+      }
+    },
+    "truncated": {
+      "detected_wall_s": 0.1278557900004671,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+      }
+    },
+    "exception": {
+      "detected_wall_s": 0.12705174399889074,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Illegal data address"
+      }
+    },
+    "wrong_transaction": {
+      "detected_wall_s": 0.12799968699982855,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+      }
+    },
+    "wrong_byte_count": {
+      "detected_wall_s": 0.12846334200003184,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+      }
+    },
+    "out_of_range": {
+      "detected_wall_s": 0.12846996300504543,
+      "messages": {
+        "dgbot_hardware/plc": "invalid:supply_voltage",
+        "dgbot_hardware/drive/front_left": "healthy_read_only",
+        "dgbot_hardware/drive/front_right": "healthy_read_only",
+        "dgbot_hardware/drive/rear_left": "healthy_read_only",
+        "dgbot_hardware/drive/rear_right": "healthy_read_only"
+      }
+    },
+    "invalid_float": {
+      "detected_wall_s": 0.12824423400161322,
+      "messages": {
+        "dgbot_hardware/plc": "invalid:supply_voltage",
+        "dgbot_hardware/drive/front_left": "healthy_read_only",
+        "dgbot_hardware/drive/front_right": "healthy_read_only",
+        "dgbot_hardware/drive/rear_left": "healthy_read_only",
+        "dgbot_hardware/drive/rear_right": "healthy_read_only"
+      }
+    },
+    "freeze_heartbeat": {
+      "detected_wall_s": 0.8284790559991961,
+      "messages": {
+        "dgbot_hardware/plc": "plc_heartbeat_stalled",
+        "dgbot_hardware/drive/front_left": "plc_heartbeat_stalled",
+        "dgbot_hardware/drive/front_right": "plc_heartbeat_stalled",
+        "dgbot_hardware/drive/rear_left": "plc_heartbeat_stalled",
+        "dgbot_hardware/drive/rear_right": "plc_heartbeat_stalled"
+      }
+    },
+    "missing_drive": {
+      "detected_wall_s": 0.1282391170025221,
+      "messages": {
+        "dgbot_hardware/plc": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+        "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+        "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+        "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+        "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=10 words=5: Illegal data address"
+      }
+    },
+    "fault_drive": {
+      "detected_wall_s": 0.12837181799841346,
+      "messages": {
+        "dgbot_hardware/plc": "healthy_read_only",
+        "dgbot_hardware/drive/front_left": "drive_fault",
+        "dgbot_hardware/drive/front_right": "healthy_read_only",
+        "dgbot_hardware/drive/rear_left": "healthy_read_only",
+        "dgbot_hardware/drive/rear_right": "healthy_read_only"
+      }
+    },
+    "drive_not_ready": {
+      "detected_wall_s": 0.12808458899962716,
+      "messages": {
+        "dgbot_hardware/plc": "healthy_read_only",
+        "dgbot_hardware/drive/front_left": "drive_not_ready",
+        "dgbot_hardware/drive/front_right": "healthy_read_only",
+        "dgbot_hardware/drive/rear_left": "healthy_read_only",
+        "dgbot_hardware/drive/rear_right": "healthy_read_only"
+      }
+    },
+    "stopped_plc": {
+      "detected_wall_s": 0.1281861370007391,
+      "messages": {
+        "dgbot_hardware/plc": "plc_not_running",
+        "dgbot_hardware/drive/front_left": "healthy_read_only",
+        "dgbot_hardware/drive/front_right": "healthy_read_only",
+        "dgbot_hardware/drive/rear_left": "healthy_read_only",
+        "dgbot_hardware/drive/rear_right": "healthy_read_only"
+      }
+    }
+  },
+  "read_only_on_wire": true,
+  "duplicate_refused": true,
+  "immutable_configuration": true,
+  "no_actuation_graph": true,
+  "shutdown_during_timeout_wall_s": 0.31444034299784107,
+  "diagnostic_history": [
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Illegal data address",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Illegal data address"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Invalid data",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Invalid data"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "invalid:supply_voltage",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "invalid:supply_voltage",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_stalled",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_stalled",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_stalled",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_stalled",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_stalled"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=10 words=5: Illegal data address",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=10 words=5: Illegal data address"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "drive_fault",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "drive_not_ready",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "plc_not_running",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection timed out",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection timed out"
+    }
+  ],
+  "last_mock_status": {
+    "fault": "timeout",
+    "values": {
+      "requests": "953",
+      "write_or_unsupported_requests": "0",
+      "connections": "15",
+      "fc_3": "797",
+      "fc_4": "156"
+    }
+  },
+  "all_managed_processes_exited": true
+}

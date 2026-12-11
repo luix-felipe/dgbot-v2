@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/bringup/test_profile_ready_and_coordinated_shutdown[description-mock-False]/ros/2026-11-26-09-55-01-823201-dgbot-NUC11TNHi7-73981
+[INFO] [launch]: Default logging verbosity is set to INFO
+DGBOT preflight: {"state": "clear", "requested_domain": 153, "actual_domain": 153, "nodes": ["_dgbot_bringup_preflight", "sprint11_probe"], "occupied": [], "topics": [], "services": []}
+[INFO] [launch.user]: DGBOT bringup: mode=description, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+[INFO] [system_supervisor-1]: process started with pid [74026]
+[INFO] [robot_state_publisher-2]: process started with pid [74027]
+[INFO] [joint_state_publisher-3]: process started with pid [74028]
+[system_supervisor-1] [INFO] [1795701305.241235668] [system_supervisor]: STARTING mode=description backend=mock
+[robot_state_publisher-2] [INFO] [1795701305.241242226] [robot_state_publisher]: Robot initialized
+[joint_state_publisher-3] [INFO] [1795701305.524692526] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[joint_state_publisher-3] [INFO] [1795701305.674187530] [joint_state_publisher]: Got description, configuring robot
+[system_supervisor-1] [INFO] [1795701305.845620463] [system_supervisor]: STOPPED coordinated_shutdown_complete
+[INFO] [system_supervisor-1]: process has finished cleanly [pid 74026]
+[INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+[INFO] [joint_state_publisher-3]: sending signal 'SIGINT' to process[joint_state_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[robot_state_publisher-2] [INFO] [1795701306.566889437] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 74027]
+[INFO] [joint_state_publisher-3]: process has finished cleanly [pid 74028]

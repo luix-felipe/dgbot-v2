@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="3" time="17.234" timestamp="2026-11-26T09:49:36.953252" hostname="dgbot-NUC11TNHi7"><testcase classname="dgbot_hardware.src.robot.hardware.validation.test_traction_chain_runtime" name="test_safety_mecanum_tcp_feedback_odometry_and_disarm" time="7.993" /><testcase classname="dgbot_hardware.src.robot.hardware.validation.test_traction_chain_runtime" name="test_chain_fault_latches_and_does_not_rearm[frozen_feedback]" time="3.051"><error message="failed on setup with &quot;assert (0 == 1)&#10; +  where 0 = len([])&quot;">tmp_path = PosixPath('/tmp/pytest-of-dgbot/pytest-11/test_chain_fault_latches_and_d0')
+request = &lt;SubRequest 'chain' for &lt;Function test_chain_fault_latches_and_does_not_rearm[frozen_feedback]&gt;&gt;
+
+    @pytest.fixture
+    def chain(tmp_path, request):
+        path = Path(os.environ.get('DGBOT_VALIDATION_DIR', str(tmp_path)))/request.node.name
+        rig = Rig(path)
+        rig.report['backend'] = 'synthetic_tcp'
+        rig.report['physical_release'] = False
+        try:
+            discovery_end = time.monotonic()+1.
+            rig.probe.wait(lambda: time.monotonic() &gt;= discovery_end, timeout=2.)
+            assert rig.probe.get_node_names() == ['mecanum_regression_probe'], \
+                'Refuse an occupied DDS domain before starting any test authority'
+            assert Path(os.environ['DGBOT_TRACTION_FIXTURE']).is_file()
+            rig.fixture = rig.start('fixture', [os.environ['DGBOT_TRACTION_FIXTURE']])
+            rig.probe.wait(lambda: 'SYNTHETIC_FIXTURE_PORT=' in (path/'fixture.log').read_text(), timeout=5.)
+            port = int(re.search(r'SYNTHETIC_FIXTURE_PORT=(\d+)', (path/'fixture.log').read_text())[1])
+            policy = yaml.safe_load((rig.share/'config/traction_synthetic.yaml').read_text())
+            assert policy['mode'] == 'synthetic_tcp' and policy['host'] == '127.0.0.1'
+            policy['port'] = port
+            policy_file = path/'synthetic.yaml'
+            policy_file.write_text(yaml.safe_dump(policy))
+            xml = subprocess.run(['xacro', str(rig.share/'urdf/dgbot_mock.urdf.xacro')],
+                                 check=True, capture_output=True, text=True, env=rig.env)
+            robot = ET.fromstring(xml.stdout)
+            hardware = robot.find('ros2_control/hardware')
+            assert hardware.find('plugin').text == 'mock_components/GenericSystem'
+            hardware.find('plugin').text = 'dgbot_hardware/DgbotSystem'
+            ET.SubElement(hardware, 'param', name='policy_file').text = str(policy_file)
+            # The fixture checks the complete vector in the plugin, not silent
+            # per-joint controller-manager clipping. No production config changes.
+            config = yaml.safe_load((rig.share/'config/controllers.yaml').read_text())
+            cm = config['controller_manager']['ros__parameters']
+            cm['enforce_command_limits'] = False
+            cm['robot_description'] = ET.tostring(robot, encoding='unicode')
+            manager_file = path/'controllers.yaml'
+            manager_file.write_text(yaml.safe_dump(config))
+            rig.start('manager', ['ros2', 'run', 'controller_manager', 'ros2_control_node',
+                                 '--ros-args', '--params-file', str(manager_file)])
+            publisher_file = path/'publisher.yaml'
+            publisher_file.write_text(yaml.safe_dump({'robot_state_publisher': {'ros__parameters': {
+                'robot_description': cm['robot_description'], 'use_sim_time': False}}}))
+            rig.start('description', ['ros2', 'run', 'robot_state_publisher', 'robot_state_publisher',
+                                     '--ros-args', '--params-file', str(publisher_file)])
+            for controller in ('joint_state_broadcaster', 'mecanum_drive_controller'):
+                args = ['ros2', 'run', 'controller_manager', 'spawner', controller,
+                        '--controller-manager-timeout', '25']
+                if controller == 'mecanum_drive_controller':
+                    args += ['--controller-ros-args', '-r ~/reference:=/cmd_vel/safe '
+                             '-r ~/odometry:=/odom/raw -r ~/tf_odometry:=/tf']
+                rig.start(controller, args)
+            rig.start('safety', ['ros2', 'run', 'dgbot_safety', 'command_safety',
+                                 '--ros-args', '-p', 'allow_test_source:=true'])
+            rig.status = None
+            rig.probe.create_subscription(DiagnosticArray, '/drive/status',
+                                          lambda msg: setattr(rig, 'status', msg), 10)
+            rig.probe.wait(lambda: rig.probe.matches([0.]*4) and rig.status is not None, timeout=30.)
+            assert values(rig)['state'] == 'ready'
+            assert values(rig)['physical_release'] == 'false'
+            # No competing graph may be present in this isolated test domain.
+            publishers = rig.probe.get_publishers_info_by_topic('/cmd_vel/safe')
+&gt;           assert len(publishers) == 1 and publishers[0].node_name == 'command_safety'
+E           assert (0 == 1)
+E            +  where 0 = len([])
+
+../../../../src/robot/hardware/validation/test_traction_chain_runtime.py:82: AssertionError</error></testcase><testcase classname="dgbot_hardware.src.robot.hardware.validation.test_traction_chain_runtime" name="test_chain_fault_latches_and_does_not_rearm[whole_vector_limit]" time="5.879" /></testsuite></testsuites>

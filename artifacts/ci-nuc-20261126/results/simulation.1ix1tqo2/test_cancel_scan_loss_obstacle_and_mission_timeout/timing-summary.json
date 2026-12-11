@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "physical_release": false,
+  "correlation_only": true,
+  "capture_closed": true,
+  "truncated": false,
+  "streams": {
+    "clock": {
+      "count": 1,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 0,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    },
+    "imu": {
+      "count": 1,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 0,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    }
+  },
+  "readiness_losses": [],
+  "max_observer_gap_ns": 381873457,
+  "max_clock_progress_age_ns": 83010592788,
+  "dropped_correlation_windows": 0,
+  "analysis_truncated": false,
+  "warnings": [
+    "Observer scheduling/IO and DDS loss can affect measured arrival gaps"
+  ],
+  "source_mode": "sim",
+  "end_reason": "observer_stopped",
+  "records": 1421
+}

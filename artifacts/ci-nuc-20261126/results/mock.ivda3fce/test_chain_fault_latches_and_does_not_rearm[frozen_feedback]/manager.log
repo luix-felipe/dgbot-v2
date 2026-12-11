@@ -1,0 +1,70 @@
+[INFO] [1795788099.997206640] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1795788100.003123250] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1795788100.003225265] [controller_manager]: update rate is 100 Hz
+[INFO] [1795788100.003243770] [controller_manager]: Overruns handling is : enabled
+[INFO] [1795788100.003251412] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1795788100.003328056] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1795788100.117993854] [controller_manager]: Received robot description from topic.
+[INFO] [1795788100.118104090] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1795788100.123703258] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[INFO] [1795788100.125191150] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'dgbot_hardware/DgbotSystem'
+[INFO] [1795788100.125300935] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[INFO] [1795788100.130459118] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[INFO] [1795788100.130646993] [controller_manager]: Activating component 'DgbotMockSystem'.
+[INFO] [1795788100.130666312] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[INFO] [1795788100.142603620] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[INFO] [1795788100.142653984] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[INFO] [1795788100.142672711] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[INFO] [1795788100.142760166] [controller_manager]: Registering statistics for : DgbotMockSystem
+[INFO] [1795788100.142869259] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795788100.816571760] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795788100.816608833] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795788100.819148539] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.ivda3fce/test_chain_fault_latches_and_does_not_rearm[frozen_feedback]/controllers.yaml --ros-args -r ~/reference:=/cmd_vel/safe -r ~/odometry:=/odom/raw -r ~/tf_odometry:=/tf 
+[INFO] [1795788100.835604512] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795788100.842001782] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795788100.844917226] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[INFO] [1795788100.853700691] [controller_manager]: Successfully switched controllers!
+[INFO] [1795788103.736047816] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795788103.736096149] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795788103.737181697] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.ivda3fce/test_chain_fault_latches_and_does_not_rearm[frozen_feedback]/controllers.yaml 
+[INFO] [1795788103.745449575] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795788103.745525472] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795788103.754683739] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1795788103.763681674] [controller_manager]: Successfully switched controllers!
+[ERROR] [1795788104.043627579] [controller_manager]: Deactivating following hardware components as their read cycle resulted in an error: [ DgbotMockSystem ]
+[ERROR] [1795788104.043682036] [controller_manager]: Deactivating following controllers as their hardware components read cycle resulted in an error: [ mecanum_drive_controller joint_state_broadcaster ]
+[ERROR] [1795788104.043712215] [controller_manager]: Not acceptable command interfaces combination: 
+Start interfaces: 
+[
+]
+Stop interfaces: 
+[
+  front_left_wheel_joint/velocity
+  front_right_wheel_joint/velocity
+  rear_right_wheel_joint/velocity
+  rear_left_wheel_joint/velocity
+]
+Not available: 
+[
+ front_left_wheel_joint/velocity
+ front_right_wheel_joint/velocity
+ rear_right_wheel_joint/velocity
+ rear_left_wheel_joint/velocity
+]
+
+[ERROR] [1795788104.043725939] [controller_manager]: Error while attempting mode switch when deactivating controllers in read cycle!
+[INFO] [1795788104.372504105] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795788104.372624078] [controller_manager]: Shutdown request received....
+[INFO] [1795788104.372677006] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1795788104.372710410] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1795788104.372953763] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[INFO] [1795788104.373070327] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[ERROR] [1795788104.375285397] [resource_manager]: Failed to 'shutdown' hardware 'DgbotMockSystem'
+[ERROR] [1795788104.375388706] [controller_manager]: Failed shutting down hardware components.
+[INFO] [1795788104.375414289] [controller_manager]: Shutting down the controller manager.
+[ERROR] [1795788104.375533240] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ERROR] [1795788104.375534778] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[INFO] [1795788104.383713881] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795788104.383733101] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [1795788104.384444128] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795788104.384453711] [controller_manager.pal_statistics]: publish_async_failures_ 0

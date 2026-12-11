@@ -1,0 +1,215 @@
+Start testing: Nov 26 11:29 -04
+----------------------------------------------------------
+5/5 Testing: test_navigation_runtime
+5/5 Test: test_navigation_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+"test_navigation_runtime" start time: Nov 26 11:29 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml --junit-prefix=dgbot_navigation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 4 items
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py F [ 25%]
+FF.                                                                      [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_aba_mission[0.0] _____________________________
+
+rig = <test_navigation_runtime.Rig object at 0x7bae0b8f9fd0>, payload = 0.0
+
+    @pytest.mark.parametrize('payload', [0.0, 20.0])
+    def test_aba_mission(rig, payload):
+>       rig.launch(payload)
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_navigation_runtime.Probe object at 0x7bae0b967320>
+predicate = <function Rig.launch.<locals>.<lambda> at 0x7bae0b6ef920>
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() > next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+>       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+____________________________ test_aba_mission[20.0] ____________________________
+
+rig = <test_navigation_runtime.Rig object at 0x7bae0b67d700>, payload = 20.0
+
+    @pytest.mark.parametrize('payload', [0.0, 20.0])
+    def test_aba_mission(rig, payload):
+>       rig.launch(payload)
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_navigation_runtime.Probe object at 0x7bae111424e0>
+predicate = <function Rig.launch.<locals>.<lambda> at 0x7bae0b68dbc0>
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() > next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+>       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+______________ test_cancel_scan_loss_obstacle_and_mission_timeout ______________
+
+rig = <test_navigation_runtime.Rig object at 0x7bae0b67d850>
+
+    def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+>       rig.launch()
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_navigation_runtime.Probe object at 0x7bae11142450>
+predicate = <function Rig.launch.<locals>.<lambda> at 0x7bae0b6ef1a0>
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() > next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+>       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+Waiting: ready=False, truth=False, map=True, local=False, pose_cov=None, TF=False
+{'/cmd_vel/nav': ('base_footprint', 0.0, 0.0, 0.0)}
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_aba_mission[0.0]
+FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_aba_mission[20.0]
+FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_cancel_scan_loss_obstacle_and_mission_timeout
+=================== 3 failed, 1 passed in 287.57s (0:04:47) ====================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml'
+<end of output>
+Test time = 288.07 sec
+----------------------------------------------------------
+Test Failed.
+"test_navigation_runtime" end time: Nov 26 11:34 -04
+"test_navigation_runtime" time elapsed: 00:04:48
+----------------------------------------------------------
+
+End testing: Nov 26 11:34 -04
+
+pytest = 288.07 sec*proc
+

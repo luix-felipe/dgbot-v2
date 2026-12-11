@@ -1,0 +1,17 @@
+[INFO] [1795714218.250956740] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795714218.743759029] [collision_monitor]: Configuring
+[INFO] [1795714218.749571966] [collision_monitor]: [laser]: Creating Scan
+[INFO] [1795714218.751952463] [collision_monitor]: [StopZone]: Creating Polygon
+[INFO] [1795714225.121827679] [collision_monitor]: Activating
+[INFO] [1795714225.122034821] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1795714255.750293991] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795714255.750391457] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1795714255.750459203] [collision_monitor]: Deactivating
+[INFO] [1795714255.750479344] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1795714255.771470563] [collision_monitor]: Cleaning up
+[INFO] [1795714255.771515572] [collision_monitor]: [StopZone]: Destroying Polygon
+[INFO] [1795714255.771528140] [collision_monitor]: [laser]: Destroying Scan
+[INFO] [1795714255.783332653] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

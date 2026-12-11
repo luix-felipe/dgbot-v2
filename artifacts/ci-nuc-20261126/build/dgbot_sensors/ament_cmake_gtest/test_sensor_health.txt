@@ -1,0 +1,87 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_sensor_health --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 26 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from Policy
+[ RUN      ] Policy.RequiresFiniteBoundedExplicitValues
+[       OK ] Policy.RequiresFiniteBoundedExplicitValues (0 ms)
+[----------] 1 test from Policy (0 ms total)
+
+[----------] 3 tests from Scan
+[ RUN      ] Scan.AcceptsGeometryAndRep117WithoutMutatingMissingRays
+[       OK ] Scan.AcceptsGeometryAndRep117WithoutMutatingMissingRays (0 ms)
+[ RUN      ] Scan.RejectsPartialRotationAndNonfiniteMetadata
+[       OK ] Scan.RejectsPartialRotationAndNonfiniteMetadata (0 ms)
+[ RUN      ] Scan.RejectsOutOfRangeFiniteValuesAndBadIntensities
+[       OK ] Scan.RejectsOutOfRangeFiniteValuesAndBadIntensities (0 ms)
+[----------] 3 tests from Scan (0 ms total)
+
+[----------] 2 tests from Imu
+[ RUN      ] Imu.SupportsUnavailableOrientationWithoutInventingYaw
+[       OK ] Imu.SupportsUnavailableOrientationWithoutInventingYaw (0 ms)
+[ RUN      ] Imu.RejectsUnknownNonfiniteAndNonPsdRequiredCovariances
+[       OK ] Imu.RejectsUnknownNonfiniteAndNonPsdRequiredCovariances (0 ms)
+[----------] 2 tests from Imu (0 ms total)
+
+[----------] 4 tests from Image
+[ RUN      ] Image.HandlesMillimetersEndiannessAndRowPadding
+[       OK ] Image.HandlesMillimetersEndiannessAndRowPadding (0 ms)
+[ RUN      ] Image.HandlesFloatMetersInBothByteOrders
+[       OK ] Image.HandlesFloatMetersInBothByteOrders (0 ms)
+[ RUN      ] Image.RejectsTruncationWrongEncodingAndOversizedWork
+[       OK ] Image.RejectsTruncationWrongEncodingAndOversizedWork (0 ms)
+[ RUN      ] Image.InvalidDepthDoesNotBecomeFreeSpace
+[       OK ] Image.InvalidDepthDoesNotBecomeFreeSpace (0 ms)
+[----------] 4 tests from Image (0 ms total)
+
+[----------] 7 tests from Stream
+[ RUN      ] Stream.StartsInvalidAndNeedsTwoAdvancingSamples
+[       OK ] Stream.StartsInvalidAndNeedsTwoAdvancingSamples (0 ms)
+[ RUN      ] Stream.RepeatedAndRegressedStampNeverRefreshesAcquisition
+[       OK ] Stream.RepeatedAndRegressedStampNeverRefreshesAcquisition (0 ms)
+[ RUN      ] Stream.RejectsStaleFutureAndMalformedClock
+[       OK ] Stream.RejectsStaleFutureAndMalformedClock (0 ms)
+[ RUN      ] Stream.LastRayCannotBeAcquiredInFuture
+[       OK ] Stream.LastRayCannotBeAcquiredInFuture (0 ms)
+[ RUN      ] Stream.WrongFrameOrInvalidContentDoesNotRefreshValidArrival
+[       OK ] Stream.WrongFrameOrInvalidContentDoesNotRefreshValidArrival (0 ms)
+[ RUN      ] Stream.DetectsFrozenRosClockAndWallTimeInterruption
+[       OK ] Stream.DetectsFrozenRosClockAndWallTimeInterruption (0 ms)
+[ RUN      ] Stream.RequiresRateWithinProfileAndCanRecoverOnNewData
+[       OK ] Stream.RequiresRateWithinProfileAndCanRecoverOnNewData (0 ms)
+[----------] 7 tests from Stream (0 ms total)
+
+[----------] 5 tests from Calibration
+[ RUN      ] Calibration.PersistentOldStampIsNotAStaleMeasurement
+[       OK ] Calibration.PersistentOldStampIsNotAStaleMeasurement (0 ms)
+[ RUN      ] Calibration.RejectsUncalibratedProfileAndFrame
+[       OK ] Calibration.RejectsUncalibratedProfileAndFrame (0 ms)
+[ RUN      ] Calibration.ChangedIntrinsicsAreLatchedUntilExplicitNewSession
+[       OK ] Calibration.ChangedIntrinsicsAreLatchedUntilExplicitNewSession (0 ms)
+[ RUN      ] Calibration.InvalidProfileChangesCannotSilentlyRestoreAnOldSession
+[       OK ] Calibration.InvalidProfileChangesCannotSilentlyRestoreAnOldSession (0 ms)
+[ RUN      ] Calibration.RejectsUnitDeterminantShearAsRotation
+[       OK ] Calibration.RejectsUnitDeterminantShearAsRotation (0 ms)
+[----------] 5 tests from Calibration (0 ms total)
+
+[----------] 4 tests from StaticTree
+[ RUN      ] StaticTree.RequiresCompleteTopologyAndAcceptsPersistentStaticData
+[       OK ] StaticTree.RequiresCompleteTopologyAndAcceptsPersistentStaticData (0 ms)
+[ RUN      ] StaticTree.RejectsCompetingAuthoritiesEvenForIdenticalValues
+[       OK ] StaticTree.RejectsCompetingAuthoritiesEvenForIdenticalValues (0 ms)
+[ RUN      ] StaticTree.RejectsChangedStaticTransformAndUnknownEdges
+[       OK ] StaticTree.RejectsChangedStaticTransformAndUnknownEdges (0 ms)
+[ RUN      ] StaticTree.RejectsNonfiniteTransformAndCycles
+[       OK ] StaticTree.RejectsNonfiniteTransformAndCycles (0 ms)
+[----------] 4 tests from StaticTree (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 26 tests from 7 test suites ran. (0 ms total)
+[  PASSED  ] 26 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml'

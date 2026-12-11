@@ -1,0 +1,100 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.15220061400032137,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.1714756840001428,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.2873908339997797,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.2877450180003507,
+      "kind": "guard",
+      "reason": "lease:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.4772935649998544,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.512033472999974,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.5293979400003082,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.6445205859999987,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.6445247359997666,
+      "kind": "goal_rejected",
+      "number": 1
+    },
+    {
+      "wall_s": 0.6447955580006237,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.6453813570005877,
+      "kind": "guard",
+      "reason": "WAITING"
+    },
+    {
+      "wall_s": 0.6469146509998609,
+      "kind": "lease",
+      "phase": "FAULT",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.651293335000446,
+      "kind": "guard",
+      "reason": "mission_reported_failure"
+    },
+    {
+      "wall_s": 0.6696027130001312,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 1.0621735220001938,
+      "kind": "service",
+      "name": "mission/start",
+      "success": false
+    },
+    {
+      "wall_s": 1.0920609940003487,
+      "kind": "service",
+      "name": "mission/cancel",
+      "success": false
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "218",
+  "goal_requests": 1,
+  "accepted_goals": 0,
+  "rejected_goals": 1,
+  "cancel_requests": 0,
+  "canceled_goals": 0,
+  "completed_goals": 0
+}

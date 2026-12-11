@@ -1,0 +1,270 @@
+# SYNTHETIC FIXTURE ONLY. These are NOT Delta AS228T addresses.
+schema_version: 1
+map_id: dgbot_synthetic_v1
+revision: '1'
+kind: synthetic
+read_only: true
+byte_order: big_endian
+word_order: msw_first
+evidence:
+  source: 'Sprint 12 loopback test fixture; no physical register map'
+  program_version: mock-v1
+  reviewed_by: software-test-only
+  approved: false
+fields:
+  - name: "plc_heartbeat"
+    component: "plc"
+    role: "heartbeat"
+    address: 0
+    type: "u16"
+    unit: "count"
+    min: 0
+    max: 65535
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "plc_running"
+    component: "plc"
+    role: "running"
+    address: 1
+    type: "u16"
+    unit: "bool"
+    min: 0
+    max: 1
+    bit: 0
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_left_ready"
+    component: "front_left"
+    role: "ready"
+    address: 10
+    type: "u16"
+    unit: "bool"
+    min: 0
+    max: 1
+    bit: 0
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_left_fault"
+    component: "front_left"
+    role: "fault"
+    address: 11
+    type: "u16"
+    unit: "code"
+    min: 0
+    max: 65535
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_left_velocity"
+    component: "front_left"
+    role: "telemetry"
+    address: 12
+    type: "i16"
+    unit: "rad/s"
+    scale: 0.01
+    min: -20
+    max: 20
+    function: 3
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_left_encoder"
+    component: "front_left"
+    role: "telemetry"
+    address: 13
+    type: "i32"
+    unit: "count"
+    min: -2147483648
+    max: 2147483647
+    word_order: "lsw_first"
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_right_ready"
+    component: "front_right"
+    role: "ready"
+    address: 18
+    type: "u16"
+    unit: "bool"
+    min: 0
+    max: 1
+    bit: 0
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_right_fault"
+    component: "front_right"
+    role: "fault"
+    address: 19
+    type: "u16"
+    unit: "code"
+    min: 0
+    max: 65535
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_right_velocity"
+    component: "front_right"
+    role: "telemetry"
+    address: 20
+    type: "i16"
+    unit: "rad/s"
+    scale: 0.01
+    min: -20
+    max: 20
+    function: 3
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "front_right_encoder"
+    component: "front_right"
+    role: "telemetry"
+    address: 21
+    type: "i32"
+    unit: "count"
+    min: -2147483648
+    max: 2147483647
+    word_order: "lsw_first"
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_left_ready"
+    component: "rear_left"
+    role: "ready"
+    address: 26
+    type: "u16"
+    unit: "bool"
+    min: 0
+    max: 1
+    bit: 0
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_left_fault"
+    component: "rear_left"
+    role: "fault"
+    address: 27
+    type: "u16"
+    unit: "code"
+    min: 0
+    max: 65535
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_left_velocity"
+    component: "rear_left"
+    role: "telemetry"
+    address: 28
+    type: "i16"
+    unit: "rad/s"
+    scale: 0.01
+    min: -20
+    max: 20
+    function: 3
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_left_encoder"
+    component: "rear_left"
+    role: "telemetry"
+    address: 29
+    type: "i32"
+    unit: "count"
+    min: -2147483648
+    max: 2147483647
+    word_order: "lsw_first"
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_right_ready"
+    component: "rear_right"
+    role: "ready"
+    address: 34
+    type: "u16"
+    unit: "bool"
+    min: 0
+    max: 1
+    bit: 0
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_right_fault"
+    component: "rear_right"
+    role: "fault"
+    address: 35
+    type: "u16"
+    unit: "code"
+    min: 0
+    max: 65535
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_right_velocity"
+    component: "rear_right"
+    role: "telemetry"
+    address: 36
+    type: "i16"
+    unit: "rad/s"
+    scale: 0.01
+    min: -20
+    max: 20
+    function: 3
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "rear_right_encoder"
+    component: "rear_right"
+    role: "telemetry"
+    address: 37
+    type: "i32"
+    unit: "count"
+    min: -2147483648
+    max: 2147483647
+    word_order: "lsw_first"
+    function: 3
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"
+  - name: "supply_voltage"
+    component: "plc"
+    role: "telemetry"
+    function: 4
+    address: 42
+    type: "f32"
+    unit: "V"
+    min: 0
+    max: 60
+    scale: 1
+    offset: 0
+    access: "read"
+    read_side_effects: "none"

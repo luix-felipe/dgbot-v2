@@ -1,0 +1,30 @@
+[INFO] [1795788396.550786010] [autonomy.offline.benchmark.planner_probe]: 
+	planner_probe lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795788396.553813770] [autonomy.offline.benchmark.fixture_costmap.fixture_costmap]: 
+	fixture_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795788396.554116547] [autonomy.offline.benchmark.fixture_costmap.fixture_costmap]: Creating Costmap
+[INFO] [1795788396.554313210] [autonomy.offline.benchmark.fixture_costmap.fixture_costmap]: Configuring
+[INFO] [1795788396.566406170] [autonomy.offline.benchmark.planner_probe]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1795788396.566500840] [autonomy.offline.benchmark.planner_probe]: Configuring Lattice of type SmacPlannerLattice
+[INFO] [1795788396.567738857] [autonomy.offline.benchmark.planner_probe]: Even sized heuristic lookup table size set 100.000000, increasing size by 1 to make odd
+[WARN] [1795788396.567754038] [computeCircumscribedCost]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times!
+[ERROR] [1795788396.567761053] [autonomy.offline.benchmark.planner_probe]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1795788396.573172802] [autonomy.offline.benchmark.planner_probe]: Configured plugin Lattice of type SmacPlannerLattice with maximum iterations 1000000, max on approach iterations 1000, and not allowing unknown traversal. Tolerance 0.05. Using motion model: State Lattice. State lattice file: /opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/0.5m_turning_radius/omni/output.json.
+[INFO] [1795788396.573200990] [autonomy.offline.benchmark.planner_probe]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1795788396.573206495] [autonomy.offline.benchmark.planner_probe]: Activating plugin Lattice of type SmacPlannerLattice
+[WARN] [1795788396.580555010] [computeCircumscribedCost]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times!
+[WARN] [1795788396.594815349] [computeCircumscribedCost]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times!
+[WARN] [1795788396.603994823] [computeCircumscribedCost]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times!
+[INFO] [1795788396.604161982] [autonomy.offline.benchmark.planner_probe]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1795788396.604176115] [autonomy.offline.benchmark.planner_probe]: Deactivating plugin Lattice of type SmacPlannerLattice
+[INFO] [1795788396.604180732] [autonomy.offline.benchmark.planner_probe]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1795788396.604184850] [autonomy.offline.benchmark.planner_probe]: Cleaning up plugin Lattice of type SmacPlannerLattice
+[INFO] [1795788396.604962474] [autonomy.offline.benchmark.fixture_costmap.fixture_costmap]: Cleaning up
+[INFO] [1795788396.607458989] [autonomy.offline.benchmark.planner_probe]: Destroying plugin Lattice of type SmacPlannerLattice
+[INFO] [1795788396.607472189] [autonomy.offline.benchmark.planner_probe]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1795788396.607647044] [autonomy.offline.benchmark.fixture_costmap.fixture_costmap]: Destroying
+[INFO] [1795788396.609542913] [autonomy.offline.benchmark.planner_probe]: Destroying

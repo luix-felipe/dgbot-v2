@@ -1,0 +1,13 @@
+1795701101.4093964 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/ros/2026-11-26-09-51-41-408507-dgbot-NUC11TNHi7-70977
+1795701101.4095132 [INFO] [launch]: Default logging verbosity is set to INFO
+1795701101.6663408 [INFO] [robot_state_publisher-1]: process started with pid [71010]
+1795701101.6665230 [INFO] [ros2_control_node-2]: process started with pid [71011]
+1795701101.6665947 [INFO] [spawner-3]: process started with pid [71012]
+1795701101.6666524 [INFO] [spawner-4]: process started with pid [71013]
+1795701102.4119763 [INFO] [spawner-3]: process has finished cleanly [pid 71012]
+1795701105.6359921 [INFO] [spawner-4]: process has finished cleanly [pid 71013]
+1795701111.5593989 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795701111.5634735 [INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+1795701111.5649769 [INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+1795701111.5692310 [ERROR] [ros2_control_node-2]: process has died [pid 71011, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/ros2_control_node --ros-args -r __node:=controller_manager --params-file /tmp/launch_params_ea1dmvkq --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml'].
+1795701111.6773758 [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 71010]

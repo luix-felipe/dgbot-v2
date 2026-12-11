@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="287.569" timestamp="2026-11-26T11:29:33.356651" hostname="dgbot-NUC11TNHi7"><testcase classname="dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime" name="test_aba_mission[0.0]" time="91.775"><failure message="AssertionError: Timeout: ready=False, pose=None, TF=None">rig = &lt;test_navigation_runtime.Rig object at 0x7bae0b8f9fd0&gt;, payload = 0.0
+
+    @pytest.mark.parametrize('payload', [0.0, 20.0])
+    def test_aba_mission(rig, payload):
+&gt;       rig.launch(payload)
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_navigation_runtime.Probe object at 0x7bae0b967320&gt;
+predicate = &lt;function Rig.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7bae0b6ef920&gt;
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() &gt; next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+&gt;       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError</failure></testcase><testcase classname="dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime" name="test_aba_mission[20.0]" time="91.709"><failure message="AssertionError: Timeout: ready=False, pose=None, TF=None">rig = &lt;test_navigation_runtime.Rig object at 0x7bae0b67d700&gt;, payload = 20.0
+
+    @pytest.mark.parametrize('payload', [0.0, 20.0])
+    def test_aba_mission(rig, payload):
+&gt;       rig.launch(payload)
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_navigation_runtime.Probe object at 0x7bae111424e0&gt;
+predicate = &lt;function Rig.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7bae0b68dbc0&gt;
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() &gt; next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+&gt;       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError</failure></testcase><testcase classname="dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime" name="test_cancel_scan_loss_obstacle_and_mission_timeout" time="91.715"><failure message="AssertionError: Timeout: ready=False, pose=None, TF=None">rig = &lt;test_navigation_runtime.Rig object at 0x7bae0b67d850&gt;
+
+    def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+&gt;       rig.launch()
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:378: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:262: in launch
+    self.probe.wait(lambda: self.probe.ready and self.probe.truth and self.probe.grid
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_navigation_runtime.Probe object at 0x7bae11142450&gt;
+predicate = &lt;function Rig.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7bae0b6ef1a0&gt;
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        next_debug = time.monotonic() + 10
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.02)
+            if predicate():
+                return
+            if time.monotonic() &gt; next_debug:
+                print(f'Waiting: ready={self.ready}, truth={self.truth is not None}, '
+                      f'map={self.grid is not None}, local={self.local is not None}, '
+                      f'pose_cov={None if self.pose is None else [self.pose.pose.covariance[i] for i in (0,7,35)]}, '
+                      f'TF={self.transform() is not None}', flush=True)
+                print({name: (msg.header.frame_id, msg.twist.linear.x, msg.twist.linear.y,
+                              self.get_clock().now().nanoseconds*1e-9 -
+                              msg.header.stamp.sec-msg.header.stamp.nanosec*1e-9)
+                       for name, msg in self.intentions.items()}, flush=True)
+                next_debug += 10
+&gt;       raise AssertionError(f'Timeout: ready={self.ready}, pose={self.pose}, TF={self.transform()}')
+E       AssertionError: Timeout: ready=False, pose=None, TF=None
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:180: AssertionError</failure></testcase><testcase classname="dgbot_navigation.src.autonomy.navigation.validation.test_navigation_runtime" name="test_gate_invalid_intentions_and_watchdog" time="11.779" /></testsuite></testsuites>

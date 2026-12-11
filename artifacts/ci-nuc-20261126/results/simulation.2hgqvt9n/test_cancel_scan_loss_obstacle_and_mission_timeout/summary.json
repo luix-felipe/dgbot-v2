@@ -1,0 +1,203 @@
+{
+  "result": "PASS",
+  "ros_domain_id": "172",
+  "lifecycle_active": [
+    "map_server",
+    "amcl",
+    "controller_server",
+    "planner_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor"
+  ],
+  "obstacle_world_request": [
+    3.4707814429944235,
+    1.9202970168406535,
+    0.5
+  ],
+  "scan_nearest": [
+    [
+      0.21469253301620483,
+      0.11521724611520767
+    ],
+    [
+      0.21507172286510468,
+      0.23619522154331207
+    ],
+    [
+      0.21524712443351746,
+      0.17282580584287643
+    ],
+    [
+      0.21638992428779602,
+      0.3456514850258827
+    ],
+    [
+      0.21748486161231995,
+      0.36293405294418335
+    ],
+    [
+      0.21786735951900482,
+      0.3283689171075821
+    ],
+    [
+      0.21810655295848846,
+      0.29380378127098083
+    ],
+    [
+      0.21910597383975983,
+      0.3226080611348152
+    ],
+    [
+      0.21927645802497864,
+      0.3686949089169502
+    ],
+    [
+      0.22042912244796753,
+      0.12673895806074142
+    ],
+    [
+      0.22098314762115479,
+      0.16130409389734268
+    ],
+    [
+      0.22153323888778687,
+      0.24195607751607895
+    ],
+    [
+      0.2215631604194641,
+      0.22467350959777832
+    ],
+    [
+      0.22176267206668854,
+      0.26499950140714645
+    ],
+    [
+      0.2220742553472519,
+      0.33412977308034897
+    ],
+    [
+      0.22253654897212982,
+      0.3053254932165146
+    ],
+    [
+      0.22272683680057526,
+      0.380216620862484
+    ],
+    [
+      0.22322498261928558,
+      0.2765212133526802
+    ],
+    [
+      0.223260298371315,
+      0.3514123409986496
+    ],
+    [
+      0.22388075292110443,
+      0.24771693348884583
+    ]
+  ],
+  "robot_world": [
+    4.039438273493626,
+    1.9208329247831926,
+    0.0,
+    2.942873304192463
+  ],
+  "cancel_pass": true,
+  "scan_loss_stop_s": 0.3089999999999997,
+  "recovered": true,
+  "actual_gazebo_obstacle_stop": true,
+  "costmap_obstacle_marked": true,
+  "mission_timeout_disabled": true,
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [
+    {
+      "status": "WAITING",
+      "sim_time": 10.414000000000001,
+      "map": [
+        -0.04017440747765455,
+        0.08042985925324259,
+        -0.19566152635426448
+      ],
+      "world": [
+        4.039438273493626,
+        1.9208329247831926,
+        2.942873304192463
+      ]
+    },
+    {
+      "status": "GOAL 1: B",
+      "sim_time": 11.117,
+      "map": [
+        -0.04017440747765455,
+        0.08042985925324259,
+        -0.19566975011627366
+      ],
+      "world": [
+        4.039438273493626,
+        1.9208329247831926,
+        2.942873304192463
+      ]
+    },
+    {
+      "status": "FAILED: Goal timeout",
+      "sim_time": 11.494000000000002,
+      "map": [
+        -0.05088148592572371,
+        0.09727271900413291,
+        -0.2477770984494271
+      ],
+      "world": [
+        4.051731384172116,
+        1.9010326771111783,
+        2.8806358923953423
+      ]
+    }
+  ],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": [
+    {
+      "wall_s": 0.5669438170007197,
+      "sim_s": 0.001,
+      "system_ready": false
+    }
+  ]
+}

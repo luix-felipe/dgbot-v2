@@ -1,0 +1,1864 @@
+{
+  "archive_sha256": "9f083934c5495bbda7b92a0680ca85c509d631c62c89340baa64a0a902f76521",
+  "created_utc": "2026-11-27T13:55:38.717822+00:00",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b965599872965bcc7e214cd825f6a95fc9911215a04b7e3af0c5fce0bd536627",
+      "size": 3935
+    },
+    ".gitignore": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b1bb72583a1f32a965502dc40930467940fe2ce9e673b172713af3dfffb758e0",
+      "size": 429
+    },
+    "AGENTS.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "025215dd7204d5aa920ca00601970d9e30f103e389167f80c66a08f705d739f1",
+      "size": 8175
+    },
+    "Makefile": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ff32f7d5b33595a15f986834d06e1b97ead5425b0e7f2635bfa845c77ac53717",
+      "size": 7020
+    },
+    "README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c1a2519bd4e7bcc9917bc43ededba2ee84acb43286906d6e8ef76e66f37eb331",
+      "size": 14446
+    },
+    "docs/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9f9d370442e32de0fa72b87a1745cae8dbbf05041496c38523f0fb27673cf227",
+      "size": 4771
+    },
+    "docs/architecture/backends.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "cce6180a49e6919cea8472084fafebb4d0d01d3f8cf59e2451329cb6abdd8767",
+      "size": 6078
+    },
+    "docs/architecture/bringup.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "28c5006c2e9d01e583144de31db695b5ac41e4cee3966a1665fe6046afe0eb65",
+      "size": 8400
+    },
+    "docs/architecture/industrial.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1634e1ee5b7b69277080ff7850925f19ab36c7cc4446ab5b12bf646a387b78cf",
+      "size": 16589
+    },
+    "docs/architecture/localization.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "50dcdaa7d46e95fc840c3abe77c93c8ceff455be8fd3f094c53049dcc164aa87",
+      "size": 9637
+    },
+    "docs/architecture/mapping.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b84ee4680eaf7e08c76baec984fc9b7d27f7f31e684ba9781cd973f557076811",
+      "size": 6236
+    },
+    "docs/architecture/navigation.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "80dcb790b086ff12107fcd93a72dbd9ab926c30560c3239098b5225926445fb7",
+      "size": 8301
+    },
+    "docs/architecture/safety.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4ea6510e035c80a6007a63ad0628ce6da884555f1473ea07aacc81c65e89b395",
+      "size": 3152
+    },
+    "docs/architecture/sensors.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f81621c5432c436597454d0380fa9dc6efbb5b3482db1a4d2bcf10a1a48c1ff0",
+      "size": 6500
+    },
+    "docs/architecture/workspace.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1751554745f63eab82c50fb2348118fd066a0a24a7c56fc16246ef7af52a4dd7",
+      "size": 3656
+    },
+    "docs/contracts.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e6f34c1c31efe172a90b86b872a1a3ebd55b0856b8fb1e40d97a72f1d39842d5",
+      "size": 27732
+    },
+    "docs/development/conventions.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3cc10a7d4c9f3e9829e78485e2f09758cfb53e4c33b32353941bddb08f765e7a",
+      "size": 17874
+    },
+    "docs/development/installation.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "73cf321f43b4349f3eceeb90888e5d2cb1d168fee3db5a70b98e8ed9982d02fc",
+      "size": 24829
+    },
+    "docs/hardware.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "25483cceec4bce6c18dbba25af31abc30c32f689aba7bf96b677b8ce9a2d05b1",
+      "size": 11974
+    },
+    "docs/references.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d5538330460e15a58933eb3f73a66fe3c583766ec50acdb3265ceaab7f24ebdf",
+      "size": 47682
+    },
+    "docs/sprints.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5a60e94e5e52cc3190a661c2498ff0730668d1a5e3582f326243e352f3fcc669",
+      "size": 86742
+    },
+    "docs/validation/autonomy.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5f4460a9e36ca90749e6cbb50bc4f88da87646ec5824efa63e73c39d8bc083ba",
+      "size": 41018
+    },
+    "docs/validation/bringup.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "25b6ca5548d3e5c35f4d5c0f7fa52e67ba44f0b88b94e7d2ab55cc682ce4d80e",
+      "size": 9506
+    },
+    "docs/validation/cad-model.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3dd884143e1cbb878e0236919badc43f35323ebd5c934a179fc1e886494271fb",
+      "size": 9105
+    },
+    "docs/validation/industrial.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6ea7ccc07f183017710488610f58a326d502a9f79ea45591ab8033d35083a5e2",
+      "size": 12850
+    },
+    "docs/validation/local-regression-evidence.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "00a20339e47f04f748e4e09c716e2256340f66192f8bc3316a58c4f74eb74ba4",
+      "size": 41579
+    },
+    "docs/validation/localization.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a3ea74a601e9e649888bd5afdb03cb5e7541a2214eb74a91bd3a6e05e3cd671b",
+      "size": 21392
+    },
+    "docs/validation/mapping.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b3a27099a3232b98b7eabd3a514a4b2c553c8185c94bda31da6f4ab53ab58e5f",
+      "size": 8218
+    },
+    "docs/validation/model-sensors.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fcc06e0a84b6beb8a21540859b95bc1c9b4f01c87afbf5f3c55d08a6ab1a9f30",
+      "size": 18906
+    },
+    "docs/validation/motion.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2e6fbf2ebb34bff63df3c76d0b0d3e6a88ab19960a46ca31ed8ba5c542e3bf01",
+      "size": 11364
+    },
+    "docs/validation/navigation.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "71d2fd6c412852bb19231edf22b04e2dcfa9545c0c9fa42ceaca4e6d356095ed",
+      "size": 4957
+    },
+    "docs/validation/safety.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "be455b72eefd5d2f48eac67923fa7ba55db2540063e02bfe96624ab23d01a08d",
+      "size": 2544
+    },
+    "docs/validation/sensors-inventory.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "91950a613d894ddf89212497f0c51887321fedc872916cfabca2d1e46567b5e5",
+      "size": 1064
+    },
+    "docs/validation/sensors.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f90be69b8fdf8d71efd14324ebf8e1e35d22b6d20eac074d7f80968682615e42",
+      "size": 9937
+    },
+    "docs/validation/sprint10-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f7b1d7cad8d17f593aa9c3da239659d293aa8b21ce4e154c24da215ea31cb8e5",
+      "size": 4786
+    },
+    "docs/validation/sprint10/clock-watchdog-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "dd2955dd82cc446b00042d0cae6f1cf3fcc0e7a2699a4652bdf7cf186e86e378",
+      "size": 123
+    },
+    "docs/validation/sprint10/dds-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4e5eea7e8c092638a97910a7d7ee95c3ec250755a49d888a3364e6a5cf016a6f",
+      "size": 363
+    },
+    "docs/validation/sprint10/heartbeat-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7902179e2b24ebd17a5931c063597958a8ec20737ad734bd958594786a0c18f4",
+      "size": 130
+    },
+    "docs/validation/sprint10/manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a9a5159dc75761b79fa2d782ace7d67d1c1215348c41bdefd74415bebcc4294e",
+      "size": 548
+    },
+    "docs/validation/sprint10/mock-drivetrain-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "347d6cb4301147f3f7b93e7d14c301c3935af7933799823b6dd0b228c0dbef99",
+      "size": 294
+    },
+    "docs/validation/sprint10/navigation-aba-0kg-regression.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9bc5c996f521939a2518fb8be4a5bdb26bf23311d273cce1c8a1986cf662d775",
+      "size": 474
+    },
+    "docs/validation/sprint10/navigation-aba-20kg-regression.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "185ade086b966f55e20dc9f94594bfbe7ab64e4db7582324e3adc66c87514691",
+      "size": 475
+    },
+    "docs/validation/sprint10/navigation-chain-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2da636a4c9041d07cff70f981b9572d749bc88fa32928a6d47cf26bdf83b875d",
+      "size": 225
+    },
+    "docs/validation/sprint10/navigation-faults-regression.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fa95e9e8bd4bda37b58da2097477c7b9f4c242855d85cf26c4d718ba5e8ef86a",
+      "size": 288
+    },
+    "docs/validation/sprint10/source-priority-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ac48f550553a88cf127398b5d2529e299401391209629479061e9341eeb02e6f",
+      "size": 137
+    },
+    "docs/validation/sprint11-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6c8f15c710bf764f1f1d2482846aab5f3ea90d05e052aa96d8f54fe12bba6a7b",
+      "size": 4997
+    },
+    "docs/validation/sprint11/manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ac491dc7dddad258b125cba86e7b0bba5a4ffa2c25d01b0d1464e4f2213f6a99",
+      "size": 3256
+    },
+    "docs/validation/sprint11/navigation-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d8993aae486a70dc249d9e8ffc0fa50b7771e84f152c3e1b52a9fc2bea4729fa",
+      "size": 7182
+    },
+    "docs/validation/sprint11/profiles-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7aae717d01a89fd08ad6662825c20dfc5125d913285fb7d56af1f6e4aea29a62",
+      "size": 3821
+    },
+    "docs/validation/sprint12-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6ff369ad228e6797295c8cc1886574582e1700ead95c2d61016b78c249136120",
+      "size": 4994
+    },
+    "docs/validation/sprint12/bringup-mock-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8cd071955875e5ba5666a9a1a656f03194ee925b4dc4c84488a6fafb6e1f55f7",
+      "size": 1840
+    },
+    "docs/validation/sprint12/industrial-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b2323299affd6fedc4d85d7653ee129e62c43287b0714674d02aea33c3c1a228",
+      "size": 11004
+    },
+    "docs/validation/sprint12/manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1051508828ceab1a7af537aeaaf51c4788b6b85b047572127da46a658646fc93",
+      "size": 4471
+    },
+    "docs/validation/sprint13-evidence.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4d96e2ccc616773497e8b3b1e4e79bf53c7d3c7816b7c8170c0a44e214c2ef65",
+      "size": 2507
+    },
+    "docs/validation/sprint14-evidence.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7a093ccdcaadab877ae2468795fecab98550ff5b5713f58c417ae23e23c04a96",
+      "size": 14895
+    },
+    "docs/validation/sprint15-evidence.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bddff0120d9f3dc6b713a7b107f121fce549cd3398bd2aac4dd6e92e0fa0f25f",
+      "size": 23613
+    },
+    "docs/validation/sprint7-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0fea87241a0756813c7fec24178a1c3e1fadf18df64fb3c7746079be8463c38a",
+      "size": 8032
+    },
+    "docs/validation/sprint8-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2ea94d2131b814dedd0daa2e46edcf3c1819cb07870d1b291c337b5ed28fee76",
+      "size": 11991
+    },
+    "docs/validation/sprint8/duplicate-tf-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f891edf04766bbe679379a213d1d1bb6e98e476b4e73dc722eb4c9901b4de101",
+      "size": 71
+    },
+    "docs/validation/sprint8/duplicate-tf.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5a7ecd5ce75b855d1f489a4e301189913b5a84525eaa6b84ccc5512e25ff2a4a",
+      "size": 94
+    },
+    "docs/validation/sprint8/final-colcon.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "951855c06b0461e79781f5112c0c011651d5be7ac2e83908303a0dac83aa9e10",
+      "size": 53571
+    },
+    "docs/validation/sprint8/run1-export-manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "facb9b0eaa6a29f34ac71cadc5d480a4f6ae633f38f8427fe8b59bad28405f50",
+      "size": 1929
+    },
+    "docs/validation/sprint8/run1-export.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f5db2db2f5f7dfaa26b3c8a81d106e1353505a3deb9b68b8b44c4d8d43fc2f82",
+      "size": 3061
+    },
+    "docs/validation/sprint8/run1-mapping.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0edbbc241a913e0fe731cadc806acc3f5f841a6704b3b834f1d1d18be6db49e5",
+      "size": 33631
+    },
+    "docs/validation/sprint8/run1-reload.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "175966bde3a812a1061e40d8d86e9bf57cac4058b62b11ea6ba5e53e9ec46fc0",
+      "size": 2981
+    },
+    "docs/validation/sprint8/run1-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ff924e94e18d09244c9fc4f7bd9d2ee1680798959bf85ed4567221478ad342b9",
+      "size": 3804
+    },
+    "docs/validation/sprint8/run1-tf_authority.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ea27b097f9bb16a54e2ccf6618afc834c83809a7bc057ca1eaf5746b1cdcbebd",
+      "size": 124
+    },
+    "docs/validation/sprint8/run2-export-manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0d22438d27adacda50cdc2ce1cf68db8410046da0d371b53a615722e90b30399",
+      "size": 1930
+    },
+    "docs/validation/sprint8/run2-export.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0c754eca1f127bf02d69109b93c292b84e824b4d6b12e97e05fa3e057f6a4e3b",
+      "size": 3062
+    },
+    "docs/validation/sprint8/run2-mapping.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e1eb8d45b94d713296695d1032285a7ecd8f14b85e8c05c58c62256d4f47b74e",
+      "size": 33979
+    },
+    "docs/validation/sprint8/run2-reload.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1c69ee28fd36e99456874c7c0f0c2a7b9f1801312f57a8ccc6f8a13835725500",
+      "size": 2982
+    },
+    "docs/validation/sprint8/run2-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f357541b8019fe7d6e1a4b3fa91171d7c6f0dd323667291999a7ed80fbce58a1",
+      "size": 3803
+    },
+    "docs/validation/sprint8/run2-tf_authority.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4baef67184c312bc5007756048b215d1aa6d29c755925bc47e1a754661e1a8d3",
+      "size": 124
+    },
+    "docs/validation/sprint9-report.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "98344afde5962213713a33cb7df13beaa6cacb8eff1c34a1e4107b23ef34cfc0",
+      "size": 7109
+    },
+    "docs/validation/sprint9/aba-0kg-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "cb47b93971080648a3d5fd4d05a09f5d42875f59fdf7c1ede20d3ee3744a7cbc",
+      "size": 3310
+    },
+    "docs/validation/sprint9/aba-0kg-tf.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6b68f38e0706ebbaafffe14337e944b1b3a1658e09140bb4e1ae0f034e3d221f",
+      "size": 124
+    },
+    "docs/validation/sprint9/aba-20kg-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c2209ed277424eb8036905804a847d462ca0ecdf9be0bc95b04ded85d20b93da",
+      "size": 3338
+    },
+    "docs/validation/sprint9/aba-20kg-tf.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "77a73fa1da6cfdb6af74892e6dd1f9c81d8784c08a4200e818222fa835817418",
+      "size": 124
+    },
+    "docs/validation/sprint9/clean-build.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0e49a332bc45c5451ba8c2af4409025633045711d05f47123c4cd589e1b36bab",
+      "size": 29842
+    },
+    "docs/validation/sprint9/colcon-result.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "19c3c2eb2dc2c06c5a1bbc84bca04c6642779783cdf4e21e1823db9bd687bd70",
+      "size": 52
+    },
+    "docs/validation/sprint9/faults-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "858483bc5beb263e9b357b647c8a1f0bb8b55b32e07280763a27788ec2af34ba",
+      "size": 2878
+    },
+    "docs/validation/sprint9/gate-summary.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4b3def6ae101d875282a75261ef16b2c6068680d56bb0ac1ed91526a234d9983",
+      "size": 248
+    },
+    "docs/validation/sprint9/lidar-pose.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9ae1750c117928257306a7abe609eb803a26071423636266a2b2f553e49f2ee0",
+      "size": 1260
+    },
+    "docs/validation/sprint9/manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "022fd6f5e40de43a1b425e0185891f8a835d7c565fe2afa0a06c8a72a77f16c8",
+      "size": 2826
+    },
+    "docs/validation/sprint9/obstacle-pose.log": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "88c2bf4e26cb1850684f5eef3455b4209abaf3976f75565d3267fa182ba40fd1",
+      "size": 715
+    },
+    "maps/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f7cea841d336e4a083f5e798a4a834fcdbeb33bfcfdca0154e726f7fe3d2c913",
+      "size": 1730
+    },
+    "maps/factory_floor/sim-v001/manifest.json": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e930a12c4eb12d79d77fdb418ce19a5349d231d926a405c21d2394b26d009d93",
+      "size": 3051
+    },
+    "maps/factory_floor/sim-v001/map.data.gz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3681c69133351012f241a87f9218010ca5c179a68adb5163cc12695c27e49162",
+      "size": 865340
+    },
+    "maps/factory_floor/sim-v001/map.pgm": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2fabbc0a5f7e20601d59135c406638cb58faec36a2e7dfce2bf5ef23d15901d3",
+      "size": 65227
+    },
+    "maps/factory_floor/sim-v001/map.posegraph.gz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d21ea051696cdc2a1395a2278cced198083bd44b62c0f8821ab42b0936821198",
+      "size": 1072771
+    },
+    "maps/factory_floor/sim-v001/map.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e0fa9f20677d137a393a9c87dd45e88dc92ee4d0f2d521941d00a7797f8a5d66",
+      "size": 125
+    },
+    "maps/factory_floor/sim-v001/slam_mapping.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+      "size": 1400
+    },
+    "maps/factory_floor/sim-v001/slam_scan_filter.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44",
+      "size": 733
+    },
+    "requirements.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c7da53675bddf0fb19b650aa351e37952c1c354830ff85b8442a6a718b6c2cc3",
+      "size": 686
+    },
+    "scripts/analyze_timing.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "76a371a2af60ec12b129846e39f74c448912d8ad490009d301ed20100b6327e2",
+      "size": 8177
+    },
+    "scripts/ci.sh": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "32a02b15cffead4bb719a6eb3a63c6042511e55a520a43e2766ffb2f75f64439",
+      "size": 227
+    },
+    "scripts/ci_evidence.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "601961d1760a907b2514f880482dc1fca1f2f60897fe95a426f966279d9851b9",
+      "size": 11324
+    },
+    "scripts/ci_gate.sh": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a4027c1c46d80609ab60887b7d9252a765a6a90be17a97abc4253d85c1dc05c1",
+      "size": 4139
+    },
+    "scripts/ci_motion.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "35b46825db866d90d46529aa4d47f24fbcb856abe3be45b628a1ab96352a8715",
+      "size": 2386
+    },
+    "scripts/ci_rendering.sh": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1ffe372ff9279078ecf6ebe99e12f965bba7b291a9ac2747453c4e69622ff388",
+      "size": 393
+    },
+    "scripts/install.sh": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9da560e939f8e3c3060ce359565157c31a8f1e9080a64042235b09eefd735cac",
+      "size": 14614
+    },
+    "scripts/test_ci.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a1710b99c79d8db8afde758d79669dc33a59af877ad60d2cfff001579923fdf9",
+      "size": 14445
+    },
+    "scripts/test_install.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "959b40f609a68bbe6d1c84a2f8ee7a0331c6511a9094eb2ce33b7adaf9da4be6",
+      "size": 19675
+    },
+    "scripts/test_timing.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "30cdeea37fbeebbfcdefe57e11569d6491d759951b08841e1b4b5082f9960e70",
+      "size": 7842
+    },
+    "scripts/test_ws.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e3c9dcdead4a369749513eec7797a973b4356db41abe20dbaed4ad2d053d3bb4",
+      "size": 13714
+    },
+    "scripts/timing_capture.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8e8b725c1b3fbb91dadf07d916067f1290a4c3345205c924ee660b2d7e83dfb7",
+      "size": 2471
+    },
+    "scripts/ws.sh": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4a405d98e4cbbadd5c3813fa571d42b41b9d514bfd5ab19b8026cc78ddf6a6c6",
+      "size": 8210
+    },
+    "src/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "75f9767bf1e2be134cb853fbc5828f75f14f47797c0ccca122c70af71d291e81",
+      "size": 851
+    },
+    "src/autonomy/localization/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "88e0dd92acef2495f17997fa8fb3e784e0985e35551b73562465a7b152fd1757",
+      "size": 4351
+    },
+    "src/autonomy/localization/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f1aaf4ffc39e24276ae9056a56d86a3f02f8bd6873dd19bb878409467e0924f3",
+      "size": 3129
+    },
+    "src/autonomy/localization/config/ekf.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1363ad5c4ed8a00479e351b56b17db15c51dd421d698a7c4ca1001666924c49c",
+      "size": 2933
+    },
+    "src/autonomy/localization/config/ground_truth_bridge.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ebf882a8372745f632d5cb3ec2e7586b96bd202de9e74bba0c75d4ff5016bdfc",
+      "size": 199
+    },
+    "src/autonomy/localization/config/health.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6d4f6aed38d623a24e5be309eee4575db0e771ed3139f3bbb3e53edfa2a53a14",
+      "size": 339
+    },
+    "src/autonomy/localization/config/slam_mapping.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+      "size": 1400
+    },
+    "src/autonomy/localization/config/slam_scan_filter.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44",
+      "size": 733
+    },
+    "src/autonomy/localization/include/dgbot_localization/acquisition.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "938a634232416b7d628b45863beb6886694f33d7d981d0d8e9529d1ec0180541",
+      "size": 2150
+    },
+    "src/autonomy/localization/include/dgbot_localization/timing_trace.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "525daae53ad42e62aecfc855ab846f2037a10897ed2cee5906334ffccf62cf3c",
+      "size": 5285
+    },
+    "src/autonomy/localization/launch/localization_sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0221cde264e8d37753d945394fc602e013d7dd6a79db0c2761e645c900b18f71",
+      "size": 5973
+    },
+    "src/autonomy/localization/launch/mapping_sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d66ce40a9f77a3f0da73e336d3a10a9bdb2f750f74657c5ceb5e7e7fcd52e408",
+      "size": 2844
+    },
+    "src/autonomy/localization/launch/saved_map.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "632126cc291f57cafba9c5a8ae72a6d03f04acad1ef61d7578c77ef6254fc13e",
+      "size": 1774
+    },
+    "src/autonomy/localization/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4210a7766cd19482aa49747d31e2894fd084aa564177cbdd266a28b55b32d5b0",
+      "size": 1792
+    },
+    "src/autonomy/localization/rviz/localization.rviz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bfb3647e5e9d6a7bd3b0d7b84a452ddd9a6b1f89207d21f2e0cbec26d4360ae8",
+      "size": 2953
+    },
+    "src/autonomy/localization/rviz/mapping.rviz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5277170228bcfb002359e93a2543f36a7b98be177e64b2f9b0f2dceaface8567",
+      "size": 1615
+    },
+    "src/autonomy/localization/scripts/save_mapping_bundle.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2edaca3ac7f30297543dfc0330992a1660403a1b7c6bacbadb2ccbd222a0b8ea",
+      "size": 10686
+    },
+    "src/autonomy/localization/src/localization_health_monitor.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2f95cf39cc281be29f53c6758b10262df96ff6808cc48280d912670c9259f2c7",
+      "size": 13357
+    },
+    "src/autonomy/localization/src/timing_recorder.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4f9e19bf4eeaaf6fe47a23eeb402e6c90cd4b9b9e9e82e63d62f8389324cd79d",
+      "size": 10789
+    },
+    "src/autonomy/localization/test/test_acquisition.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "eb9d22d918d4ea0dd96e30697b59319e1835b2d6b7c6ab3134f27ed594e4143c",
+      "size": 2898
+    },
+    "src/autonomy/localization/test/test_ekf_config.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "48ec0b6d367e08a0f6d061ee763701e0d95c1df2a85eb13a3c0f250e7fc24f4a",
+      "size": 2661
+    },
+    "src/autonomy/localization/test/test_ekf_replay.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8b884721b6eaa8a49958051c11b4bb36595759529b2dbaad1baeeed0c43c8eae",
+      "size": 14479
+    },
+    "src/autonomy/localization/test/test_localization_health.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8d7888eb08c79b0a165a62360bd7be1a34912cd955b2ab23ee929c9947658353",
+      "size": 1331
+    },
+    "src/autonomy/localization/test/test_localization_launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3ea3208406fcb6ded3c607d4a5e92c1a69fac61f1240a890e5e77a091a4fa810",
+      "size": 2280
+    },
+    "src/autonomy/localization/test/test_localization_rviz.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c4efdf54c2e5c6915c677e7e8c26b0639a8582e6555975eb3a61e411d9d1f4f2",
+      "size": 1061
+    },
+    "src/autonomy/localization/test/test_mapping_bundle.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d2478822af6e3dc2864feecd62294be3ead550f598b9608b47c16653b587dcbe",
+      "size": 9560
+    },
+    "src/autonomy/localization/test/test_mapping_config.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d1f2a3063b5e35b0ff710b451d3a45e2aedffac535f5ce2c7876ab10a86d2c64",
+      "size": 4624
+    },
+    "src/autonomy/localization/test/test_mapping_runner.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0de654b3512e205f27231d3e50ffe6841ef9f24b1a5cd87ef0ad256a4e6117b1",
+      "size": 2283
+    },
+    "src/autonomy/localization/test/test_runtime_timing.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "463e9ee019ab84a67dbffac71e73e9e5e1366c9b7b933db398bc1c42390086dd",
+      "size": 2351
+    },
+    "src/autonomy/localization/test/test_timing_trace.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "88e26ef167c6bd8b23cf57d1424dbfd9d1ca00ede61dbc91ab5eef7ded211fd4",
+      "size": 3983
+    },
+    "src/autonomy/localization/validation/runtime_timing.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "01db8bdb0ccac94e1a3d1c35f4c103398b55107c812e49432ed95ea59c28791f",
+      "size": 2749
+    },
+    "src/autonomy/localization/validation/test_localization_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c47399f1a3152a87b6e03c231fcfcbaa8b4700f29050ecc24e5e8c7a49ec3662",
+      "size": 24339
+    },
+    "src/autonomy/localization/validation/test_mapping_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0077975b1144757a06d6ba886e232a1dd9a5624f1140e4d22ace4ef4982636dd",
+      "size": 23986
+    },
+    "src/autonomy/localization/validation/tf_authority_probe.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "64795407ec8741bf480d71fbbc5eb7dba00c572452d56c88fad7510410b4dee6",
+      "size": 1605
+    },
+    "src/autonomy/navigation/.gitkeep": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    "src/autonomy/navigation/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2229682377eddae203c5bf36c6e99141c1fe406932c159e234764577b333db0b",
+      "size": 3619
+    },
+    "src/autonomy/navigation/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b06c0851f5946c3b7335de94855427582fe8d36b2916819ddbc1f3d3cfd7b2a1",
+      "size": 2393
+    },
+    "src/autonomy/navigation/behavior_trees/navigate.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9a8a90245e1cb4b572814b09a756581954eca0961906015a2fb074ed7942e724",
+      "size": 1263
+    },
+    "src/autonomy/navigation/config/mission.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b35e5b0cdda16144b6af2849a597f13ecb7324a1af6e8e7abcc5a470d88bb7b0",
+      "size": 283
+    },
+    "src/autonomy/navigation/config/nav2_sim.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a3b9cde6c8feb93b3d3ebe953381e0b5fed7d4c28e6ed239ea74d7ddd3817308",
+      "size": 8014
+    },
+    "src/autonomy/navigation/config/offline_autonomy.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "768f49a56ecab5ba9c05a5856b1c14cddf6421fa853620c8da9e04bb90afe949",
+      "size": 533
+    },
+    "src/autonomy/navigation/dgbot_navigation/__init__.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "770dc669032eb56e817045e8169141380d06ecedcbed2527dc4f1388d7d3ee52",
+      "size": 79
+    },
+    "src/autonomy/navigation/dgbot_navigation/offline.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7cd77d605d4bec1e53f2126133b2f70456202d0d2f36c6517670d58fb117e01a",
+      "size": 2649
+    },
+    "src/autonomy/navigation/include/dgbot_navigation/offline_guard.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b50b399e66d02e2a7613ea03d8a524a78cf91e93832a1665911f96a1266b58b8",
+      "size": 2119
+    },
+    "src/autonomy/navigation/include/dgbot_navigation/offline_ros.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4aeb89665ad6d1e571857b9a977b554bd3ddb65500174c9f42aa1882e0cf7af0",
+      "size": 2820
+    },
+    "src/autonomy/navigation/launch/autonomy_offline.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bea69dca72ac0733d228d3921ef673ba4101455cc81ead224be7ef72aad7774d",
+      "size": 1059
+    },
+    "src/autonomy/navigation/launch/mission_sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6687dd36a29ecb2b346c9c25ab892f76e2a924f4deb64490030605f39f0bf89b",
+      "size": 667
+    },
+    "src/autonomy/navigation/launch/navigation_sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "278b14f440e0f40726d56f2689fa7317026b151e183020cb7500884b8d2f0ca1",
+      "size": 5961
+    },
+    "src/autonomy/navigation/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "28763e24f631777b63377be6e45016f45c271615556b88f5c5c2a9c7f137cf32",
+      "size": 2364
+    },
+    "src/autonomy/navigation/rviz/navigation.rviz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ba8831973212fcb2c6a9d33606835020c5bbf359614d1ef09c8f5a844f111577",
+      "size": 2299
+    },
+    "src/autonomy/navigation/src/mission_runner.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d974b8889f82f7964a811764c01891526cf18fbe00be9815312a93156450515d",
+      "size": 7279
+    },
+    "src/autonomy/navigation/src/offline_guard.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6643f02ea26ba469256fc69c9a9adec5a0809cd4ff2537d7861c38f4a5900caf",
+      "size": 6053
+    },
+    "src/autonomy/navigation/src/offline_mission_runner.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bab99f6e5b44ab19e0946b5c348ffd0d5c87c2ccf765b2d13bb3168504cc0934",
+      "size": 7600
+    },
+    "src/autonomy/navigation/src/offline_navigation_guard.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7657d7b20b0afc9e2ee97aac5177748ca9d9a7154285ed5441d36dc91c59a042",
+      "size": 8518
+    },
+    "src/autonomy/navigation/src/sim_command_gate.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "50f627935513f22e2fdc7278f2e654af63843844a2e4db326b0eee05a9a4eda2",
+      "size": 10745
+    },
+    "src/autonomy/navigation/test/test_navigation_config.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "50d88f4e3a53a1ad58e6547e9ba5418d5c117a9f5babea79f59c7bee6914ece0",
+      "size": 7502
+    },
+    "src/autonomy/navigation/test/test_offline_autonomy.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ddb877490f324159e5b2d9ffc582d5acd8b17ed9e4e24cee3ef524ec44141a8d",
+      "size": 2978
+    },
+    "src/autonomy/navigation/test/test_offline_guard.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c8a697b6d1cad910d553fbe77472a481610261ac7db69d2b5b63aa01e082884e",
+      "size": 7319
+    },
+    "src/autonomy/navigation/validation/planner_probe.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "46ddcb7a821106e6fea818784042a9ed23e800448f9dfe9eddcdab9ed268eed9",
+      "size": 7003
+    },
+    "src/autonomy/navigation/validation/test_autonomy_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "332343a24c7710a2b84e8c0c54f7dbecf4a9edf4fb30833ecbc81f242793ee4a",
+      "size": 38884
+    },
+    "src/autonomy/navigation/validation/test_navigation_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "37be163aa9cfaadefbdebad53a26d3046a54401a89fb2f26554ad4d7da88a18a",
+      "size": 31884
+    },
+    "src/robot/description/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fe5508f280f85454b9ca989b03954d299a02aa0d7ad96972dad183a098efe395",
+      "size": 501
+    },
+    "src/robot/description/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9779a484fc8363f02748969c45ea9e67149760773c114e4375193a8c86115e47",
+      "size": 5790
+    },
+    "src/robot/description/launch/simulation.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "44350ab9e92c8a59189abda4e7f19f67d1f51c3d5f3daff0d6d278796196b0ee",
+      "size": 6653
+    },
+    "src/robot/description/launch/view_model.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "87ce2a266e3ed4eda4704650e27fb4df784dcb1407eee2d17fbcfbc89077b948",
+      "size": 3231
+    },
+    "src/robot/description/meshes/model/chassis.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "e6c944f543c963b5a4a25805fabc65c75a9e55a10e859663d2f1396a36e76d2b",
+      "size": 19166484
+    },
+    "src/robot/description/meshes/model/component_2.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "f8abf5727f3f5f14d075781fe159847250f732252a9c135f813e7cb9b19e50b4",
+      "size": 1684
+    },
+    "src/robot/description/meshes/model/component_3.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "47562f84ff3c9014e490b7c34d0e41532da4ff7da5ff7342a2717e0774c6eec5",
+      "size": 684
+    },
+    "src/robot/description/meshes/model/front_left_wheel.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "fbf087037ce0e17f2fab9988d0cadc530b154c96fc3caf2d8709c19a886d3088",
+      "size": 33684
+    },
+    "src/robot/description/meshes/model/front_right_wheel.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "34d0b7a1f208c81a9112e90e510cbb2c10eaa49b525d868a257190a4d768fc3e",
+      "size": 33684
+    },
+    "src/robot/description/meshes/model/lidar.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "2d8ba4331ea04abe14b6009f4f590ec7c8de0e18504a79bcab7f35094fdfa680",
+      "size": 15884
+    },
+    "src/robot/description/meshes/model/rear_left_wheel.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "224491d57c28564dbc0bd64d965fdc2dc5b38376d246a4cf5211110682d401c5",
+      "size": 33684
+    },
+    "src/robot/description/meshes/model/rear_right_wheel.stl": {
+      "kind": "file",
+      "mode": 438,
+      "sha256": "1b7cdd644d54f9ee328fb1371b45eb0e077d828b76c5b251e6b6f091dd8a858d",
+      "size": 33684
+    },
+    "src/robot/description/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a1efa567ef62453d529eacb45c28f593e32d04a5f33970a04a28f99cd94c1a23",
+      "size": 1170
+    },
+    "src/robot/description/rviz/description.rviz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "854d3d8a55541cba404ade05afd7d5f27eaea38f4d3a79b2c2bce96a789a1413",
+      "size": 1790
+    },
+    "src/robot/description/test/test_description.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d8e8d469df12ca51787b9c0ec67a2e61ab48a8f1047f434b13ab301bf40a6b05",
+      "size": 8398
+    },
+    "src/robot/description/test/test_model_description.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f958f767359a3d92f6ce40684129d717398b53059c0e838fd6f4a735fa6e4131",
+      "size": 12984
+    },
+    "src/robot/description/test/test_simulation.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ae4a834787b35f49d365de98dcc70d5bbde27ea95b8dcd5542051f97bc44b1ef",
+      "size": 4517
+    },
+    "src/robot/description/urdf/camera.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "11c8e70f7b3a8fa730aa30fba7b7e170092ca55320630bb02736ea32e07b2dc9",
+      "size": 2155
+    },
+    "src/robot/description/urdf/dgbot.urdf.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8dde1f50109e5492edddd89736cff47b1ecf0df36078ff11f080dc7d2c92e539",
+      "size": 501
+    },
+    "src/robot/description/urdf/imu.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "11fab0e33b6cfe39f9ea6e444df0aa10ade5cbe403eedc24ead3c0a0b83b3409",
+      "size": 577
+    },
+    "src/robot/description/urdf/model/chassis.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9c467d4d924f55828cb27f107e1fc4af68bec0ddc4a9e8c1a1fdd801af4579c6",
+      "size": 1563
+    },
+    "src/robot/description/urdf/model/components.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f58913034519dd39005af285293dae187d5c47ad10777409c750d090d543394a",
+      "size": 994
+    },
+    "src/robot/description/urdf/model/lidar.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fbcae0bd231c7eccf0b40678d2bc0eb6f65c4faf2ece2aaeeacde59880c1e71b",
+      "size": 1471
+    },
+    "src/robot/description/urdf/model/materials.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "38175dfffc7e8fc7d34848d37fee4b57d63553ca2283acc18c722c9e31290cbb",
+      "size": 1084
+    },
+    "src/robot/description/urdf/model/mechanical.urdf.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e7bdf8a24593bf1b13aed9f1470cfe6c3d82935dc543af77f1e5adfb02a0d15a",
+      "size": 2489
+    },
+    "src/robot/description/urdf/model/motors.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "972f655a5b550f37aafbb66058adf7dd4e16842d827cea32cf1a28217b21f0d8",
+      "size": 2975
+    },
+    "src/robot/description/urdf/model/onboard_systems.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fafca2b8f9435298145d8889e1144c9c8e00502404122d135362b3b0a6ffcbdb",
+      "size": 3009
+    },
+    "src/robot/description/urdf/model/properties.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2ea32443d1505e5236beb3d6857857b9ac28596fc2da0b44c85223c811a068d3",
+      "size": 6321
+    },
+    "src/robot/description/urdf/model/top_cover.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e9d92351e3e4ca0805d811cc1b949ed8ce88ec7bec2980c19404a1e550b1e4ae",
+      "size": 2136
+    },
+    "src/robot/description/urdf/model/wheels.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "af2753cf4d1c13b9d2fd5b3dcd4c0a8ac5c0694d4998fba42b7d3df91619860b",
+      "size": 6450
+    },
+    "src/robot/description/worlds/factory_floor.sdf": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2f49d06c2d4fa1210f36922d66fc279e4bb476c6955b48cfc1d89652ad3c6a61",
+      "size": 8846
+    },
+    "src/robot/description/worlds/minimal_world.sdf": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ada213a747d75ddc0bfe705546ede11c2cf5b44fa59cdd6b915992b34a7c1146",
+      "size": 1527
+    },
+    "src/robot/hardware/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d28df15d1cc267f2018b05cc0e2fe06ef5485d0cf9f6454bf3e067563d794a53",
+      "size": 5569
+    },
+    "src/robot/hardware/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0f0a81a04739756072461505511a442e611a58cad6d32697758151e9b1734687",
+      "size": 5058
+    },
+    "src/robot/hardware/config/controllers.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c0e1d41c19170a2b6e8c7b3d052d297a1b7b270fd74e8ee4b6244a6a972e71c0",
+      "size": 1369
+    },
+    "src/robot/hardware/config/industrial_mock_map.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "be6ed5511afac2d231c4ec99a7257d14f509d12594ddfcd64dafa5082c837271",
+      "size": 5212
+    },
+    "src/robot/hardware/config/industrial_readonly.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "12447adf503d5734de4eb0b98da0641fda9d6b9bb2bfdd45216719ed81ce7ed0",
+      "size": 306
+    },
+    "src/robot/hardware/config/motion_validation.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "1b97e5be987a383e42a75d7335af7ffc2d808c20629972ac28a59d277972cfbb",
+      "size": 1134
+    },
+    "src/robot/hardware/config/motion_validation_bridge.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ebf882a8372745f632d5cb3ec2e7586b96bd202de9e74bba0c75d4ff5016bdfc",
+      "size": 199
+    },
+    "src/robot/hardware/config/traction_synthetic.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "498cb60bdc71e8c202f2d22ba38a0967a339c620ab35ac4e3f1569eb60b3bebe",
+      "size": 728
+    },
+    "src/robot/hardware/dgbot_hardware_plugins.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c4c67c5be475692d842665c9de210f44dd1ffd8856ccb664141e05e8201eb229",
+      "size": 314
+    },
+    "src/robot/hardware/include/dgbot_hardware/dgbot_system.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f9a9c823b4a080f28da42ef05d41b4992fd62de797e13a2031e8d7722fc1ec79",
+      "size": 2224
+    },
+    "src/robot/hardware/include/dgbot_hardware/industrial.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f790f88f9eee378cde7b1b631db98c0ce7a681e80693fcdbfd711f5ca1a5e5a2",
+      "size": 1712
+    },
+    "src/robot/hardware/include/dgbot_hardware/motion_expectations.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7092271471360925440423be911456c324c37716a83a79e3ecf00cba901f48ce",
+      "size": 1570
+    },
+    "src/robot/hardware/include/dgbot_hardware/motion_validator.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "427df437534a0f3a051b6e59f7652a67ffa4fe80f39eb4065ad1d67e5dc6f705",
+      "size": 4324
+    },
+    "src/robot/hardware/include/dgbot_hardware/traction.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "71fa92e86758154f6bd3cbd51bad3335e55628d40e558bd392d88c80251f4cec",
+      "size": 5309
+    },
+    "src/robot/hardware/launch/industrial_readonly.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b424b735d1602fa4ae53fe5f3c2b71bd523a072a3d5ecb7bffcf50c778317cd3",
+      "size": 9417
+    },
+    "src/robot/hardware/launch/mock_control.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e864efbdc79c1a63e02cc3a3e662a0c1fd66aa7a7053bca925a01a1eae315a21",
+      "size": 3420
+    },
+    "src/robot/hardware/launch/motion_validator.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4c6e0f8a62c9705f7dcbe54b131b4fde67541a5a7b157e951c1dccb501dbf0e0",
+      "size": 759
+    },
+    "src/robot/hardware/launch/sim_control.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "419095700e0a3c8352629d1880125fc3cac844a180898f74b29fbe6bab66074f",
+      "size": 4400
+    },
+    "src/robot/hardware/launch/validate_motion.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d451066918332ea4c1acb5a6ed5ea14122887880ddb02699006c360f19eab687",
+      "size": 5674
+    },
+    "src/robot/hardware/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "54c78714d655cd93755d2513798cf3e22efeffe93e9245b297b2abab128ce4c8",
+      "size": 1794
+    },
+    "src/robot/hardware/src/dgbot_system.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0869beb139ccb4e987cbddcc451f6921321b874d591f4b619e73500a7ef36e38",
+      "size": 9748
+    },
+    "src/robot/hardware/src/industrial_map.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bd26a9e6ad22c23d865778bfd8f714b7b2558d60bc05eef76fcecc6336d77b31",
+      "size": 10307
+    },
+    "src/robot/hardware/src/industrial_transport.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2a673fbc81f916e1818ec410fff3b1042f88ef0d7d9ff6fbab6eaac9d454a47a",
+      "size": 4414
+    },
+    "src/robot/hardware/src/motion_validator.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "74d9fd5dfbd8bf21d9734dd7846ab884d066b1c7698c9105c85fb860791ac9ac",
+      "size": 21497
+    },
+    "src/robot/hardware/src/plc_mock_server.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0bceb96fcb122e6451c4dfb80243fbde5f5f97376f76e4b2aca4a44ad64f83b8",
+      "size": 11746
+    },
+    "src/robot/hardware/src/plc_monitor.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "28b18b4b0a5a89e7a1b307a96d843e5272f5922a3ce65489b95f1530c3a124a7",
+      "size": 12482
+    },
+    "src/robot/hardware/src/traction.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "31e194fe1d9c3bc7abd90b88e6fe420b54519663f17f1dfa783b7e6439fdffda",
+      "size": 13366
+    },
+    "src/robot/hardware/src/traction_transport.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2b5347962323a4055520cf6e196833316b3defd5e7e18e1ffd0818fe1034ca1e",
+      "size": 3481
+    },
+    "src/robot/hardware/src/traction_worker.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5ef6e3e0a31d0a158fe103f689788e24a99d583e4d6a89fb650eaf9897d3fea5",
+      "size": 6603
+    },
+    "src/robot/hardware/test/test_control_config.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "87648a2f986da8cb1a952a9d5e11298c60abc0528e91d3227c910ca1b7cc0d4d",
+      "size": 4396
+    },
+    "src/robot/hardware/test/test_control_description.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "7697bdf16320912b51ba4f8b0340fdfc447d1c7a487c278da2a718d0f302a8e2",
+      "size": 4346
+    },
+    "src/robot/hardware/test/test_control_launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "66808028bad0aab051d2d054389b9e0d6bf9b8a9930f502391d3bfb48892615f",
+      "size": 3297
+    },
+    "src/robot/hardware/test/test_dgbot_system_runtime.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "9d0768fcfce1b1958b6b901ff2d18ee9cf532622b775122bfe07dae770adbca3",
+      "size": 8942
+    },
+    "src/robot/hardware/test/test_geometry_contract.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "558b5c59f825c50c13bad6ae9a3206c24226e081b01fadd96049588932c3170b",
+      "size": 7565
+    },
+    "src/robot/hardware/test/test_industrial_launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bd36878991a16f09f4f0d65606a0bda56b4a6936088608adc3f33452e8e1796e",
+      "size": 2747
+    },
+    "src/robot/hardware/test/test_industrial_map.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "558432cfd5f933f22489e43cb1d97232732e5cad65748585e1765d27161660c0",
+      "size": 7852
+    },
+    "src/robot/hardware/test/test_motion_expectations.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "26072f2d0a1b751969326adb6d29b152164d09d6e290ceb06b747f6a75280258",
+      "size": 2130
+    },
+    "src/robot/hardware/test/test_traction.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2ab0898ee169d0c1cb3966ff754e8dd53c908b6372fcf7d4e8c777d6b9e007e5",
+      "size": 12435
+    },
+    "src/robot/hardware/test/test_traction_runtime.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c909a96bcfef686d58c55194af2ccc87d4802bad71394bc039c68c4a8a5abadd",
+      "size": 7035
+    },
+    "src/robot/hardware/test/traction_fixture.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "32f6962167bb9412a1f6db465d0ea3f9b9ec0c84b707524d7ca752f6f60971b9",
+      "size": 7546
+    },
+    "src/robot/hardware/test/traction_fixture_main.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5b9efe24e4447d4ce7e8f59b6fecf97f2f048880a535badbda5e26c80ea7d015",
+      "size": 580
+    },
+    "src/robot/hardware/urdf/dgbot_control.ros2_control.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "18bf10fdcf4cf243da3513bfa823e437908c7c4ed0a39a6de7ef4ae3c8a69717",
+      "size": 1299
+    },
+    "src/robot/hardware/urdf/dgbot_mock.urdf.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b3f639cbff4a7fb56b7e6c783dddb7d3157a502f6b57d19974110a40e5f254b6",
+      "size": 388
+    },
+    "src/robot/hardware/urdf/dgbot_sim.urdf.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a019e56bafe609424ac80cee7a8799effb0cab7814d2284446456928da28f6fc",
+      "size": 1134
+    },
+    "src/robot/hardware/validation/industrial_fastdds.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b03318c106de10d408ef3774f0256932d33b0862f7154a38b07123d0d2502ec5",
+      "size": 652
+    },
+    "src/robot/hardware/validation/test_industrial_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bd5a6bbf0d076e5f47747e1396e4bf259311a8c7f24b748713fbaefd7c464e0b",
+      "size": 19914
+    },
+    "src/robot/hardware/validation/test_mecanum_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "840ef4b7ae3c825ec2a85c99e8c7ad4cb00742f707e5cd2a5e095b2134ad47dc",
+      "size": 11148
+    },
+    "src/robot/hardware/validation/test_safety_motion_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e32e44e9d5ce56a5c775c83d589fc6d1c696e78f3c57abc49e61fd4678df8c6d",
+      "size": 8752
+    },
+    "src/robot/hardware/validation/test_traction_chain_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "44fb89dee796bb9cf6b85aa927b6659d0aa8d8788a9868211a58e098d34d649d",
+      "size": 7009
+    },
+    "src/robot/sensors/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "801503628dc1c9dc8aae12ce1b9a53b2fdea367b22d31ba779ee013c3ea6ccf2",
+      "size": 2649
+    },
+    "src/robot/sensors/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "aa38f7951d6bf239ae11e4ecc091cce951d0f317e2f853b69867b46d7ef57049",
+      "size": 2740
+    },
+    "src/robot/sensors/config/offline_health.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0f7e0422635d652d0d5b901ae3b18ca23189e1f771a72472574300debb6893a3",
+      "size": 570
+    },
+    "src/robot/sensors/config/replay_qos.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "bfea8ee88b57a9fbeb2082ef9c53352c79a8c585629439d26255b15b0a48854b",
+      "size": 451
+    },
+    "src/robot/sensors/config/sim_bridge.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ea67af7b496f8d71eb68cf057eabe47c2e6922d253e07e327a26d9bc8653baa0",
+      "size": 1321
+    },
+    "src/robot/sensors/dgbot_sensors/__init__.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "18579949346891b6eabe5b7cff3af385af8ad19d49bf24b36fd949abe69c97e0",
+      "size": 79
+    },
+    "src/robot/sensors/dgbot_sensors/bench.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "395940f914712b7dc90325d2a5110a558894d0553d9cfb564e6993d20eda007f",
+      "size": 11274
+    },
+    "src/robot/sensors/include/dgbot_sensors/health.hpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2b3ffb1acfa54978ae227bcd29eac2d4c11156fcb5dcbae1127518efdcf1fd5d",
+      "size": 2761
+    },
+    "src/robot/sensors/launch/factory_sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3112b59c8b2cf1c1f54088bdf0950e3594c386687045f5195720bb501609e022",
+      "size": 5560
+    },
+    "src/robot/sensors/launch/replay_sensors.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "fbaaaddd966ef789ece61e331e7971e734c12dbb628bcb7404697db441a3bf9e",
+      "size": 1885
+    },
+    "src/robot/sensors/launch/sensors_offline.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c656cc6bd8d5479d955d4fbc660061722fe189f1ddab8224684e74ea2674bb25",
+      "size": 1041
+    },
+    "src/robot/sensors/launch/sim_sensors.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "dd051222a78b84f1b3b037e06856affea0cbcf5fe48e3fbda09543e70bdf2db7",
+      "size": 4196
+    },
+    "src/robot/sensors/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2fc8642c2df74e3518a350ca0acdd80274034b37b78c8695a024e7c61c52af69",
+      "size": 1552
+    },
+    "src/robot/sensors/rviz/factory.rviz": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f854425e55a5ee726a13448131b243fd3fe8fc78e24199394569194e5d66606e",
+      "size": 4435
+    },
+    "src/robot/sensors/src/health.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f4dd37c5f329405b6d0dbfa2e6dc7b9133572804e6067a6a735c05c5630309b6",
+      "size": 11130
+    },
+    "src/robot/sensors/src/rgbd_point_cloud_corrector.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "43fc3232b3831fb17acdd5c59991cf8b12b2279ad4fb594ee4f21d4c50364929",
+      "size": 3143
+    },
+    "src/robot/sensors/src/sensors_health_monitor.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "81bb1d1a60accfadba1f214d433a940a8e10fdbf982b564fd38492c3d819542e",
+      "size": 10851
+    },
+    "src/robot/sensors/test/test_factory_profile.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "93dbe06cb02f1ffcada3348e7337eda226696c067faca1da940f96b94c917aa7",
+      "size": 4759
+    },
+    "src/robot/sensors/test/test_sensor_bench.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b56d336763634b8123011369b02481e2a48a53dbc26c22ff8883a00d868f3f6b",
+      "size": 6217
+    },
+    "src/robot/sensors/test/test_sensor_bridge.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5c18275147fb1651a6878806b4d87343da53a188614d83cc5a7eb6af49dae053",
+      "size": 1780
+    },
+    "src/robot/sensors/test/test_sensor_description.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "790bb0294a97d72b728e26858cdcb182287faf4510c696e4ad203bca3e0a5762",
+      "size": 4980
+    },
+    "src/robot/sensors/test/test_sensor_health.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0950c1300bf5e7b132f6504d478e381a5a868b961dc4edb605792e17d2dd9922",
+      "size": 11611
+    },
+    "src/robot/sensors/test/test_sensor_launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a480cbd11ac01e0111ee40e45038138439348d27ebed684a66c0f7c27bcffdc4",
+      "size": 2013
+    },
+    "src/robot/sensors/urdf/dgbot_gazebo_sensors.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "ec8413aea6fe7515bdbe54694b095e7470d3fe63cc40e5bdfb1cae776ef960ce",
+      "size": 3507
+    },
+    "src/robot/sensors/urdf/dgbot_sim_sensors.urdf.xacro": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "e248700ea3497c119744d754f35d762e1fa8061caa73d1650fc4fd570f2fd1bf",
+      "size": 298
+    },
+    "src/robot/sensors/validation/test_sensors_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "dd210bc619d6c9495c4e11b8dfa7b79369a6037295456fbc42b2b6622921d0dd",
+      "size": 15596
+    },
+    "src/robot/sensors/worlds/sensor_world.sdf": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "88b6728e341611cbc01240b506664246514fa5e8fa3801b08b8953d952aad3d1",
+      "size": 2538
+    },
+    "src/system/bringup/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "3f0121e0f0c8c0b7f33e4861e08059d808324c055d7c1eed148e1b24526336ac",
+      "size": 1415
+    },
+    "src/system/bringup/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6181422fe7ce9b72bb8b298f5da602bb4257a74f3c4b9dfcc7bf1e8d5b33c9cf",
+      "size": 1602
+    },
+    "src/system/bringup/config/mock.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4694319fd34b4f50cece0d4109c742bb3e09de27f97713ea8f7c79cafe4a74f8",
+      "size": 196
+    },
+    "src/system/bringup/config/sim.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "674a71d47e2062df017b343683b1a7e6e812f58e4c7c4efe30aa0d7899b5c4e4",
+      "size": 193
+    },
+    "src/system/bringup/dgbot_bringup/__init__.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4dfbf8cfeb2e8424ef899eb593400dc3a71682b0a83d49885b26c94c5aa6bbd2",
+      "size": 80
+    },
+    "src/system/bringup/dgbot_bringup/profiles.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "0a049208a0ab5beae63a38549cd293dde08699eb6b76a472ecb28f24c9334496",
+      "size": 16680
+    },
+    "src/system/bringup/launch/base.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "409724828d80068de78977d9f06336623a829e0dd1e8e0231fa7b26288bad550",
+      "size": 203
+    },
+    "src/system/bringup/launch/commissioning.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "79fe7543285a1736f8cedf2fd43c7cf4d6520b5ee3d3943a02ce1497cc0dc47d",
+      "size": 589
+    },
+    "src/system/bringup/launch/description.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "c4b19334a640a45c2cca2995e57309ea075e34ba69af80274e38438e35051b77",
+      "size": 182
+    },
+    "src/system/bringup/launch/localization.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "245bca25846a7545d522c143661f1a136a9bc9f005d88dcc966508f7ce45ba47",
+      "size": 184
+    },
+    "src/system/bringup/launch/localization_real.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b2b13403c90a57c20306ac9208c1ab02a2c349bc403d26f757d93a60f7cb5201",
+      "size": 369
+    },
+    "src/system/bringup/launch/mapping_real.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6f3b1ab2d82625846e3d9e8296f37e51a382d614315b41476e51f5d712c112c1",
+      "size": 360
+    },
+    "src/system/bringup/launch/mission_real.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "268bff7ac5e7b209b442abf85070b55bcc6c955098af7927fc24d6955ecc42a2",
+      "size": 366
+    },
+    "src/system/bringup/launch/navigation.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "24fe86ce30df3be2f75f56905b75c2ddd46adccf17200846496b10c9bc12bca8",
+      "size": 189
+    },
+    "src/system/bringup/launch/navigation_real.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "614ae1445e09b767f91eac335d87127f28d932a9db5a8c74905c4e4c08167d45",
+      "size": 369
+    },
+    "src/system/bringup/launch/real_sensors.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "92668f3190ab88eb0b0e11c7a9ed8abfa75ac60079f3f494188fa8fa457b7645",
+      "size": 323
+    },
+    "src/system/bringup/launch/sim.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "86a193737efb68fb631113971ca501167966223292beefb55771fb6341a8e026",
+      "size": 191
+    },
+    "src/system/bringup/launch/slam.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "4731fa8c169f9cf3525459ae181bc369f32b8e92dd0ef98c54b4b0cbff4e2c2c",
+      "size": 173
+    },
+    "src/system/bringup/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "6f3c8b86aae6628757c9dbb3a71359c837ed5dc422494f07c04ee1bd0d792a01",
+      "size": 1325
+    },
+    "src/system/bringup/src/system_supervisor.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5c69bb5c54776e0bd00d306513a755475f6f8ba25248d30f9ac04c4b15dcfaba",
+      "size": 21202
+    },
+    "src/system/bringup/test/test_preflight.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "823db21f56b4c155e170c329f66564290c4f9430a8e1340d1612c89d196cbfcf",
+      "size": 7086
+    },
+    "src/system/bringup/test/test_profiles.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "8d95f7af8bc5a599620fc8b19a9564633f70bc5a293e0a5e1d42c68bf3a35ada",
+      "size": 1903
+    },
+    "src/system/bringup/validation/test_bringup_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "5b908c39604281d5f198d207e01d8342c6fd9f157b367276a2e6ef4c992ef88a",
+      "size": 10970
+    },
+    "src/system/cloud/.gitkeep": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    "src/system/interfaces/.gitkeep": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    "src/system/safety/CMakeLists.txt": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "f395685baf405b94e11d9d444f65ace2ad398068bfdba3cfdc9032c15eee2ca0",
+      "size": 1249
+    },
+    "src/system/safety/README.md": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "b4fda3191220908dd85372daaa331b65b1e40a19129e20bbb256ea6aa4418dd8",
+      "size": 1530
+    },
+    "src/system/safety/config/safety.yaml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "64e12bcb4b8f062ba2a98fa3309065561e04630a63da560cec4fd606b07eb1b6",
+      "size": 470
+    },
+    "src/system/safety/launch/safety.launch.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "2bb2948b8a378904cbe7bd443a66ff2ca1cd19f5010c82ef682c3fe64d06fd3d",
+      "size": 1806
+    },
+    "src/system/safety/package.xml": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "a724f951cbef593feedf839fdcc357ed3820b152633402035db195becaa7abc1",
+      "size": 877
+    },
+    "src/system/safety/src/command_safety.cpp": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "974459d73026fc43aba46a545368681a75913d63699b872559344af5c2398a20",
+      "size": 15782
+    },
+    "src/system/safety/test/test_safety_contract.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "d67ef6777c20f88fc59d15d8980a6f2024ac47360ca5a4713108848ed8b4b91a",
+      "size": 3094
+    },
+    "src/system/safety/validation/test_safety_runtime.py": {
+      "kind": "file",
+      "mode": 436,
+      "sha256": "372ffa3692b635c60441e9c2b58a05645898714595b50511144c24ba88208ecf",
+      "size": 13246
+    }
+  },
+  "head": "348ab3de1488dcda1296192a4b55433d79618479",
+  "runtime_root_excluded": "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126",
+  "schema": 1,
+  "status_porcelain": " M README.md\n M docs/sprints.md\n M docs/validation/autonomy.md\n M src/autonomy/localization/validation/test_mapping_runtime.py\n M src/autonomy/navigation/src/mission_runner.cpp\n M src/autonomy/navigation/validation/test_autonomy_runtime.py\n M src/autonomy/navigation/validation/test_navigation_runtime.py\n M src/robot/hardware/launch/industrial_readonly.launch.py\n M src/robot/hardware/validation/test_industrial_runtime.py\n?? src/robot/hardware/validation/industrial_fastdds.xml\n"
+}

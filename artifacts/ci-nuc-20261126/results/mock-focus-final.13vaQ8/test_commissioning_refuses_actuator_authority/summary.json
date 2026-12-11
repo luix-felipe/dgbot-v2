@@ -1,0 +1,25 @@
+{
+  "result": "FAIL",
+  "transport": "loopback-only",
+  "ros_domain_id": "69",
+  "diagnostic_history": [
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    }
+  ],
+  "last_mock_status": {
+    "fault": "nominal",
+    "values": {
+      "requests": "510",
+      "write_or_unsupported_requests": "0",
+      "connections": "1",
+      "fc_3": "425",
+      "fc_4": "85"
+    }
+  },
+  "all_managed_processes_exited": true
+}

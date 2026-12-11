@@ -1,0 +1,23 @@
+[INFO] [1795714895.564837472] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795714896.280115055] [collision_monitor]: Configuring
+[INFO] [1795714896.285394839] [collision_monitor]: [laser]: Creating Scan
+[INFO] [1795714896.287506654] [collision_monitor]: [StopZone]: Creating Polygon
+[INFO] [1795714902.066887231] [collision_monitor]: Activating
+[INFO] [1795714902.067024084] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[WARN] [1795714903.751477909] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.341000 seconds. Ignoring the source.
+[WARN] [1795714903.751557019] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[INFO] [1795714903.821678535] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795714906.731724673] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1795714910.195878974] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795714913.393887602] [collision_monitor]: Deactivating
+[INFO] [1795714913.393958338] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1795714914.873932003] [collision_monitor]: Cleaning up
+[INFO] [1795714914.880618653] [collision_monitor]: [StopZone]: Destroying Polygon
+[INFO] [1795714914.880983539] [collision_monitor]: [laser]: Destroying Scan
+[INFO] [1795714915.382733069] [collision_monitor]: Shutting down
+[INFO] [1795714915.430973785] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795714915.431034950] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1795714915.431062475] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

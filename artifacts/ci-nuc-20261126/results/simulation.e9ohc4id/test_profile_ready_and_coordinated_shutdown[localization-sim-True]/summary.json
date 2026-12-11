@@ -1,0 +1,91 @@
+{
+  "result": "PASS",
+  "mode": "localization",
+  "backend": "sim",
+  "ready": true,
+  "coordinated_shutdown": true,
+  "sole_safe_authority": true,
+  "no_orphan_gazebo": true,
+  "diagnostic_history": [
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "starting",
+      "reason": "robot_description_authority",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "starting",
+      "reason": "joint_states",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "starting",
+      "reason": "controllers",
+      "drive_state": "missing",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "arming",
+      "reason": "controllers",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "ready",
+      "reason": "all_required_components_ready",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "stopping",
+      "reason": "disable_navigation_and_safety",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "stopping",
+      "reason": "waiting_for_zero_wheels_and_odom",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "stopping",
+      "reason": "deactivating_drive",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "stopping",
+      "reason": "deactivating_broadcaster",
+      "drive_state": "inactive",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "localization",
+      "backend": "sim",
+      "state": "stopped",
+      "reason": "controllers_inactive_processes_may_exit",
+      "drive_state": "inactive",
+      "broadcaster_state": "inactive"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "result": "PASS",
+  "ros_domain_id": "155",
+  "lifecycle_active": [
+    "map_server",
+    "amcl",
+    "controller_server",
+    "planner_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor"
+  ],
+  "payload_kg": 20.0,
+  "errors": [
+    {
+      "map_position_error": 6.0048355688620535e-19,
+      "map_yaw_error": 0.00012512517376230825,
+      "world_position_error": 8.881784197001252e-16,
+      "world_yaw_error": 2.0630232273025852e-13
+    },
+    {
+      "map_position_error": 0.015355658714201022,
+      "map_yaw_error": 0.0797512415693781,
+      "world_position_error": 0.024866460035722866,
+      "world_yaw_error": 0.0814363020242026
+    },
+    {
+      "map_position_error": 0.06217973124339845,
+      "map_yaw_error": 0.08697384214869724,
+      "world_position_error": 0.07579538846329474,
+      "world_yaw_error": 0.0850948748944316
+    }
+  ],
+  "lateral_commands": 933,
+  "tf_unique": true,
+  "stopped_at_end": true,
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [
+    {
+      "status": "REACHED A",
+      "sim_time": 6.977,
+      "map": [
+        -6.001722345673386e-19,
+        -1.9333673865978946e-20,
+        -0.00012512517376230825
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "GOAL 2: B",
+      "sim_time": 8.013,
+      "map": [
+        -6.953829465375571e-19,
+        -2.2485885180318096e-20,
+        -0.00011176508099555173
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "REACHED B",
+      "sim_time": 20.412000000000003,
+      "map": [
+        -0.4895221866440911,
+        1.511225492498138,
+        -0.0797512415693781
+      ],
+      "world": [
+        4.5017979563680885,
+        0.47519862528796736,
+        3.0601563515655905
+      ]
+    },
+    {
+      "status": "GOAL 3: A",
+      "sim_time": 21.492,
+      "map": [
+        -0.4895221866440911,
+        1.511225492498138,
+        -0.07971455442934863
+      ],
+      "world": [
+        4.5017979563680885,
+        0.47519862528796736,
+        3.0601563515655905
+      ]
+    },
+    {
+      "status": "REACHED A",
+      "sim_time": 33.795,
+      "map": [
+        -0.05762042031187769,
+        0.02337105347612329,
+        0.08697384214869724
+      ],
+      "world": [
+        4.065871260308957,
+        1.9625044272265195,
+        -3.0564977786953618
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 34.78,
+      "map": [
+        -0.05762042031187769,
+        0.02337105347612329,
+        0.08696176200952696
+      ],
+      "world": [
+        4.065871260308957,
+        1.9625044272265195,
+        -3.0564977786953618
+      ]
+    }
+  ],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": [
+    {
+      "wall_s": 0.5776134940006159,
+      "sim_s": 0.001,
+      "system_ready": false
+    },
+    {
+      "wall_s": 0.22025631199903728,
+      "sim_s": 0.2120000000000033,
+      "system_ready": false
+    }
+  ]
+}

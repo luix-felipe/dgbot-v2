@@ -1,0 +1,24 @@
+[INFO] [1795708171.925484736] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[WARN] [1795708172.634160594] [collision_monitor.rclcpp]: failed to send response to /collision_monitor/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400
+[INFO] [1795708173.334289174] [collision_monitor]: Configuring
+[INFO] [1795708173.339148574] [collision_monitor]: [laser]: Creating Scan
+[INFO] [1795708173.341588355] [collision_monitor]: [StopZone]: Creating Polygon
+[INFO] [1795708178.685481365] [collision_monitor]: Activating
+[INFO] [1795708178.685623697] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[WARN] [1795708180.219201006] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.345000 seconds. Ignoring the source.
+[WARN] [1795708180.219313071] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[WARN] [1795708180.269160621] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.396000 seconds. Ignoring the source.
+[INFO] [1795708180.349743129] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795708183.329981545] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1795708186.834503726] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795708190.291927056] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795708190.291998277] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1795708190.292049145] [collision_monitor]: Deactivating
+[INFO] [1795708190.292068060] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1795708190.302415503] [collision_monitor]: Cleaning up
+[INFO] [1795708190.302460782] [collision_monitor]: [StopZone]: Destroying Polygon
+[INFO] [1795708190.302474709] [collision_monitor]: [laser]: Destroying Scan
+[INFO] [1795708190.307983802] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

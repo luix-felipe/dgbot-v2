@@ -1,0 +1,309 @@
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+   Site: dgbot-NUC11TNHi7
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261126-1729 - Experimental
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/CTestConfiguration.ini
+Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 5
+    Start 5: test_navigation_runtime
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+5: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+5: Test timeout computed to be: 600
+5: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+5:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml --junit-prefix=dgbot_navigation
+5: ============================= test session starts ==============================
+5: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+5: cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache
+5: rootdir: /home/dgbot/dgbot-v2
+5: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+5: collected 4 items
+5: 
+5: ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py . [ 25%]
+5: .F.                                                                      [100%]
+5: 
+5: =================================== FAILURES ===================================
+5: ______________ test_cancel_scan_loss_obstacle_and_mission_timeout ______________
+5: 
+5: rig = <test_navigation_runtime.Rig object at 0x7a7664d397f0>
+5: 
+5:     def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+5:         rig.launch()
+5:         probe = rig.probe
+5:         handle = probe.goal()
+5:         probe.wait(lambda: probe.nonzero > 5)
+5:         canceled = handle.cancel_goal_async()
+5:         probe.wait(canceled.done)
+5:         assert canceled.result().goals_canceling
+5:         end = handle.get_result_async()
+5:         probe.wait(end.done)
+5:         assert end.result().status == 5  # action_msgs CANCELED
+5:         probe.wait(probe.stopped, 5)
+5:         # Start another genuine Nav2 goal, then cut the scan relay only in our domain.
+5:         before = probe.nonzero
+5:         handle = probe.goal()
+5:         probe.wait(lambda: probe.nonzero > before+5)
+5:         loss = probe.get_clock().now().nanoseconds*1e-9
+5:         probe.relay = False
+5:         probe.wait(lambda: not probe.ready and probe.stopped(), 5)
+5:         stop_time = probe.get_clock().now().nanoseconds*1e-9-loss
+5:         assert stop_time <= 0.65
+5:         cancel = handle.cancel_goal_async()
+5:         probe.wait(cancel.done)
+5:         probe.relay = True
+5:         probe.wait(lambda: probe.ready, 15)
+5:         probe.wait(probe.stopped, 5)
+5:         if os.environ.get('DGBOT_USE_BRINGUP') == 'true':
+5:             assert not probe.system_ready, 'Bringup silently rearmed after scan loss'
+5:             future = probe.arm_system.call_async(Trigger.Request())
+5:             probe.wait(future.done)
+5:             assert future.result().success, future.result().message
+5:             probe.wait(lambda: probe.system_ready, 5)
+5:             rig.report['explicit_rearm_after_scan_loss'] = True
+5:         gt = probe.truth.pose.pose.position
+5:         heading = yaw(probe.truth.pose.pose.orientation)
+5:         # Place ahead of the laser in body coordinates, outside the footprint.
+5:         # A side placement can be occluded by the robot itself; the body mask
+5:         # removes those returns but cannot recover rays blocked by the chassis.
+5:         obstacle_x = gt.x+math.cos(heading)*0.55-math.sin(heading)*0.10
+5:         obstacle_y = gt.y+math.sin(heading)*0.55+math.cos(heading)*0.10
+5:         obstacle = (f'<sdf version="1.8"><model name="sprint9_obstacle"><static>true</static>'
+5:                     '<pose>0 0 0 0 0 0</pose><link name="box">'
+5:                     '<collision name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></collision>'
+5:                     '<visual name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></visual>'
+5:                     '</link></model></sdf>')
+5:         spawn = rig.start('obstacle_spawn', ['ros2', 'run', 'ros_gz_sim', 'create', '-world',
+5:                                            'factory_floor', '-name', 'sprint9_obstacle', '-string', obstacle,
+5:                                            '-x', str(obstacle_x), '-y', str(obstacle_y), '-z', '0.5'])
+5:         probe.wait(lambda: spawn.poll() is not None)
+5:         assert spawn.returncode == 0
+5:         rig.report['obstacle_world_request'] = [obstacle_x, obstacle_y, 0.5]
+5:         inspect = rig.start('obstacle_pose', ['gz', 'model', '-m', 'sprint9_obstacle', '-p'])
+5:         probe.wait(lambda: inspect.poll() is not None)
+5:         sensor = rig.start('lidar_pose', ['gz', 'model', '-m', 'dgbot', '-l', 'base_footprint', '-s', 'lidar'])
+5:         probe.wait(lambda: sensor.poll() is not None)
+5:         # Require the obstacle in the *actual* Gazebo scan before testing its stop.
+5:         def obstacle_seen():
+5:             if not probe.raw_scan:
+5:                 return False
+5:             return sum(math.isfinite(v) and 0.10 < v < 0.8 for v in probe.raw_scan.ranges) >= 3
+5:         try:
+5:             probe.wait(obstacle_seen)
+5:         finally:
+5:             scan = probe.raw_scan
+5:             rig.report['scan_nearest'] = sorted(
+5:                 [float(distance), scan.angle_min+i*scan.angle_increment]
+5:                 for i, distance in enumerate(scan.ranges) if math.isfinite(distance))[:20]
+5:             gt = probe.truth.pose.pose
+5:             rig.report['robot_world'] = [gt.position.x, gt.position.y, gt.position.z, yaw(gt.orientation)]
+5:         initial = (probe.truth.pose.pose.position.x, probe.truth.pose.pose.position.y)
+5:         handle = probe.goal()
+5:         start = probe.get_clock().now().nanoseconds*1e-9
+5:         probe.wait(lambda: probe.get_clock().now().nanoseconds*1e-9-start >= 3.0)
+5:         assert probe.stopped(), 'Collision monitor did not stop at the simulated obstacle'
+5:         assert math.hypot(probe.truth.pose.pose.position.x-initial[0],
+5:                           probe.truth.pose.pose.position.y-initial[1]) <= 0.03
+5:         # Verify costmap marking near the obstacle, using the current SE(2) alignment.
+5:         tf = probe.buffer.lookup_transform('odom', 'base_footprint', Time())
+5:         base = tf.transform.translation
+5:         heading = yaw(tf.transform.rotation)
+5:         world_heading = yaw(probe.truth.pose.pose.orientation)
+5:         dx, dy = obstacle_x-probe.truth.pose.pose.position.x, obstacle_y-probe.truth.pose.pose.position.y
+5:         relative_x = math.cos(world_heading)*dx+math.sin(world_heading)*dy
+5:         relative_y = -math.sin(world_heading)*dx+math.cos(world_heading)*dy
+5:         ox = base.x+math.cos(heading)*relative_x-math.sin(heading)*relative_y
+5:         oy = base.y+math.sin(heading)*relative_x+math.cos(heading)*relative_y
+5:         def marked():
+5:             grid = probe.local
+5:             ix = int((ox-grid.info.origin.position.x)/grid.info.resolution)
+5:             iy = int((oy-grid.info.origin.position.y)/grid.info.resolution)
+5:             values = np.asarray(grid.data).reshape(grid.info.height, grid.info.width)
+5:             return np.max(values[max(0,iy-3):iy+4, max(0,ix-3):ix+4]) >= 99
+5:         probe.wait(marked)
+5:         cancel = handle.cancel_goal_async()
+5:         probe.wait(cancel.done)
+5:         remove = rig.start('obstacle_remove', ['gz', 'service', '-s', '/world/factory_floor/remove',
+5:                          '--reqtype', 'gz.msgs.Entity', '--reptype', 'gz.msgs.Boolean', '--timeout', '5000',
+5:                          '--req', 'name: "sprint9_obstacle" type: MODEL'])
+5:         probe.wait(lambda: remove.poll() is not None)
+5:         assert remove.returncode == 0
+5:         # Force a finite mission timeout on a real accepted Nav2 goal.
+5:         mission_params = {'mission_runner': {'ros__parameters': dict(
+5:             use_sim_time=True, waypoint_names=['B'], waypoint_x=[-0.5], waypoint_y=[1.5],
+5:             waypoint_yaw=[0.0], goal_timeout=0.6, mission_timeout=20.0, startup_timeout=30.0)}}
+5:         path = rig.path/'timeout_mission.yaml'
+5:         path.write_text(yaml.safe_dump(mission_params))
+5:         mission = rig.start('mission_timeout', ['ros2', 'run', 'dgbot_navigation', 'mission_runner',
+5:                                               '--ros-args', '--params-file', str(path)])
+5:         probe.wait(lambda: mission.poll() is not None, 35)
+5:         assert mission.returncode == 1
+5: >       assert any('FAILED: Goal timeout' in entry['status'] for entry in probe.status)
+5: E       assert False
+5: E        +  where False = any(<generator object test_cancel_scan_loss_obstacle_and_mission_timeout.<locals>.<genexpr> at 0x7a766052a190>)
+5: 
+5: ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:487: AssertionError
+5: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml -
+5: =========================== short test summary info ============================
+5: FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_cancel_scan_loss_obstacle_and_mission_timeout
+5: =================== 1 failed, 3 passed in 118.61s (0:01:58) ====================
+5: -- run_test.py: return code 1
+5: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml'
+1/1 Test #5: test_navigation_runtime ..........***Failed  119.12 sec
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_navigation_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml --junit-prefix=dgbot_navigation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 4 items
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py . [ 25%]
+.F.                                                                      [100%]
+
+=================================== FAILURES ===================================
+______________ test_cancel_scan_loss_obstacle_and_mission_timeout ______________
+
+rig = <test_navigation_runtime.Rig object at 0x7a7664d397f0>
+
+    def test_cancel_scan_loss_obstacle_and_mission_timeout(rig):
+        rig.launch()
+        probe = rig.probe
+        handle = probe.goal()
+        probe.wait(lambda: probe.nonzero > 5)
+        canceled = handle.cancel_goal_async()
+        probe.wait(canceled.done)
+        assert canceled.result().goals_canceling
+        end = handle.get_result_async()
+        probe.wait(end.done)
+        assert end.result().status == 5  # action_msgs CANCELED
+        probe.wait(probe.stopped, 5)
+        # Start another genuine Nav2 goal, then cut the scan relay only in our domain.
+        before = probe.nonzero
+        handle = probe.goal()
+        probe.wait(lambda: probe.nonzero > before+5)
+        loss = probe.get_clock().now().nanoseconds*1e-9
+        probe.relay = False
+        probe.wait(lambda: not probe.ready and probe.stopped(), 5)
+        stop_time = probe.get_clock().now().nanoseconds*1e-9-loss
+        assert stop_time <= 0.65
+        cancel = handle.cancel_goal_async()
+        probe.wait(cancel.done)
+        probe.relay = True
+        probe.wait(lambda: probe.ready, 15)
+        probe.wait(probe.stopped, 5)
+        if os.environ.get('DGBOT_USE_BRINGUP') == 'true':
+            assert not probe.system_ready, 'Bringup silently rearmed after scan loss'
+            future = probe.arm_system.call_async(Trigger.Request())
+            probe.wait(future.done)
+            assert future.result().success, future.result().message
+            probe.wait(lambda: probe.system_ready, 5)
+            rig.report['explicit_rearm_after_scan_loss'] = True
+        gt = probe.truth.pose.pose.position
+        heading = yaw(probe.truth.pose.pose.orientation)
+        # Place ahead of the laser in body coordinates, outside the footprint.
+        # A side placement can be occluded by the robot itself; the body mask
+        # removes those returns but cannot recover rays blocked by the chassis.
+        obstacle_x = gt.x+math.cos(heading)*0.55-math.sin(heading)*0.10
+        obstacle_y = gt.y+math.sin(heading)*0.55+math.cos(heading)*0.10
+        obstacle = (f'<sdf version="1.8"><model name="sprint9_obstacle"><static>true</static>'
+                    '<pose>0 0 0 0 0 0</pose><link name="box">'
+                    '<collision name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></collision>'
+                    '<visual name="box"><geometry><box><size>0.15 0.15 1.0</size></box></geometry></visual>'
+                    '</link></model></sdf>')
+        spawn = rig.start('obstacle_spawn', ['ros2', 'run', 'ros_gz_sim', 'create', '-world',
+                                           'factory_floor', '-name', 'sprint9_obstacle', '-string', obstacle,
+                                           '-x', str(obstacle_x), '-y', str(obstacle_y), '-z', '0.5'])
+        probe.wait(lambda: spawn.poll() is not None)
+        assert spawn.returncode == 0
+        rig.report['obstacle_world_request'] = [obstacle_x, obstacle_y, 0.5]
+        inspect = rig.start('obstacle_pose', ['gz', 'model', '-m', 'sprint9_obstacle', '-p'])
+        probe.wait(lambda: inspect.poll() is not None)
+        sensor = rig.start('lidar_pose', ['gz', 'model', '-m', 'dgbot', '-l', 'base_footprint', '-s', 'lidar'])
+        probe.wait(lambda: sensor.poll() is not None)
+        # Require the obstacle in the *actual* Gazebo scan before testing its stop.
+        def obstacle_seen():
+            if not probe.raw_scan:
+                return False
+            return sum(math.isfinite(v) and 0.10 < v < 0.8 for v in probe.raw_scan.ranges) >= 3
+        try:
+            probe.wait(obstacle_seen)
+        finally:
+            scan = probe.raw_scan
+            rig.report['scan_nearest'] = sorted(
+                [float(distance), scan.angle_min+i*scan.angle_increment]
+                for i, distance in enumerate(scan.ranges) if math.isfinite(distance))[:20]
+            gt = probe.truth.pose.pose
+            rig.report['robot_world'] = [gt.position.x, gt.position.y, gt.position.z, yaw(gt.orientation)]
+        initial = (probe.truth.pose.pose.position.x, probe.truth.pose.pose.position.y)
+        handle = probe.goal()
+        start = probe.get_clock().now().nanoseconds*1e-9
+        probe.wait(lambda: probe.get_clock().now().nanoseconds*1e-9-start >= 3.0)
+        assert probe.stopped(), 'Collision monitor did not stop at the simulated obstacle'
+        assert math.hypot(probe.truth.pose.pose.position.x-initial[0],
+                          probe.truth.pose.pose.position.y-initial[1]) <= 0.03
+        # Verify costmap marking near the obstacle, using the current SE(2) alignment.
+        tf = probe.buffer.lookup_transform('odom', 'base_footprint', Time())
+        base = tf.transform.translation
+        heading = yaw(tf.transform.rotation)
+        world_heading = yaw(probe.truth.pose.pose.orientation)
+        dx, dy = obstacle_x-probe.truth.pose.pose.position.x, obstacle_y-probe.truth.pose.pose.position.y
+        relative_x = math.cos(world_heading)*dx+math.sin(world_heading)*dy
+        relative_y = -math.sin(world_heading)*dx+math.cos(world_heading)*dy
+        ox = base.x+math.cos(heading)*relative_x-math.sin(heading)*relative_y
+        oy = base.y+math.sin(heading)*relative_x+math.cos(heading)*relative_y
+        def marked():
+            grid = probe.local
+            ix = int((ox-grid.info.origin.position.x)/grid.info.resolution)
+            iy = int((oy-grid.info.origin.position.y)/grid.info.resolution)
+            values = np.asarray(grid.data).reshape(grid.info.height, grid.info.width)
+            return np.max(values[max(0,iy-3):iy+4, max(0,ix-3):ix+4]) >= 99
+        probe.wait(marked)
+        cancel = handle.cancel_goal_async()
+        probe.wait(cancel.done)
+        remove = rig.start('obstacle_remove', ['gz', 'service', '-s', '/world/factory_floor/remove',
+                         '--reqtype', 'gz.msgs.Entity', '--reptype', 'gz.msgs.Boolean', '--timeout', '5000',
+                         '--req', 'name: "sprint9_obstacle" type: MODEL'])
+        probe.wait(lambda: remove.poll() is not None)
+        assert remove.returncode == 0
+        # Force a finite mission timeout on a real accepted Nav2 goal.
+        mission_params = {'mission_runner': {'ros__parameters': dict(
+            use_sim_time=True, waypoint_names=['B'], waypoint_x=[-0.5], waypoint_y=[1.5],
+            waypoint_yaw=[0.0], goal_timeout=0.6, mission_timeout=20.0, startup_timeout=30.0)}}
+        path = rig.path/'timeout_mission.yaml'
+        path.write_text(yaml.safe_dump(mission_params))
+        mission = rig.start('mission_timeout', ['ros2', 'run', 'dgbot_navigation', 'mission_runner',
+                                              '--ros-args', '--params-file', str(path)])
+        probe.wait(lambda: mission.poll() is not None, 35)
+        assert mission.returncode == 1
+>       assert any('FAILED: Goal timeout' in entry['status'] for entry in probe.status)
+E       assert False
+E        +  where False = any(<generator object test_cancel_scan_loss_obstacle_and_mission_timeout.<locals>.<genexpr> at 0x7a766052a190>)
+
+../../../../src/autonomy/navigation/validation/test_navigation_runtime.py:487: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/navigation/validation/test_navigation_runtime.py::test_cancel_scan_loss_obstacle_and_mission_timeout
+=================== 1 failed, 3 passed in 118.61s (0:01:58) ====================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_runtime.xunit.xml'
+
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+pytest    = 119.12 sec*proc (1 test)
+
+Total Test time (real) = 119.12 sec
+
+The following tests FAILED:
+	  5 - test_navigation_runtime (Failed)

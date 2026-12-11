@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/libsensor_health.a" "TARGETS" "sensor_health" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib")

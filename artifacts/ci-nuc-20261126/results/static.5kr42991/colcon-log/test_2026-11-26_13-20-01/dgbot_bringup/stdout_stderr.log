@@ -1,0 +1,72 @@
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+   Site: dgbot-NUC11TNHi7
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261126-1720 - Experimental
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_profiles
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml" "--package-name" "dgbot_bringup" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/system/bringup/test/test_profiles.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml" "--junit-prefix=dgbot_bringup"
+1: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+1:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/test/test_profiles.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml --junit-prefix=dgbot_bringup
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+1: cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache
+1: rootdir: /home/dgbot/dgbot-v2
+1: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+1: collected 23 items
+1: 
+1: ../../../../src/system/bringup/test/test_profiles.py ................... [ 82%]
+1: ....                                                                     [100%]
+1: 
+1: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml -
+1: ============================== 23 passed in 0.14s ==============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml'
+1/2 Test #1: test_profiles ....................   Passed    0.48 sec
+test 2
+    Start 2: test_preflight
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml" "--package-name" "dgbot_bringup" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/system/bringup/test/test_preflight.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml" "--junit-prefix=dgbot_bringup"
+2: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+2:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/test/test_preflight.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml --junit-prefix=dgbot_bringup
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+2: cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache
+2: rootdir: /home/dgbot/dgbot-v2
+2: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+2: collected 29 items
+2: 
+2: ../../../../src/system/bringup/test/test_preflight.py .................. [ 62%]
+2: ...........                                                              [100%]
+2: 
+2: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml -
+2: ============================== 29 passed in 0.15s ==============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml'
+2/2 Test #2: test_preflight ...................   Passed    0.52 sec
+
+The following tests passed:
+	test_profiles
+	test_preflight
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+pytest    =   1.00 sec*proc (2 tests)
+
+Total Test time (real) =   1.00 sec

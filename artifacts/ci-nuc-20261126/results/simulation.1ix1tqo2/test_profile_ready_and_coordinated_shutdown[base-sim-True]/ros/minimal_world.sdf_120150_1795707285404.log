@@ -1,0 +1,114 @@
+[INFO] [1795707285.419294625] [gz_ros_control]: Loading controller_manager
+[INFO] [1795707285.428229123] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[WARN] [1795707285.428251174] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[INFO] [1795707285.433038106] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[WARN] [1795707285.433079239] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[INFO] [1795707285.605197492] [controller_manager]: Received robot description from topic.
+[INFO] [1795707285.605296760] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795707285.608545734] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707285.608572286] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.608592841] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707285.608596648] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.608603259] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707285.608607580] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.608613498] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707285.608616935] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.612235501] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1795707285.612283290] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[INFO] [1795707285.612292422] [gz_ros_control]: 	State:
+[INFO] [1795707285.612299472] [gz_ros_control]: 		 position
+[INFO] [1795707285.612305599] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612312611] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612319236] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612322477] [gz_ros_control]: 	Command:
+[INFO] [1795707285.612325631] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612338291] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[INFO] [1795707285.612341378] [gz_ros_control]: 	State:
+[INFO] [1795707285.612344029] [gz_ros_control]: 		 position
+[INFO] [1795707285.612347091] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612350198] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612352799] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612355622] [gz_ros_control]: 	Command:
+[INFO] [1795707285.612358563] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612366146] [gz_ros_control]: Loading joint: rear_left_wheel_joint
+[INFO] [1795707285.612383469] [gz_ros_control]: 	State:
+[INFO] [1795707285.612387247] [gz_ros_control]: 		 position
+[INFO] [1795707285.612390641] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612393917] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612396459] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612399309] [gz_ros_control]: 	Command:
+[INFO] [1795707285.612401797] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612409346] [gz_ros_control]: Loading joint: rear_right_wheel_joint
+[INFO] [1795707285.612412287] [gz_ros_control]: 	State:
+[INFO] [1795707285.612414797] [gz_ros_control]: 		 position
+[INFO] [1795707285.612417378] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612420240] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612422675] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707285.612425498] [gz_ros_control]: 	Command:
+[INFO] [1795707285.612428511] [gz_ros_control]: 		 velocity
+[INFO] [1795707285.612573678] [controller_manager]: Initialize hardware 'DgbotGazeboSystem' 
+[WARN] [1795707285.612592511] [controller_manager.hardware_component.system.DgbotGazeboSystem]: Executor is not available during hardware component initialization for 'DgbotGazeboSystem'. Skipping node creation!
+[INFO] [1795707285.612649418] [controller_manager]: Successful initialization of hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.612758988] [controller_manager]: Activating component 'DgbotGazeboSystem'.
+[INFO] [1795707285.612767936] [resource_manager]: 'configure' hardware 'DgbotGazeboSystem' 
+[INFO] [1795707285.612771989] [gz_ros_control]: System Successfully configured!
+[INFO] [1795707285.612775911] [resource_manager]: Successful 'configure' of hardware 'DgbotGazeboSystem'
+[INFO] [1795707285.612782009] [resource_manager]: 'activate' hardware 'DgbotGazeboSystem' 
+[INFO] [1795707285.612793786] [resource_manager]: Successful 'activate' of hardware 'DgbotGazeboSystem'
+[WARN] [1795707285.612858462] [controller_manager]: Component 'DgbotGazeboSystem' does not have read or write statistics initialized, skipping registration.
+[INFO] [1795707285.612863512] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795707285.728047616] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795707285.728126961] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795707285.734299783] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[INFO] [1795707285.743301411] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795707285.743467524] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795707285.753435103] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[WARN] [1795707287.446093427] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[INFO] [1795707287.454079941] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707287.811087619] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795707287.811118461] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795707287.814938392] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true --ros-args -p use_sim_time:=true -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true 
+[INFO] [1795707287.836205538] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795707287.842733784] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795707287.844981600] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[INFO] [1795707287.853970595] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707288.662684419] [controller_manager]: Deactivating controllers: [ mecanum_drive_controller ]
+[INFO] [1795707288.663904326] [controller_manager]: Requested controller switch from non-realtime loop
+[INFO] [1795707288.663985218] [controller_manager]: Deactivated controllers: [ mecanum_drive_controller ]
+[INFO] [1795707288.663990531] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707288.765685531] [controller_manager]: Deactivating controllers: [ joint_state_broadcaster ]
+[INFO] [1795707288.773858006] [controller_manager]: Requested controller switch from non-realtime loop
+[INFO] [1795707288.773900928] [controller_manager]: Deactivated controllers: [ joint_state_broadcaster ]
+[INFO] [1795707288.773905484] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707288.863839306] [controller_manager]: Deactivating controllers: [ joint_state_broadcaster ]
+[WARN] [1795707288.863870568] [controller_manager]: Controller with name 'joint_state_broadcaster' can not be deactivated since it is not active.
+[WARN] [1795707288.863875789] [controller_manager]: Could not deactivate controller with name 'joint_state_broadcaster'. Check above warnings for more details. Check the state of the controllers and their required interfaces using `ros2 control list_controllers -v` CLI to get more information.
+[INFO] [1795707288.863881354] [controller_manager]: After checking the controllers, no controllers need to be activated or deactivated.
+[INFO] [1795707289.611282274] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795707289.611335329] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [1795707289.612726449] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795707289.612748020] [controller_manager.pal_statistics]: publish_async_failures_ 1

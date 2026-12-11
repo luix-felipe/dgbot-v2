@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "transport": "loopback-only",
+  "ros_domain_id": "78",
+  "frozen_initial_value_never_healthy": true,
+  "frozen_reconnected_value_never_healthy": true,
+  "diagnostic_history": [
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_left": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_right": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_left": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_right": "disconnected:TCP connect refused/failed"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    }
+  ],
+  "last_mock_status": {
+    "fault": "nominal",
+    "values": {
+      "requests": "72",
+      "write_or_unsupported_requests": "0",
+      "connections": "1",
+      "fc_3": "60",
+      "fc_4": "12"
+    }
+  },
+  "all_managed_processes_exited": true
+}

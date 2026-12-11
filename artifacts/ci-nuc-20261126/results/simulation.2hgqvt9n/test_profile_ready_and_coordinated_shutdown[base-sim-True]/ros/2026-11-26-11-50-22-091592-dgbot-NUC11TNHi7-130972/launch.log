@@ -1,0 +1,25 @@
+1795708222.0923200 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_profile_ready_and_coordinated_shutdown[base-sim-True]/ros/2026-11-26-11-50-22-091592-dgbot-NUC11TNHi7-130972
+1795708222.0924242 [INFO] [launch]: Default logging verbosity is set to INFO
+1795708225.3273072 [INFO] [launch.user]: DGBOT bringup: mode=base, backend=sim, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/sim.yaml
+1795708225.3361430 [INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/minimal_world.sdf
+1795708225.5150528 [INFO] [system_supervisor-1]: process started with pid [131012]
+1795708225.5152416 [INFO] [command_safety-2]: process started with pid [131013]
+1795708225.5153220 [INFO] [gazebo-3]: process started with pid [131014]
+1795708225.5153856 [INFO] [robot_state_publisher-4]: process started with pid [131015]
+1795708225.5154455 [INFO] [create-5]: process started with pid [131016]
+1795708225.5154998 [INFO] [parameter_bridge-6]: process started with pid [131017]
+1795708225.5155561 [INFO] [spawner-7]: process started with pid [131018]
+1795708225.5156114 [INFO] [spawner-8]: process started with pid [131019]
+1795708226.1230590 [INFO] [create-5]: process has finished cleanly [pid 131016]
+1795708231.9890389 [INFO] [spawner-7]: process has finished cleanly [pid 131018]
+1795708232.6123648 [INFO] [spawner-8]: process has finished cleanly [pid 131019]
+1795708234.3770111 [INFO] [system_supervisor-1]: process has finished cleanly [pid 131012]
+1795708234.3772931 [INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+1795708234.3788130 [INFO] [parameter_bridge-6]: sending signal 'SIGINT' to process[parameter_bridge-6]
+1795708234.3794365 [INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+1795708234.3802042 [INFO] [gazebo-3]: sending signal 'SIGINT' to process[gazebo-3]
+1795708234.3808553 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795708234.4912565 [INFO] [parameter_bridge-6]: process has finished cleanly [pid 131017]
+1795708234.4923050 [INFO] [command_safety-2]: process has finished cleanly [pid 131013]
+1795708234.4939466 [INFO] [robot_state_publisher-4]: process has finished cleanly [pid 131015]
+1795708234.5547028 [INFO] [gazebo-3]: process has finished cleanly [pid 131014]

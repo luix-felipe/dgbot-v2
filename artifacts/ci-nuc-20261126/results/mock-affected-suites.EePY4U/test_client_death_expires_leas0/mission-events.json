@@ -1,0 +1,106 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.16171454300638288,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.16272065800148994,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.24329003800085047,
+      "kind": "guard",
+      "reason": "lease:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.3093634300021222,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.36097824000171386,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.40097100200364366,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.41219908100174507,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.4146162410033867,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.4149850920002791,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.4157563670014497,
+      "kind": "goal_accepted",
+      "goal_id": "a231992092dab5e880b872bf40cfe8c4"
+    },
+    {
+      "wall_s": 0.41622205400199164,
+      "kind": "lease",
+      "phase": "ACTIVE",
+      "goal_id": "a231992092dab5e880b872bf40cfe8c4"
+    },
+    {
+      "wall_s": 0.43115994300023885,
+      "kind": "guard",
+      "reason": "ACTIVE"
+    },
+    {
+      "wall_s": 0.43854335300420644,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 0.5210790460041608,
+      "kind": "output",
+      "zero": false
+    },
+    {
+      "wall_s": 0.8019684170067194,
+      "kind": "guard",
+      "reason": "mission_lease_expired"
+    },
+    {
+      "wall_s": 0.8021628100032103,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.939284417007002,
+      "kind": "goal_result",
+      "goal_id": "a231992092dab5e880b872bf40cfe8c4",
+      "mode": "success",
+      "error_code": 0,
+      "transport_status": 6
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "88",
+  "goal_requests": 1,
+  "accepted_goals": 1,
+  "rejected_goals": 0,
+  "cancel_requests": 0,
+  "canceled_goals": 0,
+  "completed_goals": 1
+}

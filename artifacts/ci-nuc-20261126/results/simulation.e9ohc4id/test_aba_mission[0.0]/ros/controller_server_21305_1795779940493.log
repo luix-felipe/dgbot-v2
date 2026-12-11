@@ -1,0 +1,87 @@
+[INFO] [1795779940.782683012] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795779940.802517484] [controller_server]: Creating controller server
+[INFO] [1795779940.979735359] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795779940.981579861] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1795779942.073959653] [controller_server]: Configuring controller interface
+[INFO] [1795779942.073977354] [controller_server]: getting progress checker plugins..
+[INFO] [1795779942.074293325] [controller_server]: getting goal checker plugins..
+[INFO] [1795779942.074703599] [controller_server]: Controller frequency set to 10.0000Hz
+[INFO] [1795779942.074742744] [local_costmap.local_costmap]: Configuring
+[INFO] [1795779942.083003339] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[INFO] [1795779942.094761639] [local_costmap.local_costmap]: Subscribed to Topics: laser
+[INFO] [1795779942.099409522] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1795779942.099458033] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1795779942.100480433] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1795779942.122326388] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1795779942.122625278] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1795779942.123584452] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1795779942.124245342] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1795779942.132577763] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1795779942.133599653] [controller_server]: Setting transform_tolerance to 0.300000
+[INFO] [1795779942.150572251] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1795779942.151011520] [controller_server]: Critic plugin initialized
+[INFO] [1795779942.151111586] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1795779942.151458574] [controller_server]: Critic plugin initialized
+[INFO] [1795779942.151558279] [controller_server]: Using critic "ObstacleFootprint" (dwb_critics::ObstacleFootprintCritic)
+[INFO] [1795779942.151717361] [controller_server]: Critic plugin initialized
+[INFO] [1795779942.151808409] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1795779942.152032410] [controller_server]: Critic plugin initialized
+[INFO] [1795779942.152129428] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1795779942.152360742] [controller_server]: Critic plugin initialized
+[INFO] [1795779942.152378102] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1795779942.706718110] [controller_server]: Activating
+[INFO] [1795779942.706763181] [local_costmap.local_costmap]: Activating
+[INFO] [1795779942.706773382] [local_costmap.local_costmap]: Checking transform
+[INFO] [1795779942.706824279] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779943.206890168] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779943.706899580] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779944.206906634] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779944.706890532] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779945.206950310] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795779945.706972781] [local_costmap.local_costmap]: start
+[INFO] [1795779945.909686127] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1795779950.283285545] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1795779950.283328658] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[INFO] [1795779950.283631291] [controller_server]: Reached the goal!
+[INFO] [1795779951.494300420] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1795779952.594569884] [controller_server]: Passing new path to controller.
+[INFO] [1795779953.594525075] [controller_server]: Passing new path to controller.
+[INFO] [1795779954.594703441] [controller_server]: Passing new path to controller.
+[INFO] [1795779955.694651825] [controller_server]: Passing new path to controller.
+[INFO] [1795779956.694535695] [controller_server]: Passing new path to controller.
+[INFO] [1795779957.694530508] [controller_server]: Passing new path to controller.
+[INFO] [1795779958.694523423] [controller_server]: Passing new path to controller.
+[INFO] [1795779959.794525674] [controller_server]: Passing new path to controller.
+[INFO] [1795779960.794576252] [controller_server]: Passing new path to controller.
+[INFO] [1795779961.794523556] [controller_server]: Passing new path to controller.
+[INFO] [1795779962.894533321] [controller_server]: Passing new path to controller.
+[INFO] [1795779963.894534990] [controller_server]: Passing new path to controller.
+[INFO] [1795779963.894762530] [controller_server]: Reached the goal!
+[INFO] [1795779965.265581079] [controller_server]: Received a goal, begin computing control effort.
+[INFO] [1795779966.365838981] [controller_server]: Passing new path to controller.
+[INFO] [1795779967.365847395] [controller_server]: Passing new path to controller.
+[INFO] [1795779968.366755138] [controller_server]: Passing new path to controller.
+[INFO] [1795779969.365835360] [controller_server]: Passing new path to controller.
+[INFO] [1795779970.465817244] [controller_server]: Passing new path to controller.
+[INFO] [1795779971.465915184] [controller_server]: Passing new path to controller.
+[INFO] [1795779972.466624166] [controller_server]: Passing new path to controller.
+[INFO] [1795779973.465837457] [controller_server]: Passing new path to controller.
+[INFO] [1795779974.565833845] [controller_server]: Passing new path to controller.
+[INFO] [1795779975.565844308] [controller_server]: Passing new path to controller.
+[INFO] [1795779976.565846867] [controller_server]: Passing new path to controller.
+[INFO] [1795779977.366039611] [controller_server]: Reached the goal!
+[INFO] [1795779981.159725895] [controller_server]: Deactivating
+[INFO] [1795779981.159853305] [local_costmap.local_costmap]: Deactivating
+[INFO] [1795779981.307286595] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1795779982.052354980] [controller_server]: Cleaning up
+[INFO] [1795779982.059274038] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1795779982.166796720] [controller_server]: Shutting down
+[INFO] [1795779982.211176665] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795779982.211226490] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1795779982.211260395] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

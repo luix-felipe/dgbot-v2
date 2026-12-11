@@ -1,0 +1,78 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.0037633539977832697,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.1510270419967128,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.15129502799391048,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.3967691249999916,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.4110533669954748,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.42347794999659527,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.6691941249955562,
+      "kind": "guard",
+      "reason": "invalid_evidence:imu"
+    },
+    {
+      "wall_s": 0.7206184409951675,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": false
+    },
+    {
+      "wall_s": 0.9713061209986336,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.9723553999938304,
+      "kind": "service",
+      "name": "reset",
+      "success": true
+    },
+    {
+      "wall_s": 1.0007655230001546,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 1.004990375993657,
+      "kind": "guard",
+      "reason": "IDLE"
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "90",
+  "goal_requests": 0,
+  "accepted_goals": 0,
+  "rejected_goals": 0,
+  "cancel_requests": 0,
+  "canceled_goals": 0,
+  "completed_goals": 0
+}

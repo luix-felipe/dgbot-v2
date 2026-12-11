@@ -1,0 +1,56 @@
+[INFO] [1795707351.294998401] [gz_ros_control]: Loading controller_manager
+[INFO] [1795707351.307395341] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[WARN] [1795707351.307424999] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[INFO] [1795707351.313758416] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[WARN] [1795707351.313812070] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[WARN] [1795707352.313980149] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[INFO] [1795707352.790054687] [controller_manager]: Received robot description from topic.
+[INFO] [1795707352.790155136] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795707352.793627784] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707352.793652165] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707352.793672509] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707352.793676606] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707352.793682904] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707352.793686612] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707352.793692956] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707352.793696267] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707352.797436676] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1795707352.797483338] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[INFO] [1795707352.797493742] [gz_ros_control]: 	State:
+[INFO] [1795707352.797499030] [gz_ros_control]: 		 position
+[INFO] [1795707352.797504479] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707352.797509627] [gz_ros_control]: 		 velocity
+[INFO] [1795707352.797516999] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707352.797520407] [gz_ros_control]: 	Command:
+[INFO] [1795707352.797523535] [gz_ros_control]: 		 velocity
+[INFO] [1795707352.797540175] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[INFO] [1795707352.797543464] [gz_ros_control]: 	State:
+[INFO] [1795707352.797546272] [gz_ros_control]: 		 position
+[INFO] [1795707352.797549237] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707352.797552064] [gz_ros_control]: 		 velocity
+[INFO] [1795707352.797554573] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707352.797557339] [gz_ros_control]: 	Com

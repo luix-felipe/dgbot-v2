@@ -1,0 +1,45 @@
+[INFO] [1795700986.689595028] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1795700986.695935534] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1795700986.696021147] [controller_manager]: update rate is 100 Hz
+[INFO] [1795700986.696029472] [controller_manager]: Overruns handling is : enabled
+[INFO] [1795700986.696033239] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1795700986.696107585] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1795700987.059507853] [controller_manager]: Received robot description from topic.
+[INFO] [1795700987.059590232] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1795700987.063024267] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[INFO] [1795700987.064021486] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'dgbot_hardware/DgbotSystem'
+[INFO] [1795700987.064085759] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[INFO] [1795700987.068381854] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[INFO] [1795700987.068481084] [controller_manager]: Activating component 'DgbotMockSystem'.
+[INFO] [1795700987.068488737] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[INFO] [1795700987.079614581] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[INFO] [1795700987.079632020] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[INFO] [1795700987.079640815] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[INFO] [1795700987.079690397] [controller_manager]: Registering statistics for : DgbotMockSystem
+[INFO] [1795700987.079732823] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795700987.259767701] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795700987.259836095] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795700987.263020817] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/test_chain_fault_latches_and_does_not_rearm[frozen_feedback]/controllers.yaml 
+[INFO] [1795700987.278930903] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795700987.279019364] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795700987.288419949] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1795700987.297413909] [controller_manager]: Successfully switched controllers!
+[INFO] [1795700987.675989303] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795700987.676017422] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795700987.677651934] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/test_chain_fault_latches_and_does_not_rearm[frozen_feedback]/controllers.yaml --ros-args -r ~/reference:=/cmd_vel/safe -r ~/odometry:=/odom/raw -r ~/tf_odometry:=/tf 
+[INFO] [1795700987.689011477] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795700987.692520247] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795700987.698336465] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[INFO] [1795700987.707438235] [controller_manager]: Successfully switched controllers!
+[INFO] [1795700988.045775175] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795700988.045930497] [controller_manager]: Shutdown request received....
+[INFO] [1795700988.045982365] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1795700988.046020105] [controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[INFO] [1795700988.046101745] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[INFO] [1795700988.046395085] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1795700988.046460616] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1795700988.046573087] [resource_manager]: 'deactivate' hardware 'DgbotMockSystem' 
+[INFO] [1795700988.048860080] [resource_manager]: Successful 'deactivate' of hardware 'DgbotMockSystem'
+[INFO] [1795700988.048866796] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[INFO] [1795700988.059848639] [resource_manager]: Successful 'shutdown' of hardware 'DgbotMockSystem'
+[INFO] [1795700988.059879751] [controller_manager]: Shutting down the controller manager.

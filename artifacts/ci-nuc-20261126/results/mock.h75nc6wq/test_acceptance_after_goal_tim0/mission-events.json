@@ -1,0 +1,111 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.1489565539995965,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.14909582600012072,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.2844666959999813,
+      "kind": "guard",
+      "reason": "lease:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.2849897570004032,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.3851003910003783,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.5287638910003807,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.5290238260004116,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.5307053919996179,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.5315732569997635,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.549629668000307,
+      "kind": "guard",
+      "reason": "WAITING"
+    },
+    {
+      "wall_s": 0.5551895480002713,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 0.8353695109999535,
+      "kind": "lease",
+      "phase": "FAULT",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.8496622960001332,
+      "kind": "guard",
+      "reason": "mission_reported_failure"
+    },
+    {
+      "wall_s": 1.2369358699997974,
+      "kind": "goal_accepted",
+      "goal_id": "623b7d5ffaf12753f2812dbcc066ed3e"
+    },
+    {
+      "wall_s": 1.23732248899978,
+      "kind": "cancel_request",
+      "goal_id": "623b7d5ffaf12753f2812dbcc066ed3e",
+      "accepted": true
+    },
+    {
+      "wall_s": 1.2622728870001083,
+      "kind": "goal_canceled",
+      "goal_id": "623b7d5ffaf12753f2812dbcc066ed3e"
+    },
+    {
+      "wall_s": 1.7410632640003314,
+      "kind": "service",
+      "name": "mission/start",
+      "success": false
+    },
+    {
+      "wall_s": 1.9949646169998232,
+      "kind": "service",
+      "name": "mission/cancel",
+      "success": false
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "218",
+  "goal_requests": 1,
+  "accepted_goals": 1,
+  "rejected_goals": 0,
+  "cancel_requests": 1,
+  "canceled_goals": 1,
+  "completed_goals": 0
+}

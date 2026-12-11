@@ -1,0 +1,74 @@
+[0.018s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -E runtime
+[0.023s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.023s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.024s]    Site: dgbot-NUC11TNHi7
+[0.024s]    Build name: (empty)
+[0.024s]  Add coverage exclude regular expressions.
+[0.024s] Create new tag: 20261126-1720 - Experimental
+[0.024s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.024s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+[0.024s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+[0.024s] Constructing a list of tests
+[0.024s] Done constructing a list of tests
+[0.024s] Updating test list for fixtures
+[0.024s] Added 0 tests to meet fixture requirements
+[0.024s] Checking test dependency graph...
+[0.024s] Checking test dependency graph end
+[0.024s] test 1
+[0.024s]     Start 1: test_profiles
+[0.024s] 
+[0.025s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml" "--package-name" "dgbot_bringup" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/system/bringup/test/test_profiles.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml" "--junit-prefix=dgbot_bringup"
+[0.025s] 1: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+[0.025s] 1: Test timeout computed to be: 60
+[0.069s] 1: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+[0.069s] 1:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/test/test_profiles.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml --junit-prefix=dgbot_bringup
+[0.305s] 1: ============================= test session starts ==============================
+[0.305s] 1: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.309s] 1: cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_profiles/.cache
+[0.309s] 1: rootdir: /home/dgbot/dgbot-v2
+[0.309s] 1: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.410s] 1: collected 23 items
+[0.410s] 1: 
+[0.433s] 1: ../../../../src/system/bringup/test/test_profiles.py ................... [ 82%]
+[0.440s] 1: ....                                                                     [100%]
+[0.440s] 1: 
+[0.440s] 1: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml -
+[0.440s] 1: ============================== 23 passed in 0.14s ==============================
+[0.498s] 1: -- run_test.py: return code 0
+[0.498s] 1: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_profiles.xunit.xml'
+[0.508s] 1/2 Test #1: test_profiles ....................   Passed    0.48 sec
+[0.508s] test 2
+[0.508s]     Start 2: test_preflight
+[0.508s] 
+[0.508s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml" "--package-name" "dgbot_bringup" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/system/bringup/test/test_preflight.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml" "--junit-prefix=dgbot_bringup"
+[0.508s] 2: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+[0.508s] 2: Test timeout computed to be: 60
+[0.553s] 2: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+[0.553s] 2:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/test/test_preflight.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml --junit-prefix=dgbot_bringup
+[0.814s] 2: ============================= test session starts ==============================
+[0.814s] 2: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.818s] 2: cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_preflight/.cache
+[0.818s] 2: rootdir: /home/dgbot/dgbot-v2
+[0.818s] 2: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.920s] 2: collected 29 items
+[0.920s] 2: 
+[0.935s] 2: ../../../../src/system/bringup/test/test_preflight.py .................. [ 62%]
+[0.966s] 2: ...........                                                              [100%]
+[0.966s] 2: 
+[0.966s] 2: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml -
+[0.966s] 2: ============================== 29 passed in 0.15s ==============================
+[1.019s] 2: -- run_test.py: return code 0
+[1.019s] 2: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_preflight.xunit.xml'
+[1.027s] 2/2 Test #2: test_preflight ...................   Passed    0.52 sec
+[1.027s] 
+[1.027s] The following tests passed:
+[1.027s] 	test_profiles
+[1.027s] 	test_preflight
+[1.027s] 
+[1.028s] 100% tests passed, 0 tests failed out of 2
+[1.028s] 
+[1.028s] Label Time Summary:
+[1.028s] pytest    =   1.00 sec*proc (2 tests)
+[1.028s] 
+[1.028s] Total Test time (real) =   1.00 sec
+[1.029s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -E runtime

@@ -1,0 +1,21 @@
+scan_to_scan_filter_chain:
+  ros__parameters:
+    use_sim_time: true
+    # The BoxFilter resolves its own static TF. The optional outer TF message
+    # filter in laser_filters 2.0.10 lacks a timer interface on Jazzy.
+    tf_message_filter_target_frame: ''
+    tf_message_filter_tolerance: 0.0
+    filter1:
+      name: simulated_robot_footprint
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_footprint
+        # CAD footprint 0.60 m plus 0.05 m margin per side. Simulation only;
+        # measure the real footprint before using this mask on hardware.
+        min_x: -0.35
+        max_x: 0.35
+        min_y: -0.35
+        max_y: 0.35
+        min_z: -0.10
+        max_z: 0.65
+        invert: false

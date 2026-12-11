@@ -1,0 +1,1412 @@
+<robot name="dgbot">
+  <material name="dgbot_silver">
+    <color rgba="0.7 0.7 0.7 1.0" />
+  </material>
+  <material name="dgbot_black">
+    <color rgba="0.08 0.08 0.08 1.0" />
+  </material>
+  <material name="dgbot_wheel_hub">
+    <color rgba="0.20 0.23 0.26 1.0" />
+  </material>
+  <material name="dgbot_wheel_flange">
+    <color rgba="0.62 0.65 0.68 1.0" />
+  </material>
+  <material name="dgbot_roller_rubber">
+    <color rgba="0.025 0.030 0.035 1.0" />
+  </material>
+  <material name="dgbot_motor_metal">
+    <color rgba="0.72 0.74 0.76 1.0" />
+  </material>
+  <material name="dgbot_motor_gearbox">
+    <color rgba="0.36 0.39 0.42 1.0" />
+  </material>
+  <material name="dgbot_motor_body">
+    <color rgba="0.055 0.090 0.125 1.0" />
+  </material>
+  <material name="dgbot_top_cover">
+    <color rgba="0.16 0.18 0.20 1.0" />
+  </material>
+  <material name="dgbot_electronics">
+    <color rgba="0.08 0.24 0.16 1.0" />
+  </material>
+  <material name="dgbot_payload">
+    <color rgba="0.72 0.46 0.12 1.0" />
+  </material>
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.1644" />
+  </joint>
+  <link name="base_link">
+    <visual>
+      
+      <origin rpy="0 0 1.5707963267948966" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://dgbot_description/meshes/model/chassis.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="dgbot_silver" />
+    </visual>
+    
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0815562744" />
+      <geometry>
+        <box size="0.6000301514                      0.6000179443                      0.4369125366" />
+      </geometry>
+    </collision>
+    
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0.0815562744" />
+      <mass value="45.2" />
+      <inertia ixx="2.0751097695862537" ixy="0.0" ixz="0.0" iyy="2.075164947889698" iyz="0.0" izz="2.7122173972011616" />
+    </inertial>
+  </link>
+  <link name="electronics_link">
+    <visual>
+      <geometry>
+        <box size="0.3                   0.26                   0.08" />
+      </geometry>
+      <material name="dgbot_electronics" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.3                   0.26                   0.08" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.018500000000000003" ixy="0.0" ixz="0.0" iyy="0.0241" iyz="0.0" izz="0.039400000000000004" />
+    </inertial>
+  </link>
+  <joint name="electronics_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="electronics_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.08" />
+  </joint>
+  <link name="top_cover_link">
+    <visual name="top_cover_panel">
+      <geometry>
+        <box size="0.54                   0.54                   0.003" />
+      </geometry>
+      <material name="dgbot_top_cover" />
+    </visual>
+    <visual name="top_cover_front_left_fastener">
+      <origin rpy="0 0 0" xyz="0.255 0.255 0.0025" />
+      <geometry>
+        <cylinder length="0.002" radius="0.004" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="top_cover_front_right_fastener">
+      <origin rpy="0 0 0" xyz="0.255 -0.255 0.0025" />
+      <geometry>
+        <cylinder length="0.002" radius="0.004" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="top_cover_rear_left_fastener">
+      <origin rpy="0 0 0" xyz="-0.255 0.255 0.0025" />
+      <geometry>
+        <cylinder length="0.002" radius="0.004" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="top_cover_rear_right_fastener">
+      <origin rpy="0 0 0" xyz="-0.255 -0.255 0.0025" />
+      <geometry>
+        <cylinder length="0.002" radius="0.004" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+  </link>
+  <joint name="top_cover_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="top_cover_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.3015125" />
+  </joint>
+  <link name="front_left_motor_link">
+    <visual name="front_left_motor_output_shaft">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.03194 0" />
+      <geometry>
+        <cylinder length="0.012" radius="0.007" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="front_left_motor_gearbox">
+      <origin rpy="0 0 0" xyz="0 -0.05544 0" />
+      <geometry>
+        <box size="0.05                   0.035                   0.05" />
+      </geometry>
+      <material name="dgbot_motor_gearbox" />
+    </visual>
+    <visual name="front_left_motor_body">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.10544 0" />
+      <geometry>
+        <cylinder length="0.065" radius="0.022" />
+      </geometry>
+      <material name="dgbot_motor_body" />
+    </visual>
+    <visual name="front_left_motor_encoder">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.14544 0" />
+      <geometry>
+        <cylinder length="0.015" radius="0.018" />
+      </geometry>
+      <material name="dgbot_black" />
+    </visual>
+  </link>
+  <joint name="front_left_motor_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="front_left_motor_link" />
+    <origin rpy="0 0 0" xyz="0.2265 0.2740285 -0.1169" />
+  </joint>
+  <link name="front_right_motor_link">
+    <visual name="front_right_motor_output_shaft">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.03194 0" />
+      <geometry>
+        <cylinder length="0.012" radius="0.007" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="front_right_motor_gearbox">
+      <origin rpy="0 0 0" xyz="0 0.05544 0" />
+      <geometry>
+        <box size="0.05                   0.035                   0.05" />
+      </geometry>
+      <material name="dgbot_motor_gearbox" />
+    </visual>
+    <visual name="front_right_motor_body">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.10544 0" />
+      <geometry>
+        <cylinder length="0.065" radius="0.022" />
+      </geometry>
+      <material name="dgbot_motor_body" />
+    </visual>
+    <visual name="front_right_motor_encoder">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.14544 0" />
+      <geometry>
+        <cylinder length="0.015" radius="0.018" />
+      </geometry>
+      <material name="dgbot_black" />
+    </visual>
+  </link>
+  <joint name="front_right_motor_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="front_right_motor_link" />
+    <origin rpy="0 0 0" xyz="0.2265 -0.27406 -0.1169" />
+  </joint>
+  <link name="rear_left_motor_link">
+    <visual name="rear_left_motor_output_shaft">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.03194 0" />
+      <geometry>
+        <cylinder length="0.012" radius="0.007" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="rear_left_motor_gearbox">
+      <origin rpy="0 0 0" xyz="0 -0.05544 0" />
+      <geometry>
+        <box size="0.05                   0.035                   0.05" />
+      </geometry>
+      <material name="dgbot_motor_gearbox" />
+    </visual>
+    <visual name="rear_left_motor_body">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.10544 0" />
+      <geometry>
+        <cylinder length="0.065" radius="0.022" />
+      </geometry>
+      <material name="dgbot_motor_body" />
+    </visual>
+    <visual name="rear_left_motor_encoder">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.14544 0" />
+      <geometry>
+        <cylinder length="0.015" radius="0.018" />
+      </geometry>
+      <material name="dgbot_black" />
+    </visual>
+  </link>
+  <joint name="rear_left_motor_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="rear_left_motor_link" />
+    <origin rpy="0 0 0" xyz="-0.2265 0.274057 -0.1169" />
+  </joint>
+  <link name="rear_right_motor_link">
+    <visual name="rear_right_motor_output_shaft">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.03194 0" />
+      <geometry>
+        <cylinder length="0.012" radius="0.007" />
+      </geometry>
+      <material name="dgbot_motor_metal" />
+    </visual>
+    <visual name="rear_right_motor_gearbox">
+      <origin rpy="0 0 0" xyz="0 0.05544 0" />
+      <geometry>
+        <box size="0.05                   0.035                   0.05" />
+      </geometry>
+      <material name="dgbot_motor_gearbox" />
+    </visual>
+    <visual name="rear_right_motor_body">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.10544 0" />
+      <geometry>
+        <cylinder length="0.065" radius="0.022" />
+      </geometry>
+      <material name="dgbot_motor_body" />
+    </visual>
+    <visual name="rear_right_motor_encoder">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.14544 0" />
+      <geometry>
+        <cylinder length="0.015" radius="0.018" />
+      </geometry>
+      <material name="dgbot_black" />
+    </visual>
+  </link>
+  <joint name="rear_right_motor_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="rear_right_motor_link" />
+    <origin rpy="0 0 0" xyz="-0.2265 -0.27406 -0.1169" />
+  </joint>
+  <link name="front_left_wheel">
+    
+    <visual name="front_left_wheel_hub">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.04" radius="0.028" />
+      </geometry>
+      <material name="dgbot_wheel_hub" />
+    </visual>
+    <visual name="front_left_wheel_left_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="front_left_wheel_right_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="front_left_roller_0_body">
+      <origin rpy="0.7853981633974483 -0.0 0" xyz="0.0415 0 0.0" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_0_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0415                -0.01979898987322333                0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_0_negative_cap">
+      <origin rpy="0 0 0" xyz="0.0415                0.01979898987322333                -0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_1_body">
+      <origin rpy="0.7853981633974483 -0.6981317007977318 0" xyz="0.03179084438943759 0 0.02667568580199138" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_1_positive_cap">
+      <origin rpy="0 0 0" xyz="0.019064299014620367                -0.01979898987322333                0.04184259197374303" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_1_negative_cap">
+      <origin rpy="0 0 0" xyz="0.04451738976425482                0.01979898987322333                0.011508779630239729" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_2_body">
+      <origin rpy="0.7853981633974483 -1.3962634015954636 0" xyz="0.0072063993731776126 0 0.04086952175000663" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_2_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578292                -0.01979898987322333                0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_2_negative_cap">
+      <origin rpy="0 0 0" xyz="0.026704598102138145                0.01979898987322333                0.03743146323887539" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_3_body">
+      <origin rpy="0.7853981633974483 -2.0943951023931953 0" xyz="-0.02074999999999999 0 0.03594005425705421" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_3_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948224                -0.01979898987322333                0.02604055932044255" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_3_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.0036035718005177422                0.01979898987322333                0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_4_body">
+      <origin rpy="0.7853981633974483 -2.792526803190927 0" xyz="-0.038997243762615194 0 0.014193835948015258" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_4_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                -0.01979898987322333                -0.004411128734867632" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_4_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03222559040847188                0.01979898987322333                0.03279880063089815" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_5_body">
+      <origin rpy="0.7853981633974483 -3.490658503988659 0" xyz="-0.0389972437626152 0 -0.01419383594801525" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_5_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.032225590408471894                -0.01979898987322333                -0.03279880063089814" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_5_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                0.01979898987322333                0.0044111287348676444" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_6_body">
+      <origin rpy="0.7853981633974483 -4.1887902047863905 0" xyz="-0.02075000000000002 0 -0.035940054257054196" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_6_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.003603571800517777                -0.01979898987322333                -0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_6_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948226                0.01979898987322333                -0.02604055932044252" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_7_body">
+      <origin rpy="0.7853981633974483 -4.886921905584122 0" xyz="0.007206399373177594 0 -0.04086952175000664" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_7_positive_cap">
+      <origin rpy="0 0 0" xyz="0.02670459810213813                -0.01979898987322333                -0.037431463238875404" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_7_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578294                0.01979898987322333                -0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_8_body">
+      <origin rpy="0.7853981633974483 -5.585053606381854 0" xyz="0.03179084438943758 0 -0.026675685801991394" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_left_roller_8_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0445173897642548                -0.01979898987322333                -0.011508779630239746" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_left_roller_8_negative_cap">
+      <origin rpy="0 0 0" xyz="0.01906429901462035                0.01979898987322333                -0.04184259197374304" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.05188" radius="0.0475" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.0003153428133333334" ixy="0.0" ixz="0.0" iyy="0.00045125000000000005" iyz="0.0" izz="0.0003153428133333334" />
+    </inertial>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel" />
+    <origin rpy="0 0 0" xyz="0.2265 0.2740285 -0.1169" />
+    <axis xyz="0 1 0" />
+    <limit effort="10.2" velocity="2.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="front_right_wheel">
+    
+    <visual name="front_right_wheel_hub">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.04" radius="0.028" />
+      </geometry>
+      <material name="dgbot_wheel_hub" />
+    </visual>
+    <visual name="front_right_wheel_left_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="front_right_wheel_right_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="front_right_roller_0_body">
+      <origin rpy="-0.7853981633974483 -0.0 0" xyz="0.0415 0 0.0" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_0_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0415                0.01979898987322333                0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_0_negative_cap">
+      <origin rpy="0 0 0" xyz="0.0415                -0.01979898987322333                -0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_1_body">
+      <origin rpy="-0.7853981633974483 -0.6981317007977318 0" xyz="0.03179084438943759 0 0.02667568580199138" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_1_positive_cap">
+      <origin rpy="0 0 0" xyz="0.019064299014620367                0.01979898987322333                0.04184259197374303" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_1_negative_cap">
+      <origin rpy="0 0 0" xyz="0.04451738976425482                -0.01979898987322333                0.011508779630239729" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_2_body">
+      <origin rpy="-0.7853981633974483 -1.3962634015954636 0" xyz="0.0072063993731776126 0 0.04086952175000663" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_2_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578292                0.01979898987322333                0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_2_negative_cap">
+      <origin rpy="0 0 0" xyz="0.026704598102138145                -0.01979898987322333                0.03743146323887539" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_3_body">
+      <origin rpy="-0.7853981633974483 -2.0943951023931953 0" xyz="-0.02074999999999999 0 0.03594005425705421" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_3_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948224                0.01979898987322333                0.02604055932044255" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_3_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.0036035718005177422                -0.01979898987322333                0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_4_body">
+      <origin rpy="-0.7853981633974483 -2.792526803190927 0" xyz="-0.038997243762615194 0 0.014193835948015258" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_4_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                0.01979898987322333                -0.004411128734867632" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_4_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03222559040847188                -0.01979898987322333                0.03279880063089815" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_5_body">
+      <origin rpy="-0.7853981633974483 -3.490658503988659 0" xyz="-0.0389972437626152 0 -0.01419383594801525" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_5_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.032225590408471894                0.01979898987322333                -0.03279880063089814" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_5_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                -0.01979898987322333                0.0044111287348676444" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_6_body">
+      <origin rpy="-0.7853981633974483 -4.1887902047863905 0" xyz="-0.02075000000000002 0 -0.035940054257054196" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_6_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.003603571800517777                0.01979898987322333                -0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_6_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948226                -0.01979898987322333                -0.02604055932044252" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_7_body">
+      <origin rpy="-0.7853981633974483 -4.886921905584122 0" xyz="0.007206399373177594 0 -0.04086952175000664" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_7_positive_cap">
+      <origin rpy="0 0 0" xyz="0.02670459810213813                0.01979898987322333                -0.037431463238875404" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_7_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578294                -0.01979898987322333                -0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_8_body">
+      <origin rpy="-0.7853981633974483 -5.585053606381854 0" xyz="0.03179084438943758 0 -0.026675685801991394" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="front_right_roller_8_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0445173897642548                0.01979898987322333                -0.011508779630239746" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="front_right_roller_8_negative_cap">
+      <origin rpy="0 0 0" xyz="0.01906429901462035                -0.01979898987322333                -0.04184259197374304" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.05188" radius="0.0475" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.0003153428133333334" ixy="0.0" ixz="0.0" iyy="0.00045125000000000005" iyz="0.0" izz="0.0003153428133333334" />
+    </inertial>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel" />
+    <origin rpy="0 0 0" xyz="0.2265 -0.27406 -0.1169" />
+    <axis xyz="0 1 0" />
+    <limit effort="10.2" velocity="2.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="rear_left_wheel">
+    
+    <visual name="rear_left_wheel_hub">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.04" radius="0.028" />
+      </geometry>
+      <material name="dgbot_wheel_hub" />
+    </visual>
+    <visual name="rear_left_wheel_left_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="rear_left_wheel_right_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="rear_left_roller_0_body">
+      <origin rpy="-0.7853981633974483 -0.0 0" xyz="0.0415 0 0.0" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_0_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0415                0.01979898987322333                0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_0_negative_cap">
+      <origin rpy="0 0 0" xyz="0.0415                -0.01979898987322333                -0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_1_body">
+      <origin rpy="-0.7853981633974483 -0.6981317007977318 0" xyz="0.03179084438943759 0 0.02667568580199138" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_1_positive_cap">
+      <origin rpy="0 0 0" xyz="0.019064299014620367                0.01979898987322333                0.04184259197374303" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_1_negative_cap">
+      <origin rpy="0 0 0" xyz="0.04451738976425482                -0.01979898987322333                0.011508779630239729" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_2_body">
+      <origin rpy="-0.7853981633974483 -1.3962634015954636 0" xyz="0.0072063993731776126 0 0.04086952175000663" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_2_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578292                0.01979898987322333                0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_2_negative_cap">
+      <origin rpy="0 0 0" xyz="0.026704598102138145                -0.01979898987322333                0.03743146323887539" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_3_body">
+      <origin rpy="-0.7853981633974483 -2.0943951023931953 0" xyz="-0.02074999999999999 0 0.03594005425705421" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_3_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948224                0.01979898987322333                0.02604055932044255" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_3_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.0036035718005177422                -0.01979898987322333                0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_4_body">
+      <origin rpy="-0.7853981633974483 -2.792526803190927 0" xyz="-0.038997243762615194 0 0.014193835948015258" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_4_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                0.01979898987322333                -0.004411128734867632" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_4_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03222559040847188                -0.01979898987322333                0.03279880063089815" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_5_body">
+      <origin rpy="-0.7853981633974483 -3.490658503988659 0" xyz="-0.0389972437626152 0 -0.01419383594801525" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_5_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.032225590408471894                0.01979898987322333                -0.03279880063089814" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_5_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                -0.01979898987322333                0.0044111287348676444" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_6_body">
+      <origin rpy="-0.7853981633974483 -4.1887902047863905 0" xyz="-0.02075000000000002 0 -0.035940054257054196" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_6_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.003603571800517777                0.01979898987322333                -0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_6_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948226                -0.01979898987322333                -0.02604055932044252" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_7_body">
+      <origin rpy="-0.7853981633974483 -4.886921905584122 0" xyz="0.007206399373177594 0 -0.04086952175000664" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_7_positive_cap">
+      <origin rpy="0 0 0" xyz="0.02670459810213813                0.01979898987322333                -0.037431463238875404" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_7_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578294                -0.01979898987322333                -0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_8_body">
+      <origin rpy="-0.7853981633974483 -5.585053606381854 0" xyz="0.03179084438943758 0 -0.026675685801991394" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_left_roller_8_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0445173897642548                0.01979898987322333                -0.011508779630239746" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_left_roller_8_negative_cap">
+      <origin rpy="0 0 0" xyz="0.01906429901462035                -0.01979898987322333                -0.04184259197374304" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.05188" radius="0.0475" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.0003153428133333334" ixy="0.0" ixz="0.0" iyy="0.00045125000000000005" iyz="0.0" izz="0.0003153428133333334" />
+    </inertial>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <origin rpy="0 0 0" xyz="-0.2265 0.274057 -0.1169" />
+    <axis xyz="0 1 0" />
+    <limit effort="10.2" velocity="2.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="rear_right_wheel">
+    
+    <visual name="rear_right_wheel_hub">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.04" radius="0.028" />
+      </geometry>
+      <material name="dgbot_wheel_hub" />
+    </visual>
+    <visual name="rear_right_wheel_left_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="rear_right_wheel_right_flange">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.02 0" />
+      <geometry>
+        <cylinder length="0.003" radius="0.034" />
+      </geometry>
+      <material name="dgbot_wheel_flange" />
+    </visual>
+    <visual name="rear_right_roller_0_body">
+      <origin rpy="0.7853981633974483 -0.0 0" xyz="0.0415 0 0.0" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_0_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0415                -0.01979898987322333                0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_0_negative_cap">
+      <origin rpy="0 0 0" xyz="0.0415                0.01979898987322333                -0.019798989873223333" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_1_body">
+      <origin rpy="0.7853981633974483 -0.6981317007977318 0" xyz="0.03179084438943759 0 0.02667568580199138" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_1_positive_cap">
+      <origin rpy="0 0 0" xyz="0.019064299014620367                -0.01979898987322333                0.04184259197374303" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_1_negative_cap">
+      <origin rpy="0 0 0" xyz="0.04451738976425482                0.01979898987322333                0.011508779630239729" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_2_body">
+      <origin rpy="0.7853981633974483 -1.3962634015954636 0" xyz="0.0072063993731776126 0 0.04086952175000663" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_2_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578292                -0.01979898987322333                0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_2_negative_cap">
+      <origin rpy="0 0 0" xyz="0.026704598102138145                0.01979898987322333                0.03743146323887539" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_3_body">
+      <origin rpy="0.7853981633974483 -2.0943951023931953 0" xyz="-0.02074999999999999 0 0.03594005425705421" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_3_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948224                -0.01979898987322333                0.02604055932044255" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_3_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.0036035718005177422                0.01979898987322333                0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_4_body">
+      <origin rpy="0.7853981633974483 -2.792526803190927 0" xyz="-0.038997243762615194 0 0.014193835948015258" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_4_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                -0.01979898987322333                -0.004411128734867632" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_4_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03222559040847188                0.01979898987322333                0.03279880063089815" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_5_body">
+      <origin rpy="0.7853981633974483 -3.490658503988659 0" xyz="-0.0389972437626152 0 -0.01419383594801525" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_5_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.032225590408471894                -0.01979898987322333                -0.03279880063089814" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_5_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.04576889711675851                0.01979898987322333                0.0044111287348676444" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_6_body">
+      <origin rpy="0.7853981633974483 -4.1887902047863905 0" xyz="-0.02075000000000002 0 -0.035940054257054196" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_6_positive_cap">
+      <origin rpy="0 0 0" xyz="-0.003603571800517777                -0.01979898987322333                -0.04583954919366587" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_6_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.03789642819948226                0.01979898987322333                -0.02604055932044252" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_7_body">
+      <origin rpy="0.7853981633974483 -4.886921905584122 0" xyz="0.007206399373177594 0 -0.04086952175000664" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_7_positive_cap">
+      <origin rpy="0 0 0" xyz="0.02670459810213813                -0.01979898987322333                -0.037431463238875404" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_7_negative_cap">
+      <origin rpy="0 0 0" xyz="-0.01229179935578294                0.01979898987322333                -0.044307580261137874" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_8_body">
+      <origin rpy="0.7853981633974483 -5.585053606381854 0" xyz="0.03179084438943758 0 -0.026675685801991394" />
+      <geometry>
+        <cylinder length="0.056" radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    
+    <visual name="rear_right_roller_8_positive_cap">
+      <origin rpy="0 0 0" xyz="0.0445173897642548                -0.01979898987322333                -0.011508779630239746" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <visual name="rear_right_roller_8_negative_cap">
+      <origin rpy="0 0 0" xyz="0.01906429901462035                0.01979898987322333                -0.04184259197374304" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+      <material name="dgbot_roller_rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.05188" radius="0.0475" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.0003153428133333334" ixy="0.0" ixz="0.0" iyy="0.00045125000000000005" iyz="0.0" izz="0.0003153428133333334" />
+    </inertial>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <origin rpy="0 0 0" xyz="-0.2265 -0.27406 -0.1169" />
+    <axis xyz="0 1 0" />
+    <limit effort="10.2" velocity="2.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="component_2_link">
+    <visual>
+      <origin rpy="0 0 1.5707963267948966" xyz="0.0042119293 0.2821304626 -0.1731626205" />
+      <geometry>
+        <mesh filename="package://dgbot_description/meshes/model/component_2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="dgbot_silver" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.4884238586 0.002 0.1336977081" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="component_2_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="component_2_link" />
+    <origin rpy="0 0 0" xyz="-0.0042119293 -0.2821304626 0.1731626205" />
+  </joint>
+  <link name="component_3_link">
+    <visual>
+      <origin rpy="0 0 1.5707963267948966" xyz="7.6e-09 -0.2830150146 -0.1800114784" />
+      <geometry>
+        <mesh filename="package://dgbot_description/meshes/model/component_3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="dgbot_silver" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.4800000153 0.002 0.1199999924" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="component_3_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="component_3_link" />
+    <origin rpy="0 0 0" xyz="-7.6e-09 0.2830150146 0.1800114784" />
+  </joint>
+  <link name="lidar_mount_link">
+    <visual>
+      <origin rpy="0 0 1.5707963267948966" xyz="-0.270 0 0.0105" />
+      <geometry>
+        <mesh filename="package://dgbot_description/meshes/model/lidar.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="dgbot_black" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.06                   0.06                   0.071" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <mass value="0.45" />
+      <inertia ixx="0.0003240375" ixy="0.0" ixz="0.0" iyy="0.0003240375" iyz="0.0" izz="0.00027" />
+    </inertial>
+  </link>
+  
+  <joint name="lidar_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_mount_link" />
+    <origin rpy="0 0 0" xyz="0.270 0 -0.0105" />
+  </joint>
+  <link name="laser_frame" />
+  <joint name="laser_joint" type="fixed">
+    <parent link="lidar_mount_link" />
+    <child link="laser_frame" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <material name="camera_black">
+    <color rgba="0.1 0.1 0.1 1.0" />
+  </material>
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.026 0.124 0.029" />
+      </geometry>
+      <material name="camera_black" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.026 0.124 0.029" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.072" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.000097" ixy="0.0" ixz="0.0" iyy="0.000009" iyz="0.0" izz="0.000096" />
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <origin rpy="0 0 0" xyz="0.276 0 0.380" />
+  </joint>
+  <link name="camera_color_frame" />
+  <joint name="camera_color_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_color_frame" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="camera_color_optical_frame" />
+  <joint name="camera_color_optical_joint" type="fixed">
+    <parent link="camera_color_frame" />
+    <child link="camera_color_optical_frame" />
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+  </joint>
+  
+  <link name="camera_depth_frame" />
+  <joint name="camera_depth_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_depth_frame" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="camera_depth_optical_frame" />
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <parent link="camera_depth_frame" />
+    <child link="camera_depth_optical_frame" />
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+  </joint>
+  <ros2_control name="DgbotMockSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-2.0</param>
+        <param name="max">2.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-2.0</param>
+        <param name="max">2.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-2.0</param>
+        <param name="max">2.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-2.0</param>
+        <param name="max">2.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+  </ros2_control>
+</robot>

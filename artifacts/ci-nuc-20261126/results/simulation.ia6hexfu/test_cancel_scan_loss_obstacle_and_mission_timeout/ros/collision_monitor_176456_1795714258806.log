@@ -1,0 +1,23 @@
+[INFO] [1795714258.863401380] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795714260.922252458] [collision_monitor]: Configuring
+[INFO] [1795714260.928515778] [collision_monitor]: [laser]: Creating Scan
+[INFO] [1795714260.930955439] [collision_monitor]: [StopZone]: Creating Polygon
+[INFO] [1795714265.705858436] [collision_monitor]: Activating
+[INFO] [1795714265.706058428] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[WARN] [1795714266.982331743] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.343000 seconds. Ignoring the source.
+[WARN] [1795714266.982463821] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[WARN] [1795714267.032089333] [collision_monitor]: [laser]: Latest source and current collision monitor node timestamps differ on 0.392000 seconds. Ignoring the source.
+[INFO] [1795714267.112805399] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795714270.223090275] [collision_monitor]: Robot to stop due to StopZone polygon
+[INFO] [1795714276.292460818] [collision_monitor]: Robot to continue normal operation
+[INFO] [1795714278.119440886] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795714278.119519228] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1795714278.119575794] [collision_monitor]: Deactivating
+[INFO] [1795714278.119592685] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1795714278.130292062] [collision_monitor]: Cleaning up
+[INFO] [1795714278.130325869] [collision_monitor]: [StopZone]: Destroying Polygon
+[INFO] [1795714278.130337353] [collision_monitor]: [laser]: Destroying Scan
+[INFO] [1795714278.147476453] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

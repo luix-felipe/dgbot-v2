@@ -1,0 +1,25 @@
+[INFO] [1795707846.723121549] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795707846.723186092] [map_server]: Creating
+[INFO] [1795707847.229587557] [map_server]: Configuring
+[INFO] [1795707847.229745635] [map_io]: Loading yaml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.yaml
+[INFO] [1795707847.230231456] [map_io]: resolution: 0.05
+[INFO] [1795707847.230247627] [map_io]: origin[0]: -1.726
+[INFO] [1795707847.230254439] [map_io]: origin[1]: -3.979
+[INFO] [1795707847.230268389] [map_io]: origin[2]: 0
+[INFO] [1795707847.230294912] [map_io]: free_thresh: 0.196
+[INFO] [1795707847.230301726] [map_io]: occupied_thresh: 0.65
+[INFO] [1795707847.230309891] [map_io]: mode: trinary
+[INFO] [1795707847.230318141] [map_io]: negate: 0
+[INFO] [1795707847.230609063] [map_io]: Loading image_file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.pgm
+[INFO] [1795707847.233103561] [map_io]: Read map /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[1]/bundle/map.pgm: 275 X 240 map @ 0.05 m/cell
+[INFO] [1795707847.239729469] [map_server]: Activating
+[INFO] [1795707847.239882668] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1795707847.571690883] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795707847.571857242] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1795707847.572020103] [map_server]: Deactivating
+[INFO] [1795707847.572045692] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1795707847.582331092] [map_server]: Cleaning up
+[INFO] [1795707847.582359108] [map_server]: Destroying bond (map_server) to lifecycle manager.

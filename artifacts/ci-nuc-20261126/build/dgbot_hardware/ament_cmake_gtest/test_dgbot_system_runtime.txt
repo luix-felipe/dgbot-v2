@@ -1,0 +1,37 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_dgbot_system_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from DgbotPlugin
+[ RUN      ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms
+[       OK ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms (64 ms)
+[ RUN      ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity
+[       OK ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity (101 ms)
+[ RUN      ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError
+[       OK ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError (32 ms)
+[ RUN      ] DgbotPlugin.PartialWheelClaimsRejected
+[       OK ] DgbotPlugin.PartialWheelClaimsRejected (30 ms)
+[ RUN      ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop
+[       OK ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop (249 ms)
+[ RUN      ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault
+[       OK ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault (35 ms)
+[ RUN      ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery
+[       OK ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery (162 ms)
+[ RUN      ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints
+[WARN] [1795788474.761901406] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[ERROR] [1795788474.762501593] [resource_manager]: Traction initialization denied: Traction writes are restricted to the synthetic loopback fixture; physical G0 not released
+[WARN] [1795788474.762638246] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[ERROR] [1795788474.762698531] [resource_manager]: Traction initialization denied: Wheel joint names do not match DGBOT contract
+[       OK ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints (5 ms)
+[----------] 8 tests from DgbotPlugin (681 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (687 ms total)
+[  PASSED  ] 8 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'

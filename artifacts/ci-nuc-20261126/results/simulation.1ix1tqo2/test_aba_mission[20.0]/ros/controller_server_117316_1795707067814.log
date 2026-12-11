@@ -1,0 +1,52 @@
+[INFO] [1795707068.119449331] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795707068.133531624] [controller_server]: Creating controller server
+[INFO] [1795707068.234485141] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795707068.235020208] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1795707068.590708906] [controller_server]: Configuring controller interface
+[INFO] [1795707068.590734269] [controller_server]: getting progress checker plugins..
+[INFO] [1795707068.590933472] [controller_server]: getting goal checker plugins..
+[INFO] [1795707068.591059468] [controller_server]: Controller frequency set to 10.0000Hz
+[INFO] [1795707068.591097679] [local_costmap.local_costmap]: Configuring
+[INFO] [1795707068.600376170] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[INFO] [1795707068.603826307] [local_costmap.local_costmap]: Subscribed to Topics: laser
+[INFO] [1795707068.608106301] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1795707068.608144292] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1795707068.608634704] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1795707068.627323006] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1795707068.627685531] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1795707068.628101344] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1795707068.628431308] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1795707068.630103242] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1795707068.630671694] [controller_server]: Setting transform_tolerance to 0.300000
+[INFO] [1795707068.639528730] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1795707068.639981476] [controller_server]: Critic plugin initialized
+[INFO] [1795707068.640097820] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1795707068.640556910] [controller_server]: Critic plugin initialized
+[INFO] [1795707068.640636626] [controller_server]: Using critic "ObstacleFootprint" (dwb_critics::ObstacleFootprintCritic)
+[INFO] [1795707068.640776504] [controller_server]: Critic plugin initialized
+[INFO] [1795707068.640866774] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1795707068.641075383] [controller_server]: Critic plugin initialized
+[INFO] [1795707068.641180127] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1795707068.641444853] [controller_server]: Critic plugin initialized
+[INFO] [1795707068.641462965] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1795707069.096984822] [controller_server]: Activating
+[INFO] [1795707069.097037715] [local_costmap.local_costmap]: Activating
+[INFO] [1795707069.097049452] [local_costmap.local_costmap]: Checking transform
+[INFO] [1795707069.097111812] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707069.597346558] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707070.097242523] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707070.597315002] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707071.097177560] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707071.597238538] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707072.097174047] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707072.597191112] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707073.097228393] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795707073.411039191] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795707073.411172489] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1795707073.411207843] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

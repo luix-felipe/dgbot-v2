@@ -1,0 +1,22 @@
+ack_timeout: 0.12
+axes:
+  front_left_wheel_joint: &id001
+    command_scale: 0.001
+    command_sign: 1
+    encoder_sign: 1
+    max_velocity: 2.0
+    position_scale: 0.001
+    velocity_scale: 0.001
+  front_right_wheel_joint: *id001
+  rear_left_wheel_joint: *id001
+  rear_right_wheel_joint: *id001
+command_timeout: 0.15
+cycle: 0.01
+feedback_timeout: 0.2
+host: 127.0.0.1
+io_timeout: 0.03
+map_id: dgbot-traction-synthetic-v1
+mode: synthetic_tcp
+port: 44177
+schema_version: 1
+unit_id: 1

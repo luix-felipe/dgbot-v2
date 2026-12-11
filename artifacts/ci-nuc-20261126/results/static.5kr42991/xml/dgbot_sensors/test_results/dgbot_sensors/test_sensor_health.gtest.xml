@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="26" failures="0" disabled="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987" name="AllTests">
+  <testsuite name="Policy" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="RequiresFiniteBoundedExplicitValues" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="69" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Policy" />
+  </testsuite>
+  <testsuite name="Scan" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="AcceptsGeometryAndRep117WithoutMutatingMissingRays" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="78" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Scan" />
+    <testcase name="RejectsPartialRotationAndNonfiniteMetadata" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="86" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Scan" />
+    <testcase name="RejectsOutOfRangeFiniteValuesAndBadIntensities" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="93" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Scan" />
+  </testsuite>
+  <testsuite name="Imu" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="SupportsUnavailableOrientationWithoutInventingYaw" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="99" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Imu" />
+    <testcase name="RejectsUnknownNonfiniteAndNonPsdRequiredCovariances" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="107" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Imu" />
+  </testsuite>
+  <testsuite name="Image" tests="4" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="HandlesMillimetersEndiannessAndRowPadding" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="115" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Image" />
+    <testcase name="HandlesFloatMetersInBothByteOrders" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="121" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Image" />
+    <testcase name="RejectsTruncationWrongEncodingAndOversizedWork" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="127" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Image" />
+    <testcase name="InvalidDepthDoesNotBecomeFreeSpace" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="134" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Image" />
+  </testsuite>
+  <testsuite name="Stream" tests="7" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="StartsInvalidAndNeedsTwoAdvancingSamples" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="139" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="RepeatedAndRegressedStampNeverRefreshesAcquisition" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="147" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="RejectsStaleFutureAndMalformedClock" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="156" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="LastRayCannotBeAcquiredInFuture" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="165" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="WrongFrameOrInvalidContentDoesNotRefreshValidArrival" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="171" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="DetectsFrozenRosClockAndWallTimeInterruption" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="179" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+    <testcase name="RequiresRateWithinProfileAndCanRecoverOnNewData" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="186" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Stream" />
+  </testsuite>
+  <testsuite name="Calibration" tests="5" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="PersistentOldStampIsNotAStaleMeasurement" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="194" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Calibration" />
+    <testcase name="RejectsUncalibratedProfileAndFrame" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="201" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Calibration" />
+    <testcase name="ChangedIntrinsicsAreLatchedUntilExplicitNewSession" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="207" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Calibration" />
+    <testcase name="InvalidProfileChangesCannotSilentlyRestoreAnOldSession" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="214" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Calibration" />
+    <testcase name="RejectsUnitDeterminantShearAsRotation" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="221" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.Calibration" />
+  </testsuite>
+  <testsuite name="StaticTree" tests="4" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T13:20:09.987">
+    <testcase name="RequiresCompleteTopologyAndAcceptsPersistentStaticData" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="226" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.StaticTree" />
+    <testcase name="RejectsCompetingAuthoritiesEvenForIdenticalValues" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="233" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.StaticTree" />
+    <testcase name="RejectsChangedStaticTransformAndUnknownEdges" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="238" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.StaticTree" />
+    <testcase name="RejectsNonfiniteTransformAndCycles" file="/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_health.cpp" line="246" status="run" result="completed" time="0." timestamp="2026-11-26T13:20:09.987" classname="dgbot_sensors.StaticTree" />
+  </testsuite>
+</testsuites>

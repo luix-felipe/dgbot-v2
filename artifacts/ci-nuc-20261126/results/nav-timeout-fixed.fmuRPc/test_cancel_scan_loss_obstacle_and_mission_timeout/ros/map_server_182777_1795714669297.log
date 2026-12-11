@@ -1,0 +1,25 @@
+[INFO] [1795714669.453154230] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795714669.453303814] [map_server]: Creating
+[INFO] [1795714670.322961547] [map_server]: Configuring
+[INFO] [1795714670.323087913] [map_io]: Loading yaml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.yaml
+[INFO] [1795714670.323569872] [map_io]: resolution: 0.05
+[INFO] [1795714670.323585704] [map_io]: origin[0]: -1.704
+[INFO] [1795714670.323592783] [map_io]: origin[1]: -3.96
+[INFO] [1795714670.323600331] [map_io]: origin[2]: 0
+[INFO] [1795714670.323607076] [map_io]: free_thresh: 0.196
+[INFO] [1795714670.323613132] [map_io]: occupied_thresh: 0.65
+[INFO] [1795714670.323620877] [map_io]: mode: trinary
+[INFO] [1795714670.323628029] [map_io]: negate: 0
+[INFO] [1795714670.323899295] [map_io]: Loading image_file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.pgm
+[INFO] [1795714670.326253295] [map_io]: Read map /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/maps/factory_floor/sim-v001/map.pgm: 274 X 238 map @ 0.05 m/cell
+[INFO] [1795714670.673407705] [map_server]: Activating
+[INFO] [1795714670.673622946] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1795714686.978162532] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795714686.978340841] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1795714686.978409993] [map_server]: Deactivating
+[INFO] [1795714686.978426607] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1795714686.993155274] [map_server]: Cleaning up
+[INFO] [1795714686.993199263] [map_server]: Destroying bond (map_server) to lifecycle manager.

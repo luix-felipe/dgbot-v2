@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "version": "gate-1",
+  "approval": "UNAPPROVED",
+  "profile": "sim",
+  "created_utc": "2026-11-26T15:44:04.848627+00:00",
+  "environment": "factory_floor-sim",
+  "source_commit": "348ab3de1488dcda1296192a4b55433d79618479",
+  "source_dirty": false,
+  "world_sha256": "2f49d06c2d4fa1210f36922d66fc279e4bb476c6955b48cfc1d89652ad3c6a61",
+  "slam_config_sha256": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+  "slam_runtime_contract": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "resolution": 0.05,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "base_footprint",
+    "scan_topic": "/scan/slam",
+    "do_loop_closing": true,
+    "max_laser_range": 25.0,
+    "use_scan_barycenter": false,
+    "debug_logging": true
+  },
+  "scan_filter_config_sha256": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44",
+  "ros_distro": "jazzy",
+  "rmw": "default",
+  "package_versions": {
+    "slam-toolbox": "2.8.5-1noble.20261105.115130",
+    "laser-filters": "2.0.10-5noble.20261105.111804",
+    "nav2-map-server": "1.3.14-1noble.20261105.140934",
+    "robot-localization": "3.8.4-1noble.20261105.105419",
+    "ros-gz-sim": "1.0.25-1noble.20261105.125630"
+  },
+  "grid": {
+    "resolution": 0.05,
+    "origin": [
+      -1.726,
+      -3.979,
+      0
+    ],
+    "width": 275,
+    "height": 240,
+    "frame": "map",
+    "mode": "trinary",
+    "cell_counts": {
+      "free": 55165,
+      "occupied": 1717
+    }
+  },
+  "files": {
+    "map.yaml": "7da1c06843e31e23f88e8055f0ce67997ac12178cd7b3466f032fe8d76aff813",
+    "map.pgm": "ed94292abe882d92670d64f3615aeff70fbbc19256716a16b69f11c47c2f8051",
+    "map.posegraph": "efba1434a0262dc0d6815757f362c63955fbfe9000833bd267a4a30e408c68fc",
+    "map.data": "d8fb3b15fc2deaad467fc043e361091e1d832bae1f621df67b5b0635cf938da8"
+  },
+  "note": "Raster and graph exported sequentially: stop motion before exporting."
+}

@@ -1,0 +1,175 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-RelWithDebInfo-0ea409e295bcb329a283.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						5,
+						6,
+						7,
+						8,
+						9
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-RelWithDebInfo-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"name" : "RelWithDebInfo",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "dgbot_sensors",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						5,
+						6,
+						7,
+						8,
+						9
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_dgbot_sensors_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_dgbot_sensors_egg-RelWithDebInfo-5e9c6de76e5ca68f1d64.json",
+					"name" : "ament_cmake_python_build_dgbot_sensors_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_symlink_dgbot_sensors::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_symlink_dgbot_sensors-RelWithDebInfo-6b5e69994d31ed61790e.json",
+					"name" : "ament_cmake_python_symlink_dgbot_sensors",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "dgbot_sensors_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dgbot_sensors_uninstall-RelWithDebInfo-6170d1b88e6956f75233.json",
+					"name" : "dgbot_sensors_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-RelWithDebInfo-fbc2baf380008a336b4a.json",
+					"name" : "gtest",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-RelWithDebInfo-65d79a83f3c77a6512c0.json",
+					"name" : "gtest_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "rgbd_point_cloud_corrector::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-rgbd_point_cloud_corrector-RelWithDebInfo-2d476f6a37328aafb9c2.json",
+					"name" : "rgbd_point_cloud_corrector",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sensor_health::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sensor_health-RelWithDebInfo-4df9bddbf092c979e364.json",
+					"name" : "sensor_health",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sensors_health_monitor::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sensors_health_monitor-RelWithDebInfo-4c04587d197a1547469c.json",
+					"name" : "sensors_health_monitor",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_sensor_health::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_sensor_health-RelWithDebInfo-0381be81b74e997dd844.json",
+					"name" : "test_sensor_health",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-RelWithDebInfo-3e42b5e295f6c3311967.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors",
+		"source" : "/home/dgbot/dgbot-v2/src/robot/sensors"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

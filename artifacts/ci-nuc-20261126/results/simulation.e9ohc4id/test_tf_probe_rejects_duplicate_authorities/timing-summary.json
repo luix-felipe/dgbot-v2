@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "physical_release": false,
+  "correlation_only": true,
+  "capture_closed": true,
+  "truncated": false,
+  "streams": {
+    "tf_global": {
+      "count": 14662,
+      "repeats": 14661,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 334109432,
+      "max_progress_age_ns": 2445194708,
+      "min_stamp_age_ns": null,
+      "max_stamp_age_ns": null
+    }
+  },
+  "readiness_losses": [],
+  "max_observer_gap_ns": 104967355,
+  "max_clock_progress_age_ns": 0,
+  "dropped_correlation_windows": 0,
+  "analysis_truncated": false,
+  "warnings": [
+    "Observer scheduling/IO and DDS loss can affect measured arrival gaps"
+  ],
+  "source_mode": "sim",
+  "end_reason": "observer_stopped",
+  "records": 14703
+}

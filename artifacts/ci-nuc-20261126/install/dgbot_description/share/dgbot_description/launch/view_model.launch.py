@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/src/robot/description/launch/view_model.launch.py

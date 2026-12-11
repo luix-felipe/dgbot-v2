@@ -1,0 +1,100 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.2852978070000063,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.28930362900018736,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.3086870940001063,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.42231806600011623,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.46946758300009606,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.4750900490003005,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.47847541700002694,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.47880259400017167,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.4987758530000974,
+      "kind": "guard",
+      "reason": "WAITING"
+    },
+    {
+      "wall_s": 0.5015951390000737,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 0.5031375880002997,
+      "kind": "lease",
+      "phase": "CANCELLED",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.5087511620004079,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.5279578050003693,
+      "kind": "service",
+      "name": "mission/cancel",
+      "success": true
+    },
+    {
+      "wall_s": 1.28940370600003,
+      "kind": "goal_accepted",
+      "goal_id": "786dd07328657de43f3d7a656883b898"
+    },
+    {
+      "wall_s": 1.2899683200002983,
+      "kind": "cancel_request",
+      "goal_id": "786dd07328657de43f3d7a656883b898",
+      "accepted": true
+    },
+    {
+      "wall_s": 1.3145765650001522,
+      "kind": "goal_canceled",
+      "goal_id": "786dd07328657de43f3d7a656883b898"
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "185",
+  "goal_requests": 1,
+  "accepted_goals": 1,
+  "rejected_goals": 0,
+  "cancel_requests": 1,
+  "canceled_goals": 1,
+  "completed_goals": 0
+}

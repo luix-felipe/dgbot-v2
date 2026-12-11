@@ -417,8 +417,8 @@ Cada tentativa de instalação confirmada guarda `install.log`, `platform.txt`,
 `exit-code.txt` e, em sucesso, `packages.tsv` no diretório único
 `artifacts/ros2-install/run.XXXXXX/`, relativo ao diretório de execução, ou
 no destino indicado por `--log-dir`. Os atalhos Make do DGBOT usam
-`artifacts/install/run.XXXXXX/`, também ignorado pelo Git. A cópia baixada do pacote
-bootstrap pode estar ali. São dados locais; revise logs antes de compartilhar.
+`artifacts/install/run.XXXXXX/`. A cópia baixada do pacote bootstrap pode estar
+ali. São dados locais. Revise os logs antes de compartilhar.
 Código 0 significa conferência/preparação aprovada, 1 significa pendências no
 check e 2 indica argumentos/plataforma/recusa do instalador. Falhas de comandos
 de instalação preservam o código retornado pelo comando; ele também pode ser

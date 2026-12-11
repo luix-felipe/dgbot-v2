@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/tf_authority_probe" "TARGETS" "tf_authority_probe" "DESTINATION" "lib/dgbot_localization")

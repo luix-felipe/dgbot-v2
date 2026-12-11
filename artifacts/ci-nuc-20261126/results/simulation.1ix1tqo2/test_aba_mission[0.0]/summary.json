@@ -1,0 +1,38 @@
+{
+  "result": "FAIL",
+  "ros_domain_id": "157",
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": []
+}

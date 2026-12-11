@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261126-1347-Experimental"
+	Name="dgbot-NUC11TNHi7"
+	Generator="ctest-3.28.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="13.3.0"
+	OSName="Linux"
+	Hostname="dgbot-NUC11TNHi7"
+	OSRelease="7.0.0-31-generic"
+	OSVersion="#31~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 10 09:38:02 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="140"
+	ProcessorCacheSize="12288"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="8191"
+	TotalPhysicalMemory="31748"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="1368.76"
+	>
+	<Testing>
+		<StartDateTime>Nov 26 09:47 -04</StartDateTime>
+		<StartTestTime>1795700851</StartTestTime>
+		<TestList>
+			<Test>./test_offline_guard</Test>
+			<Test>./test_navigation_config</Test>
+			<Test>./test_offline_autonomy</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_offline_guard</Name>
+			<Path>.</Path>
+			<FullName>./test_offline_guard</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_gtest/test_offline_guard.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_offline_guard" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.0537296</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_gtest/test_offline_guard.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_offline_guard" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_offline_guard --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 19 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 19 tests from OfflineGuard
+[ RUN      ] OfflineGuard.InvalidPolicyFailsBeforeAnyIO
+[       OK ] OfflineGuard.InvalidPolicyFailsBeforeAnyIO (0 ms)
+[ RUN      ] OfflineGuard.StartsDisarmedAndCannotEnableWithoutInputs
+[       OK ] OfflineGuard.StartsDisarmedAndCannotEnableWithoutInputs (0 ms)
+[ RUN      ] OfflineGuard.HealthyDataNeverAutoEnables
+[       OK ] OfflineGuard.HealthyDataNeverAutoEnables (0 ms)
+[ RUN      ] OfflineGuard.IdleAndWaitingAlwaysProduceZero
+[       OK ] OfflineGuard.IdleAndWaitingAlwaysProduceZero (0 ms)
+[ RUN      ] OfflineGuard.PreservesFreshIntentStampAndLateralVelocity
+[       OK ] OfflineGuard.PreservesFreshIntentStampAndLateralVelocity (0 ms)
+[ RUN      ] OfflineGuard.CoupledPlanarNormRejectsOversizedDiagonal
+[       OK ] OfflineGuard.CoupledPlanarNormRejectsOversizedDiagonal (0 ms)
+[ RUN      ] OfflineGuard.RejectsNanAndWrongFrame
+[       OK ] OfflineGuard.RejectsNanAndWrongFrame (0 ms)
+[ RUN      ] OfflineGuard.OldIntentCannotCrossArmOrGoalBoundary
+[       OK ] OfflineGuard.OldIntentCannotCrossArmOrGoalBoundary (0 ms)
+[ RUN      ] OfflineGuard.MissingNewIntentExpiresAfterGoalAcceptance
+[       OK ] OfflineGuard.MissingNewIntentExpiresAfterGoalAcceptance (0 ms)
+[ RUN      ] OfflineGuard.ExpiredIntentCannotBeRestampedByGuard
+[       OK ] OfflineGuard.ExpiredIntentCannotBeRestampedByGuard (0 ms)
+[ RUN      ] OfflineGuard.ClientDeathStopsEvenWithFreshNavIntentAndEvidence
+[       OK ] OfflineGuard.ClientDeathStopsEvenWithFreshNavIntentAndEvidence (0 ms)
+[ RUN      ] OfflineGuard.RepeatedLeaseSequenceCannotRefreshLiveness
+[       OK ] OfflineGuard.RepeatedLeaseSequenceCannotRefreshLiveness (0 ms)
+[ RUN      ] OfflineGuard.RepeatedAcquisitionFaultsImmediately
+[       OK ] OfflineGuard.RepeatedAcquisitionFaultsImmediately (0 ms)
+[ RUN      ] OfflineGuard.PublisherChangeCannotBeResetIntoHealthyState
+[       OK ] OfflineGuard.PublisherChangeCannotBeResetIntoHealthyState (0 ms)
+[ RUN      ] OfflineGuard.LostEvidenceDoesNotAutoResumeWhenCallbacksReturn
+[       OK ] OfflineGuard.LostEvidenceDoesNotAutoResumeWhenCallbacksReturn (0 ms)
+[ RUN      ] OfflineGuard.CompleteAndCancelDisarmWithoutInventingPhysicalStop
+[       OK ] OfflineGuard.CompleteAndCancelDisarmWithoutInventingPhysicalStop (0 ms)
+[ RUN      ] OfflineGuard.InvalidUuidOrUnexpectedGoalSwitchIsRejected
+[       OK ] OfflineGuard.InvalidUuidOrUnexpectedGoalSwitchIsRejected (0 ms)
+[ RUN      ] OfflineGuard.DisableAndEnableCannotReplayAnActiveGoal
+[       OK ] OfflineGuard.DisableAndEnableCannotReplayAnActiveGoal (0 ms)
+[ RUN      ] OfflineGuard.NewGoalClearsPreviousIntent
+[       OK ] OfflineGuard.NewGoalClearsPreviousIntent (0 ms)
+[----------] 19 tests from OfflineGuard (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 19 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_navigation_config</Name>
+			<Path>.</Path>
+			<FullName>./test_navigation_config</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_navigation_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml" "--junit-prefix=dgbot_navigation"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.628039</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_navigation_config.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml" "--junit-prefix=dgbot_navigation"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_navigation_config.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml --junit-prefix=dgbot_navigation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_navigation_config/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 11 items
+
+../../../../src/autonomy/navigation/test/test_navigation_config.py ..... [ 45%]
+......                                                                   [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml -
+============================== 11 passed in 0.24s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_navigation_config.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="passed">
+			<Name>test_offline_autonomy</Name>
+			<Path>.</Path>
+			<FullName>./test_offline_autonomy</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_offline_autonomy.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml" "--junit-prefix=dgbot_navigation"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.444267</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_offline_autonomy.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml" "--junit-prefix=dgbot_navigation"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/test/test_offline_autonomy.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml --junit-prefix=dgbot_navigation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_offline_autonomy/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 25 items
+
+../../../../src/autonomy/navigation/test/test_offline_autonomy.py ...... [ 24%]
+...................                                                      [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml -
+============================== 25 passed in 0.07s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_autonomy.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 26 09:47 -04</EndDateTime>
+		<EndTestTime>1795700852</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

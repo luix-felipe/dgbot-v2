@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/src/robot/sensors/launch/factory_sim.launch.py

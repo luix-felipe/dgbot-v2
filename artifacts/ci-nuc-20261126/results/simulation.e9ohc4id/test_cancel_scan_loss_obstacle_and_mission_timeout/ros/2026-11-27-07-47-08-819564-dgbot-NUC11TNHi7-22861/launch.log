@@ -1,0 +1,65 @@
+1795780028.8203013 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.e9ohc4id/test_cancel_scan_loss_obstacle_and_mission_timeout/ros/2026-11-27-07-47-08-819564-dgbot-NUC11TNHi7-22861
+1795780028.8204100 [INFO] [launch]: Default logging verbosity is set to INFO
+1795780028.8966582 [INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+1795780029.1528656 [INFO] [gazebo-1]: process started with pid [22866]
+1795780029.1531227 [INFO] [robot_state_publisher-2]: process started with pid [22867]
+1795780029.1532259 [INFO] [create-3]: process started with pid [22868]
+1795780029.1533041 [INFO] [parameter_bridge-4]: process started with pid [22869]
+1795780029.1655269 [INFO] [spawner-5]: process started with pid [22870]
+1795780029.1657805 [INFO] [spawner-6]: process started with pid [22871]
+1795780029.1658757 [INFO] [parameter_bridge-7]: process started with pid [22872]
+1795780029.1659584 [INFO] [rgbd_point_cloud_corrector-8]: process started with pid [22873]
+1795780029.1660345 [INFO] [parameter_bridge-9]: process started with pid [22874]
+1795780029.1661108 [INFO] [ekf_node-10]: process started with pid [22875]
+1795780029.1661804 [INFO] [localization_health_monitor-11]: process started with pid [22880]
+1795780029.1662505 [INFO] [command_safety-12]: process started with pid [22881]
+1795780029.1663215 [INFO] [scan_to_scan_filter_chain-13]: process started with pid [22882]
+1795780029.1664038 [INFO] [map_server-14]: process started with pid [22887]
+1795780029.1664724 [INFO] [amcl-15]: process started with pid [22888]
+1795780029.1665337 [INFO] [controller_server-16]: process started with pid [22896]
+1795780029.1665988 [INFO] [planner_server-17]: process started with pid [22897]
+1795780029.1666632 [INFO] [behavior_server-18]: process started with pid [22900]
+1795780029.1667268 [INFO] [bt_navigator-19]: process started with pid [22905]
+1795780029.1667914 [INFO] [waypoint_follower-20]: process started with pid [22908]
+1795780029.1668530 [INFO] [velocity_smoother-21]: process started with pid [22916]
+1795780029.1669157 [INFO] [collision_monitor-22]: process started with pid [22917]
+1795780029.1669757 [INFO] [lifecycle_manager-23]: process started with pid [22923]
+1795780029.1670392 [INFO] [sim_command_gate-24]: process started with pid [22924]
+1795780030.4938531 [INFO] [create-3]: process has finished cleanly [pid 22868]
+1795780034.5797486 [INFO] [spawner-6]: process has finished cleanly [pid 22871]
+1795780035.9616258 [INFO] [spawner-5]: process has finished cleanly [pid 22870]
+1795780053.7961781 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795780053.9777517 [INFO] [rgbd_point_cloud_corrector-8]: process has finished cleanly [pid 22873]
+1795780053.9891300 [INFO] [sim_command_gate-24]: sending signal 'SIGINT' to process[sim_command_gate-24]
+1795780053.9911311 [INFO] [lifecycle_manager-23]: sending signal 'SIGINT' to process[lifecycle_manager-23]
+1795780053.9927354 [INFO] [parameter_bridge-9]: process has finished cleanly [pid 22874]
+1795780053.9931118 [INFO] [collision_monitor-22]: sending signal 'SIGINT' to process[collision_monitor-22]
+1795780053.9947228 [ERROR] [sim_command_gate-24]: process has died [pid 22924, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/dgbot_navigation/sim_command_gate --ros-args --params-file /tmp/launch_params_bm6w1_6d'].
+1795780053.9954245 [INFO] [velocity_smoother-21]: sending signal 'SIGINT' to process[velocity_smoother-21]
+1795780053.9976745 [ERROR] [lifecycle_manager-23]: process has died [pid 22923, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_navigation --params-file /tmp/launch_params_bmpzrdt3'].
+1795780053.9985406 [INFO] [waypoint_follower-20]: sending signal 'SIGINT' to process[waypoint_follower-20]
+1795780054.0009916 [ERROR] [collision_monitor-22]: process has died [pid 22917, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_collision_monitor/collision_monitor --ros-args -r __node:=collision_monitor --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_1kjth_po -r /scan/slam:=/scan/navigation'].
+1795780054.0011685 [ERROR] [velocity_smoother-21]: process has died [pid 22916, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_velocity_smoother/velocity_smoother --ros-args -r __node:=velocity_smoother --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_qcdsmmp8 -r /scan/slam:=/scan/navigation -r cmd_vel:=/cmd_vel/nav_raw -r cmd_vel_smoothed:=/cmd_vel/nav_smoothed'].
+1795780054.0021763 [INFO] [bt_navigator-19]: sending signal 'SIGINT' to process[bt_navigator-19]
+1795780054.0037494 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 22867]
+1795780054.0039370 [INFO] [parameter_bridge-4]: process has finished cleanly [pid 22869]
+1795780054.0039983 [ERROR] [waypoint_follower-20]: process has died [pid 22908, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_waypoint_follower/waypoint_follower --ros-args -r __node:=waypoint_follower --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_e4gcvbr2 -r /scan/slam:=/scan/navigation'].
+1795780054.0045140 [INFO] [behavior_server-18]: sending signal 'SIGINT' to process[behavior_server-18]
+1795780054.0057893 [INFO] [parameter_bridge-7]: process has finished cleanly [pid 22872]
+1795780054.0065546 [INFO] [planner_server-17]: sending signal 'SIGINT' to process[planner_server-17]
+1795780054.0078049 [INFO] [map_server-14]: process has finished cleanly [pid 22887]
+1795780054.0079854 [ERROR] [bt_navigator-19]: process has died [pid 22905, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args -r __node:=bt_navigator --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_5z1svi_o -r /scan/slam:=/scan/navigation'].
+1795780054.0086162 [INFO] [controller_server-16]: sending signal 'SIGINT' to process[controller_server-16]
+1795780054.0099587 [ERROR] [behavior_server-18]: process has died [pid 22900, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_behaviors/behavior_server --ros-args -r __node:=behavior_server --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_a7cv5p7f -r /scan/slam:=/scan/navigation -r cmd_vel:=/cmd_vel/nav_raw'].
+1795780054.0108247 [INFO] [amcl-15]: sending signal 'SIGINT' to process[amcl-15]
+1795780054.0119352 [INFO] [command_safety-12]: process has finished cleanly [pid 22881]
+1795780054.0120053 [ERROR] [planner_server-17]: process has died [pid 22897, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_planner/planner_server --ros-args -r __node:=planner_server --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_q8d95ckh -r /scan/slam:=/scan/navigation'].
+1795780054.0148807 [INFO] [amcl-15]: process has finished cleanly [pid 22888]
+1795780054.0162327 [INFO] [scan_to_scan_filter_chain-13]: sending signal 'SIGINT' to process[scan_to_scan_filter_chain-13]
+1795780054.0172739 [ERROR] [controller_server-16]: process has died [pid 22896, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_controller/controller_server --ros-args -r __node:=controller_server --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/share/dgbot_navigation/config/nav2_sim.yaml --params-file /tmp/launch_params_u2270nju -r /scan/slam:=/scan/navigation -r cmd_vel:=/cmd_vel/nav_raw'].
+1795780054.0173967 [INFO] [localization_health_monitor-11]: process has finished cleanly [pid 22880]
+1795780054.0210676 [ERROR] [scan_to_scan_filter_chain-13]: process has died [pid 22882, exit code -2, cmd '/opt/ros/jazzy/lib/laser_filters/scan_to_scan_filter_chain --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/slam_scan_filter.yaml -r scan:=/scan -r scan_filtered:=/scan/slam'].
+1795780054.0225534 [INFO] [ekf_node-10]: sending signal 'SIGINT' to process[ekf_node-10]
+1795780054.0265863 [INFO] [ekf_node-10]: process has finished cleanly [pid 22875]
+1795780054.0316257 [INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+1795780054.1436393 [INFO] [gazebo-1]: process has finished cleanly [pid 22866]

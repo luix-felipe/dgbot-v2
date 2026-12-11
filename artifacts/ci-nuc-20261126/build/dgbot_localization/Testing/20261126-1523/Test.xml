@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261126-1523-Experimental"
+	Name="dgbot-NUC11TNHi7"
+	Generator="ctest-3.28.3"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="13.3.0"
+	OSName="Linux"
+	Hostname="dgbot-NUC11TNHi7"
+	OSRelease="7.0.0-31-generic"
+	OSVersion="#31~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 10 09:38:02 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="140"
+	ProcessorCacheSize="12288"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="8191"
+	TotalPhysicalMemory="31748"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="4100.04"
+	>
+	<Testing>
+		<StartDateTime>Nov 26 11:23 -04</StartDateTime>
+		<StartTestTime>1795706632</StartTestTime>
+		<TestList>
+			<Test>./test_localization_runtime</Test>
+			<Test>./test_mapping_runtime</Test>
+		</TestList>
+		<Test Status="failed">
+			<Name>test_localization_runtime</Name>
+			<Path>.</Path>
+			<FullName>./test_localization_runtime</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="text/string" name="Exit Code">
+					<Value>Failed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Exit Value">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>122.882</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 2 items
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py F [ 50%]
+F                                                                        [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_sprint7_trajectories ___________________________
+
+rig = &lt;test_localization_runtime.Rig object at 0x7d6a1b0e0470&gt;
+
+    def test_sprint7_trajectories(rig):
+        probe = rig.probe
+        report = rig.report
+&gt;       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_localization_runtime.Probe object at 0x7d6a19802480&gt;
+predicate = &lt;function test_sprint7_trajectories.&lt;locals&gt;.&lt;lambda&gt; at 0x7d6a1813bec0&gt;
+timeout = 60
+
+    def wait(self, predicate, timeout=10.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+_______________________ test_sprint7_faults_and_restart ________________________
+
+rig = &lt;test_localization_runtime.Rig object at 0x7d6a1b0e0470&gt;
+
+    def test_sprint7_faults_and_restart(rig):
+        # Do not let a failed dynamics gate conceal independent fault coverage.
+        probe = rig.probe
+        report = rig.report
+&gt;       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_localization_runtime.Probe object at 0x7d6a19802480&gt;
+predicate = &lt;function test_sprint7_faults_and_restart.&lt;locals&gt;.&lt;lambda&gt; at 0x7d6a18128ea0&gt;
+timeout = 60
+
+    def wait(self, predicate, timeout=10.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+Artifacts: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_trajectories
+FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_faults_and_restart
+======================== 2 failed in 122.38s (0:02:02) =========================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<Test Status="failed">
+			<Name>test_mapping_runtime</Name>
+			<Path>.</Path>
+			<FullName>./test_mapping_runtime</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--junit-prefix=dgbot_localization"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="text/string" name="Exit Code">
+					<Value>Failed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Exit Value">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>217.346</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--junit-prefix=dgbot_localization"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml --junit-prefix=dgbot_localization
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 3 items
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py F [ 33%]
+FF                                                                       [100%]
+
+=================================== FAILURES ===================================
+__________________ test_mapping_closed_route_export_reload[1] __________________
+
+rig = &lt;test_mapping_runtime.Rig object at 0x6ffecb759ac0&gt;, repetition = 1
+
+    @pytest.mark.parametrize('repetition', [1, 2])
+    def test_mapping_closed_route_export_reload(rig, repetition):
+        probe = rig.probe
+        authority = rig.start('tf_authority', [
+            'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+        ])
+        simulation = rig.start('mapping', [
+            'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+            'headless:=true', 'gui:=false', 'launch_rviz:=false',
+            'allow_test_source:=true',
+            'y:=2.0',
+        ])
+&gt;       probe.wait(probe.ready, 90)
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_mapping_runtime.Probe object at 0x6ffecb7f7350&gt;
+predicate = &lt;bound method Probe.ready of &lt;test_mapping_runtime.Probe object at 0x6ffecb7f7350&gt;&gt;
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError(
+            f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+            f'healthy={self.healthy}, TF={self.transform() is not None}, '
+            f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+__________________ test_mapping_closed_route_export_reload[2] __________________
+
+rig = &lt;test_mapping_runtime.Rig object at 0x6ffecb350c80&gt;, repetition = 2
+
+    @pytest.mark.parametrize('repetition', [1, 2])
+    def test_mapping_closed_route_export_reload(rig, repetition):
+        probe = rig.probe
+        authority = rig.start('tf_authority', [
+            'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+        ])
+        simulation = rig.start('mapping', [
+            'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+            'headless:=true', 'gui:=false', 'launch_rviz:=false',
+            'allow_test_source:=true',
+            'y:=2.0',
+        ])
+&gt;       probe.wait(probe.ready, 90)
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_mapping_runtime.Probe object at 0x6ffecb7b0a40&gt;
+predicate = &lt;bound method Probe.ready of &lt;test_mapping_runtime.Probe object at 0x6ffecb7b0a40&gt;&gt;
+timeout = 90
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError(
+            f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+            f'healthy={self.healthy}, TF={self.transform() is not None}, '
+            f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+_________________ test_tf_probe_rejects_duplicate_authorities __________________
+
+rig = &lt;test_mapping_runtime.Rig object at 0x6ffecb3531a0&gt;
+
+    def test_tf_probe_rejects_duplicate_authorities(rig):
+        observer = rig.start('tf_duplicate', [
+            'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+        ])
+        publishers = [rig.probe.create_publisher(TFMessage, '/tf', 10) for _ in range(2)]
+        rig.probe.wait(lambda: all(pub.get_subscription_count() &gt;= 2 for pub in publishers))
+        transform = TransformStamped()
+        transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
+        transform.transform.rotation.w = 1.0
+        for publisher in publishers:
+            publisher.publish(TFMessage(transforms=[transform]))
+&gt;       rig.probe.wait(lambda: observer.poll() is not None)
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_mapping_runtime.Probe object at 0x6ffed07b6450&gt;
+predicate = &lt;function test_tf_probe_rejects_duplicate_authorities.&lt;locals&gt;.&lt;lambda&gt; at 0x6ffecb3428e0&gt;
+timeout = 30
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError(
+            f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+            f'healthy={self.healthy}, TF={self.transform() is not None}, '
+            f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[1]
+FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[2]
+FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_tf_probe_rejects_duplicate_authorities
+======================== 3 failed in 216.86s (0:03:36) =========================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>pytest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 26 11:29 -04</EndDateTime>
+		<EndTestTime>1795706973</EndTestTime>
+		<ElapsedMinutes>5</ElapsedMinutes>
+	</Testing>
+</Site>

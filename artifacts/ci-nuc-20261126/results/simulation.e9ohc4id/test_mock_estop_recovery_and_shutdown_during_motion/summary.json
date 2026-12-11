@@ -1,0 +1,120 @@
+{
+  "result": "PASS",
+  "estop_inhibited": true,
+  "explicit_rearm_required": true,
+  "shutdown_during_motion": true,
+  "diagnostic_history": [
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "starting",
+      "reason": "robot_description_authority",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "starting",
+      "reason": "joint_states",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "starting",
+      "reason": "joint_states",
+      "drive_state": "active",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "arming",
+      "reason": "joint_states",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "ready",
+      "reason": "all_required_components_ready",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "inhibited",
+      "reason": "safety:estop_input_active",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "inhibited",
+      "reason": "safety:estop_latched",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "arming",
+      "reason": "safety:estop_latched",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "ready",
+      "reason": "all_required_components_ready",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "stopping",
+      "reason": "disable_navigation_and_safety",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "stopping",
+      "reason": "waiting_for_zero_wheels_and_odom",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "stopping",
+      "reason": "deactivating_drive",
+      "drive_state": "active",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "stopping",
+      "reason": "deactivating_broadcaster",
+      "drive_state": "inactive",
+      "broadcaster_state": "active"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "stopped",
+      "reason": "controllers_inactive_processes_may_exit",
+      "drive_state": "inactive",
+      "broadcaster_state": "inactive"
+    }
+  ]
+}

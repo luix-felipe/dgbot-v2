@@ -1,0 +1,160 @@
+{
+  "result": "FAIL",
+  "ros_domain_id": "62",
+  "lifecycle_active": [
+    "map_server",
+    "amcl",
+    "controller_server",
+    "planner_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor"
+  ],
+  "obstacle_world_request": [
+    3.4778851642377138,
+    1.9339990130823586,
+    0.5
+  ],
+  "scan_nearest": [
+    [
+      0.21958166360855103,
+      0.2073909416794777
+    ],
+    [
+      0.22447469830513,
+      0.21891265362501144
+    ],
+    [
+      0.22450734674930573,
+      0.36293405294418335
+    ],
+    [
+      0.22546079754829407,
+      0.28804292529821396
+    ],
+    [
+      0.22718371450901031,
+      0.3226080611348152
+    ],
+    [
+      0.22983860969543457,
+      0.3571731969714165
+    ],
+    [
+      0.2306574285030365,
+      0.4205426126718521
+    ],
+    [
+      0.23182812333106995,
+      0.33412977308034897
+    ],
+    [
+      0.2330857664346695,
+      0.14402152597904205
+    ],
+    [
+      0.23319602012634277,
+      0.16706494987010956
+    ],
+    [
+      0.23328366875648499,
+      0.518477164208889
+    ],
+    [
+      0.23382893204689026,
+      0.22467350959777832
+    ],
+    [
+      0.23383989930152893,
+      0.5933682918548584
+    ],
+    [
+      0.23414018750190735,
+      0.27076035737991333
+    ],
+    [
+      0.23428405821323395,
+      0.33989062905311584
+    ],
+    [
+      0.23437154293060303,
+      0.4032600447535515
+    ],
+    [
+      0.23505671322345734,
+      0.380216620862484
+    ],
+    [
+      0.2352907955646515,
+      0.4666294604539871
+    ],
+    [
+      0.2353905439376831,
+      0.3686949089169502
+    ],
+    [
+      0.23574605584144592,
+      0.4896728843450546
+    ]
+  ],
+  "robot_world": [
+    4.0536891384074885,
+    1.9139942950869766,
+    0.0,
+    2.886709402624044
+  ],
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "no_fresh_source",
+      "level": 1,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": [
+    {
+      "wall_s": 0.5691839669998444,
+      "sim_s": 0.001,
+      "system_ready": false
+    }
+  ]
+}

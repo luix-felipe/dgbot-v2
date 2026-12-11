@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "physical_release": false,
+  "correlation_only": true,
+  "capture_closed": true,
+  "truncated": false,
+  "streams": {
+    "imu": {
+      "count": 13,
+      "repeats": 12,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 27094062,
+      "max_progress_age_ns": 312058470,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    },
+    "clock": {
+      "count": 15,
+      "repeats": 12,
+      "regressions": 1,
+      "invalid": 1,
+      "max_arrival_gap_ns": 27633309,
+      "max_progress_age_ns": 367127307,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    }
+  },
+  "readiness_losses": [
+    {
+      "stream": "localization_healthy",
+      "arrival_steady_ns": 3928698647499,
+      "clock_ns": 100000000000,
+      "clock_epoch": 0,
+      "window_complete": true,
+      "diagnostic_context_truncated": false,
+      "nearby_diagnostics": [
+        {
+          "sequence": 48,
+          "event": "diagnostic",
+          "stream": "diagnostics",
+          "stamp_ns": 100000000000,
+          "component": "dgbot_localization/imu",
+          "level": 2,
+          "reason": "synthetic_acquisition_not_advancing",
+          "values": [
+            {
+              "key": "decision_sequence",
+              "value": "42"
+            },
+            {
+              "key": "accepted_stamp_ns",
+              "value": "100000000000"
+            }
+          ],
+          "values_omitted": 0,
+          "text_truncated": false,
+          "arrival_steady_ns": 3928700190985,
+          "arrival_system_ns": 1795701282937460351,
+          "clock_ns": 100000000000,
+          "clock_epoch": 0
+        }
+      ]
+    }
+  ],
+  "max_observer_gap_ns": 104888382,
+  "max_clock_progress_age_ns": 913506706,
+  "dropped_correlation_windows": 0,
+  "analysis_truncated": false,
+  "warnings": [
+    "Observer scheduling/IO and DDS loss can affect measured arrival gaps"
+  ],
+  "source_mode": "fixture",
+  "end_reason": "observer_stopped",
+  "records": 56
+}

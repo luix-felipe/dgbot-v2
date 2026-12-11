@@ -1,0 +1,22 @@
+1795787602.3670554 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock-focus-verified.6oQNQf/test_robot_profile_refuses_unlocked_commissioning_node[plc_monitor]/ros/2026-11-27-09-53-22-366230-dgbot-NUC11TNHi7-74405
+1795787602.3671622 [INFO] [launch]: Default logging verbosity is set to INFO
+1795787605.7115521 [INFO] [launch.user]: DGBOT bringup: mode=base, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+1795787605.9608724 [INFO] [system_supervisor-1]: process started with pid [74452]
+1795787605.9610684 [INFO] [command_safety-2]: process started with pid [74453]
+1795787605.9611561 [INFO] [robot_state_publisher-3]: process started with pid [74454]
+1795787605.9612272 [INFO] [ros2_control_node-4]: process started with pid [74455]
+1795787605.9612858 [INFO] [spawner-5]: process started with pid [74456]
+1795787605.9613445 [INFO] [spawner-6]: process started with pid [74457]
+1795787606.0270376 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795787606.0313549 [INFO] [spawner-6]: sending signal 'SIGINT' to process[spawner-6]
+1795787606.0327241 [INFO] [spawner-5]: sending signal 'SIGINT' to process[spawner-5]
+1795787606.0339909 [INFO] [ros2_control_node-4]: sending signal 'SIGINT' to process[ros2_control_node-4]
+1795787606.0346625 [ERROR] [spawner-6]: process has died [pid 74457, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner mecanum_drive_controller --controller-manager /controller_manager --controller-manager-timeout 30.0 --controller-ros-args --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true --ros-args'].
+1795787606.0351665 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795787606.0354772 [ERROR] [spawner-5]: process has died [pid 74456, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 30.0 --ros-args'].
+1795787606.0358315 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795787606.0363171 [INFO] [system_supervisor-1]: sending signal 'SIGINT' to process[system_supervisor-1]
+1795787606.0369186 [ERROR] [ros2_control_node-4]: process has died [pid 74455, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/ros2_control_node --ros-args -r __node:=controller_manager --params-file /tmp/launch_params_jsg9r1wx --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml'].
+1795787606.0374744 [ERROR] [command_safety-2]: process has died [pid 74453, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/lib/dgbot_safety/command_safety --ros-args -r __node:=command_safety --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/share/dgbot_safety/config/safety.yaml --params-file /tmp/launch_params_ysjglpjm'].
+1795787606.0377510 [ERROR] [robot_state_publisher-3]: process has died [pid 74454, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_g2z1aezl'].
+1795787606.1428175 [INFO] [system_supervisor-1]: process has finished cleanly [pid 74452]

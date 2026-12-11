@@ -1,0 +1,37 @@
+Start testing: Nov 27 10:10 -04
+----------------------------------------------------------
+3/7 Testing: test_sensors_runtime
+3/7 Test: test_sensors_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensors_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/validation/test_sensors_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensors_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml" "--junit-prefix=dgbot_sensors"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+"test_sensors_runtime" start time: Nov 27 10:10 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/validation/test_sensors_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensors_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml --junit-prefix=dgbot_sensors
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensors_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 8 items
+
+../../../../src/robot/sensors/validation/test_sensors_runtime.py ....... [ 87%]
+.                                                                        [100%]
+
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml -
+============================== 8 passed in 40.08s ==============================
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensors_runtime.xunit.xml'
+<end of output>
+Test time =  40.55 sec
+----------------------------------------------------------
+Test Passed.
+"test_sensors_runtime" end time: Nov 27 10:10 -04
+"test_sensors_runtime" time elapsed: 00:00:40
+----------------------------------------------------------
+
+End testing: Nov 27 10:10 -04
+
+pytest =  40.55 sec*proc
+

@@ -1,0 +1,463 @@
+[0.016s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(localization|mapping|navigation|bringup)_runtime$
+[0.021s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.021s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.021s]    Site: dgbot-NUC11TNHi7
+[0.021s]    Build name: (empty)
+[0.021s]  Add coverage exclude regular expressions.
+[0.021s] Create new tag: 20261126-1523 - Experimental
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/CTestConfiguration.ini
+[0.022s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.022s] Constructing a list of tests
+[0.022s] Done constructing a list of tests
+[0.022s] Updating test list for fixtures
+[0.022s] Added 0 tests to meet fixture requirements
+[0.022s] Checking test dependency graph...
+[0.023s] Checking test dependency graph end
+[0.023s] test 12
+[0.023s]     Start 12: test_localization_runtime
+[0.023s] 
+[0.023s] 12: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml" "--junit-prefix=dgbot_localization"
+[0.023s] 12: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[0.023s] 12: Test timeout computed to be: 420
+[0.066s] 12: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[0.066s] 12:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml --junit-prefix=dgbot_localization
+[0.325s] 12: ============================= test session starts ==============================
+[0.325s] 12: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[0.330s] 12: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache
+[0.330s] 12: rootdir: /home/dgbot/dgbot-v2
+[0.330s] 12: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[0.680s] 12: collected 2 items
+[0.681s] 12: 
+[62.326s] 12: ../../../../src/autonomy/localization/validation/test_localization_runtime.py F [ 50%]
+[122.704s] 12: F                                                                        [100%]
+[122.704s] 12: 
+[122.704s] 12: =================================== FAILURES ===================================
+[122.704s] 12: __________________________ test_sprint7_trajectories ___________________________
+[122.704s] 12: 
+[122.705s] 12: rig = <test_localization_runtime.Rig object at 0x7d6a1b0e0470>
+[122.705s] 12: 
+[122.705s] 12:     def test_sprint7_trajectories(rig):
+[122.705s] 12:         probe = rig.probe
+[122.705s] 12:         report = rig.report
+[122.705s] 12: >       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+[122.705s] 12: 
+[122.705s] 12: ../../../../src/autonomy/localization/validation/test_localization_runtime.py:301: 
+[122.705s] 12: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[122.705s] 12: 
+[122.705s] 12: self = <test_localization_runtime.Probe object at 0x7d6a19802480>
+[122.705s] 12: predicate = <function test_sprint7_trajectories.<locals>.<lambda> at 0x7d6a1813bec0>
+[122.705s] 12: timeout = 60
+[122.705s] 12: 
+[122.705s] 12:     def wait(self, predicate, timeout=10.0):
+[122.705s] 12:         deadline = time.monotonic() + timeout
+[122.705s] 12:         while time.monotonic() < deadline:
+[122.705s] 12:             rclpy.spin_once(self, timeout_sec=0.01)
+[122.705s] 12:             if predicate():
+[122.705s] 12:                 return
+[122.706s] 12: >       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+[122.706s] 12: E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+[122.706s] 12: 
+[122.706s] 12: ../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+[122.706s] 12: _______________________ test_sprint7_faults_and_restart ________________________
+[122.706s] 12: 
+[122.706s] 12: rig = <test_localization_runtime.Rig object at 0x7d6a1b0e0470>
+[122.706s] 12: 
+[122.706s] 12:     def test_sprint7_faults_and_restart(rig):
+[122.706s] 12:         # Do not let a failed dynamics gate conceal independent fault coverage.
+[122.706s] 12:         probe = rig.probe
+[122.706s] 12:         report = rig.report
+[122.706s] 12: >       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+[122.706s] 12: 
+[122.706s] 12: ../../../../src/autonomy/localization/validation/test_localization_runtime.py:418: 
+[122.706s] 12: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[122.706s] 12: 
+[122.706s] 12: self = <test_localization_runtime.Probe object at 0x7d6a19802480>
+[122.706s] 12: predicate = <function test_sprint7_faults_and_restart.<locals>.<lambda> at 0x7d6a18128ea0>
+[122.707s] 12: timeout = 60
+[122.707s] 12: 
+[122.707s] 12:     def wait(self, predicate, timeout=10.0):
+[122.707s] 12:         deadline = time.monotonic() + timeout
+[122.707s] 12:         while time.monotonic() < deadline:
+[122.707s] 12:             rclpy.spin_once(self, timeout_sec=0.01)
+[122.707s] 12:             if predicate():
+[122.707s] 12:                 return
+[122.707s] 12: >       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+[122.707s] 12: E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+[122.707s] 12: 
+[122.707s] 12: ../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+[122.707s] 12: --------------------------- Captured stdout teardown ---------------------------
+[122.707s] 12: Artifacts: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2
+[122.707s] 12: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml -
+[122.707s] 12: =========================== short test summary info ============================
+[122.707s] 12: FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_trajectories
+[122.708s] 12: FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_faults_and_restart
+[122.708s] 12: ======================== 2 failed in 122.38s (0:02:02) =========================
+[122.892s] 12: -- run_test.py: return code 1
+[122.892s] 12: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml'
+[122.905s] 1/2 Test #12: test_localization_runtime ........***Failed  122.88 sec
+[122.905s] -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[122.905s]  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_localization_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml --junit-prefix=dgbot_localization
+[122.905s] ============================= test session starts ==============================
+[122.905s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[122.905s] cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_localization_runtime/.cache
+[122.905s] rootdir: /home/dgbot/dgbot-v2
+[122.905s] plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[122.905s] collected 2 items
+[122.905s] 
+[122.905s] ../../../../src/autonomy/localization/validation/test_localization_runtime.py F [ 50%]
+[122.905s] F                                                                        [100%]
+[122.905s] 
+[122.905s] =================================== FAILURES ===================================
+[122.906s] __________________________ test_sprint7_trajectories ___________________________
+[122.906s] 
+[122.906s] rig = <test_localization_runtime.Rig object at 0x7d6a1b0e0470>
+[122.906s] 
+[122.906s]     def test_sprint7_trajectories(rig):
+[122.906s]         probe = rig.probe
+[122.906s]         report = rig.report
+[122.906s] >       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+[122.906s] 
+[122.906s] ../../../../src/autonomy/localization/validation/test_localization_runtime.py:301: 
+[122.906s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[122.906s] 
+[122.906s] self = <test_localization_runtime.Probe object at 0x7d6a19802480>
+[122.906s] predicate = <function test_sprint7_trajectories.<locals>.<lambda> at 0x7d6a1813bec0>
+[122.906s] timeout = 60
+[122.906s] 
+[122.906s]     def wait(self, predicate, timeout=10.0):
+[122.906s]         deadline = time.monotonic() + timeout
+[122.906s]         while time.monotonic() < deadline:
+[122.906s]             rclpy.spin_once(self, timeout_sec=0.01)
+[122.907s]             if predicate():
+[122.907s]                 return
+[122.907s] >       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+[122.907s] E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+[122.907s] 
+[122.907s] ../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+[122.907s] _______________________ test_sprint7_faults_and_restart ________________________
+[122.907s] 
+[122.907s] rig = <test_localization_runtime.Rig object at 0x7d6a1b0e0470>
+[122.907s] 
+[122.907s]     def test_sprint7_faults_and_restart(rig):
+[122.907s]         # Do not let a failed dynamics gate conceal independent fault coverage.
+[122.907s]         probe = rig.probe
+[122.907s]         report = rig.report
+[122.907s] >       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+[122.907s] 
+[122.907s] ../../../../src/autonomy/localization/validation/test_localization_runtime.py:418: 
+[122.907s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[122.907s] 
+[122.907s] self = <test_localization_runtime.Probe object at 0x7d6a19802480>
+[122.907s] predicate = <function test_sprint7_faults_and_restart.<locals>.<lambda> at 0x7d6a18128ea0>
+[122.908s] timeout = 60
+[122.908s] 
+[122.908s]     def wait(self, predicate, timeout=10.0):
+[122.908s]         deadline = time.monotonic() + timeout
+[122.908s]         while time.monotonic() < deadline:
+[122.908s]             rclpy.spin_once(self, timeout_sec=0.01)
+[122.908s]             if predicate():
+[122.908s]                 return
+[122.908s] >       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+[122.908s] E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+[122.908s] 
+[122.908s] ../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError
+[122.908s] --------------------------- Captured stdout teardown ---------------------------
+[122.908s] Artifacts: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2
+[122.908s] - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml -
+[122.908s] =========================== short test summary info ============================
+[122.908s] FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_trajectories
+[122.908s] FAILED ../../../../src/autonomy/localization/validation/test_localization_runtime.py::test_sprint7_faults_and_restart
+[122.908s] ======================== 2 failed in 122.38s (0:02:02) =========================
+[122.908s] -- run_test.py: return code 1
+[122.908s] -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_localization_runtime.xunit.xml'
+[122.909s] 
+[122.909s] test 13
+[122.909s]     Start 13: test_mapping_runtime
+[122.909s] 
+[122.909s] 13: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--package-name" "dgbot_localization" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml" "--junit-prefix=dgbot_localization"
+[122.909s] 13: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization
+[122.909s] 13: Test timeout computed to be: 1200
+[122.950s] 13: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[122.950s] 13:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml --junit-prefix=dgbot_localization
+[123.200s] 13: ============================= test session starts ==============================
+[123.200s] 13: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[123.204s] 13: cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache
+[123.204s] 13: rootdir: /home/dgbot/dgbot-v2
+[123.204s] 13: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[123.526s] 13: collected 3 items
+[123.526s] 13: 
+[215.779s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py F [ 33%]
+[340.059s] 13: FF                                                                       [100%]
+[340.059s] 13: 
+[340.059s] 13: =================================== FAILURES ===================================
+[340.060s] 13: __________________ test_mapping_closed_route_export_reload[1] __________________
+[340.060s] 13: 
+[340.060s] 13: rig = <test_mapping_runtime.Rig object at 0x6ffecb759ac0>, repetition = 1
+[340.060s] 13: 
+[340.060s] 13:     @pytest.mark.parametrize('repetition', [1, 2])
+[340.061s] 13:     def test_mapping_closed_route_export_reload(rig, repetition):
+[340.061s] 13:         probe = rig.probe
+[340.061s] 13:         authority = rig.start('tf_authority', [
+[340.061s] 13:             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.061s] 13:         ])
+[340.061s] 13:         simulation = rig.start('mapping', [
+[340.062s] 13:             'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+[340.062s] 13:             'headless:=true', 'gui:=false', 'launch_rviz:=false',
+[340.062s] 13:             'allow_test_source:=true',
+[340.062s] 13:             'y:=2.0',
+[340.062s] 13:         ])
+[340.062s] 13: >       probe.wait(probe.ready, 90)
+[340.062s] 13: 
+[340.063s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+[340.063s] 13: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.063s] 13: 
+[340.063s] 13: self = <test_mapping_runtime.Probe object at 0x6ffecb7f7350>
+[340.063s] 13: predicate = <bound method Probe.ready of <test_mapping_runtime.Probe object at 0x6ffecb7f7350>>
+[340.063s] 13: timeout = 90
+[340.063s] 13: 
+[340.063s] 13:     def wait(self, predicate, timeout=30):
+[340.063s] 13:         deadline = time.monotonic() + timeout
+[340.064s] 13:         while time.monotonic() < deadline:
+[340.064s] 13:             rclpy.spin_once(self, timeout_sec=0.01)
+[340.064s] 13:             if predicate():
+[340.064s] 13:                 return
+[340.064s] 13: >       raise AssertionError(
+[340.064s] 13:             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.064s] 13:             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.064s] 13:             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.064s] 13: E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+[340.065s] 13: 
+[340.065s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.065s] 13: __________________ test_mapping_closed_route_export_reload[2] __________________
+[340.065s] 13: 
+[340.065s] 13: rig = <test_mapping_runtime.Rig object at 0x6ffecb350c80>, repetition = 2
+[340.065s] 13: 
+[340.065s] 13:     @pytest.mark.parametrize('repetition', [1, 2])
+[340.065s] 13:     def test_mapping_closed_route_export_reload(rig, repetition):
+[340.065s] 13:         probe = rig.probe
+[340.065s] 13:         authority = rig.start('tf_authority', [
+[340.065s] 13:             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.066s] 13:         ])
+[340.066s] 13:         simulation = rig.start('mapping', [
+[340.066s] 13:             'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+[340.066s] 13:             'headless:=true', 'gui:=false', 'launch_rviz:=false',
+[340.066s] 13:             'allow_test_source:=true',
+[340.066s] 13:             'y:=2.0',
+[340.066s] 13:         ])
+[340.066s] 13: >       probe.wait(probe.ready, 90)
+[340.067s] 13: 
+[340.067s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+[340.067s] 13: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.067s] 13: 
+[340.067s] 13: self = <test_mapping_runtime.Probe object at 0x6ffecb7b0a40>
+[340.067s] 13: predicate = <bound method Probe.ready of <test_mapping_runtime.Probe object at 0x6ffecb7b0a40>>
+[340.067s] 13: timeout = 90
+[340.067s] 13: 
+[340.067s] 13:     def wait(self, predicate, timeout=30):
+[340.067s] 13:         deadline = time.monotonic() + timeout
+[340.067s] 13:         while time.monotonic() < deadline:
+[340.067s] 13:             rclpy.spin_once(self, timeout_sec=0.01)
+[340.068s] 13:             if predicate():
+[340.068s] 13:                 return
+[340.068s] 13: >       raise AssertionError(
+[340.068s] 13:             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.068s] 13:             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.068s] 13:             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.068s] 13: E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+[340.068s] 13: 
+[340.068s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.068s] 13: _________________ test_tf_probe_rejects_duplicate_authorities __________________
+[340.068s] 13: 
+[340.068s] 13: rig = <test_mapping_runtime.Rig object at 0x6ffecb3531a0>
+[340.068s] 13: 
+[340.068s] 13:     def test_tf_probe_rejects_duplicate_authorities(rig):
+[340.069s] 13:         observer = rig.start('tf_duplicate', [
+[340.069s] 13:             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.069s] 13:         ])
+[340.069s] 13:         publishers = [rig.probe.create_publisher(TFMessage, '/tf', 10) for _ in range(2)]
+[340.069s] 13:         rig.probe.wait(lambda: all(pub.get_subscription_count() >= 2 for pub in publishers))
+[340.069s] 13:         transform = TransformStamped()
+[340.069s] 13:         transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
+[340.069s] 13:         transform.transform.rotation.w = 1.0
+[340.069s] 13:         for publisher in publishers:
+[340.069s] 13:             publisher.publish(TFMessage(transforms=[transform]))
+[340.069s] 13: >       rig.probe.wait(lambda: observer.poll() is not None)
+[340.069s] 13: 
+[340.069s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:476: 
+[340.069s] 13: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.070s] 13: 
+[340.070s] 13: self = <test_mapping_runtime.Probe object at 0x6ffed07b6450>
+[340.070s] 13: predicate = <function test_tf_probe_rejects_duplicate_authorities.<locals>.<lambda> at 0x6ffecb3428e0>
+[340.070s] 13: timeout = 30
+[340.070s] 13: 
+[340.070s] 13:     def wait(self, predicate, timeout=30):
+[340.070s] 13:         deadline = time.monotonic() + timeout
+[340.070s] 13:         while time.monotonic() < deadline:
+[340.070s] 13:             rclpy.spin_once(self, timeout_sec=0.01)
+[340.070s] 13:             if predicate():
+[340.070s] 13:                 return
+[340.070s] 13: >       raise AssertionError(
+[340.070s] 13:             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.070s] 13:             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.070s] 13:             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.071s] 13: E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+[340.071s] 13: 
+[340.071s] 13: ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.071s] 13: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml -
+[340.071s] 13: =========================== short test summary info ============================
+[340.071s] 13: FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[1]
+[340.071s] 13: FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[2]
+[340.071s] 13: FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_tf_probe_rejects_duplicate_authorities
+[340.071s] 13: ======================== 3 failed in 216.86s (0:03:36) =========================
+[340.243s] 13: -- run_test.py: return code 1
+[340.243s] 13: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml'
+[340.251s] 2/2 Test #13: test_mapping_runtime .............***Failed  217.35 sec
+[340.251s] -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+[340.251s]  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/localization/validation/test_mapping_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml --junit-prefix=dgbot_localization
+[340.251s] ============================= test session starts ==============================
+[340.251s] platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[340.251s] cachedir: artifacts/ci-nuc-20261126/build/dgbot_localization/ament_cmake_pytest/test_mapping_runtime/.cache
+[340.251s] rootdir: /home/dgbot/dgbot-v2
+[340.251s] plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[340.252s] collected 3 items
+[340.252s] 
+[340.252s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py F [ 33%]
+[340.252s] FF                                                                       [100%]
+[340.252s] 
+[340.252s] =================================== FAILURES ===================================
+[340.252s] __________________ test_mapping_closed_route_export_reload[1] __________________
+[340.252s] 
+[340.252s] rig = <test_mapping_runtime.Rig object at 0x6ffecb759ac0>, repetition = 1
+[340.252s] 
+[340.252s]     @pytest.mark.parametrize('repetition', [1, 2])
+[340.252s]     def test_mapping_closed_route_export_reload(rig, repetition):
+[340.252s]         probe = rig.probe
+[340.252s]         authority = rig.start('tf_authority', [
+[340.252s]             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.252s]         ])
+[340.252s]         simulation = rig.start('mapping', [
+[340.252s]             'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+[340.252s]             'headless:=true', 'gui:=false', 'launch_rviz:=false',
+[340.252s]             'allow_test_source:=true',
+[340.253s]             'y:=2.0',
+[340.253s]         ])
+[340.253s] >       probe.wait(probe.ready, 90)
+[340.253s] 
+[340.253s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+[340.253s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.253s] 
+[340.253s] self = <test_mapping_runtime.Probe object at 0x6ffecb7f7350>
+[340.253s] predicate = <bound method Probe.ready of <test_mapping_runtime.Probe object at 0x6ffecb7f7350>>
+[340.253s] timeout = 90
+[340.253s] 
+[340.253s]     def wait(self, predicate, timeout=30):
+[340.253s]         deadline = time.monotonic() + timeout
+[340.253s]         while time.monotonic() < deadline:
+[340.253s]             rclpy.spin_once(self, timeout_sec=0.01)
+[340.253s]             if predicate():
+[340.253s]                 return
+[340.253s] >       raise AssertionError(
+[340.253s]             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.253s]             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.253s]             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.254s] E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+[340.254s] 
+[340.254s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.254s] __________________ test_mapping_closed_route_export_reload[2] __________________
+[340.254s] 
+[340.254s] rig = <test_mapping_runtime.Rig object at 0x6ffecb350c80>, repetition = 2
+[340.254s] 
+[340.254s]     @pytest.mark.parametrize('repetition', [1, 2])
+[340.254s]     def test_mapping_closed_route_export_reload(rig, repetition):
+[340.254s]         probe = rig.probe
+[340.254s]         authority = rig.start('tf_authority', [
+[340.254s]             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.254s]         ])
+[340.254s]         simulation = rig.start('mapping', [
+[340.254s]             'ros2', 'launch', 'dgbot_localization', 'mapping_sim.launch.py',
+[340.254s]             'headless:=true', 'gui:=false', 'launch_rviz:=false',
+[340.255s]             'allow_test_source:=true',
+[340.255s]             'y:=2.0',
+[340.255s]         ])
+[340.255s] >       probe.wait(probe.ready, 90)
+[340.255s] 
+[340.255s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:330: 
+[340.255s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.255s] 
+[340.255s] self = <test_mapping_runtime.Probe object at 0x6ffecb7b0a40>
+[340.255s] predicate = <bound method Probe.ready of <test_mapping_runtime.Probe object at 0x6ffecb7b0a40>>
+[340.256s] timeout = 90
+[340.256s] 
+[340.256s]     def wait(self, predicate, timeout=30):
+[340.256s]         deadline = time.monotonic() + timeout
+[340.256s]         while time.monotonic() < deadline:
+[340.256s]             rclpy.spin_once(self, timeout_sec=0.01)
+[340.256s]             if predicate():
+[340.256s]                 return
+[340.256s] >       raise AssertionError(
+[340.256s]             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.256s]             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.256s]             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.256s] E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.002s
+[340.256s] 
+[340.256s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.256s] _________________ test_tf_probe_rejects_duplicate_authorities __________________
+[340.257s] 
+[340.257s] rig = <test_mapping_runtime.Rig object at 0x6ffecb3531a0>
+[340.257s] 
+[340.257s]     def test_tf_probe_rejects_duplicate_authorities(rig):
+[340.257s]         observer = rig.start('tf_duplicate', [
+[340.257s]             'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+[340.257s]         ])
+[340.257s]         publishers = [rig.probe.create_publisher(TFMessage, '/tf', 10) for _ in range(2)]
+[340.257s]         rig.probe.wait(lambda: all(pub.get_subscription_count() >= 2 for pub in publishers))
+[340.257s]         transform = TransformStamped()
+[340.257s]         transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
+[340.257s]         transform.transform.rotation.w = 1.0
+[340.257s]         for publisher in publishers:
+[340.257s]             publisher.publish(TFMessage(transforms=[transform]))
+[340.257s] >       rig.probe.wait(lambda: observer.poll() is not None)
+[340.257s] 
+[340.258s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:476: 
+[340.258s] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[340.258s] 
+[340.258s] self = <test_mapping_runtime.Probe object at 0x6ffed07b6450>
+[340.258s] predicate = <function test_tf_probe_rejects_duplicate_authorities.<locals>.<lambda> at 0x6ffecb3428e0>
+[340.258s] timeout = 30
+[340.258s] 
+[340.258s]     def wait(self, predicate, timeout=30):
+[340.258s]         deadline = time.monotonic() + timeout
+[340.258s]         while time.monotonic() < deadline:
+[340.258s]             rclpy.spin_once(self, timeout_sec=0.01)
+[340.258s]             if predicate():
+[340.258s]                 return
+[340.258s] >       raise AssertionError(
+[340.258s]             f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+[340.258s]             f'healthy={self.healthy}, TF={self.transform() is not None}, '
+[340.258s]             f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+[340.259s] E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+[340.259s] 
+[340.259s] ../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError
+[340.259s] - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml -
+[340.259s] =========================== short test summary info ============================
+[340.259s] FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[1]
+[340.259s] FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_mapping_closed_route_export_reload[2]
+[340.259s] FAILED ../../../../src/autonomy/localization/validation/test_mapping_runtime.py::test_tf_probe_rejects_duplicate_authorities
+[340.259s] ======================== 3 failed in 216.86s (0:03:36) =========================
+[340.259s] -- run_test.py: return code 1
+[340.259s] -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_mapping_runtime.xunit.xml'
+[340.259s] 
+[340.259s] 
+[340.259s] 0% tests passed, 2 tests failed out of 2
+[340.260s] 
+[340.260s] Label Time Summary:
+[340.260s] pytest    = 340.23 sec*proc (2 tests)
+[340.260s] 
+[340.260s] Total Test time (real) = 340.23 sec
+[340.260s] 
+[340.260s] The following tests FAILED:
+[340.260s] 	 12 - test_localization_runtime (Failed)
+[340.260s] 	 13 - test_mapping_runtime (Failed)
+[340.260s] Errors while running CTest
+[340.260s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization' returned '8': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/python3.12/site-packages:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(localization|mapping|navigation|bringup)_runtime$

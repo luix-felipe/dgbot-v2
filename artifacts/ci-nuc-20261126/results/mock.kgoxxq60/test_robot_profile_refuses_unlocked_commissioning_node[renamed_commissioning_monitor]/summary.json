@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "transport": "loopback-only",
+  "ros_domain_id": "116",
+  "robot_profile_refuses_unlocked_monitor": true,
+  "preflight": {
+    "state": "occupied",
+    "requested_domain": 116,
+    "actual_domain": 116,
+    "nodes": [
+      "_dgbot_bringup_preflight"
+    ],
+    "occupied": [],
+    "topics": [],
+    "services": [
+      "/hardware/plc/health"
+    ]
+  },
+  "diagnostic_history": [
+    {
+      "dgbot_hardware/plc": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_left": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_right": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_left": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_right": "no_sample:TCP connect refused/failed"
+    }
+  ],
+  "last_mock_status": {},
+  "all_managed_processes_exited": true
+}

@@ -1,0 +1,86 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock-focus-verified.6oQNQf/test_robot_profile_refuses_unlocked_commissioning_node[plc_monitor]/ros/2026-11-27-09-53-22-366230-dgbot-NUC11TNHi7-74405
+[INFO] [launch]: Default logging verbosity is set to INFO
+DGBOT preflight: {"state": "clear", "requested_domain": 40, "actual_domain": 40, "nodes": ["_dgbot_bringup_preflight"], "occupied": [], "topics": [], "services": []}
+[INFO] [launch.user]: DGBOT bringup: mode=base, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+[INFO] [system_supervisor-1]: process started with pid [74452]
+[INFO] [command_safety-2]: process started with pid [74453]
+[INFO] [robot_state_publisher-3]: process started with pid [74454]
+[INFO] [ros2_control_node-4]: process started with pid [74455]
+[INFO] [spawner-5]: process started with pid [74456]
+[INFO] [spawner-6]: process started with pid [74457]
+[command_safety-2] [INFO] [1795787606.000176295] [command_safety]: Command safety active: test_source=blocked estop_heartbeat=not-required output=50.0 Hz
+[ros2_control_node-4] [INFO] [1795787606.002201520] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[robot_state_publisher-3] [INFO] [1795787606.005641458] [robot_state_publisher]: Robot initialized
+[ros2_control_node-4] [INFO] [1795787606.008182653] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-4] [INFO] [1795787606.008267046] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-4] [INFO] [1795787606.008276200] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-4] [INFO] [1795787606.008281967] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-4] [WARN] [1795787606.008349711] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[system_supervisor-1] [INFO] [1795787606.012532757] [system_supervisor]: STARTING mode=base backend=mock
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [spawner-6]: sending signal 'SIGINT' to process[spawner-6]
+[INFO] [spawner-5]: sending signal 'SIGINT' to process[spawner-5]
+[INFO] [ros2_control_node-4]: sending signal 'SIGINT' to process[ros2_control_node-4]
+[ERROR] [spawner-6]: process has died [pid 74457, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner mecanum_drive_controller --controller-manager /controller_manager --controller-manager-timeout 30.0 --controller-ros-args --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true --ros-args'].
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[ERROR] [spawner-5]: process has died [pid 74456, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 30.0 --ros-args'].
+[INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+[INFO] [system_supervisor-1]: sending signal 'SIGINT' to process[system_supervisor-1]
+[ros2_control_node-4] [INFO] [1795787606.026863855] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-4] [INFO] [1795787606.026965696] [controller_manager]: Shutdown request received....
+[ros2_control_node-4] [INFO] [1795787606.027023360] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-4] [INFO] [1795787606.027043610] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-4] [ERROR] [1795787606.027211412] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-4] [ERROR] [1795787606.027256188] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[command_safety-2] [INFO] [1795787606.026853529] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [ros2_control_node-4]: process has died [pid 74455, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/ros2_control_node --ros-args -r __node:=controller_manager --params-file /tmp/launch_params_jsg9r1wx --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml'].
+[spawner-6] Traceback (most recent call last):
+[spawner-6]   File "/opt/ros/jazzy/lib/controller_manager/spawner", line 10, in <module>
+[spawner-6]     from importlib.metadata import distribution
+[spawner-6]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 19, in <module>
+[spawner-6]     from . import _adapters, _meta
+[spawner-6]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+[spawner-6]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+[spawner-6]   File "<frozen importlib._bootstrap>", line 921, in _load_unlocked
+[spawner-6]   File "<frozen importlib._bootstrap>", line 819, in module_from_spec
+[spawner-6]   File "<frozen importlib._bootstrap>", line 733, in _init_module_attrs
+[spawner-6] KeyboardInterrupt
+[system_supervisor-1] [INFO] [1795787606.026870298] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [command_safety-2]: process has died [pid 74453, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/lib/dgbot_safety/command_safety --ros-args -r __node:=command_safety --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/share/dgbot_safety/config/safety.yaml --params-file /tmp/launch_params_ysjglpjm'].
+[spawner-5] Traceback (most recent call last):
+[spawner-5]   File "/opt/ros/jazzy/lib/controller_manager/spawner", line 10, in <module>
+[spawner-5]     from importlib.metadata import distribution
+[spawner-5]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 19, in <module>
+[spawner-5]     from . import _adapters, _meta
+[spawner-5]   File "/usr/lib/python3.12/importlib/metadata/_adapters.py", line 5, in <module>
+[spawner-5]     import email.message
+[spawner-5]   File "/usr/lib/python3.12/email/message.py", line 17, in <module>
+[spawner-5]     from email._policybase import compat32
+[spawner-5]   File "/usr/lib/python3.12/email/_policybase.py", line 7, in <module>
+[ERROR] [robot_state_publisher-3]: process has died [pid 74454, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_g2z1aezl'].
+[spawner-5]     from email import header
+[spawner-5]   File "/usr/lib/python3.12/email/header.py", line 48, in <module>
+[spawner-5]     fcre = re.compile(r'[\041-\176]+:$')
+[spawner-5]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[spawner-5]   File "/usr/lib/python3.12/re/__init__.py", line 228, in compile
+[spawner-5]     return _compile(pattern, flags)
+[spawner-5]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[spawner-5]   File "/usr/lib/python3.12/re/__init__.py", line 307, in _compile
+[spawner-5]     p = _compiler.compile(pattern, flags)
+[spawner-5]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[spawner-5]   File "/usr/lib/python3.12/re/_compiler.py", line 745, in compile
+[spawner-5]     p = _parser.parse(p, flags)
+[robot_state_publisher-3] [INFO] [1795787606.028386790] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-4] [INFO] [1795787606.028805658] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-4] [INFO] [1795787606.028818140] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-4] [INFO] [1795787606.029396419] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-4] [INFO] [1795787606.029404565] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[spawner-5]         ^^^^^^^^^^^^^^^^^^^^^^^
+[spawner-5]   File "/usr/lib/python3.12/re/_parser.py", line 979, in parse
+[spawner-5]     p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+[spawner-5]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[spawner-5]   File "/usr/lib/python3.12/re/_parser.py", line 460, in _parse_sub
+[spawner-5]     itemsappend(_parse(source, state, verbose, nested + 1,
+[spawner-5] KeyboardInterrupt
+[system_supervisor-1] [INFO] [1795787606.036398086] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [system_supervisor-1]: process has finished cleanly [pid 74452]

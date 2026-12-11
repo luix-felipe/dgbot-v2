@@ -1,0 +1,109 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.57rdw9o1/test_combined_reversal_saturation_odometry_and_stop[low-limit-saturation]/ros/2026-11-27-10-08-23-630288-dgbot-NUC11TNHi7-87938
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [87959]
+[INFO] [ros2_control_node-2]: process started with pid [87960]
+[INFO] [spawner-3]: process started with pid [87961]
+[INFO] [spawner-4]: process started with pid [87962]
+[robot_state_publisher-1] [INFO] [1795788504.019577847] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1795788504.024089145] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1795788504.030128797] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1795788504.030242623] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-2] [INFO] [1795788504.030252929] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1795788504.030258723] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1795788504.030335283] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[spawner-3] [INFO] [1795788504.165534137] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1795788504.196389331] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1795788504.196464682] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1795788504.199789502] [controller_manager]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [2]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795788504.199812660] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.199828237] [controller_manager]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [2]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795788504.199832077] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.199838140] [controller_manager]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [2]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795788504.199841459] [controller_manager]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.199847317] [controller_manager]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [2]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795788504.199850689] [controller_manager]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.201892908] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788504.202247077] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'mock_components/GenericSystem'
+[ros2_control_node-2] [INFO] [1795788504.202304278] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788504.206228549] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.206338609] [controller_manager]: Activating component 'DgbotMockSystem'.
+[ros2_control_node-2] [INFO] [1795788504.206346564] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788504.206361914] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.206366295] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788504.206371799] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788504.206424648] [controller_manager]: Registering statistics for : DgbotMockSystem
+[ros2_control_node-2] [INFO] [1795788504.206466069] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[ros2_control_node-2] [INFO] [1795788504.417173584] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1795788504.417223706] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795788504.419971583] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/launch_params_7ih_uwrw --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml 
+[spawner-3] [INFO] [1795788504.431749694] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795788504.432510878] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795788504.432606727] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1795788504.441886576] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795788504.450753144] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795788504.461804516] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-4] [INFO] [1795788504.562135645] [spawner_mecanum_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-3]: process has finished cleanly [pid 87961]
+[spawner-4] [INFO] [1795788507.596412868] [spawner_mecanum_drive_controller]: Setting controller param "node_options_args" to "['--ros-args', '-r', '~/reference:=cmd_vel/safe', '-r', '~/odometry:=odom/raw', '-r', '~/tf_odometry:=/tf', '-p', 'enable_odom_tf:=true']" for mecanum_drive_controller
+[ros2_control_node-2] [INFO] [1795788507.597023963] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[ros2_control_node-2] [INFO] [1795788507.597051935] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795788507.598652585] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /tmp/launch_params_7ih_uwrw --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true 
+[spawner-4] [INFO] [1795788507.611766801] [spawner_mecanum_drive_controller]: Loaded mecanum_drive_controller
+[ros2_control_node-2] [INFO] [1795788507.612517570] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795788507.616134515] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[ros2_control_node-2] [INFO] [1795788507.621770821] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[ros2_control_node-2] [INFO] [1795788507.630706249] [controller_manager]: Successfully switched controllers!
+[spawner-4] [INFO] [1795788507.641818640] [spawner_mecanum_drive_controller]: Configured and activated mecanum_drive_controller
+[ros2_control_node-2] [ERROR] [1795788507.650672997] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'front_left_wheel_joint', (actual: [Joint: 'front_left_wheel_joint', position: 0.000000, velocity: 0.000000], command: [Joint: 'front_left_wheel_joint', velocity: -2.529796], limited: [Joint: 'front_left_wheel_joint', velocity: -2.000000]) with desired period : 0.010000 sec.
+[INFO] [spawner-4]: process has finished cleanly [pid 87962]
+[ros2_control_node-2] [ERROR] [1795788508.650668709] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'rear_left_wheel_joint', (actual: [Joint: 'rear_left_wheel_joint', position: 0.000000, velocity: 2.000000], command: [Joint: 'rear_left_wheel_joint', velocity: 3.160215], limited: [Joint: 'rear_left_wheel_joint', velocity: 2.000000]) with desired period : 0.010000 sec.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[ros2_control_node-2] [INFO] [1795788509.326183137] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795788509.326267547] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1795788509.326289996] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1795788509.326319113] [controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795788509.326367016] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795788509.326479737] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795788509.326504839] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795788509.326541822] [resource_manager]: 'deactivate' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788509.326554386] [resource_manager]: Successful 'deactivate' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788509.326557493] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795788509.326560716] [resource_manager]: Successful 'shutdown' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795788509.326591437] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [ERROR] [1795788509.326662686] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-2] [ERROR] [1795788509.326662657] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[robot_state_publisher-1] [INFO] [1795788509.326219540] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795788509.327812658] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1795788509.328097195] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795788509.330778967] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795788509.330787635] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1795788509.331335936] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795788509.331340627] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 87959]
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 87960]

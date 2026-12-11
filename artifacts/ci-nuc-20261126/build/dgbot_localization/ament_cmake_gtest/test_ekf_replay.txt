@@ -1,0 +1,54 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_ekf_replay --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 17 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 8 tests from EkfReplay
+[ RUN      ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem
+[       OK ] EkfReplay.LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem (0 ms)
+[ RUN      ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance
+[       OK ] EkfReplay.RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance (3 ms)
+[ RUN      ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion
+[       OK ] EkfReplay.WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion (3 ms)
+[ RUN      ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition
+[       OK ] EkfReplay.FreshWheelUpdatesDoNotRenewFrozenImuAcquisition (1 ms)
+[ RUN      ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates
+[       OK ] EkfReplay.ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates (1 ms)
+[ RUN      ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData
+[       OK ] EkfReplay.WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData (1 ms)
+[ RUN      ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition
+[       OK ] EkfReplay.PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition (0 ms)
+[ RUN      ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime
+[       OK ] EkfReplay.FrozenRosClockExpiresByIndependentSyntheticSteadyTime (0 ms)
+[----------] 8 tests from EkfReplay (11 ms total)
+
+[----------] 9 tests from Synthetic/HolonomicReplay
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/forward (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/left (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/right (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/ccw (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/cw (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/diagonal (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal (1 ms)
+[ RUN      ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc
+[       OK ] Synthetic/HolonomicReplay.MatchesAnalyticalBodyVelocityWithoutControl/arc (1 ms)
+[----------] 9 tests from Synthetic/HolonomicReplay (15 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 2 test suites ran. (27 ms total)
+[  PASSED  ] 17 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_ekf_replay.gtest.xml'

@@ -1,0 +1,233 @@
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/CTestConfiguration.ini
+   Site: dgbot-NUC11TNHi7
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261126-1347 - Experimental
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/CTestConfiguration.ini
+Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_sensor_health
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_gtest/test_sensor_health.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_sensor_health" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml"
+1: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+1:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_sensor_health --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml
+1: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 26 tests from 7 test suites.
+1: [----------] Global test environment set-up.
+1: [----------] 1 test from Policy
+1: [ RUN      ] Policy.RequiresFiniteBoundedExplicitValues
+1: [       OK ] Policy.RequiresFiniteBoundedExplicitValues (0 ms)
+1: [----------] 1 test from Policy (0 ms total)
+1: 
+1: [----------] 3 tests from Scan
+1: [ RUN      ] Scan.AcceptsGeometryAndRep117WithoutMutatingMissingRays
+1: [       OK ] Scan.AcceptsGeometryAndRep117WithoutMutatingMissingRays (0 ms)
+1: [ RUN      ] Scan.RejectsPartialRotationAndNonfiniteMetadata
+1: [       OK ] Scan.RejectsPartialRotationAndNonfiniteMetadata (0 ms)
+1: [ RUN      ] Scan.RejectsOutOfRangeFiniteValuesAndBadIntensities
+1: [       OK ] Scan.RejectsOutOfRangeFiniteValuesAndBadIntensities (0 ms)
+1: [----------] 3 tests from Scan (0 ms total)
+1: 
+1: [----------] 2 tests from Imu
+1: [ RUN      ] Imu.SupportsUnavailableOrientationWithoutInventingYaw
+1: [       OK ] Imu.SupportsUnavailableOrientationWithoutInventingYaw (0 ms)
+1: [ RUN      ] Imu.RejectsUnknownNonfiniteAndNonPsdRequiredCovariances
+1: [       OK ] Imu.RejectsUnknownNonfiniteAndNonPsdRequiredCovariances (0 ms)
+1: [----------] 2 tests from Imu (0 ms total)
+1: 
+1: [----------] 4 tests from Image
+1: [ RUN      ] Image.HandlesMillimetersEndiannessAndRowPadding
+1: [       OK ] Image.HandlesMillimetersEndiannessAndRowPadding (0 ms)
+1: [ RUN      ] Image.HandlesFloatMetersInBothByteOrders
+1: [       OK ] Image.HandlesFloatMetersInBothByteOrders (0 ms)
+1: [ RUN      ] Image.RejectsTruncationWrongEncodingAndOversizedWork
+1: [       OK ] Image.RejectsTruncationWrongEncodingAndOversizedWork (0 ms)
+1: [ RUN      ] Image.InvalidDepthDoesNotBecomeFreeSpace
+1: [       OK ] Image.InvalidDepthDoesNotBecomeFreeSpace (0 ms)
+1: [----------] 4 tests from Image (0 ms total)
+1: 
+1: [----------] 7 tests from Stream
+1: [ RUN      ] Stream.StartsInvalidAndNeedsTwoAdvancingSamples
+1: [       OK ] Stream.StartsInvalidAndNeedsTwoAdvancingSamples (0 ms)
+1: [ RUN      ] Stream.RepeatedAndRegressedStampNeverRefreshesAcquisition
+1: [       OK ] Stream.RepeatedAndRegressedStampNeverRefreshesAcquisition (0 ms)
+1: [ RUN      ] Stream.RejectsStaleFutureAndMalformedClock
+1: [       OK ] Stream.RejectsStaleFutureAndMalformedClock (0 ms)
+1: [ RUN      ] Stream.LastRayCannotBeAcquiredInFuture
+1: [       OK ] Stream.LastRayCannotBeAcquiredInFuture (0 ms)
+1: [ RUN      ] Stream.WrongFrameOrInvalidContentDoesNotRefreshValidArrival
+1: [       OK ] Stream.WrongFrameOrInvalidContentDoesNotRefreshValidArrival (0 ms)
+1: [ RUN      ] Stream.DetectsFrozenRosClockAndWallTimeInterruption
+1: [       OK ] Stream.DetectsFrozenRosClockAndWallTimeInterruption (0 ms)
+1: [ RUN      ] Stream.RequiresRateWithinProfileAndCanRecoverOnNewData
+1: [       OK ] Stream.RequiresRateWithinProfileAndCanRecoverOnNewData (0 ms)
+1: [----------] 7 tests from Stream (0 ms total)
+1: 
+1: [----------] 5 tests from Calibration
+1: [ RUN      ] Calibration.PersistentOldStampIsNotAStaleMeasurement
+1: [       OK ] Calibration.PersistentOldStampIsNotAStaleMeasurement (0 ms)
+1: [ RUN      ] Calibration.RejectsUncalibratedProfileAndFrame
+1: [       OK ] Calibration.RejectsUncalibratedProfileAndFrame (0 ms)
+1: [ RUN      ] Calibration.ChangedIntrinsicsAreLatchedUntilExplicitNewSession
+1: [       OK ] Calibration.ChangedIntrinsicsAreLatchedUntilExplicitNewSession (0 ms)
+1: [ RUN      ] Calibration.InvalidProfileChangesCannotSilentlyRestoreAnOldSession
+1: [       OK ] Calibration.InvalidProfileChangesCannotSilentlyRestoreAnOldSession (0 ms)
+1: [ RUN      ] Calibration.RejectsUnitDeterminantShearAsRotation
+1: [       OK ] Calibration.RejectsUnitDeterminantShearAsRotation (0 ms)
+1: [----------] 5 tests from Calibration (0 ms total)
+1: 
+1: [----------] 4 tests from StaticTree
+1: [ RUN      ] StaticTree.RequiresCompleteTopologyAndAcceptsPersistentStaticData
+1: [       OK ] StaticTree.RequiresCompleteTopologyAndAcceptsPersistentStaticData (0 ms)
+1: [ RUN      ] StaticTree.RejectsCompetingAuthoritiesEvenForIdenticalValues
+1: [       OK ] StaticTree.RejectsCompetingAuthoritiesEvenForIdenticalValues (0 ms)
+1: [ RUN      ] StaticTree.RejectsChangedStaticTransformAndUnknownEdges
+1: [       OK ] StaticTree.RejectsChangedStaticTransformAndUnknownEdges (0 ms)
+1: [ RUN      ] StaticTree.RejectsNonfiniteTransformAndCycles
+1: [       OK ] StaticTree.RejectsNonfiniteTransformAndCycles (0 ms)
+1: [----------] 4 tests from StaticTree (0 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 26 tests from 7 test suites ran. (0 ms total)
+1: [  PASSED  ] 26 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml'
+1: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_health.gtest.xml'
+1/6 Test #1: test_sensor_health ...............   Passed    0.06 sec
+test 2
+    Start 2: test_sensor_bench
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bench.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_bench.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bench/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml" "--junit-prefix=dgbot_sensors"
+2: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+2:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_bench.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bench/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml --junit-prefix=dgbot_sensors
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+2: cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bench/.cache
+2: rootdir: /home/dgbot/dgbot-v2
+2: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+2: collected 48 items
+2: 
+2: ../../../../src/robot/sensors/test/test_sensor_bench.py ................ [ 33%]
+2: ................................                                         [100%]
+2: 
+2: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml -
+2: ============================== 48 passed in 0.15s ==============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bench.xunit.xml'
+2/6 Test #2: test_sensor_bench ................   Passed    0.56 sec
+test 3
+    Start 3: test_sensor_description
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_description.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_description.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_description/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml" "--junit-prefix=dgbot_sensors"
+3: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+3: Test timeout computed to be: 60
+3: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+3:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_description.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_description/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml --junit-prefix=dgbot_sensors
+3: ============================= test session starts ==============================
+3: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+3: cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_description/.cache
+3: rootdir: /home/dgbot/dgbot-v2
+3: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+3: collected 6 items
+3: 
+3: ../../../../src/robot/sensors/test/test_sensor_description.py ......     [100%]
+3: 
+3: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml -
+3: ============================== 6 passed in 0.82s ===============================
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_description.xunit.xml'
+3/6 Test #3: test_sensor_description ..........   Passed    1.15 sec
+test 4
+    Start 4: test_sensor_bridge
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bridge.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_bridge.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bridge/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml" "--junit-prefix=dgbot_sensors"
+4: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+4:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_bridge.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bridge/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml --junit-prefix=dgbot_sensors
+4: ============================= test session starts ==============================
+4: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+4: cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_bridge/.cache
+4: rootdir: /home/dgbot/dgbot-v2
+4: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+4: collected 3 items
+4: 
+4: ../../../../src/robot/sensors/test/test_sensor_bridge.py ...             [100%]
+4: 
+4: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml -
+4: ============================== 3 passed in 0.02s ===============================
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_bridge.xunit.xml'
+4/6 Test #4: test_sensor_bridge ...............   Passed    0.36 sec
+test 5
+    Start 5: test_sensor_launch
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_launch.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_launch.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_launch/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml" "--junit-prefix=dgbot_sensors"
+5: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+5: Test timeout computed to be: 60
+5: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+5:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/test/test_sensor_launch.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_launch/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml --junit-prefix=dgbot_sensors
+5: ============================= test session starts ==============================
+5: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+5: cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_sensor_launch/.cache
+5: rootdir: /home/dgbot/dgbot-v2
+5: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+5: collected 4 items
+5: 
+5: ../../../../src/robot/sensors/test/test_sensor_launch.py ....            [100%]
+5: 
+5: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml -
+5: ============================== 4 passed in 0.02s ===============================
+5: -- run_test.py: return code 0
+5: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_sensor_launch.xunit.xml'
+5/6 Test #5: test_sensor_launch ...............   Passed    0.39 sec
+test 6
+    Start 6: test_factory_profile
+
+6: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml" "--package-name" "dgbot_sensors" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_factory_profile.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/sensors/test/test_factory_profile.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_factory_profile/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml" "--junit-prefix=dgbot_sensors"
+6: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors
+6: Test timeout computed to be: 60
+6: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors':
+6:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/sensors/test/test_factory_profile.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_factory_profile/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml --junit-prefix=dgbot_sensors
+6: ============================= test session starts ==============================
+6: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+6: cachedir: artifacts/ci-nuc-20261126/build/dgbot_sensors/ament_cmake_pytest/test_factory_profile/.cache
+6: rootdir: /home/dgbot/dgbot-v2
+6: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+6: collected 4 items
+6: 
+6: ../../../../src/robot/sensors/test/test_factory_profile.py ....          [100%]
+6: 
+6: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml -
+6: ============================== 4 passed in 0.02s ===============================
+6: -- run_test.py: return code 0
+6: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_sensors/test_results/dgbot_sensors/test_factory_profile.xunit.xml'
+6/6 Test #6: test_factory_profile .............   Passed    0.38 sec
+
+The following tests passed:
+	test_sensor_health
+	test_sensor_bench
+	test_sensor_description
+	test_sensor_bridge
+	test_sensor_launch
+	test_factory_profile
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+gtest     =   0.06 sec*proc (1 test)
+pytest    =   2.83 sec*proc (5 tests)
+
+Total Test time (real) =   2.89 sec

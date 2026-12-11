@@ -1,0 +1,203 @@
+{
+  "result": "PASS",
+  "ros_domain_id": "45",
+  "lifecycle_active": [
+    "map_server",
+    "amcl",
+    "controller_server",
+    "planner_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor"
+  ],
+  "payload_kg": 20.0,
+  "errors": [
+    {
+      "map_position_error": 1.3107527773151887e-19,
+      "map_yaw_error": 6.25475196724623e-05,
+      "world_position_error": 8.881784197001252e-16,
+      "world_yaw_error": 2.0630232273025852e-13
+    },
+    {
+      "map_position_error": 0.022986216037587964,
+      "map_yaw_error": 0.08156441532719373,
+      "world_position_error": 0.01984783531252412,
+      "world_yaw_error": 0.08570462174983584
+    },
+    {
+      "map_position_error": 0.043449270316549195,
+      "map_yaw_error": 0.07883534243169793,
+      "world_position_error": 0.06941558806708899,
+      "world_yaw_error": 0.07695307562620915
+    }
+  ],
+  "lateral_commands": 944,
+  "tf_unique": true,
+  "stopped_at_end": true,
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [
+    {
+      "status": "WAITING",
+      "sim_time": 3.0450000000000004,
+      "map": [
+        1.5884895280951475e-19,
+        -2.307649620158037e-20,
+        -5.272587756884886e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "GOAL 1: A",
+      "sim_time": 3.483,
+      "map": [
+        1.400839013675216e-19,
+        -2.2579249298602924e-20,
+        -6.13690396300215e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "REACHED A",
+      "sim_time": 3.62,
+      "map": [
+        1.2895249163049014e-19,
+        -2.349432558476993e-20,
+        -6.25475196724623e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "GOAL 2: B",
+      "sim_time": 4.646,
+      "map": [
+        4.245618415145216e-20,
+        -3.2604119575004086e-20,
+        -4.6398294999827645e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "REACHED B",
+      "sim_time": 16.845000000000002,
+      "map": [
+        -0.4781196863388953,
+        1.507044004671942,
+        -0.08156441532719373
+      ],
+      "world": [
+        4.504029201918401,
+        0.48056544061487805,
+        3.0558880318399573
+      ]
+    },
+    {
+      "status": "GOAL 3: A",
+      "sim_time": 17.843,
+      "map": [
+        -0.48008623216000756,
+        1.509262400226989,
+        -0.08157517129747897
+      ],
+      "world": [
+        4.504029201918401,
+        0.48056544061487805,
+        3.0558880318399573
+      ]
+    },
+    {
+      "status": "REACHED A",
+      "sim_time": 28.927000000000003,
+      "map": [
+        -0.03530600633872534,
+        0.025324395500198008,
+        0.07883534243169793
+      ],
+      "world": [
+        4.053186366745316,
+        1.9553935625819263,
+        -3.0646395779635838
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 29.922,
+      "map": [
+        -0.03530600633872534,
+        0.025324395500197987,
+        0.0788122672700125
+      ],
+      "world": [
+        4.053186366745316,
+        1.9553935625819263,
+        -3.0646395779635838
+      ]
+    }
+  ],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": [
+    {
+      "wall_s": 0.5543952339976386,
+      "sim_s": 0.001,
+      "system_ready": false
+    },
+    {
+      "wall_s": 0.22006649900140474,
+      "sim_s": 0.21799999999999997,
+      "system_ready": false
+    }
+  ]
+}

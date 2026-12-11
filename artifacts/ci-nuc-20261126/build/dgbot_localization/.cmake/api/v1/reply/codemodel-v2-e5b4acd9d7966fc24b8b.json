@@ -1,0 +1,175 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-RelWithDebInfo-4df294bf78e14a27919b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-RelWithDebInfo-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						1,
+						2
+					]
+				}
+			],
+			"name" : "RelWithDebInfo",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "dgbot_localization",
+					"targetIndexes" : 
+					[
+						0,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "dgbot_localization_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dgbot_localization_uninstall-RelWithDebInfo-7f6cd9c5c7460561183d.json",
+					"name" : "dgbot_localization_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-RelWithDebInfo-97c6f9d4b69ed57c805b.json",
+					"name" : "gtest",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-RelWithDebInfo-19b62a1d72cb71b20edc.json",
+					"name" : "gtest_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "localization_health_monitor::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-localization_health_monitor-RelWithDebInfo-c6db4c90453cbb78ecd3.json",
+					"name" : "localization_health_monitor",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_acquisition::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_acquisition-RelWithDebInfo-32021c5ec46031bfba7e.json",
+					"name" : "test_acquisition",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_ekf_replay::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_ekf_replay-RelWithDebInfo-35ad933138f4f49f5e95.json",
+					"name" : "test_ekf_replay",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_timing_trace::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_timing_trace-RelWithDebInfo-c7a569b0c5b9a447b1f1.json",
+					"name" : "test_timing_trace",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "tf_authority_probe::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-tf_authority_probe-RelWithDebInfo-7ed50047d1cad8c64947.json",
+					"name" : "tf_authority_probe",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "timing_recorder::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-timing_recorder-RelWithDebInfo-b5dcd9d86cc883275330.json",
+					"name" : "timing_recorder",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-RelWithDebInfo-e9ad8689a773aadecb5f.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization",
+		"source" : "/home/dgbot/dgbot-v2/src/autonomy/localization"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

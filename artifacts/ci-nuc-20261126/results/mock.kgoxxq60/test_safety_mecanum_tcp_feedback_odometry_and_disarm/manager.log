@@ -1,0 +1,51 @@
+[INFO] [1795700978.761345567] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1795700978.765094858] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1795700978.765159873] [controller_manager]: update rate is 100 Hz
+[INFO] [1795700978.765166296] [controller_manager]: Overruns handling is : enabled
+[INFO] [1795700978.765169634] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1795700978.765217004] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1795700979.040265251] [controller_manager]: Received robot description from topic.
+[INFO] [1795700979.040355064] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1795700979.043802413] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[INFO] [1795700979.044877055] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'dgbot_hardware/DgbotSystem'
+[INFO] [1795700979.044960768] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[INFO] [1795700979.049220672] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[INFO] [1795700979.049361173] [controller_manager]: Activating component 'DgbotMockSystem'.
+[INFO] [1795700979.049372135] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[INFO] [1795700979.060884631] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[INFO] [1795700979.060921966] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[INFO] [1795700979.060935342] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[INFO] [1795700979.060993758] [controller_manager]: Registering statistics for : DgbotMockSystem
+[INFO] [1795700979.061044015] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795700979.381320992] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795700979.381356092] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795700979.384766229] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/test_safety_mecanum_tcp_feedback_odometry_and_disarm/controllers.yaml --ros-args -r ~/reference:=/cmd_vel/safe -r ~/odometry:=/odom/raw -r ~/tf_odometry:=/tf 
+[INFO] [1795700979.397018081] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795700979.403496543] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795700979.406508907] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[INFO] [1795700979.415463239] [controller_manager]: Successfully switched controllers!
+[INFO] [1795700982.531727697] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795700982.531768238] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795700982.532870127] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/test_safety_mecanum_tcp_feedback_odometry_and_disarm/controllers.yaml 
+[INFO] [1795700982.547100781] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795700982.547167072] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795700982.556368050] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1795700982.565531140] [controller_manager]: Successfully switched controllers!
+[INFO] [1795700984.992668512] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795700984.992749219] [controller_manager]: Shutdown request received....
+[INFO] [1795700984.992770581] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1795700984.992780176] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1795700984.992810334] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1795700984.992926141] [controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[INFO] [1795700984.992956494] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[INFO] [1795700984.992988993] [resource_manager]: 'deactivate' hardware 'DgbotMockSystem' 
+[INFO] [1795700984.999716696] [resource_manager]: Successful 'deactivate' of hardware 'DgbotMockSystem'
+[INFO] [1795700984.999728596] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[INFO] [1795700985.010614075] [resource_manager]: Successful 'shutdown' of hardware 'DgbotMockSystem'
+[INFO] [1795700985.010643811] [controller_manager]: Shutting down the controller manager.
+[ERROR] [1795700985.010700179] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ERROR] [1795700985.010700309] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[INFO] [1795700985.015545134] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795700985.015557956] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [1795700985.016156676] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795700985.016162328] [controller_manager.pal_statistics]: publish_async_failures_ 0

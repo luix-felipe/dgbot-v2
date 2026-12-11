@@ -1,0 +1,16 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock-focus-final.13vaQ8/test_commissioning_refuses_actuator_authority/ros/2026-11-27-09-50-52-799425-dgbot-NUC11TNHi7-72606
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [plc_mock_server-1]: process started with pid [72638]
+[plc_mock_server-1] [INFO] [1795787456.051327675] [plc_mock_server]: SYNTHETIC_ONLY loopback TCP port=44577; writes rejected
+[plc_mock_server-1] PLC_MOCK_READY
+[INFO] [plc_monitor-2]: process started with pid [72653]
+[plc_monitor-2] [INFO] [1795787456.077153341] [plc_monitor]: READ_ONLY map=dgbot_synthetic_v1 kind=synthetic transport=mock_tcp; no actuator interfaces
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [plc_monitor-2]: sending signal 'SIGINT' to process[plc_monitor-2]
+[INFO] [plc_mock_server-1]: sending signal 'SIGINT' to process[plc_mock_server-1]
+[plc_mock_server-1] [INFO] [1795787464.583892098] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[plc_monitor-2] [INFO] [1795787464.583874671] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[plc_monitor-2] [INFO] [1795787464.585685994] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[plc_mock_server-1] [INFO] [1795787464.586080542] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [plc_mock_server-1]: process has finished cleanly [pid 72638]
+[INFO] [plc_monitor-2]: process has finished cleanly [pid 72653]

@@ -1,0 +1,43 @@
+1795713763.5592353 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.ia6hexfu/test_mapping_closed_route_export_reload[1]/ros/2026-11-26-13-22-43-558466-dgbot-NUC11TNHi7-171456
+1795713763.5593479 [INFO] [launch]: Default logging verbosity is set to INFO
+1795713763.6462188 [INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+1795713764.0027974 [INFO] [gazebo-1]: process started with pid [171497]
+1795713764.0030251 [INFO] [robot_state_publisher-2]: process started with pid [171498]
+1795713764.0031173 [INFO] [create-3]: process started with pid [171499]
+1795713764.0031929 [INFO] [parameter_bridge-4]: process started with pid [171500]
+1795713764.0032599 [INFO] [spawner-5]: process started with pid [171501]
+1795713764.0033560 [INFO] [spawner-6]: process started with pid [171502]
+1795713764.0034287 [INFO] [parameter_bridge-7]: process started with pid [171503]
+1795713764.0035031 [INFO] [rgbd_point_cloud_corrector-8]: process started with pid [171506]
+1795713764.0035746 [INFO] [parameter_bridge-9]: process started with pid [171507]
+1795713764.0036452 [INFO] [ekf_node-10]: process started with pid [171508]
+1795713764.0037153 [INFO] [localization_health_monitor-11]: process started with pid [171513]
+1795713764.0037866 [INFO] [command_safety-12]: process started with pid [171514]
+1795713764.0038543 [INFO] [scan_to_scan_filter_chain-13]: process started with pid [171522]
+1795713764.0039237 [INFO] [async_slam_toolbox_node-14]: process started with pid [171524]
+1795713764.2845418 [INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+1795713764.7407947 [INFO] [create-3]: process has finished cleanly [pid 171499]
+1795713769.3150823 [INFO] [spawner-5]: process has finished cleanly [pid 171501]
+1795713769.8066151 [INFO] [spawner-6]: process has finished cleanly [pid 171502]
+1795713952.3211939 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795713952.3726375 [INFO] [async_slam_toolbox_node-14]: sending signal 'SIGINT' to process[async_slam_toolbox_node-14]
+1795713952.3735871 [INFO] [scan_to_scan_filter_chain-13]: sending signal 'SIGINT' to process[scan_to_scan_filter_chain-13]
+1795713952.3745902 [INFO] [command_safety-12]: sending signal 'SIGINT' to process[command_safety-12]
+1795713952.3773777 [INFO] [localization_health_monitor-11]: sending signal 'SIGINT' to process[localization_health_monitor-11]
+1795713952.3780653 [ERROR] [scan_to_scan_filter_chain-13]: process has died [pid 171522, exit code -2, cmd '/opt/ros/jazzy/lib/laser_filters/scan_to_scan_filter_chain --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/slam_scan_filter.yaml -r scan:=/scan -r scan_filtered:=/scan/slam'].
+1795713952.3781571 [ERROR] [command_safety-12]: process has died [pid 171514, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/lib/dgbot_safety/command_safety --ros-args -r __node:=command_safety --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety/share/dgbot_safety/config/safety.yaml --params-file /tmp/launch_params__u3g0kpa'].
+1795713952.3785307 [INFO] [ekf_node-10]: sending signal 'SIGINT' to process[ekf_node-10]
+1795713952.3794165 [INFO] [parameter_bridge-9]: sending signal 'SIGINT' to process[parameter_bridge-9]
+1795713952.3804545 [INFO] [rgbd_point_cloud_corrector-8]: sending signal 'SIGINT' to process[rgbd_point_cloud_corrector-8]
+1795713952.3809497 [ERROR] [localization_health_monitor-11]: process has died [pid 171513, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/lib/dgbot_localization/localization_health_monitor --ros-args -r __node:=localization_health_monitor --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/health.yaml --params-file /tmp/launch_params_ns1cy_u8'].
+1795713952.3814807 [INFO] [parameter_bridge-7]: sending signal 'SIGINT' to process[parameter_bridge-7]
+1795713952.3826079 [INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+1795713952.3828726 [ERROR] [ekf_node-10]: process has died [pid 171508, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization/share/dgbot_localization/config/ekf.yaml --params-file /tmp/launch_params__lgbnkio -r odometry/filtered:=/odometry/filtered -r cmd_vel:=/cmd_vel/safe'].
+1795713952.3829510 [ERROR] [rgbd_point_cloud_corrector-8]: process has died [pid 171506, exit code -2, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors/lib/dgbot_sensors/rgbd_point_cloud_corrector --ros-args -r __node:=rgbd_point_cloud_corrector --params-file /tmp/launch_params_t5rk_594'].
+1795713952.3838418 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795713952.3847411 [INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+1795713952.3864686 [ERROR] [robot_state_publisher-2]: process has died [pid 171498, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_58b_px_5'].
+1795713952.4668248 [INFO] [parameter_bridge-4]: process has finished cleanly [pid 171500]
+1795713952.4684072 [INFO] [parameter_bridge-9]: process has finished cleanly [pid 171507]
+1795713952.4744186 [INFO] [parameter_bridge-7]: process has finished cleanly [pid 171503]
+1795713952.5886054 [INFO] [gazebo-1]: process has finished cleanly [pid 171497]

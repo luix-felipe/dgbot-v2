@@ -1,0 +1,66 @@
+{
+  "payload_mass_kg": 0.0,
+  "startup_absent_imu": "PASS: no false healthy state",
+  "startup_absent_odom": "PASS: no invented translation",
+  "trajectory_timing": {
+    "elapsed_wall_s": 45.206659466995916,
+    "elapsed_sim_s": 45.031,
+    "observed_real_time_factor": 0.9961143010992847,
+    "sim_budget_s": 52.4,
+    "wall_budget_s": 240.0,
+    "stall_budget_s": 10.0
+  },
+  "motion_dynamics_pass": true,
+  "motion_failed_criteria": [],
+  "motion_cases": 16,
+  "max_position_error_m": 0.0001,
+  "max_yaw_error_rad": 0.0026,
+  "max_zero_command_stop_s": 0.15,
+  "simulated_output_hz": 30.0,
+  "tf_authorities": 1,
+  "velocity_rmse_vx_vy_wz": [
+    0.004138487087556098,
+    0.005081687594125491,
+    0.008398498185765723
+  ],
+  "covariance_finite_symmetric_psd": true,
+  "trajectory_gate_pass": true,
+  "duplicate_tf_detection": "PASS: target-transform publisher GIDs monitored",
+  "loss_imu": {
+    "prediction_continues": true,
+    "variance_before": 0.0005000399983998849,
+    "variance_after": 0.06350003999839991
+  },
+  "loss_odom": {
+    "prediction_continues": true,
+    "variance_before": 0.00385332961321578,
+    "variance_after": 0.46541473292088475
+  },
+  "delay_imu_600ms": "PASS: diagnosed as stale",
+  "delay_odom_600ms": "PASS: diagnosed as stale",
+  "bad_covariance": "PASS: invalid input diagnosed",
+  "bad_frame": "PASS: invalid input diagnosed",
+  "complete_loss_physical_timeout_stop_s": 0.29600000000000004,
+  "complete_loss_physical_timeout_stop_pass": true,
+  "max_position_step_including_faults_m": 0.021000000013557233,
+  "max_yaw_step_including_faults_rad": 0.010247107647266326,
+  "fault_recovery_continuity_pass": true,
+  "restored_ekf_restart": {
+    "position_jump_m": 0.0,
+    "yaw_jump_rad": 0.0
+  },
+  "restored_restart_pass": true,
+  "faults_and_restart_pass": true,
+  "result": "PASS",
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  }
+}

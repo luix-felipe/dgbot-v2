@@ -1,0 +1,325 @@
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+   Site: dgbot-NUC11TNHi7
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261126-1534 - Experimental
+UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/CTestConfiguration.ini
+Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+    Start 3: test_bringup_runtime
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml" "--package-name" "dgbot_bringup" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/system/bringup/validation/test_bringup_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml" "--junit-prefix=dgbot_bringup"
+3: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup
+3: Test timeout computed to be: 1200
+3: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+3:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/validation/test_bringup_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml --junit-prefix=dgbot_bringup
+3: ============================= test session starts ==============================
+3: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+3: cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime/.cache
+3: rootdir: /home/dgbot/dgbot-v2
+3: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+3: collected 10 items
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py ...FFF [ 60%]
+3: F...                                                                     [100%]
+3: 
+3: =================================== FAILURES ===================================
+3: __________ test_profile_ready_and_coordinated_shutdown[sim-sim-True] ___________
+3: 
+3: rig = <test_bringup_runtime.Rig object at 0x7d219c10d550>, mode = 'sim'
+3: backend = 'sim'
+3: 
+3:     @pytest.mark.parametrize('mode,backend,rig', [
+3:         ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+3:         ('sim', 'sim', True), ('localization', 'sim', True),
+3:         ('slam', 'sim', True), ('navigation', 'sim', True),
+3:     ], indirect=['rig'])
+3:     def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+3:         probe = rig.probe
+3:         launched = rig.launch(mode, backend)
+3: >       rig.wait_ready(launched)
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+3:     self.probe.wait(ready, timeout)
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+3:     if predicate():
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: 
+3:     def ready():
+3: >       assert process.poll() is None, f'Launch exited early: see {self.path}'
+3: E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+3: E       assert 0 is None
+3: E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>>()
+3: E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>.poll
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+3: ______ test_profile_ready_and_coordinated_shutdown[localization-sim-True] ______
+3: 
+3: rig = <test_bringup_runtime.Rig object at 0x7d219dc109b0>, mode = 'localization'
+3: backend = 'sim'
+3: 
+3:     @pytest.mark.parametrize('mode,backend,rig', [
+3:         ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+3:         ('sim', 'sim', True), ('localization', 'sim', True),
+3:         ('slam', 'sim', True), ('navigation', 'sim', True),
+3:     ], indirect=['rig'])
+3:     def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+3:         probe = rig.probe
+3:         launched = rig.launch(mode, backend)
+3: >       rig.wait_ready(launched)
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+3:     self.probe.wait(ready, timeout)
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+3:     if predicate():
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: 
+3:     def ready():
+3: >       assert process.poll() is None, f'Launch exited early: see {self.path}'
+3: E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+3: E       assert 0 is None
+3: E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>>()
+3: E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>.poll
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+3: __________ test_profile_ready_and_coordinated_shutdown[slam-sim-True] __________
+3: 
+3: rig = <test_bringup_runtime.Rig object at 0x7d219a5df950>, mode = 'slam'
+3: backend = 'sim'
+3: 
+3:     @pytest.mark.parametrize('mode,backend,rig', [
+3:         ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+3:         ('sim', 'sim', True), ('localization', 'sim', True),
+3:         ('slam', 'sim', True), ('navigation', 'sim', True),
+3:     ], indirect=['rig'])
+3:     def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+3:         probe = rig.probe
+3:         launched = rig.launch(mode, backend)
+3: >       rig.wait_ready(launched)
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+3:     self.probe.wait(ready, timeout)
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+3:     if predicate():
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: 
+3:     def ready():
+3: >       assert process.poll() is None, f'Launch exited early: see {self.path}'
+3: E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+3: E       assert 0 is None
+3: E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>>()
+3: E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>.poll
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+3: _______ test_profile_ready_and_coordinated_shutdown[navigation-sim-True] _______
+3: 
+3: rig = <test_bringup_runtime.Rig object at 0x7d219a5f9730>, mode = 'navigation'
+3: backend = 'sim'
+3: 
+3:     @pytest.mark.parametrize('mode,backend,rig', [
+3:         ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+3:         ('sim', 'sim', True), ('localization', 'sim', True),
+3:         ('slam', 'sim', True), ('navigation', 'sim', True),
+3:     ], indirect=['rig'])
+3:     def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+3:         probe = rig.probe
+3:         launched = rig.launch(mode, backend)
+3: >       rig.wait_ready(launched)
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+3:     self.probe.wait(ready, timeout)
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+3:     if predicate():
+3: _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+3: 
+3:     def ready():
+3: >       assert process.poll() is None, f'Launch exited early: see {self.path}'
+3: E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+3: E       assert 0 is None
+3: E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>>()
+3: E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>.poll
+3: 
+3: ../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+3: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml -
+3: =========================== short test summary info ============================
+3: FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+3: FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+3: FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+3: FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+3: =================== 4 failed, 6 passed in 125.92s (0:02:05) ====================
+3: -- run_test.py: return code 1
+3: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml'
+1/1 Test #3: test_bringup_runtime .............***Failed  126.43 sec
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/system/bringup/validation/test_bringup_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml --junit-prefix=dgbot_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_bringup/ament_cmake_pytest/test_bringup_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 10 items
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py ...FFF [ 60%]
+F...                                                                     [100%]
+
+=================================== FAILURES ===================================
+__________ test_profile_ready_and_coordinated_shutdown[sim-sim-True] ___________
+
+rig = <test_bringup_runtime.Rig object at 0x7d219c10d550>, mode = 'sim'
+backend = 'sim'
+
+    @pytest.mark.parametrize('mode,backend,rig', [
+        ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+        ('sim', 'sim', True), ('localization', 'sim', True),
+        ('slam', 'sim', True), ('navigation', 'sim', True),
+    ], indirect=['rig'])
+    def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+        probe = rig.probe
+        launched = rig.launch(mode, backend)
+>       rig.wait_ready(launched)
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+    self.probe.wait(ready, timeout)
+../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+    if predicate():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def ready():
+>       assert process.poll() is None, f'Launch exited early: see {self.path}'
+E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+E       assert 0 is None
+E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>>()
+E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'sim.launch....>.poll
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+______ test_profile_ready_and_coordinated_shutdown[localization-sim-True] ______
+
+rig = <test_bringup_runtime.Rig object at 0x7d219dc109b0>, mode = 'localization'
+backend = 'sim'
+
+    @pytest.mark.parametrize('mode,backend,rig', [
+        ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+        ('sim', 'sim', True), ('localization', 'sim', True),
+        ('slam', 'sim', True), ('navigation', 'sim', True),
+    ], indirect=['rig'])
+    def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+        probe = rig.probe
+        launched = rig.launch(mode, backend)
+>       rig.wait_ready(launched)
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+    self.probe.wait(ready, timeout)
+../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+    if predicate():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def ready():
+>       assert process.poll() is None, f'Launch exited early: see {self.path}'
+E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+E       assert 0 is None
+E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>>()
+E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'localizatio...>.poll
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+__________ test_profile_ready_and_coordinated_shutdown[slam-sim-True] __________
+
+rig = <test_bringup_runtime.Rig object at 0x7d219a5df950>, mode = 'slam'
+backend = 'sim'
+
+    @pytest.mark.parametrize('mode,backend,rig', [
+        ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+        ('sim', 'sim', True), ('localization', 'sim', True),
+        ('slam', 'sim', True), ('navigation', 'sim', True),
+    ], indirect=['rig'])
+    def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+        probe = rig.probe
+        launched = rig.launch(mode, backend)
+>       rig.wait_ready(launched)
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+    self.probe.wait(ready, timeout)
+../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+    if predicate():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def ready():
+>       assert process.poll() is None, f'Launch exited early: see {self.path}'
+E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+E       assert 0 is None
+E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>>()
+E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'slam.launch...>.poll
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+_______ test_profile_ready_and_coordinated_shutdown[navigation-sim-True] _______
+
+rig = <test_bringup_runtime.Rig object at 0x7d219a5f9730>, mode = 'navigation'
+backend = 'sim'
+
+    @pytest.mark.parametrize('mode,backend,rig', [
+        ('description', 'mock', False), ('base', 'mock', False), ('base', 'sim', True),
+        ('sim', 'sim', True), ('localization', 'sim', True),
+        ('slam', 'sim', True), ('navigation', 'sim', True),
+    ], indirect=['rig'])
+    def test_profile_ready_and_coordinated_shutdown(rig, mode, backend):
+        probe = rig.probe
+        launched = rig.launch(mode, backend)
+>       rig.wait_ready(launched)
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../src/system/bringup/validation/test_bringup_runtime.py:115: in wait_ready
+    self.probe.wait(ready, timeout)
+../../../../src/system/bringup/validation/test_bringup_runtime.py:52: in wait
+    if predicate():
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def ready():
+>       assert process.poll() is None, f'Launch exited early: see {self.path}'
+E       AssertionError: Launch exited early: see /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+E       assert 0 is None
+E        +  where 0 = <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>>()
+E        +    where <bound method Popen.poll of <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>> = <Popen: returncode: 0 args: ['ros2', 'launch', 'dgbot_bringup', 'navigation....>.poll
+
+../../../../src/system/bringup/validation/test_bringup_runtime.py:113: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[sim-sim-True]
+FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[localization-sim-True]
+FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[slam-sim-True]
+FAILED ../../../../src/system/bringup/validation/test_bringup_runtime.py::test_profile_ready_and_coordinated_shutdown[navigation-sim-True]
+=================== 4 failed, 6 passed in 125.92s (0:02:05) ====================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/test_results/dgbot_bringup/test_bringup_runtime.xunit.xml'
+
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+pytest    = 126.43 sec*proc (1 test)
+
+Total Test time (real) = 126.43 sec
+
+The following tests FAILED:
+	  3 - test_bringup_runtime (Failed)

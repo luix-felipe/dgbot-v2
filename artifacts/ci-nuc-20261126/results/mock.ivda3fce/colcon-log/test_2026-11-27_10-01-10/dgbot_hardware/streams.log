@@ -1,0 +1,226 @@
+[0.016s] Invoking command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/CTestConfiguration.ini
+[0.022s]    Site: dgbot-NUC11TNHi7
+[0.022s]    Build name: (empty)
+[0.022s]  Add coverage exclude regular expressions.
+[0.022s] Create new tag: 20261127-1401 - Experimental
+[0.022s] UpdateCTestConfiguration  from :/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/CTestConfiguration.ini
+[0.022s] Parse Config file:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/CTestConfiguration.ini
+[0.022s] Test project /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[0.022s] Constructing a list of tests
+[0.023s] Done constructing a list of tests
+[0.023s] Updating test list for fixtures
+[0.023s] Added 0 tests to meet fixture requirements
+[0.023s] Checking test dependency graph...
+[0.023s] Checking test dependency graph end
+[0.023s] test 2
+[0.023s]     Start  2: test_traction_runtime
+[0.023s] 
+[0.023s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_gtest/test_traction_runtime.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_traction_runtime" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml"
+[0.023s] 2: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[0.023s] 2: Test timeout computed to be: 90
+[0.068s] 2: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[0.068s] 2:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_traction_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml
+[0.073s] 2: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[0.073s] 2: [==========] Running 18 tests from 2 test suites.
+[0.073s] 2: [----------] Global test environment set-up.
+[0.073s] 2: [----------] 10 tests from TractionRuntime
+[0.073s] 2: [ RUN      ] TractionRuntime.StartupOnlyReadsAndDoesNotArm
+[0.098s] 2: [       OK ] TractionRuntime.StartupOnlyReadsAndDoesNotArm (25 ms)
+[0.098s] 2: [ RUN      ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm
+[0.170s] 2: [       OK ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm (71 ms)
+[0.170s] 2: [ RUN      ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand
+[0.226s] 2: [       OK ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand (56 ms)
+[0.226s] 2: [ RUN      ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker
+[0.432s] 2: [       OK ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker (205 ms)
+[0.432s] 2: [ RUN      ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears
+[0.590s] 2: [       OK ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears (157 ms)
+[0.590s] 2: [ RUN      ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease
+[0.741s] 2: [       OK ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease (151 ms)
+[0.742s] 2: [ RUN      ] TractionRuntime.LostEnableApplicationAckReturnsFailure
+[0.888s] 2: [       OK ] TractionRuntime.LostEnableApplicationAckReturnsFailure (145 ms)
+[0.888s] 2: [ RUN      ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm
+[1.064s] 2: [       OK ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm (176 ms)
+[1.065s] 2: [ RUN      ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess
+[1.110s] 2: [       OK ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess (45 ms)
+[1.111s] 2: [ RUN      ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping
+[1.162s] 2: [       OK ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping (51 ms)
+[1.162s] 2: [----------] 10 tests from TractionRuntime (1088 ms total)
+[1.162s] 2: 
+[1.162s] 2: [----------] 8 tests from Loopback/TractionFault
+[1.163s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0
+[1.418s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0 (256 ms)
+[1.418s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1
+[1.490s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1 (71 ms)
+[1.490s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2
+[1.561s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2 (71 ms)
+[1.561s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3
+[1.770s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3 (208 ms)
+[1.770s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4
+[1.841s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4 (70 ms)
+[1.841s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5
+[2.039s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5 (198 ms)
+[2.040s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6
+[2.101s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6 (61 ms)
+[2.101s] 2: [ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7
+[2.297s] 2: [       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7 (196 ms)
+[2.297s] 2: [----------] 8 tests from Loopback/TractionFault (1135 ms total)
+[2.297s] 2: 
+[2.297s] 2: [----------] Global test environment tear-down
+[2.297s] 2: [==========] 18 tests from 2 test suites ran. (2224 ms total)
+[2.298s] 2: [  PASSED  ] 18 tests.
+[2.298s] 2: -- run_test.py: return code 0
+[2.298s] 2: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'
+[2.298s] 2: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'
+[2.310s] 1/6 Test  #2: test_traction_runtime ............   Passed    2.29 sec
+[2.310s] test 3
+[2.310s]     Start  3: test_dgbot_system_runtime
+[2.310s] 
+[2.310s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_gtest/test_dgbot_system_runtime.txt" "--command" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_dgbot_system_runtime" "--gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml"
+[2.310s] 3: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[2.311s] 3: Test timeout computed to be: 90
+[2.386s] 3: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[2.386s] 3:  - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_dgbot_system_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml
+[2.421s] 3: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[2.421s] 3: [==========] Running 8 tests from 1 test suite.
+[2.421s] 3: [----------] Global test environment set-up.
+[2.421s] 3: [----------] 8 tests from DgbotPlugin
+[2.439s] 3: [ RUN      ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms
+[2.520s] 3: [       OK ] DgbotPlugin.PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms (81 ms)
+[2.520s] 3: [ RUN      ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity
+[2.617s] 3: [       OK ] DgbotPlugin.ArmServiceConfirmsAckBeforeAcceptingVelocity (96 ms)
+[2.617s] 3: [ RUN      ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError
+[2.654s] 3: [       OK ] DgbotPlugin.OutOfEnvelopeAndNonzeroBeforeArmReturnError (36 ms)
+[2.654s] 3: [ RUN      ] DgbotPlugin.PartialWheelClaimsRejected
+[2.684s] 3: [       OK ] DgbotPlugin.PartialWheelClaimsRejected (30 ms)
+[2.684s] 3: [ RUN      ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop
+[2.924s] 3: [       OK ] DgbotPlugin.FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop (240 ms)
+[2.924s] 3: [ RUN      ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault
+[2.959s] 3: [       OK ] DgbotPlugin.InEnvelopeNonzeroBeforeArmLatchesFault (35 ms)
+[2.960s] 3: [ RUN      ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery
+[3.115s] 3: [       OK ] DgbotPlugin.LostAckReturnsServiceFailureAndNoAutoRecovery (155 ms)
+[3.115s] 3: [ RUN      ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints
+[3.116s] 3: [WARN] [1795788089.705273382] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[3.116s] 3: [ERROR] [1795788089.705521290] [resource_manager]: Traction initialization denied: Traction writes are restricted to the synthetic loopback fixture; physical G0 not released
+[3.116s] 3: [WARN] [1795788089.705576778] [resource_manager]: Executor is not available during hardware component initialization for 'traction_fixture'. Skipping node creation!
+[3.116s] 3: [ERROR] [1795788089.705605207] [resource_manager]: Traction initialization denied: Wheel joint names do not match DGBOT contract
+[3.120s] 3: [       OK ] DgbotPlugin.InitializationRejectsPhysicalPolicyAndWrongJoints (5 ms)
+[3.120s] 3: [----------] 8 tests from DgbotPlugin (681 ms total)
+[3.121s] 3: 
+[3.121s] 3: [----------] Global test environment tear-down
+[3.121s] 3: [==========] 8 tests from 1 test suite ran. (707 ms total)
+[3.121s] 3: [  PASSED  ] 8 tests.
+[3.228s] 3: -- run_test.py: return code 0
+[3.229s] 3: -- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'
+[3.229s] 3: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_dgbot_system_runtime.gtest.xml'
+[3.245s] 2/6 Test  #3: test_dgbot_system_runtime ........   Passed    0.94 sec
+[3.245s] test 4
+[3.245s]     Start  4: test_traction_chain_runtime
+[3.246s] 
+[3.246s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime.txt" "--env" "DGBOT_TRACTION_FIXTURE=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/traction_fixture" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_traction_chain_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+[3.246s] 4: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[3.246s] 4: Test timeout computed to be: 180
+[3.291s] 4: -- run_test.py: extra environment variables:
+[3.291s] 4:  - DGBOT_TRACTION_FIXTURE=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/traction_fixture
+[3.291s] 4: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[3.292s] 4:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_traction_chain_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml --junit-prefix=dgbot_hardware
+[3.543s] 4: ============================= test session starts ==============================
+[3.543s] 4: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[3.547s] 4: cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_traction_chain_runtime/.cache
+[3.547s] 4: rootdir: /home/dgbot/dgbot-v2
+[3.548s] 4: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[3.801s] 4: collected 3 items
+[3.801s] 4: 
+[11.953s] 4: ../../../../src/robot/hardware/validation/test_traction_chain_runtime.py . [ 33%]
+[24.003s] 4: ..                                                                       [100%]
+[24.003s] 4: 
+[24.003s] 4: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml -
+[24.004s] 4: ============================== 3 passed in 20.46s ==============================
+[24.191s] 4: -- run_test.py: return code 0
+[24.192s] 4: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_chain_runtime.xunit.xml'
+[24.203s] 3/6 Test  #4: test_traction_chain_runtime ......   Passed   20.96 sec
+[24.203s] test 7
+[24.204s]     Start  7: test_mecanum_runtime
+[24.204s] 
+[24.204s] 7: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_mecanum_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+[24.204s] 7: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[24.204s] 7: Test timeout computed to be: 180
+[24.251s] 7: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[24.251s] 7:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_mecanum_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml --junit-prefix=dgbot_hardware
+[24.489s] 7: ============================= test session starts ==============================
+[24.489s] 7: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[24.494s] 7: cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_mecanum_runtime/.cache
+[24.494s] 7: rootdir: /home/dgbot/dgbot-v2
+[24.494s] 7: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[24.731s] 7: collected 3 items
+[24.731s] 7: 
+[79.763s] 7: ../../../../src/robot/hardware/validation/test_mecanum_runtime.py ...    [100%]
+[79.763s] 7: 
+[79.763s] 7: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml -
+[79.763s] 7: ============================== 3 passed in 55.27s ==============================
+[79.948s] 7: -- run_test.py: return code 0
+[79.948s] 7: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_mecanum_runtime.xunit.xml'
+[79.962s] 4/6 Test  #7: test_mecanum_runtime .............   Passed   55.76 sec
+[79.962s] test 10
+[79.962s]     Start 10: test_industrial_runtime
+[79.962s] 
+[79.962s] 10: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_industrial_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+[79.962s] 10: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[79.962s] 10: Test timeout computed to be: 300
+[80.005s] 10: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[80.005s] 10:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_industrial_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml --junit-prefix=dgbot_hardware
+[80.249s] 10: ============================= test session starts ==============================
+[80.249s] 10: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[80.253s] 10: cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_industrial_runtime/.cache
+[80.253s] 10: rootdir: /home/dgbot/dgbot-v2
+[80.253s] 10: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[80.464s] 10: collected 17 items
+[80.464s] 10: 
+[104.930s] 10: ../../../../src/robot/hardware/validation/test_industrial_runtime.py ... [ 17%]
+[117.227s] 10: ..............                                                           [100%]
+[117.227s] 10: 
+[117.227s] 10: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml -
+[117.227s] 10: ============================= 17 passed in 36.98s ==============================
+[117.409s] 10: -- run_test.py: return code 0
+[117.409s] 10: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_industrial_runtime.xunit.xml'
+[117.420s] 5/6 Test #10: test_industrial_runtime ..........   Passed   37.46 sec
+[117.420s] test 14
+[117.420s]     Start 14: test_safety_motion_runtime
+[117.420s] 
+[117.420s] 14: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml" "--package-name" "dgbot_hardware" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/robot/hardware/validation/test_safety_motion_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml" "--junit-prefix=dgbot_hardware"
+[117.420s] 14: Working Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware
+[117.420s] 14: Test timeout computed to be: 180
+[117.468s] 14: -- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+[117.468s] 14:  - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/robot/hardware/validation/test_safety_motion_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml --junit-prefix=dgbot_hardware
+[117.713s] 14: ============================= test session starts ==============================
+[117.713s] 14: platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+[117.718s] 14: cachedir: artifacts/ci-nuc-20261126/build/dgbot_hardware/ament_cmake_pytest/test_safety_motion_runtime/.cache
+[117.718s] 14: rootdir: /home/dgbot/dgbot-v2
+[117.718s] 14: plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+[117.985s] 14: collected 1 item
+[117.985s] 14: 
+[129.584s] 14: ../../../../src/robot/hardware/validation/test_safety_motion_runtime.py . [100%]
+[129.584s] 14: 
+[129.584s] 14: - generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml -
+[129.584s] 14: ============================== 1 passed in 11.87s ==============================
+[129.770s] 14: -- run_test.py: return code 0
+[129.771s] 14: -- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_safety_motion_runtime.xunit.xml'
+[129.782s] 6/6 Test #14: test_safety_motion_runtime .......   Passed   12.36 sec
+[129.782s] 
+[129.782s] The following tests passed:
+[129.782s] 	test_traction_runtime
+[129.782s] 	test_dgbot_system_runtime
+[129.782s] 	test_traction_chain_runtime
+[129.782s] 	test_mecanum_runtime
+[129.782s] 	test_industrial_runtime
+[129.782s] 	test_safety_motion_runtime
+[129.783s] 
+[129.783s] 100% tests passed, 0 tests failed out of 6
+[129.783s] 
+[129.783s] Label Time Summary:
+[129.783s] gtest     =   3.22 sec*proc (2 tests)
+[129.783s] pytest    = 126.54 sec*proc (4 tests)
+[129.783s] 
+[129.783s] Total Test time (real) = 129.76 sec
+[129.786s] Invoked command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware' returned '0': CMAKE_PREFIX_PATH=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_safety:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_navigation:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_localization:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_sensors:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest --no-compress-output -V --force-new-ctest-process --output-on-failure -j1 -R ^test_(mecanum|industrial|traction|traction_chain|dgbot_system|safety|safety_motion|sensors|autonomy)_runtime$

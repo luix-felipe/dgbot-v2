@@ -1,0 +1,248 @@
+{
+  "result": "PASS",
+  "loops": [
+    {
+      "loop": 1,
+      "physical_return_m": 0.0027204071635675087,
+      "slam_return_m": 0.015695494860534065,
+      "relative_position_error_m": 0.013814183783393288,
+      "relative_yaw_error_rad": 0.00013329257765892777
+    },
+    {
+      "loop": 2,
+      "physical_return_m": 0.004754833114312605,
+      "slam_return_m": 0.016780696386286497,
+      "relative_position_error_m": 0.016884778988789487,
+      "relative_yaw_error_rad": 0.00038791704940388527
+    }
+  ],
+  "raw_scan_self_returns": 320,
+  "masked_scan_returns": 320,
+  "alignment": {
+    "map_x": 9.03429516828249e-20,
+    "map_y": 3.940812976336673e-20,
+    "map_yaw": 0.00011374668270303094,
+    "truth_x": 4.000000000000001,
+    "truth_y": 2.0,
+    "truth_yaw": -3.1415926535895866
+  },
+  "initial_map_surfaces": {
+    "occupied_cells": 162,
+    "surface_error_p95_m": 0.05244634639825789,
+    "surface_outlier_fraction": 0.0
+  },
+  "legs": [
+    {
+      "loop": 1,
+      "leg": 1,
+      "map_x": -1.9479581868303129,
+      "map_y": -0.022266554574794657,
+      "truth_x": 5.997999607649876,
+      "truth_y": 2.0000003705654814,
+      "odom_x": -1.997961921919365,
+      "odom_y": -0.00019467307313939406
+    },
+    {
+      "loop": 1,
+      "leg": 2,
+      "map_x": -1.9729270617260635,
+      "map_y": 3.97818121913853,
+      "truth_x": 5.998364674747624,
+      "truth_y": -2.000498829899624,
+      "odom_x": -1.9989691712659379,
+      "odom_y": 4.000280979005286
+    },
+    {
+      "loop": 1,
+      "leg": 3,
+      "map_x": 0.028066092637035085,
+      "map_y": 3.9855796665904735,
+      "truth_x": 3.997365067896349,
+      "truth_y": -2.0004984491336972,
+      "odom_x": 0.0020376174903609617,
+      "odom_y": 4.000695929468175
+    },
+    {
+      "loop": 1,
+      "leg": 4,
+      "map_x": 0.015498247748591841,
+      "map_y": -0.002480499070762216,
+      "truth_x": 3.997730006729706,
+      "truth_y": 1.998500751625512,
+      "odom_x": 0.002446876653068537,
+      "odom_y": 0.0017370013688763172
+    },
+    {
+      "loop": 2,
+      "leg": 1,
+      "map_x": -1.9627649211747085,
+      "map_y": -0.014940530701375004,
+      "truth_x": 5.995729614384734,
+      "truth_y": 1.998501131707006,
+      "odom_x": -1.995566460791774,
+      "odom_y": 0.0012914782045385922
+    },
+    {
+      "loop": 2,
+      "leg": 2,
+      "map_x": -1.9798610954090947,
+      "map_y": 3.9803172114371175,
+      "truth_x": 5.996094692609513,
+      "truth_y": -2.0019980687578145,
+      "odom_x": -1.9966744749485512,
+      "odom_y": 4.001774220566853
+    },
+    {
+      "loop": 2,
+      "leg": 3,
+      "map_x": 0.020986440195799743,
+      "map_y": 3.9879595935005363,
+      "truth_x": 3.9980950851733406,
+      "truth_y": -2.0019976947332343,
+      "odom_x": 0.0013635661648476473,
+      "odom_y": 4.0023326050163295
+    },
+    {
+      "loop": 2,
+      "leg": 4,
+      "map_x": 0.01641295742766781,
+      "map_y": -0.0034937944538713118,
+      "truth_x": 3.9984598725346734,
+      "truth_y": 1.9955015063259456,
+      "odom_x": 0.0026766205983423884,
+      "odom_y": 0.004845742556580466
+    }
+  ],
+  "tf_authorities_unique": true,
+  "scan_hz": 15.000168352057825,
+  "known_area_m2": 142.05250423349443,
+  "final_map_surfaces": {
+    "occupied_cells": 1658,
+    "surface_error_p95_m": 0.056202406238026595,
+    "surface_outlier_fraction": 0.0
+  },
+  "optimizer_events": [
+    {
+      "initial_cost": 1.059627e-27,
+      "final_cost": 1.059627e-27
+    },
+    {
+      "initial_cost": 0.006044471,
+      "final_cost": 0.0001380107
+    }
+  ],
+  "reload_cells_equal": true,
+  "bundle": "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.ia6hexfu/test_mapping_closed_route_export_reload[2]/bundle",
+  "loop_note": "Automatic Ceres optimization observed in mapping-only run; costs and closed-route residuals recorded separately.",
+  "timing_capture_early_exit": false,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "localization_faults": [
+    {
+      "component": "dgbot_localization/wheel_odometry",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "16625579137974",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "16626040280629",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/imu",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "16625579137974",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "16626040280629",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/ekf_output",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "16625579137974",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "16626040280629",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/tf_authority",
+      "level": 1,
+      "reason": "No messages received",
+      "sim_s": 0.0,
+      "values": {
+        "received": "false",
+        "valid": "false",
+        "received_stamp_ns": "0",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "0",
+        "accepted_count": "0",
+        "active_publishers": "0",
+        "decision_sequence": "1",
+        "monitor_start_steady_ns": "16625579137974",
+        "decision_ros_ns": "0",
+        "decision_steady_ns": "16626040280629",
+        "decision_healthy": "false"
+      }
+    },
+    {
+      "component": "dgbot_localization/wheel_odometry",
+      "level": 2,
+      "reason": "stale_acquisition",
+      "sim_s": 179.952,
+      "values": {
+        "message_age_s": "0.323000",
+        "wall_age_s": "0.325897",
+        "received": "true",
+        "valid": "true",
+        "received_stamp_ns": "179629000000",
+        "received_stamp_syntax_valid": "true",
+        "accepted_stamp_ns": "179629000000",
+        "accepted_count": "17962",
+        "decision_sequence": "1858",
+        "monitor_start_steady_ns": "16625579137974",
+        "decision_ros_ns": "179952000000",
+        "decision_steady_ns": "16811740558310",
+        "decision_healthy": "false"
+      }
+    }
+  ]
+}

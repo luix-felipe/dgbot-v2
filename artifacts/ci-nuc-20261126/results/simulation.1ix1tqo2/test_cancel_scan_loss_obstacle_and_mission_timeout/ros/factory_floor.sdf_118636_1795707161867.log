@@ -1,0 +1,54 @@
+[INFO] [1795707161.885781008] [gz_ros_control]: Loading controller_manager
+[INFO] [1795707161.897587710] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[WARN] [1795707161.897614012] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[INFO] [1795707161.903456214] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[WARN] [1795707161.903522087] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[WARN] [1795707162.903657850] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[WARN] [1795707163.903614176] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[WARN] [1795707163.903635135] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[WARN] [1795707164.903761483] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[INFO] [1795707165.018512286] [controller_manager]: Received robot description from topic.
+[INFO] [1795707165.018755056] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795707165.028438010] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707165.028494134] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707165.028542796] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707165.028554357] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707165.028579941] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707165.028595728] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707165.028613552] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707165.028623425] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795707165.037676252] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1795707165.037734949] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[INFO] [1795707165.037743164] [gz_ros_control]: 	State:
+[INFO] [1795707165.037750393] [gz_ros_control]: 		 position
+[INFO] [1795707165.037758334] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707165.037771515] [gz_ros_control]: 		 velocity
+[INFO] [1795707165.037784504] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795707165.037790778] [gz_ros_control]: 	Command:
+[INFO] [1795707165.037795392] [gz_ros_control]: 		 velocity
+[INFO] [1795707165.037821352] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[INFO] [1795707165.037826014] [gz_ros_control]: 	Sta

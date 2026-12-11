@@ -1,0 +1,60 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grade de 1 m
+      Enabled: true
+      Value: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Plane: XY
+      Reference Frame: <Fixed Frame>
+      Alpha: 0.35
+    - Class: rviz_default_plugins/Axes
+      Name: Origem da captura
+      Enabled: true
+      Value: true
+      Length: 0.3
+      Radius: 0.02
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan OLEI de bancada
+      Enabled: true
+      Value: true
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 70; 220; 245
+      Alpha: 1
+      Decay Time: 0.15
+      Style: Points
+      Size (Pixels): 4
+      Topic:
+        Value: /olei/bancada/scan
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+  Enabled: true
+  Global Options:
+    Background Color: 25; 29; 34
+    Fixed Frame: olei_bancada
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 37
+      X: 0
+      Y: 0
+      Angle: 1.57079633

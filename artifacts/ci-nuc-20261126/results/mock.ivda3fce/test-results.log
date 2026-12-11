@@ -1,0 +1,7 @@
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.ivda3fce/xml/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml: 29 tests, 0 errors, 1 failure, 0 skipped
+- dgbot_navigation.src.autonomy.navigation.validation.test_autonomy_runtime test_explicit_start_aba_and_terminal_zero
+  <<< failure message
+    AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='intent_expired', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='intent_expired'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+  >>>
+
+Summary: 91 tests, 0 errors, 1 failure, 0 skipped

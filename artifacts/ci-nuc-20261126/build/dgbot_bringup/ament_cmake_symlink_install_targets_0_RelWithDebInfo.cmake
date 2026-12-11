@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_bringup/system_supervisor" "TARGETS" "system_supervisor" "DESTINATION" "lib/dgbot_bringup")

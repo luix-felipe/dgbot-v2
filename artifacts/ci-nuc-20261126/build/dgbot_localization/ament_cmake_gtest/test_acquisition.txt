@@ -1,0 +1,37 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_acquisition --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Acquisition
+[ RUN      ] Acquisition.RequiresExplicitFiniteDeadlines
+[       OK ] Acquisition.RequiresExplicitFiniteDeadlines (0 ms)
+[ RUN      ] Acquisition.StartsUnknown
+[       OK ] Acquisition.StartsUnknown (0 ms)
+[ RUN      ] Acquisition.AcceptsAdvancingData
+[       OK ] Acquisition.AcceptsAdvancingData (0 ms)
+[ RUN      ] Acquisition.RepeatedStampCannotRefreshArrival
+[       OK ] Acquisition.RepeatedStampCannotRefreshArrival (0 ms)
+[ RUN      ] Acquisition.RegressionCannotResetEpochSilently
+[       OK ] Acquisition.RegressionCannotResetEpochSilently (0 ms)
+[ RUN      ] Acquisition.InvalidContentDoesNotRenewData
+[       OK ] Acquisition.InvalidContentDoesNotRenewData (0 ms)
+[ RUN      ] Acquisition.RejectsStaleFutureAndZeroStamps
+[       OK ] Acquisition.RejectsStaleFutureAndZeroStamps (0 ms)
+[ RUN      ] Acquisition.FrozenRosTimeStillExpiresByWallClock
+[       OK ] Acquisition.FrozenRosTimeStillExpiresByWallClock (0 ms)
+[ RUN      ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently
+[       OK ] Acquisition.ChecksClockJumpsAndAcquisitionAgeIndependently (0 ms)
+[ RUN      ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything
+[       OK ] Acquisition.NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything (0 ms)
+[----------] 10 tests from Acquisition (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 10 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_acquisition.gtest.xml'

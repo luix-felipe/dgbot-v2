@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "missing_components_never_ready": true,
+  "diagnostic_history": [
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "starting",
+      "reason": "robot_description_authority",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "base",
+      "backend": "mock",
+      "state": "startup_failed",
+      "reason": "startup_timeout:robot_description_authority",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    }
+  ]
+}

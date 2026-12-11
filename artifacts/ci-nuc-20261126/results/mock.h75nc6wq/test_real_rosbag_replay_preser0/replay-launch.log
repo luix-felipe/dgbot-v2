@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.h75nc6wq/test_real_rosbag_replay_preser0/ros/2026-11-26-10-08-29-698909-dgbot-NUC11TNHi7-81809
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sensors_health_monitor-1]: process started with pid [81856]
+[INFO] [ros2-2]: process started with pid [81857]
+[ros2-2] [INFO] [1795702113.189279503] [rosbag2_storage]: Opened database '/tmp/pytest-of-dgbot/pytest-23/test_real_rosbag_replay_preser0/synthetic-bag/synthetic-bag_0.db3' for READ_ONLY.
+[ros2-2] [INFO] [1795702113.189368369] [rosbag2_player]: Set rate to 1
+[ros2-2] [INFO] [1795702113.189838472] [rosbag2_player]: Overriding QoS profile for topic /tf_static
+[ros2-2] [INFO] [1795702113.191418713] [rosbag2_player]: Overriding QoS profile for topic /camera/depth/camera_info
+[ros2-2] [INFO] [1795702113.192245427] [rosbag2_player]: Overriding QoS profile for topic /camera/depth/image_rect_raw
+[ros2-2] [INFO] [1795702113.192475759] [rosbag2_player]: Overriding QoS profile for topic /camera/color/image_raw
+[ros2-2] [INFO] [1795702113.192616495] [rosbag2_player]: Overriding QoS profile for topic /camera/color/camera_info
+[ros2-2] [INFO] [1795702113.192747352] [rosbag2_player]: Overriding QoS profile for topic /imu/data
+[ros2-2] [INFO] [1795702113.192963705] [rosbag2_player]: Overriding QoS profile for topic /scan
+[ros2-2] [INFO] [1795702113.197080977] [rosbag2_player]: Playback until timestamp: -1
+[ros2-2] [INFO] [1795702113.197182115] [rosbag2_player]: Sleep 2000000000 ns
+[INFO] [ros2-2]: process has finished cleanly [pid 81857]
+[INFO] [launch]: process[ros2-2] was required: shutting down launched system
+[INFO] [sensors_health_monitor-1]: sending signal 'SIGINT' to process[sensors_health_monitor-1]
+[sensors_health_monitor-1] [INFO] [1795702120.347415259] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [sensors_health_monitor-1]: process has finished cleanly [pid 81856]

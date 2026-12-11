@@ -1,0 +1,31 @@
+1795708234.9985614 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_profile_ready_and_coordinated_shutdown[sim-sim-True]/ros/2026-11-26-11-50-34-997879-dgbot-NUC11TNHi7-131226
+1795708234.9986622 [INFO] [launch]: Default logging verbosity is set to INFO
+1795708238.2236531 [INFO] [launch.user]: DGBOT bringup: mode=sim, backend=sim, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/sim.yaml
+1795708238.2421365 [INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+1795708238.4349601 [INFO] [system_supervisor-1]: process started with pid [131262]
+1795708238.4351714 [INFO] [command_safety-2]: process started with pid [131263]
+1795708238.4352598 [INFO] [gazebo-3]: process started with pid [131264]
+1795708238.4353342 [INFO] [robot_state_publisher-4]: process started with pid [131265]
+1795708238.4353948 [INFO] [create-5]: process started with pid [131266]
+1795708238.4354587 [INFO] [parameter_bridge-6]: process started with pid [131267]
+1795708238.4355233 [INFO] [spawner-7]: process started with pid [131268]
+1795708238.4355884 [INFO] [spawner-8]: process started with pid [131269]
+1795708238.4356554 [INFO] [parameter_bridge-9]: process started with pid [131270]
+1795708238.4357202 [INFO] [rgbd_point_cloud_corrector-10]: process started with pid [131279]
+1795708239.0916829 [INFO] [create-5]: process has finished cleanly [pid 131266]
+1795708243.6738341 [INFO] [spawner-7]: process has finished cleanly [pid 131268]
+1795708244.1164150 [INFO] [spawner-8]: process has finished cleanly [pid 131269]
+1795708245.9254262 [INFO] [system_supervisor-1]: process has finished cleanly [pid 131262]
+1795708245.9259276 [INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+1795708245.9544251 [INFO] [rgbd_point_cloud_corrector-10]: sending signal 'SIGINT' to process[rgbd_point_cloud_corrector-10]
+1795708245.9553907 [INFO] [parameter_bridge-9]: sending signal 'SIGINT' to process[parameter_bridge-9]
+1795708245.9562452 [INFO] [parameter_bridge-6]: sending signal 'SIGINT' to process[parameter_bridge-6]
+1795708245.9572573 [INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+1795708245.9581873 [INFO] [gazebo-3]: sending signal 'SIGINT' to process[gazebo-3]
+1795708245.9591522 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795708246.0689480 [INFO] [parameter_bridge-6]: process has finished cleanly [pid 131267]
+1795708246.0697722 [INFO] [robot_state_publisher-4]: process has finished cleanly [pid 131265]
+1795708246.0702114 [INFO] [rgbd_point_cloud_corrector-10]: process has finished cleanly [pid 131279]
+1795708246.0703077 [INFO] [command_safety-2]: process has finished cleanly [pid 131263]
+1795708246.0718548 [INFO] [parameter_bridge-9]: process has finished cleanly [pid 131270]
+1795708246.1903801 [INFO] [gazebo-3]: process has finished cleanly [pid 131264]

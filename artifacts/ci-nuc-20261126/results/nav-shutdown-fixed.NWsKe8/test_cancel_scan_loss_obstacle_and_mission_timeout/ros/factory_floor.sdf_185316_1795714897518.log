@@ -1,0 +1,106 @@
+[INFO] [1795714897.538392291] [gz_ros_control]: Loading controller_manager
+[INFO] [1795714897.550545994] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[WARN] [1795714897.550578591] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[INFO] [1795714897.556489180] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[WARN] [1795714897.556556854] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[WARN] [1795714898.556667906] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[INFO] [1795714899.089578823] [controller_manager]: Received robot description from topic.
+[INFO] [1795714899.089700742] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795714899.093328113] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795714899.093358806] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.093387548] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795714899.093394432] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.093403925] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795714899.093409548] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.093419395] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795714899.093424983] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.097713550] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1795714899.097765266] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[INFO] [1795714899.097776135] [gz_ros_control]: 	State:
+[INFO] [1795714899.097783869] [gz_ros_control]: 		 position
+[INFO] [1795714899.097792712] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097802503] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097811927] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097817479] [gz_ros_control]: 	Command:
+[INFO] [1795714899.097822724] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097849161] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[INFO] [1795714899.097854675] [gz_ros_control]: 	State:
+[INFO] [1795714899.097859364] [gz_ros_control]: 		 position
+[INFO] [1795714899.097864573] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097872388] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097877122] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097882268] [gz_ros_control]: 	Command:
+[INFO] [1795714899.097907326] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097922590] [gz_ros_control]: Loading joint: rear_left_wheel_joint
+[INFO] [1795714899.097928392] [gz_ros_control]: 	State:
+[INFO] [1795714899.097933052] [gz_ros_control]: 		 position
+[INFO] [1795714899.097938448] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097943766] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097947938] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097952605] [gz_ros_control]: 	Command:
+[INFO] [1795714899.097956681] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097969671] [gz_ros_control]: Loading joint: rear_right_wheel_joint
+[INFO] [1795714899.097975284] [gz_ros_control]: 	State:
+[INFO] [1795714899.097980182] [gz_ros_control]: 		 position
+[INFO] [1795714899.097985218] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097990374] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.097994802] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795714899.097999821] [gz_ros_control]: 	Command:
+[INFO] [1795714899.098004155] [gz_ros_control]: 		 velocity
+[INFO] [1795714899.098127838] [gz_ros_control]: Loading sensor: imu
+[INFO] [1795714899.098136500] [gz_ros_control]: 	State:
+[WARN] [1795714899.098142455] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[INFO] [1795714899.098292365] [controller_manager]: Initialize hardware 'DgbotGazeboSystem' 
+[WARN] [1795714899.098321885] [controller_manager.hardware_component.system.DgbotGazeboSystem]: Executor is not available during hardware component initialization for 'DgbotGazeboSystem'. Skipping node creation!
+[INFO] [1795714899.098409004] [controller_manager]: Successful initialization of hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.098577950] [controller_manager]: Activating component 'DgbotGazeboSystem'.
+[INFO] [1795714899.098594357] [resource_manager]: 'configure' hardware 'DgbotGazeboSystem' 
+[INFO] [1795714899.098601268] [gz_ros_control]: System Successfully configured!
+[INFO] [1795714899.098609355] [resource_manager]: Successful 'configure' of hardware 'DgbotGazeboSystem'
+[INFO] [1795714899.098619324] [resource_manager]: 'activate' hardware 'DgbotGazeboSystem' 
+[INFO] [1795714899.098638450] [resource_manager]: Successful 'activate' of hardware 'DgbotGazeboSystem'
+[WARN] [1795714899.098728426] [controller_manager]: Component 'DgbotGazeboSystem' does not have read or write statistics initialized, skipping registration.
+[INFO] [1795714899.098739158] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795714899.490328332] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795714899.490370591] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795714899.495793713] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true --ros-args -p use_sim_time:=true -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=false 
+[INFO] [1795714899.518500765] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795714899.532374104] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795714899.534792236] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[WARN] [1795714899.587811272] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[INFO] [1795714900.344100153] [controller_manager]: Successfully switched controllers!
+[INFO] [1795714901.833170904] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795714901.833234885] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795714901.839215811] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[INFO] [1795714901.945459062] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795714901.945597821] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795714902.057479062] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1795714902.062386445] [controller_manager]: Successfully switched controllers!
+[INFO] [1795714915.604650157] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795714915.604706560] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [1795714915.606249589] [controller_manager.pal_statistics]: Async messages lost 0
+[INFO] [1795714915.606266108] [controller_manager.pal_statistics]: publish_async_failures_ 2

@@ -1,0 +1,6 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.h75nc6wq/test_mock_port_conflict_never_contacts_unrelated_listener/ros/2026-11-26-10-07-37-651120-dgbot-NUC11TNHi7-81070
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [plc_mock_server-1]: process started with pid [81096]
+[plc_mock_server-1] [FATAL] [1795702060.878979703] [plc_mock_server]: Cannot bind loopback mock port
+[ERROR] [plc_mock_server-1]: process has died [pid 81096, exit code 1, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/lib/dgbot_hardware/plc_mock_server --ros-args -r __node:=plc_mock_server --params-file /tmp/launch_params_649wplvt'].
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Required commissioning process exited: plc_mock_server-1, code=1

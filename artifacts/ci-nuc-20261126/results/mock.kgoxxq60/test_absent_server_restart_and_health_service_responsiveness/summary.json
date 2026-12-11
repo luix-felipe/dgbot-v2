@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "transport": "loopback-only",
+  "ros_domain_id": "59",
+  "absent_server_never_healthy": true,
+  "recovered_after_server_restart": true,
+  "health_response_wall_s": 0.022044715999982145,
+  "diagnostic_history": [
+    {
+      "dgbot_hardware/plc": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_left": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_right": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_left": "no_sample:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_right": "no_sample:TCP connect refused/failed"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/front_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_left": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer",
+      "dgbot_hardware/drive/rear_right": "disconnected:Modbus FC3 address=0 words=2: Connection reset by peer"
+    },
+    {
+      "dgbot_hardware/plc": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_left": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/front_right": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_left": "disconnected:TCP connect refused/failed",
+      "dgbot_hardware/drive/rear_right": "disconnected:TCP connect refused/failed"
+    },
+    {
+      "dgbot_hardware/plc": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/front_right": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_left": "plc_heartbeat_unverified",
+      "dgbot_hardware/drive/rear_right": "plc_heartbeat_unverified"
+    },
+    {
+      "dgbot_hardware/plc": "healthy_read_only",
+      "dgbot_hardware/drive/front_left": "healthy_read_only",
+      "dgbot_hardware/drive/front_right": "healthy_read_only",
+      "dgbot_hardware/drive/rear_left": "healthy_read_only",
+      "dgbot_hardware/drive/rear_right": "healthy_read_only"
+    }
+  ],
+  "last_mock_status": {
+    "fault": "nominal",
+    "values": {
+      "requests": "12",
+      "write_or_unsupported_requests": "0",
+      "connections": "1",
+      "fc_3": "10",
+      "fc_4": "2"
+    }
+  },
+  "all_managed_processes_exited": true
+}

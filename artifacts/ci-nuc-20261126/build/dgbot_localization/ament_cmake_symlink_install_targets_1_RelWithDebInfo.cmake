@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/localization_health_monitor" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/timing_recorder" "TARGETS" "localization_health_monitor" "timing_recorder" "DESTINATION" "lib/dgbot_localization")

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dgbot_bringup</name>
+  <version>0.0.0</version>
+  <description>Explicit DGBOT profiles, startup health and coordinated shutdown.</description>
+  <maintainer email="luix.felipe008@gmail.com">dgbot</maintainer>
+  <license>TODO: License declaration</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>controller_manager_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_msgs</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>dgbot_description</exec_depend>
+  <exec_depend>dgbot_hardware</exec_depend>
+  <exec_depend>dgbot_sensors</exec_depend>
+  <exec_depend>dgbot_safety</exec_depend>
+  <exec_depend>dgbot_localization</exec_depend>
+  <exec_depend>dgbot_navigation</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>rosgraph_msgs</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

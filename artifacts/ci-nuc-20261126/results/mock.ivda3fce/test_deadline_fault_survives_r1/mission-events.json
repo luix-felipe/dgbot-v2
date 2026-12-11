@@ -1,0 +1,170 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.14984249099506997,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.16901804999361048,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.23484044399810955,
+      "kind": "guard",
+      "reason": "lease:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.284556585997052,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.35161637099372456,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.3697571179945953,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.3882794599994668,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.39019745699624764,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.3905818889979855,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.39106033599819057,
+      "kind": "goal_accepted",
+      "goal_id": "b0206d595cda287d803f06ae75c9ef34"
+    },
+    {
+      "wall_s": 0.39166168999508955,
+      "kind": "lease",
+      "phase": "ACTIVE",
+      "goal_id": "b0206d595cda287d803f06ae75c9ef34"
+    },
+    {
+      "wall_s": 0.4093594279984245,
+      "kind": "guard",
+      "reason": "ACTIVE"
+    },
+    {
+      "wall_s": 0.4143649670004379,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 0.5092617859991151,
+      "kind": "output",
+      "zero": false
+    },
+    {
+      "wall_s": 1.2962653389986372,
+      "kind": "goal_result",
+      "goal_id": "b0206d595cda287d803f06ae75c9ef34",
+      "mode": "success",
+      "error_code": 0,
+      "transport_status": 4
+    },
+    {
+      "wall_s": 1.299846207999508,
+      "kind": "goal_request",
+      "number": 2
+    },
+    {
+      "wall_s": 1.3002929379945272,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 1.3007992419952643,
+      "kind": "goal_accepted",
+      "goal_id": "639bbf9b864676edb59bfe9a675b97b2"
+    },
+    {
+      "wall_s": 1.3011924659949727,
+      "kind": "lease",
+      "phase": "ACTIVE",
+      "goal_id": "639bbf9b864676edb59bfe9a675b97b2"
+    },
+    {
+      "wall_s": 1.308737758998177,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 1.4687475369937601,
+      "kind": "output",
+      "zero": false
+    },
+    {
+      "wall_s": 1.9803622260005795,
+      "kind": "cancel_request",
+      "goal_id": "639bbf9b864676edb59bfe9a675b97b2",
+      "accepted": false
+    },
+    {
+      "wall_s": 1.9811194579961011,
+      "kind": "lease",
+      "phase": "FAULT",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 1.9823533659946406,
+      "kind": "guard",
+      "reason": "mission_reported_failure"
+    },
+    {
+      "wall_s": 1.9824002949972055,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 2.333950638996612,
+      "kind": "goal_result",
+      "goal_id": "639bbf9b864676edb59bfe9a675b97b2",
+      "mode": "success",
+      "error_code": 0,
+      "transport_status": 4
+    },
+    {
+      "wall_s": 2.757474509999156,
+      "kind": "service",
+      "name": "mission/start",
+      "success": false
+    },
+    {
+      "wall_s": 2.7836118239938514,
+      "kind": "service",
+      "name": "mission/cancel",
+      "success": false
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "85",
+  "goal_requests": 2,
+  "accepted_goals": 2,
+  "rejected_goals": 0,
+  "cancel_requests": 1,
+  "canceled_goals": 0,
+  "completed_goals": 2
+}

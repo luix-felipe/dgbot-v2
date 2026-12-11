@@ -1,0 +1,202 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-RelWithDebInfo-16a961856db3f2f1d802.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12
+					]
+				},
+				{
+					"build" : "gtest",
+					"jsonFile" : "directory-gtest-RelWithDebInfo-0908a8c91ddba5d6c989.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.8"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "/opt/ros/jazzy/src/gtest_vendor",
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"name" : "RelWithDebInfo",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "dgbot_navigation",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "gtest",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_dgbot_navigation_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_dgbot_navigation_egg-RelWithDebInfo-6a548acf1f59b2bb9b1e.json",
+					"name" : "ament_cmake_python_build_dgbot_navigation_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_symlink_dgbot_navigation::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_symlink_dgbot_navigation-RelWithDebInfo-eb6ca7138188658db461.json",
+					"name" : "ament_cmake_python_symlink_dgbot_navigation",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "dgbot_navigation_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dgbot_navigation_uninstall-RelWithDebInfo-278e6ac42e72f387cf03.json",
+					"name" : "dgbot_navigation_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest-RelWithDebInfo-2b195c024c49c38d7f2c.json",
+					"name" : "gtest",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "gtest_main::@0af4add9fe94340e763e",
+					"jsonFile" : "target-gtest_main-RelWithDebInfo-0c0b23e2d9ecb3bcec4c.json",
+					"name" : "gtest_main",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "mission_runner::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-mission_runner-RelWithDebInfo-91f00ead2aa75e43c7c4.json",
+					"name" : "mission_runner",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "offline_guard::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-offline_guard-RelWithDebInfo-3cc195ac22b7a2c424b8.json",
+					"name" : "offline_guard",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "offline_mission_runner::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-offline_mission_runner-RelWithDebInfo-9e9fc23f1304b58a7463.json",
+					"name" : "offline_mission_runner",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "offline_navigation_guard::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-offline_navigation_guard-RelWithDebInfo-9937e7f05fe2c3d20dfe.json",
+					"name" : "offline_navigation_guard",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "planner_probe::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-planner_probe-RelWithDebInfo-8dbfc79f936fb1636642.json",
+					"name" : "planner_probe",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sim_command_gate::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sim_command_gate-RelWithDebInfo-43006674a6e0d424b2bc.json",
+					"name" : "sim_command_gate",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_offline_guard::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_offline_guard-RelWithDebInfo-e500d2ffeff03de612b3.json",
+					"name" : "test_offline_guard",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-RelWithDebInfo-ab426aaf3df4aafed360.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation",
+		"source" : "/home/dgbot/dgbot-v2/src/autonomy/navigation"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

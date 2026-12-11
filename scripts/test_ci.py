@@ -58,10 +58,18 @@ def test_snapshots_preserve_bytes_deletions_untracked_and_versions(tree):
     repo, runtime = tree
     (repo / 'notes.md').unlink()
     (repo / 'new.txt').write_text('Untracked bytes\n')
+    (repo / '.gitignore').write_text('')
+    previous = repo / 'artifacts/previous-run'
+    previous.mkdir(parents=True)
+    (previous / 'build.log').write_text('Archived build\n')
+    (previous / 'input.cpp').symlink_to(repo / 'src/input.cpp')
+    subprocess.run(['git', '-C', str(repo), 'add', 'artifacts/previous-run/build.log'],
+                   check=True)
     assert ci.execute(repo, runtime, 'build') == 0
     run = attempt(runtime, 'build')
     snapshot = json.loads((run / 'snapshot.json').read_text())
     assert snapshot['files']['notes.md'] == {'kind': 'deleted'}
+    assert not any(name.startswith('artifacts/') for name in snapshot['files'])
     assert snapshot['archive_sha256'] == ci.digest((run / 'sources.tar.gz').read_bytes())
     with tarfile.open(run / 'sources.tar.gz') as archive:
         assert archive.extractfile('new.txt').read() == b'Untracked bytes\n'

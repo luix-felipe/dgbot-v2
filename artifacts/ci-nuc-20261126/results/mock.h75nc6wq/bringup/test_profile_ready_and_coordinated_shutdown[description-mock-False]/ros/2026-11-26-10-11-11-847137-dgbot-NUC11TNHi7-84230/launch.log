@@ -1,0 +1,14 @@
+1795702271.8478203 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.h75nc6wq/bringup/test_profile_ready_and_coordinated_shutdown[description-mock-False]/ros/2026-11-26-10-11-11-847137-dgbot-NUC11TNHi7-84230
+1795702271.8479273 [INFO] [launch]: Default logging verbosity is set to INFO
+1795702275.0706079 [INFO] [launch.user]: DGBOT bringup: mode=description, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+1795702275.2376983 [INFO] [system_supervisor-1]: process started with pid [84262]
+1795702275.2378151 [INFO] [robot_state_publisher-2]: process started with pid [84263]
+1795702275.2378654 [INFO] [joint_state_publisher-3]: process started with pid [84264]
+1795702275.5440743 [joint_state_publisher-3] [INFO] [1795702275.543782247] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+1795702275.6945620 [joint_state_publisher-3] [INFO] [1795702275.694093665] [joint_state_publisher]: Got description, configuring robot
+1795702279.0854311 [INFO] [system_supervisor-1]: process has finished cleanly [pid 84262]
+1795702279.0860047 [INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+1795702279.0885532 [INFO] [joint_state_publisher-3]: sending signal 'SIGINT' to process[joint_state_publisher-3]
+1795702279.0893805 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795702279.1999669 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 84263]
+1795702279.2381938 [INFO] [joint_state_publisher-3]: process has finished cleanly [pid 84264]

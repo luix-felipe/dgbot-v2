@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="10" failures="0" disabled="0" errors="0" time="0." timestamp="2026-11-26T09:47:27.779" name="AllTests">
+  <testsuite name="Acquisition" tests="10" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-26T09:47:27.779">
+    <testcase name="RequiresExplicitFiniteDeadlines" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="5" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="StartsUnknown" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="11" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="AcceptsAdvancingData" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="RepeatedStampCannotRefreshArrival" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="18" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="RegressionCannotResetEpochSilently" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="25" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="InvalidContentDoesNotRenewData" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="32" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="RejectsStaleFutureAndZeroStamps" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="38" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="FrozenRosTimeStillExpiresByWallClock" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="45" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="ChecksClockJumpsAndAcquisitionAgeIndependently" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="50" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+    <testcase name="NewAdvancingDataCanRecoverMeasurementButDoesNotArmAnything" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_acquisition.cpp" line="56" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.779" classname="dgbot_localization.Acquisition" />
+  </testsuite>
+</testsuites>

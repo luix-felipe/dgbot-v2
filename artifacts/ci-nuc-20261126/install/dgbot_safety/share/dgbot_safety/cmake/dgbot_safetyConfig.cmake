@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_safety/ament_cmake_core/dgbot_safetyConfig.cmake

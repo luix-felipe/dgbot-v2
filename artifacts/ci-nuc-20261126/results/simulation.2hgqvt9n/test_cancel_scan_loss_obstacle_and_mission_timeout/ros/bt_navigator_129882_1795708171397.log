@@ -1,0 +1,33 @@
+[INFO] [1795708171.962102624] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795708171.967445749] [bt_navigator]: Creating
+[INFO] [1795708173.220712891] [bt_navigator]: Configuring
+[INFO] [1795708173.227184953] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1795708173.284368713] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1795708178.177953337] [bt_navigator]: Activating
+[INFO] [1795708178.332141004] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1795708179.231641699] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (-0.50, 1.50)
+[INFO] [1795708179.453453858] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795708179.453640277] [bt_navigator]: Goal canceled
+[INFO] [1795708179.726546193] [bt_navigator]: Begin navigating from current location (-0.00, 0.02) to (-0.50, 1.50)
+[ERROR] [1795708180.277760346] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1795708180.277908212] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795708180.278013263] [bt_navigator]: Goal canceled
+[INFO] [1795708183.288030830] [bt_navigator]: Begin navigating from current location (-0.04, 0.08) to (-0.50, 1.50)
+[ERROR] [1795708186.378942097] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1795708186.379194344] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1795708186.379708873] [bt_navigator]: Goal canceled
+[INFO] [1795708188.681804894] [bt_navigator]: Begin navigating from current location (-0.04, 0.08) to (-0.50, 1.50)
+[INFO] [1795708190.291935362] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795708190.292003965] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1795708190.292065268] [bt_navigator]: Deactivating
+[WARN] [1795708190.292086216] [bt_navigator]: [navigate_to_pose] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[WARN] [1795708190.300248558] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[INFO] [1795708190.300387446] [bt_navigator]: Goal canceled
+[WARN] [1795708190.300406125] [bt_navigator]: [navigate_to_pose] [ActionServer] Stopping the thread per request.
+[INFO] [1795708190.302451112] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1795708190.314423873] [bt_navigator]: Cleaning up
+[INFO] [1795708190.513964599] [bt_navigator]: Completed Cleaning up
+[INFO] [1795708190.514010078] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

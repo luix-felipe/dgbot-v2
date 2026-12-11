@@ -1,0 +1,322 @@
+{
+  "result": "PASS",
+  "ros_domain_id": "114",
+  "lifecycle_active": [
+    "map_server",
+    "amcl",
+    "controller_server",
+    "planner_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor"
+  ],
+  "payload_kg": 0.0,
+  "errors": [
+    {
+      "map_position_error": 1.03298633186394e-19,
+      "map_yaw_error": 2.4165499639194902e-05,
+      "world_position_error": 8.881784197001252e-16,
+      "world_yaw_error": 2.0630232273025852e-13
+    },
+    {
+      "map_position_error": 0.08372066540525253,
+      "map_yaw_error": 0.08575370548526735,
+      "world_position_error": 0.04236175234844496,
+      "world_yaw_error": 0.09174367963730035
+    },
+    {
+      "map_position_error": 0.057532044168010645,
+      "map_yaw_error": 0.0867321893857634,
+      "world_position_error": 0.07937831062645678,
+      "world_yaw_error": 0.08624853732469552
+    }
+  ],
+  "lateral_commands": 910,
+  "tf_unique": true,
+  "stopped_at_end": true,
+  "timing_capture_early_exit": false,
+  "nav2_lifecycle_shutdown": true,
+  "timing_capture": {
+    "file": "timing.jsonl",
+    "summary": "timing-summary.json",
+    "exit_code": 0,
+    "closed": true,
+    "truncated": false,
+    "correlation_only": true,
+    "analysis_truncated": false,
+    "ended_before_teardown": false
+  },
+  "status": [
+    {
+      "status": "REACHED A",
+      "sim_time": 4.615,
+      "map": [
+        -4.6043530246078254e-20,
+        9.24694595023441e-20,
+        -2.4165499639194902e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "GOAL 2: B",
+      "sim_time": 5.275,
+      "map": [
+        -5.0903556197390253e-20,
+        1.0529418225757302e-19,
+        -1.562961699803634e-05
+      ],
+      "world": [
+        4.000000000000001,
+        2.0,
+        -3.1415926535895866
+      ]
+    },
+    {
+      "status": "REACHED B",
+      "sim_time": 17.566000000000003,
+      "map": [
+        -0.4306193678088424,
+        1.4531440751595537,
+        -0.08575370548526735
+      ],
+      "world": [
+        4.4616860741767805,
+        0.518071003017094,
+        3.0498489739524928
+      ]
+    },
+    {
+      "status": "GOAL 3: A",
+      "sim_time": 18.62,
+      "map": [
+        -0.4306193678088424,
+        1.4531440751595537,
+        -0.08577130801372576
+      ],
+      "world": [
+        4.4616860741767805,
+        0.518071003017094,
+        3.0498489739524928
+      ]
+    },
+    {
+      "status": "REACHED A",
+      "sim_time": 30.535,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.0867321893857634
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 31.555000000000003,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.0867486404945169
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 31.652,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08675396505212235
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 31.753000000000004,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08674671974868468
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 31.852,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08673683074790955
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 31.951,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08673254883147528
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.052,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08674036843865038
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.151,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08672790638411937
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.251000000000005,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.0867261920746068
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.331,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08673200215165293
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.431000000000004,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08673639015001364
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    },
+    {
+      "status": "SUCCEEDED: A -> B -> A complete",
+      "sim_time": 32.532000000000004,
+      "map": [
+        -0.05196727123480678,
+        0.024684789376414613,
+        0.08674120772191458
+      ],
+      "world": [
+        4.0689188975537816,
+        1.9606159707764477,
+        -3.055344116265098
+      ]
+    }
+  ],
+  "safety_history": [
+    {
+      "reason": "waiting_for_clock",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "no_fresh_source",
+      "level": 1,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    },
+    {
+      "reason": "clock_stalled",
+      "level": 2,
+      "enabled": "true",
+      "clock_stalled": "true"
+    },
+    {
+      "reason": "command_forwarded",
+      "level": 0,
+      "enabled": "true",
+      "clock_stalled": "false"
+    }
+  ],
+  "system_history": [],
+  "clock_gaps_over_200ms": [
+    {
+      "wall_s": 0.5590151790020172,
+      "sim_s": 0.001,
+      "system_ready": false
+    },
+    {
+      "wall_s": 0.22365781799453543,
+      "sim_s": 0.21299999999999386,
+      "system_ready": false
+    }
+  ]
+}

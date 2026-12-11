@@ -187,7 +187,8 @@ Cada tentativa, inclusive build ou recusa de gate, recebe um diretório novo
 
 - `snapshot.json`: revisão Git, estado do worktree, caminhos, hashes e modos;
 - `sources.tar.gz`: bytes das fontes rastreadas e não ignoradas daquela tentativa,
-  incluindo arquivos novos; exclusões de arquivos rastreados ficam no manifest;
+  incluindo arquivos novos. O diretório `artifacts/` e o diretório de execução da
+  CI ficam fora do snapshot de fontes mesmo quando o Git lista seus arquivos;
 - `packages.tsv`: versões apt locais; logs, XML e configuração gráfica do gate;
 - `result.json`: código de saída, build associado, duração, alterações detectadas
   nas fontes e hashes dos artefatos. `physical_release` permanece falso.
@@ -293,7 +294,7 @@ bash scripts/ci.sh simulation
 ```
 
 Os comandos não instalam dependências nem acessam destinos físicos. Os outputs
-ficam em `artifacts/ci/` (ignorado pelo Git); `DGBOT_CI_DIR` permite escolher
+ficam em `artifacts/ci/`. `DGBOT_CI_DIR` permite escolher
 outro diretório de build/instalação/resultados. Cada execução de teste ganha um
 diretório próprio, e os cenários dinâmicos usam descoberta local, domínio DDS
 isolado e, quando aplicável, partição Gazebo exclusiva. Não executar gates

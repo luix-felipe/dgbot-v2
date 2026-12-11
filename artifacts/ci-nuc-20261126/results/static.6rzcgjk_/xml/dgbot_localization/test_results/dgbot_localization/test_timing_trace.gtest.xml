@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="15" failures="0" disabled="0" errors="0" time="0." timestamp="2026-11-27T10:26:03.904" name="AllTests">
+  <testsuite name="TimingHistory" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T10:26:03.904">
+    <testcase name="FirstSampleHasUnknownGap" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+    <testcase name="RepeatedStampDoesNotRenewProgress" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="20" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+    <testcase name="CallbackGapAndProgressAreIndependent" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="26" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+    <testcase name="RegressionIsRecordedNotAcceptedAsProgress" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="32" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+    <testcase name="InvalidStampDoesNotReplaceLastObservedStamp" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="37" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+    <testcase name="ZeroClockIsDistinctFromMissingClock" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="42" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingHistory" />
+  </testsuite>
+  <testsuite name="TimingJson" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T10:26:03.904">
+    <testcase name="EscapesQuotesBackslashesAndControls" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="48" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingJson" />
+    <testcase name="PreservesUtf8" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="50" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingJson" />
+    <testcase name="ReplacesTruncatedUtf8" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="52" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingJson" />
+  </testsuite>
+  <testsuite name="TimingFile" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T10:26:03.904">
+    <testcase name="ExistingFileIsNeverOverwritten" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="69" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.904" classname="dgbot_localization.TimingFile" />
+    <testcase name="RefusesSymlink" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="75" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.905" classname="dgbot_localization.TimingFile" />
+    <testcase name="FooterMarksNormalClosure" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="81" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.905" classname="dgbot_localization.TimingFile" />
+    <testcase name="CapacityIsExplicitAndReservesFooter" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="88" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.905" classname="dgbot_localization.TimingFile" />
+    <testcase name="ByteLimitCannotBeExceededByPayload" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="97" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.905" classname="dgbot_localization.TimingFile" />
+    <testcase name="AbruptLossWithoutFooterRemainsIncomplete" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_timing_trace.cpp" line="104" status="run" result="completed" time="0." timestamp="2026-11-27T10:26:03.905" classname="dgbot_localization.TimingFile" />
+  </testsuite>
+</testsuites>

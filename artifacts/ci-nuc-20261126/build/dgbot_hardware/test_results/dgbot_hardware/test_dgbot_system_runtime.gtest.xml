@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="8" failures="0" disabled="0" errors="0" time="0.687" timestamp="2026-11-27T10:07:54.077" name="AllTests">
+  <testsuite name="DgbotPlugin" tests="8" failures="0" disabled="0" skipped="0" errors="0" time="0.681" timestamp="2026-11-27T10:07:54.082">
+    <testcase name="PluginlibLifecycleExportsNamedInterfacesAndNeverAutoArms" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="132" status="run" result="completed" time="0.064" timestamp="2026-11-27T10:07:54.082" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="ArmServiceConfirmsAckBeforeAcceptingVelocity" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="144" status="run" result="completed" time="0.101" timestamp="2026-11-27T10:07:54.147" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="OutOfEnvelopeAndNonzeroBeforeArmReturnError" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="151" status="run" result="completed" time="0.032" timestamp="2026-11-27T10:07:54.249" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="PartialWheelClaimsRejected" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="156" status="run" result="completed" time="0.03" timestamp="2026-11-27T10:07:54.281" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="FrozenAcquisitionReturnsErrorAndDeactivationCannotClaimStop" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="167" status="run" result="completed" time="0.249" timestamp="2026-11-27T10:07:54.311" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="InEnvelopeNonzeroBeforeArmLatchesFault" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="173" status="run" result="completed" time="0.035" timestamp="2026-11-27T10:07:54.561" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="LostAckReturnsServiceFailureAndNoAutoRecovery" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="179" status="run" result="completed" time="0.162" timestamp="2026-11-27T10:07:54.597" classname="dgbot_hardware.DgbotPlugin" />
+    <testcase name="InitializationRejectsPhysicalPolicyAndWrongJoints" file="/home/dgbot/dgbot-v2/src/robot/hardware/test/test_dgbot_system_runtime.cpp" line="185" status="run" result="completed" time="0.005" timestamp="2026-11-27T10:07:54.759" classname="dgbot_hardware.DgbotPlugin" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,88 @@
+Start testing: Nov 26 10:08 -04
+----------------------------------------------------------
+4/5 Testing: test_autonomy_runtime
+4/5 Test: test_autonomy_runtime
+Command: "/usr/bin/python3" "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--package-name" "dgbot_navigation" "--output-file" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py" "-o" "cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache" "--junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml" "--junit-prefix=dgbot_navigation"
+Directory: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation
+"test_autonomy_runtime" start time: Nov 26 10:08 -04
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /usr/bin/python3 -u -m pytest /home/dgbot/dgbot-v2/src/autonomy/navigation/validation/test_autonomy_runtime.py -o cache_dir=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache --junit-xml=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml --junit-prefix=dgbot_navigation
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: artifacts/ci-nuc-20261126/build/dgbot_navigation/ament_cmake_pytest/test_autonomy_runtime/.cache
+rootdir: /home/dgbot/dgbot-v2
+plugins: ament-pep257-0.17.5, ament-xmllint-0.17.5, ament-copyright-0.17.5, ament-flake8-0.17.5, launch-testing-ros-0.26.13, launch-testing-3.4.13, ament-lint-0.17.5, None-None, rerunfailures-12.0, timeout-2.2.0, mock-3.12.0, typeguard-4.1.5, cov-4.1.0, colcon-core-0.21.3
+collected 29 items
+
+../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py . [  3%]
+.F......F...................                                             [100%]
+
+=================================== FAILURES ===================================
+__________ test_client_death_expires_lease_while_action_keeps_intent ___________
+
+rig = <test_autonomy_runtime.Rig object at 0x7f627c446900>
+
+    def test_client_death_expires_lease_while_action_keeps_intent(rig):
+        rig.server(); rig.goal_hold = 10
+        with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner') as client:
+            rig.wait(lambda: rig.lease is not None)
+            rig.call('set_enabled', SetBool.Request(data=True)); rig.wait(lambda: rig.ready)
+>           rig.call('mission/start', Trigger.Request()); rig.wait(rig.moving)
+
+../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_autonomy_runtime.Rig object at 0x7f627c446900>
+predicate = <bound method Rig.moving of <test_autonomy_runtime.Rig object at 0x7f627c446900>>
+timeout = 10, feed = True
+
+    def wait(self, predicate, timeout=10, feed=True):
+        deadline = time.monotonic()+timeout
+        while time.monotonic() < deadline:
+            if feed:
+                self.tick()
+            if predicate():
+                return
+            time.sleep(0.025)
+>       raise AssertionError(f'Timeout: ready={self.ready}, status={self.status}')
+E       AssertionError: Timeout: ready=False, status=diagnostic_msgs.msg.DiagnosticStatus(level=b'\x02', name='dgbot_navigation/offline_guard', message='waiting_for_new_intent_timeout', hardware_id='synthetic-autonomy-v1', values=[diagnostic_msgs.msg.KeyValue(key='physical_release', value='false'), diagnostic_msgs.msg.KeyValue(key='enabled', value='false'), diagnostic_msgs.msg.KeyValue(key='fault', value='waiting_for_new_intent_timeout'), diagnostic_msgs.msg.KeyValue(key='lease_phase', value='FAULT')])
+
+../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:131: AssertionError
+___ test_abort_or_nonzero_result_faults_without_advancing_route[error_code] ____
+
+rig = <test_autonomy_runtime.Rig object at 0x7f627c444f20>, mode = 'error_code'
+
+    @pytest.mark.parametrize('mode', ['abort', 'error_code'])
+    def test_abort_or_nonzero_result_faults_without_advancing_route(rig, mode):
+        rig.result_mode = mode; rig.goal_hold = 0.4; rig.server()
+        with rig.process('offline_navigation_guard'), rig.process('offline_mission_runner'):
+            rig.start_mission(); rig.wait(rig.moving)
+            rig.assert_terminal('FAULT')
+            assert rig.completed_total == 1 and rig.requested_total == 1
+>           assert rig.status.message == 'mission_reported_failure'
+E           AssertionError: assert 'intent_expired' == 'mission_reported_failure'
+E             - mission_reported_failure
+E             + intent_expired
+
+../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py:414: AssertionError
+- generated xml file: /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml -
+=========================== short test summary info ============================
+FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_client_death_expires_lease_while_action_keeps_intent
+FAILED ../../../../src/autonomy/navigation/validation/test_autonomy_runtime.py::test_abort_or_nonzero_result_faults_without_advancing_route[error_code]
+=================== 2 failed, 27 passed in 142.84s (0:02:22) ===================
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_autonomy_runtime.xunit.xml'
+<end of output>
+Test time = 143.33 sec
+----------------------------------------------------------
+Test Failed.
+"test_autonomy_runtime" end time: Nov 26 10:11 -04
+"test_autonomy_runtime" time elapsed: 00:02:23
+----------------------------------------------------------
+
+End testing: Nov 26 10:11 -04
+
+pytest = 143.33 sec*proc
+

@@ -1,0 +1,162 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.kgoxxq60/test_automatic_validator_combined_and_diagonal_cases/ros/2026-11-26-09-50-11-367644-dgbot-NUC11TNHi7-69694
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [69698]
+[INFO] [ros2_control_node-2]: process started with pid [69699]
+[INFO] [spawner-3]: process started with pid [69700]
+[INFO] [spawner-4]: process started with pid [69701]
+[INFO] [command_safety-5]: process started with pid [69702]
+[INFO] [motion_validator-6]: process started with pid [69703]
+[command_safety-5] [INFO] [1795701011.655475987] [command_safety]: Command safety active: test_source=allowed estop_heartbeat=not-required output=50.0 Hz
+[ros2_control_node-2] [INFO] [1795701011.656633094] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[robot_state_publisher-1] [INFO] [1795701011.659298203] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1795701011.662298875] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1795701011.662381193] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-2] [INFO] [1795701011.662390848] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1795701011.662396730] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1795701011.662471076] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[motion_validator-6] [INFO] [1795701011.662692937] [motion_validator]: Motion validator initialized: backend=mock, validation=enabled
+[ros2_control_node-2] [INFO] [1795701011.672749488] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1795701011.672858588] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1795701011.678681023] [controller_manager]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [12.5664]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795701011.678719251] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.678746632] [controller_manager]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [12.5664]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795701011.678753847] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.678765472] [controller_manager]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [12.5664]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795701011.678772353] [controller_manager]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.678782947] [controller_manager]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+[ros2_control_node-2]   has velocity limits: true [12.5664]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [10.2]
+[ros2_control_node-2]   angle wraparound: true'
+[ros2_control_node-2] [INFO] [1795701011.678790079] [controller_manager]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.682847491] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701011.683408536] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'mock_components/GenericSystem'
+[ros2_control_node-2] [INFO] [1795701011.683495753] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701011.689364234] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.689553825] [controller_manager]: Activating component 'DgbotMockSystem'.
+[ros2_control_node-2] [INFO] [1795701011.689568468] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701011.689584900] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.689592464] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701011.689600280] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701011.689674460] [controller_manager]: Registering statistics for : DgbotMockSystem
+[ros2_control_node-2] [INFO] [1795701011.689788920] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[motion_validator-6] [WARN] [1795701011.712870853] [motion_validator]: Waiting for odometry, joint states, ground truth and odom TF
+[spawner-3] [INFO] [1795701011.961100640] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1795701012.212892809] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1795701012.212933916] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795701012.215004552] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/launch_params_reklw6ij --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml 
+[spawner-3] [INFO] [1795701012.223905052] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795701012.224565762] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795701012.224653288] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1795701012.233717386] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795701012.242859466] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795701012.254066710] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-4] [INFO] [1795701012.363919912] [spawner_mecanum_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-3]: process has finished cleanly [pid 69700]
+[motion_validator-6] [WARN] [1795701013.762823504] [motion_validator]: Waiting for odometry, joint states, ground truth and odom TF
+[spawner-4] [INFO] [1795701015.399715141] [spawner_mecanum_drive_controller]: Setting controller param "node_options_args" to "['--ros-args', '-r', '~/reference:=cmd_vel/safe', '-r', '~/odometry:=odom/raw', '-r', '~/tf_odometry:=/tf', '-p', 'enable_odom_tf:=true']" for mecanum_drive_controller
+[spawner-4] [INFO] [1795701015.400520671] [spawner_mecanum_drive_controller]: waiting for service /controller_manager/load_controller to become available...
+[ros2_control_node-2] [INFO] [1795701015.651123151] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[ros2_control_node-2] [INFO] [1795701015.651204331] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795701015.656320658] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /tmp/launch_params_reklw6ij --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true 
+[spawner-4] [INFO] [1795701015.673866933] [spawner_mecanum_drive_controller]: Loaded mecanum_drive_controller
+[ros2_control_node-2] [INFO] [1795701015.674682152] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795701015.678264889] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[ros2_control_node-2] [INFO] [1795701015.684084048] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[ros2_control_node-2] [INFO] [1795701015.692857321] [controller_manager]: Successfully switched controllers!
+[spawner-4] [INFO] [1795701015.704156116] [spawner_mecanum_drive_controller]: Configured and activated mecanum_drive_controller
+[motion_validator-6] [INFO] [1795701015.712908852] [motion_validator]: Starting 11 cases x 2 repetitions
+[INFO] [spawner-4]: process has finished cleanly [pid 69701]
+[motion_validator-6] [INFO] [1795701016.162897790] [motion_validator]: RUN forward repetition 1/2: vx=0.100 vy=0.000 wz=0.000
+[motion_validator-6] [INFO] [1795701017.212848050] [motion_validator]: PASS forward: expected=0.1000 actual=0.1000 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701017.662844295] [motion_validator]: RUN reverse repetition 1/2: vx=-0.100 vy=0.000 wz=0.000
+[motion_validator-6] [INFO] [1795701018.762882289] [motion_validator]: PASS reverse: expected=-0.1000 actual=-0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701019.212843114] [motion_validator]: RUN left repetition 1/2: vx=0.000 vy=0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701020.312971252] [motion_validator]: PASS left: expected=0.1000 actual=0.1060 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701020.762913041] [motion_validator]: RUN right repetition 1/2: vx=0.000 vy=-0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701021.812908914] [motion_validator]: PASS right: expected=-0.1000 actual=-0.1000 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701022.262908172] [motion_validator]: RUN counter_clockwise repetition 1/2: vx=0.000 vy=0.000 wz=0.250
+[motion_validator-6] [INFO] [1795701023.363051782] [motion_validator]: PASS counter_clockwise: expected=0.2500 actual=0.2600 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701023.812905897] [motion_validator]: RUN clockwise repetition 1/2: vx=0.000 vy=0.000 wz=-0.250
+[motion_validator-6] [INFO] [1795701024.912850704] [motion_validator]: PASS clockwise: expected=-0.2500 actual=-0.2650 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701025.362806653] [motion_validator]: RUN diagonal_left repetition 1/2: vx=0.100 vy=0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701026.462867912] [motion_validator]: PASS diagonal_left: expected=0.1414 actual=0.1471 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701026.912833462] [motion_validator]: RUN diagonal_right repetition 1/2: vx=0.100 vy=-0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701028.012836154] [motion_validator]: PASS diagonal_right: expected=0.1414 actual=0.1499 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701028.462897193] [motion_validator]: RUN combined_forward repetition 1/2: vx=0.100 vy=0.050 wz=0.250
+[motion_validator-6] [INFO] [1795701029.562782859] [motion_validator]: PASS combined_forward: expected=0.1115 actual=0.1159 cross_m=0.0045 cross_rad=0.0100 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701030.012794740] [motion_validator]: RUN combined_reverse repetition 1/2: vx=-0.100 vy=-0.050 wz=-0.250
+[motion_validator-6] [INFO] [1795701031.112796396] [motion_validator]: PASS combined_reverse: expected=0.1115 actual=0.1182 cross_m=0.0067 cross_rad=0.0150 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701031.562777550] [motion_validator]: RUN combined_lateral repetition 1/2: vx=0.000 vy=0.100 wz=-0.250
+[motion_validator-6] [INFO] [1795701032.662899982] [motion_validator]: PASS combined_lateral: expected=0.0997 actual=0.1037 cross_m=0.0040 cross_rad=0.0100 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701033.063108819] [motion_validator]: RUN forward repetition 2/2: vx=0.100 vy=0.000 wz=0.000
+[motion_validator-6] [INFO] [1795701034.162855265] [motion_validator]: PASS forward: expected=0.1000 actual=0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701034.612766984] [motion_validator]: RUN reverse repetition 2/2: vx=-0.100 vy=0.000 wz=0.000
+[motion_validator-6] [INFO] [1795701035.663021253] [motion_validator]: PASS reverse: expected=-0.1000 actual=-0.1000 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701036.112809992] [motion_validator]: RUN left repetition 2/2: vx=0.000 vy=0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701037.212796201] [motion_validator]: PASS left: expected=0.1000 actual=0.1060 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701037.662907117] [motion_validator]: RUN right repetition 2/2: vx=0.000 vy=-0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701038.762893030] [motion_validator]: PASS right: expected=-0.1000 actual=-0.1040 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701039.212914766] [motion_validator]: RUN counter_clockwise repetition 2/2: vx=0.000 vy=0.000 wz=0.250
+[motion_validator-6] [INFO] [1795701040.312826142] [motion_validator]: PASS counter_clockwise: expected=0.2500 actual=0.2650 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701040.762856214] [motion_validator]: RUN clockwise repetition 2/2: vx=0.000 vy=0.000 wz=-0.250
+[motion_validator-6] [INFO] [1795701041.812851243] [motion_validator]: PASS clockwise: expected=-0.2500 actual=-0.2500 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701042.262920188] [motion_validator]: RUN diagonal_left repetition 2/2: vx=0.100 vy=0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701043.362820951] [motion_validator]: PASS diagonal_left: expected=0.1414 actual=0.1471 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701043.812817559] [motion_validator]: RUN diagonal_right repetition 2/2: vx=0.100 vy=-0.100 wz=0.000
+[motion_validator-6] [INFO] [1795701044.912827220] [motion_validator]: PASS diagonal_right: expected=0.1414 actual=0.1499 cross_m=0.0000 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701045.362867738] [motion_validator]: RUN combined_forward repetition 2/2: vx=0.100 vy=0.050 wz=0.250
+[motion_validator-6] [INFO] [1795701046.462816823] [motion_validator]: PASS combined_forward: expected=0.1115 actual=0.1160 cross_m=0.0045 cross_rad=0.0100 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701046.912900677] [motion_validator]: RUN combined_reverse repetition 2/2: vx=-0.100 vy=-0.050 wz=-0.250
+[motion_validator-6] [INFO] [1795701047.962877975] [motion_validator]: PASS combined_reverse: expected=0.1115 actual=0.1115 cross_m=0.0001 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701048.412860708] [motion_validator]: RUN combined_lateral repetition 2/2: vx=0.000 vy=0.100 wz=-0.250
+[motion_validator-6] [INFO] [1795701049.462813805] [motion_validator]: PASS combined_lateral: expected=0.0997 actual=0.0997 cross_m=0.0001 cross_rad=0.0000 odom_m=0.0000 odom_rad=0.0000 stop=0.050
+[motion_validator-6] [INFO] [1795701049.462890675] [motion_validator]: VALIDATION PASS: all motion criteria passed
+[INFO] [motion_validator-6]: process has finished cleanly [pid 69703]
+[INFO] [launch]: process[motion_validator-6] was required: shutting down launched system
+[INFO] [command_safety-5]: sending signal 'SIGINT' to process[command_safety-5]
+[INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[command_safety-5] [INFO] [1795701049.824518499] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795701049.825152082] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795701049.825211290] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1795701049.825239193] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1795701049.825257290] [controller_manager]: Deactivating controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795701049.825317364] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[ros2_control_node-2] [INFO] [1795701049.825432583] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795701049.825457000] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795701049.825491143] [resource_manager]: 'deactivate' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701049.825502765] [resource_manager]: Successful 'deactivate' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701049.825505728] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[ros2_control_node-2] [INFO] [1795701049.825508894] [resource_manager]: Successful 'shutdown' of hardware 'DgbotMockSystem'
+[ros2_control_node-2] [INFO] [1795701049.825533852] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [ERROR] [1795701049.825590589] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-2] [ERROR] [1795701049.825590300] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[robot_state_publisher-1] [INFO] [1795701049.825742101] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-2] [INFO] [1795701049.832931896] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795701049.832943600] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1795701049.833663299] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795701049.833668841] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[INFO] [command_safety-5]: process has finished cleanly [pid 69702]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 69698]
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 69699]

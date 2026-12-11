@@ -1,0 +1,56 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_traction_runtime --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 18 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 10 tests from TractionRuntime
+[ RUN      ] TractionRuntime.StartupOnlyReadsAndDoesNotArm
+[       OK ] TractionRuntime.StartupOnlyReadsAndDoesNotArm (25 ms)
+[ RUN      ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm
+[       OK ] TractionRuntime.CommandFeedbackAndAcknowledgedDisarm (72 ms)
+[ RUN      ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand
+[       OK ] TractionRuntime.MeasuredEncoderIsNotMirroredCommand (61 ms)
+[ RUN      ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker
+[       OK ] TractionRuntime.ControllerFreezeExpiresDespiteConnectedWorker (206 ms)
+[ RUN      ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears
+[       OK ] TractionRuntime.PlcLeaseExpiresWhenClientDisappears (158 ms)
+[ RUN      ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease
+[       OK ] TractionRuntime.RepeatedCommandOrReadsDoNotRenewPlcLease (154 ms)
+[ RUN      ] TractionRuntime.LostEnableApplicationAckReturnsFailure
+[       OK ] TractionRuntime.LostEnableApplicationAckReturnsFailure (151 ms)
+[ RUN      ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm
+[       OK ] TractionRuntime.ModbusSuccessWithoutApplicationDoesNotArm (186 ms)
+[ RUN      ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess
+[       OK ] TractionRuntime.StopOnUnknownConnectionDoesNotReportSuccess (46 ms)
+[ RUN      ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping
+[       OK ] TractionRuntime.OutOfEnvelopeCommandInhibitsInsteadOfClipping (46 ms)
+[----------] 10 tests from TractionRuntime (1109 ms total)
+
+[----------] 8 tests from Loopback/TractionFault
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/0 (256 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/1 (71 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/2 (71 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/3 (211 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/4 (71 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/5 (206 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/6 (56 ms)
+[ RUN      ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7
+[       OK ] Loopback/TractionFault.FaultInhibitsAllAxesAndNeverReconnectsOrRearms/7 (197 ms)
+[----------] 8 tests from Loopback/TractionFault (1143 ms total)
+
+[----------] Global test environment tear-down
+[==========] 18 tests from 2 test suites ran. (2252 ms total)
+[  PASSED  ] 18 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_traction_runtime.gtest.xml'

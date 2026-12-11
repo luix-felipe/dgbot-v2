@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="17" failures="0" disabled="0" errors="0" time="0.029" timestamp="2026-11-26T09:47:27.693" name="AllTests">
+  <testsuite name="EkfReplay" tests="8" failures="0" disabled="0" skipped="0" errors="0" time="0.013" timestamp="2026-11-26T09:47:27.693">
+    <testcase name="LoadsExistingMasksMatricesAndWatchdogsWithoutEditingThem" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="199" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.693" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="RepeatedMemoryReplayHasIdenticalTraceWithinNumericalTolerance" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="219" status="run" result="completed" time="0.004" timestamp="2026-11-26T09:47:27.693" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="WheelYawAndAbsoluteImuYawCannotContaminateSelectedFusion" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="232" status="run" result="completed" time="0.004" timestamp="2026-11-26T09:47:27.698" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="FreshWheelUpdatesDoNotRenewFrozenImuAcquisition" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="243" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.703" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="ImuDropoutDoesNotBecomeHealthyBecauseFilterStillProducesEstimates" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="261" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.704" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="WheelDropoutLeavesTranslationUnobservedEvenWithNewImuData" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="277" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.705" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="PredictionWithoutMeasurementsGrowsUncertaintyAndDoesNotRenewAcquisition" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="293" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.706" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+    <testcase name="FrozenRosClockExpiresByIndependentSyntheticSteadyTime" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="310" status="run" result="completed" time="0." timestamp="2026-11-26T09:47:27.707" classname="dgbot_localization.EkfReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+      </properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="Synthetic/HolonomicReplay" tests="9" failures="0" disabled="0" skipped="0" errors="0" time="0.016" timestamp="2026-11-26T09:47:27.707">
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/forward" value_param="32-byte object &lt;08-90 62-23 70-58 00-00 9A-99 99-99 99-99 B9-3F 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.707" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/reverse" value_param="32-byte object &lt;10-90 62-23 70-58 00-00 9A-99 99-99 99-99 B9-BF 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.708" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/left" value_param="32-byte object &lt;18-90 62-23 70-58 00-00 00-00 00-00 00-00 00-00 9A-99 99-99 99-99 B9-3F 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.710" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/right" value_param="32-byte object &lt;1D-90 62-23 70-58 00-00 00-00 00-00 00-00 00-00 9A-99 99-99 99-99 B9-BF 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.712" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/ccw" value_param="32-byte object &lt;23-90 62-23 70-58 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 D0-3F&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.713" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000050"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/cw" value_param="32-byte object &lt;24-90 62-23 70-58 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 D0-BF&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.715" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000050"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/diagonal" value_param="32-byte object &lt;2F-90 62-23 70-58 00-00 9A-99 99-99 99-99 B9-3F 9A-99 99-99 99-99 B9-3F 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.717" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/reverse_diagonal" value_param="32-byte object &lt;27-90 62-23 70-58 00-00 9A-99 99-99 99-99 B9-BF 9A-99 99-99 99-99 B9-BF 00-00 00-00 00-00 00-00&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.001" timestamp="2026-11-26T09:47:27.718" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000000"/>
+        <property name="yaw_error_rad" value="0.000000"/>
+      </properties>
+    </testcase>
+    <testcase name="MatchesAnalyticalBodyVelocityWithoutControl/arc" value_param="32-byte object &lt;38-90 62-23 70-58 00-00 9A-99 99-99 99-99 B9-3F 9A-99 99-99 99-99 A9-3F 00-00 00-00 00-00 D0-3F&gt;" file="/home/dgbot/dgbot-v2/src/autonomy/localization/test/test_ekf_replay.cpp" line="164" status="run" result="completed" time="0.002" timestamp="2026-11-26T09:47:27.720" classname="dgbot_localization.Synthetic/HolonomicReplay">
+      <properties>
+        <property name="scope" value="synthetic_memory_no_dds"/>
+        <property name="physical_release" value="false"/>
+        <property name="use_control_in_fixture" value="false"/>
+        <property name="robot_localization_version" value="3.8.4"/>
+        <property name="position_error_m" value="0.000564"/>
+        <property name="yaw_error_rad" value="0.000050"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

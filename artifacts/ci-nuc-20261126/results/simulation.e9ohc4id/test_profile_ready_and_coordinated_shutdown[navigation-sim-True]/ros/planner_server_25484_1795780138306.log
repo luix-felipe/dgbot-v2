@@ -1,0 +1,41 @@
+[INFO] [1795780138.544770577] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795780138.553732698] [planner_server]: Creating
+[INFO] [1795780138.682964593] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795780138.686624438] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1795780139.533922755] [planner_server]: Configuring
+[INFO] [1795780139.533952335] [global_costmap.global_costmap]: Configuring
+[INFO] [1795780139.542150421] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1795780139.545206840] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1795780139.547175430] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1795780139.547204083] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1795780139.547674456] [global_costmap.global_costmap]: Subscribed to Topics: laser
+[INFO] [1795780139.551613882] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1795780139.551642309] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1795780139.552343677] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1795780139.572857759] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1795780139.572890540] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1795780139.573394480] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1795780139.748430495] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 274 X 238 at 0.050000 m/pix
+[INFO] [1795780144.277691358] [planner_server]: Activating
+[INFO] [1795780144.277767498] [global_costmap.global_costmap]: Activating
+[INFO] [1795780144.277786204] [global_costmap.global_costmap]: Checking transform
+[INFO] [1795780144.278046767] [global_costmap.global_costmap]: start
+[INFO] [1795780144.830414946] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1795780144.834790235] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1795780147.588755515] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795780147.588892511] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1795780147.588957492] [planner_server]: Deactivating
+[INFO] [1795780147.588986661] [global_costmap.global_costmap]: Deactivating
+[INFO] [1795780147.780028820] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1795780147.780087719] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1795780147.790250064] [planner_server]: Cleaning up
+[INFO] [1795780147.795980411] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1795780147.800025908] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1795780147.800410020] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1795780147.809229200] [planner_server]: Destroying bond (planner_server) to lifecycle manager.

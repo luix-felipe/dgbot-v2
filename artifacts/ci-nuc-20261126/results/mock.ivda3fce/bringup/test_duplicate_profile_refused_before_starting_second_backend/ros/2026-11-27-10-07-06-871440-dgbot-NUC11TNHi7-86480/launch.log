@@ -1,0 +1,19 @@
+1795788426.8721099 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock.ivda3fce/bringup/test_duplicate_profile_refused_before_starting_second_backend/ros/2026-11-27-10-07-06-871440-dgbot-NUC11TNHi7-86480
+1795788426.8722136 [INFO] [launch]: Default logging verbosity is set to INFO
+1795788430.0839329 [INFO] [launch.user]: DGBOT bringup: mode=base, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+1795788430.2975025 [INFO] [system_supervisor-1]: process started with pid [86522]
+1795788430.2976875 [INFO] [command_safety-2]: process started with pid [86523]
+1795788430.2977734 [INFO] [robot_state_publisher-3]: process started with pid [86524]
+1795788430.2978411 [INFO] [ros2_control_node-4]: process started with pid [86525]
+1795788430.2979031 [INFO] [spawner-5]: process started with pid [86526]
+1795788430.2979624 [INFO] [spawner-6]: process started with pid [86527]
+1795788431.3135691 [INFO] [spawner-6]: process has finished cleanly [pid 86527]
+1795788434.2262483 [INFO] [spawner-5]: process has finished cleanly [pid 86526]
+1795788436.2560260 [INFO] [system_supervisor-1]: process has finished cleanly [pid 86522]
+1795788436.2566113 [INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+1795788436.2596874 [INFO] [ros2_control_node-4]: sending signal 'SIGINT' to process[ros2_control_node-4]
+1795788436.2608480 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795788436.2621448 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795788436.3773992 [INFO] [robot_state_publisher-3]: process has finished cleanly [pid 86524]
+1795788436.3783488 [INFO] [command_safety-2]: process has finished cleanly [pid 86523]
+1795788436.3923821 [INFO] [ros2_control_node-4]: process has finished cleanly [pid 86525]

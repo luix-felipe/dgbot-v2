@@ -1,0 +1,71 @@
+[INFO] [1795708037.721469394] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795708037.721645865] [map_saver]: Creating
+[INFO] [1795708037.721714247] [map_saver]: Configuring
+[INFO] [1795708037.724996680] [map_saver]: Saving map from '/map' topic to '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[2]/bundle/map' file
+[INFO] [1795708038.009371725] [map_io]: Received a 274 X 239 map @ 0.05 m/pix
+[INFO] [1795708038.049395063] [map_io]: Writing map occupancy data to /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[2]/bundle/map.pgm
+[INFO] [1795708038.050082355] [map_io]: Writing map metadata to /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_mapping_closed_route_export_reload[2]/bundle/map.yaml
+[INFO] [1795708038.050207912] [map_io]: Map saved
+[INFO] [1795708038.050215722] [map_saver]: Map saved successfully
+[INFO] [1795708038.051579146] [map_saver]: Destroying
+{
+  "schema_version": 1,
+  "version": "gate-2",
+  "approval": "UNAPPROVED",
+  "profile": "sim",
+  "created_utc": "2026-11-26T15:47:18.446726+00:00",
+  "environment": "factory_floor-sim",
+  "source_commit": "348ab3de1488dcda1296192a4b55433d79618479",
+  "source_dirty": false,
+  "world_sha256": "2f49d06c2d4fa1210f36922d66fc279e4bb476c6955b48cfc1d89652ad3c6a61",
+  "slam_config_sha256": "8303f8cd0943ab8e24e72b2f6c12dbca812218f82687b89b06eb5fc214f8adb2",
+  "slam_runtime_contract": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "resolution": 0.05,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "base_footprint",
+    "scan_topic": "/scan/slam",
+    "do_loop_closing": true,
+    "max_laser_range": 25.0,
+    "use_scan_barycenter": false,
+    "debug_logging": true
+  },
+  "scan_filter_config_sha256": "894be0bef1c15535b4e66399a33bc81c08781003c5edc0cc60c04b3b2728ae44",
+  "ros_distro": "jazzy",
+  "rmw": "default",
+  "package_versions": {
+    "slam-toolbox": "2.8.5-1noble.20261105.115130",
+    "laser-filters": "2.0.10-5noble.20261105.111804",
+    "nav2-map-server": "1.3.14-1noble.20261105.140934",
+    "robot-localization": "3.8.4-1noble.20261105.105419",
+    "ros-gz-sim": "1.0.25-1noble.20261105.125630"
+  },
+  "grid": {
+    "resolution": 0.05,
+    "origin": [
+      -1.728,
+      -3.953,
+      0
+    ],
+    "width": 274,
+    "height": 239,
+    "frame": "map",
+    "mode": "trinary",
+    "cell_counts": {
+      "free": 55204,
+      "occupied": 1687
+    }
+  },
+  "files": {
+    "map.yaml": "23550fff8d49cf2c7dd5b52c0cdb09f605b7c712a830046d0a6f39acf37d3cd3",
+    "map.pgm": "2374b5f65319d47cf49cc6db9d8f18dac29954664e30b1869b25de98ea668f06",
+    "map.posegraph": "26eea3c535585f2b9176a6cc259590b6dd61a1043dab0be1e60e3a827a1eca63",
+    "map.data": "ef3fd87488da79dd72ecd64ae7239b75d3db8803a041d874c002908bd14ef17d"
+  },
+  "note": "Raster and graph exported sequentially: stop motion before exporting."
+}

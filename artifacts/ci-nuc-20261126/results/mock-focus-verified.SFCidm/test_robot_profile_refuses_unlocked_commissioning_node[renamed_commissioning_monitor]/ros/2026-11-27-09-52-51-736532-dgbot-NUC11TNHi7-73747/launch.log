@@ -1,0 +1,20 @@
+1795787571.7373652 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/mock-focus-verified.SFCidm/test_robot_profile_refuses_unlocked_commissioning_node[renamed_commissioning_monitor]/ros/2026-11-27-09-52-51-736532-dgbot-NUC11TNHi7-73747
+1795787571.7374787 [INFO] [launch]: Default logging verbosity is set to INFO
+1795787574.9572952 [INFO] [launch.user]: DGBOT bringup: mode=base, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+1795787575.1741035 [INFO] [system_supervisor-1]: process started with pid [73797]
+1795787575.1743212 [INFO] [command_safety-2]: process started with pid [73798]
+1795787575.1744242 [INFO] [robot_state_publisher-3]: process started with pid [73799]
+1795787575.1745005 [INFO] [ros2_control_node-4]: process started with pid [73800]
+1795787575.1745670 [INFO] [spawner-5]: process started with pid [73801]
+1795787575.1746275 [INFO] [spawner-6]: process started with pid [73802]
+1795787575.2315006 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795787575.2354829 [INFO] [spawner-6]: sending signal 'SIGINT' to process[spawner-6]
+1795787575.2360897 [INFO] [spawner-5]: sending signal 'SIGINT' to process[spawner-5]
+1795787575.2365847 [INFO] [ros2_control_node-4]: sending signal 'SIGINT' to process[ros2_control_node-4]
+1795787575.2370818 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795787575.2378476 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795787575.2381139 [ERROR] [spawner-5]: process has died [pid 73801, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 30.0 --ros-args'].
+1795787575.2386644 [INFO] [system_supervisor-1]: sending signal 'SIGINT' to process[system_supervisor-1]
+1795787575.2465432 [ERROR] [spawner-6]: process has died [pid 73802, exit code -2, cmd '/opt/ros/jazzy/lib/controller_manager/spawner mecanum_drive_controller --controller-manager /controller_manager --controller-manager-timeout 30.0 --controller-ros-args --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true --ros-args'].
+1795787575.3433702 [INFO] [command_safety-2]: process has finished cleanly [pid 73798]
+1795787575.3457453 [ERROR] [system_supervisor-1]: process has died [pid 73797, exit code 1, cmd '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/lib/dgbot_bringup/system_supervisor --ros-args -r __node:=system_supervisor --params-file /tmp/launch_params_ct1z3kj4'].

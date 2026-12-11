@@ -1,0 +1,101 @@
+{
+  "physical_release": false,
+  "events": [
+    {
+      "wall_s": 0.2827951180006494,
+      "kind": "guard",
+      "reason": "ekf:waiting_for_measurement"
+    },
+    {
+      "wall_s": 0.28307256900006905,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 0.2977074869995704,
+      "kind": "lease",
+      "phase": "IDLE",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.36225050799839664,
+      "kind": "guard",
+      "reason": "disarmed"
+    },
+    {
+      "wall_s": 0.38157434800086776,
+      "kind": "guard",
+      "reason": "IDLE"
+    },
+    {
+      "wall_s": 0.3987810750040808,
+      "kind": "service",
+      "name": "set_enabled",
+      "success": true
+    },
+    {
+      "wall_s": 0.4005370090017095,
+      "kind": "goal_request",
+      "number": 1
+    },
+    {
+      "wall_s": 0.4010892660007812,
+      "kind": "lease",
+      "phase": "WAITING",
+      "goal_id": ""
+    },
+    {
+      "wall_s": 0.40125468800397357,
+      "kind": "goal_accepted",
+      "goal_id": "2f1d9565e0640ac13e417133465d2fa9"
+    },
+    {
+      "wall_s": 0.4019104260005406,
+      "kind": "guard",
+      "reason": "ACTIVE"
+    },
+    {
+      "wall_s": 0.40227552899887087,
+      "kind": "lease",
+      "phase": "ACTIVE",
+      "goal_id": "2f1d9565e0640ac13e417133465d2fa9"
+    },
+    {
+      "wall_s": 0.42497095499857096,
+      "kind": "service",
+      "name": "mission/start",
+      "success": true
+    },
+    {
+      "wall_s": 0.5419402010011254,
+      "kind": "output",
+      "zero": false
+    },
+    {
+      "wall_s": 0.894322338004713,
+      "kind": "guard",
+      "reason": "mission_lease_expired"
+    },
+    {
+      "wall_s": 0.8943898580037057,
+      "kind": "output",
+      "zero": true
+    },
+    {
+      "wall_s": 1.0463117440012866,
+      "kind": "goal_result",
+      "goal_id": "2f1d9565e0640ac13e417133465d2fa9",
+      "mode": "success",
+      "error_code": 0,
+      "transport_status": 6
+    }
+  ],
+  "server_errors": [],
+  "ros_domain_id": "186",
+  "goal_requests": 1,
+  "accepted_goals": 1,
+  "rejected_goals": 0,
+  "cancel_requests": 0,
+  "canceled_goals": 0,
+  "completed_goals": 1
+}

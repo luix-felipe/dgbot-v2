@@ -1,0 +1,57 @@
+[INFO] [1795706853.310336276] [gz_ros_control]: Loading controller_manager
+[INFO] [1795706853.321476262] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[WARN] [1795706853.321503073] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[INFO] [1795706853.327152019] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[WARN] [1795706853.327218832] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[INFO] [1795706854.274309895] [controller_manager]: Received robot description from topic.
+[INFO] [1795706854.274413550] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795706854.277900366] [gz_ros_control]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795706854.277924959] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795706854.277944689] [gz_ros_control]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795706854.277948677] [gz_ros_control]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795706854.277954717] [gz_ros_control]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795706854.277958050] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795706854.277963820] [gz_ros_control]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795706854.277967618] [gz_ros_control]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotGazeboSystem'
+[INFO] [1795706854.281839054] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[INFO] [1795706854.281883776] [gz_ros_control]: Loading joint: front_left_wheel_joint
+[INFO] [1795706854.281890770] [gz_ros_control]: 	State:
+[INFO] [1795706854.281896205] [gz_ros_control]: 		 position
+[INFO] [1795706854.281901822] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795706854.281908768] [gz_ros_control]: 		 velocity
+[INFO] [1795706854.281915176] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795706854.281920264] [gz_ros_control]: 	Command:
+[INFO] [1795706854.281923384] [gz_ros_control]: 		 velocity
+[INFO] [1795706854.281941139] [gz_ros_control]: Loading joint: front_right_wheel_joint
+[INFO] [1795706854.281944297] [gz_ros_control]: 	State:
+[INFO] [1795706854.281946926] [gz_ros_control]: 		 position
+[INFO] [1795706854.281949960] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795706854.281953335] [gz_ros_control]: 		 velocity
+[INFO] [1795706854.281955938] [gz_ros_control]: 			 found initial value: 0.000000
+[INFO] [1795706854.281958628] [gz_ros_control]: 	Command:
+[INFO] [1795706854.281961627] [gz_ros_control]: 		 velocity
+[INFO] [1795706854.281968753] [gz_ros_control]: Loading j

@@ -1,0 +1,1 @@
+/home/dgbot/dgbot-v2/src/autonomy/navigation/launch/mission_sim.launch.py

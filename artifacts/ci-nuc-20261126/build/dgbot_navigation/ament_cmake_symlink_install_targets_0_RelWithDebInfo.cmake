@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/offline_navigation_guard" "/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/offline_mission_runner" "TARGETS" "offline_navigation_guard" "offline_mission_runner" "DESTINATION" "lib/dgbot_navigation")

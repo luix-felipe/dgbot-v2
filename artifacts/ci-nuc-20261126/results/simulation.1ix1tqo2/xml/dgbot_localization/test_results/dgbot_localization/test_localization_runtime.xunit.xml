@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="122.382" timestamp="2026-11-26T11:23:53.113013" hostname="dgbot-NUC11TNHi7"><testcase classname="dgbot_localization.src.autonomy.localization.validation.test_localization_runtime" name="test_sprint7_trajectories" time="61.601"><failure message="AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}">rig = &lt;test_localization_runtime.Rig object at 0x7d6a1b0e0470&gt;
+
+    def test_sprint7_trajectories(rig):
+        probe = rig.probe
+        report = rig.report
+&gt;       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_localization_runtime.Probe object at 0x7d6a19802480&gt;
+predicate = &lt;function test_sprint7_trajectories.&lt;locals&gt;.&lt;lambda&gt; at 0x7d6a1813bec0&gt;
+timeout = 60
+
+    def wait(self, predicate, timeout=10.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError</failure></testcase><testcase classname="dgbot_localization.src.autonomy.localization.validation.test_localization_runtime" name="test_sprint7_faults_and_restart" time="60.352"><failure message="AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}">rig = &lt;test_localization_runtime.Rig object at 0x7d6a1b0e0470&gt;
+
+    def test_sprint7_faults_and_restart(rig):
+        # Do not let a failed dynamics gate conceal independent fault coverage.
+        probe = rig.probe
+        report = rig.report
+&gt;       probe.wait(lambda: all(name in probe.latest for name in ('odom', 'imu', 'truth')), 60)
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_localization_runtime.Probe object at 0x7d6a19802480&gt;
+predicate = &lt;function test_sprint7_faults_and_restart.&lt;locals&gt;.&lt;lambda&gt; at 0x7d6a18128ea0&gt;
+timeout = 60
+
+    def wait(self, predicate, timeout=10.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError('Timeout: ' + str({k: s.message for k, s in self.diagnostics.items()}))
+E       AssertionError: Timeout: {'wheel_odometry': 'No messages received', 'imu': 'No messages received', 'ekf_output': 'No messages received', 'tf_authority': 'No messages received'}
+
+../../../../src/autonomy/localization/validation/test_localization_runtime.py:132: AssertionError</failure></testcase></testsuite></testsuites>

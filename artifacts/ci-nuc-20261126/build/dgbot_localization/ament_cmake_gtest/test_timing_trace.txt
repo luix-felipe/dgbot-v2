@@ -1,0 +1,53 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_timing_trace --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 15 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from TimingHistory
+[ RUN      ] TimingHistory.FirstSampleHasUnknownGap
+[       OK ] TimingHistory.FirstSampleHasUnknownGap (0 ms)
+[ RUN      ] TimingHistory.RepeatedStampDoesNotRenewProgress
+[       OK ] TimingHistory.RepeatedStampDoesNotRenewProgress (0 ms)
+[ RUN      ] TimingHistory.CallbackGapAndProgressAreIndependent
+[       OK ] TimingHistory.CallbackGapAndProgressAreIndependent (0 ms)
+[ RUN      ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress
+[       OK ] TimingHistory.RegressionIsRecordedNotAcceptedAsProgress (0 ms)
+[ RUN      ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp
+[       OK ] TimingHistory.InvalidStampDoesNotReplaceLastObservedStamp (0 ms)
+[ RUN      ] TimingHistory.ZeroClockIsDistinctFromMissingClock
+[       OK ] TimingHistory.ZeroClockIsDistinctFromMissingClock (0 ms)
+[----------] 6 tests from TimingHistory (0 ms total)
+
+[----------] 3 tests from TimingJson
+[ RUN      ] TimingJson.EscapesQuotesBackslashesAndControls
+[       OK ] TimingJson.EscapesQuotesBackslashesAndControls (0 ms)
+[ RUN      ] TimingJson.PreservesUtf8
+[       OK ] TimingJson.PreservesUtf8 (0 ms)
+[ RUN      ] TimingJson.ReplacesTruncatedUtf8
+[       OK ] TimingJson.ReplacesTruncatedUtf8 (0 ms)
+[----------] 3 tests from TimingJson (0 ms total)
+
+[----------] 6 tests from TimingFile
+[ RUN      ] TimingFile.ExistingFileIsNeverOverwritten
+[       OK ] TimingFile.ExistingFileIsNeverOverwritten (0 ms)
+[ RUN      ] TimingFile.RefusesSymlink
+[       OK ] TimingFile.RefusesSymlink (0 ms)
+[ RUN      ] TimingFile.FooterMarksNormalClosure
+[       OK ] TimingFile.FooterMarksNormalClosure (0 ms)
+[ RUN      ] TimingFile.CapacityIsExplicitAndReservesFooter
+[       OK ] TimingFile.CapacityIsExplicitAndReservesFooter (0 ms)
+[ RUN      ] TimingFile.ByteLimitCannotBeExceededByPayload
+[       OK ] TimingFile.ByteLimitCannotBeExceededByPayload (0 ms)
+[ RUN      ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete
+[       OK ] TimingFile.AbruptLossWithoutFooterRemainsIncomplete (0 ms)
+[----------] 6 tests from TimingFile (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 3 test suites ran. (0 ms total)
+[  PASSED  ] 15 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_localization/test_results/dgbot_localization/test_timing_trace.gtest.xml'

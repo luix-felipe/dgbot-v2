@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="424.269" timestamp="2026-11-26T11:40:51.948247" hostname="dgbot-NUC11TNHi7"><testcase classname="dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime" name="test_mapping_closed_route_export_reload[1]" time="196.963" /><testcase classname="dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime" name="test_mapping_closed_route_export_reload[2]" time="194.838" /><testcase classname="dgbot_localization.src.autonomy.localization.validation.test_mapping_runtime" name="test_tf_probe_rejects_duplicate_authorities" time="32.118"><failure message="AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s">rig = &lt;test_mapping_runtime.Rig object at 0x7882dc8609b0&gt;
+
+    def test_tf_probe_rejects_duplicate_authorities(rig):
+        observer = rig.start('tf_duplicate', [
+            'ros2', 'run', 'dgbot_localization', 'tf_authority_probe',
+        ])
+        publishers = [rig.probe.create_publisher(TFMessage, '/tf', 10) for _ in range(2)]
+        rig.probe.wait(lambda: all(pub.get_subscription_count() &gt;= 2 for pub in publishers))
+        transform = TransformStamped()
+        transform.header.frame_id, transform.child_frame_id = 'map', 'odom'
+        transform.transform.rotation.w = 1.0
+        for publisher in publishers:
+            publisher.publish(TFMessage(transforms=[transform]))
+&gt;       rig.probe.wait(lambda: observer.poll() is not None)
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_mapping_runtime.Probe object at 0x7882e17b6450&gt;
+predicate = &lt;function test_tf_probe_rejects_duplicate_authorities.&lt;locals&gt;.&lt;lambda&gt; at 0x7882dc401e40&gt;
+timeout = 30
+
+    def wait(self, predicate, timeout=30):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() &lt; deadline:
+            rclpy.spin_once(self, timeout_sec=0.01)
+            if predicate():
+                return
+&gt;       raise AssertionError(
+            f'Timeout: map={self.grid is not None}, truth={self.truth is not None}, '
+            f'healthy={self.healthy}, TF={self.transform() is not None}, '
+            f'clock={self.get_clock().now().nanoseconds * 1e-9:.3f}s')
+E       AssertionError: Timeout: map=False, truth=False, healthy=False, TF=False, clock=0.000s
+
+../../../../src/autonomy/localization/validation/test_mapping_runtime.py:176: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,35 @@
+1795707290.1953511 [INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.1ix1tqo2/test_profile_ready_and_coordinated_shutdown[sim-sim-True]/ros/2026-11-26-11-34-50-194696-dgbot-NUC11TNHi7-120351
+1795707290.1954508 [INFO] [launch]: Default logging verbosity is set to INFO
+1795707293.4105041 [INFO] [launch.user]: DGBOT bringup: mode=sim, backend=sim, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/sim.yaml
+1795707293.4287226 [INFO] [launch.user]: Gazebo arguments: -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf
+1795707293.6229558 [INFO] [system_supervisor-1]: process started with pid [120392]
+1795707293.6231604 [INFO] [command_safety-2]: process started with pid [120393]
+1795707293.6232421 [INFO] [gazebo-3]: process started with pid [120394]
+1795707293.6233137 [INFO] [robot_state_publisher-4]: process started with pid [120395]
+1795707293.6233773 [INFO] [create-5]: process started with pid [120396]
+1795707293.6234376 [INFO] [parameter_bridge-6]: process started with pid [120397]
+1795707293.6235013 [INFO] [spawner-7]: process started with pid [120398]
+1795707293.6235642 [INFO] [spawner-8]: process started with pid [120399]
+1795707293.6236236 [INFO] [parameter_bridge-9]: process started with pid [120400]
+1795707293.6236815 [INFO] [rgbd_point_cloud_corrector-10]: process started with pid [120409]
+1795707294.4699073 [INFO] [create-5]: process has finished cleanly [pid 120396]
+1795707299.1202824 [ERROR] [gazebo-3]: process has died [pid 120394, exit code -11, cmd 'gz sim -s --headless-rendering -r -v 3 /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_description/share/dgbot_description/worlds/factory_floor.sdf --force-version 8'].
+1795707299.1205618 [INFO] [launch]: process[gazebo-3] was required: shutting down launched system
+1795707299.1361933 [INFO] [rgbd_point_cloud_corrector-10]: sending signal 'SIGINT' to process[rgbd_point_cloud_corrector-10]
+1795707299.1370761 [INFO] [parameter_bridge-9]: sending signal 'SIGINT' to process[parameter_bridge-9]
+1795707299.1380255 [INFO] [spawner-8]: sending signal 'SIGINT' to process[spawner-8]
+1795707299.1389661 [INFO] [spawner-7]: sending signal 'SIGINT' to process[spawner-7]
+1795707299.1398993 [INFO] [parameter_bridge-6]: sending signal 'SIGINT' to process[parameter_bridge-6]
+1795707299.1408908 [INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+1795707299.1418684 [INFO] [command_safety-2]: sending signal 'SIGINT' to process[command_safety-2]
+1795707299.1430008 [INFO] [system_supervisor-1]: sending signal 'SIGINT' to process[system_supervisor-1]
+1795707299.1791914 [INFO] [spawner-7]: process has finished cleanly [pid 120398]
+1795707299.2499163 [INFO] [rgbd_point_cloud_corrector-10]: process has finished cleanly [pid 120409]
+1795707299.2533796 [INFO] [parameter_bridge-9]: process has finished cleanly [pid 120400]
+1795707299.2552102 [INFO] [robot_state_publisher-4]: process has finished cleanly [pid 120395]
+1795707299.2562635 [INFO] [parameter_bridge-6]: process has finished cleanly [pid 120397]
+1795707299.2567284 [INFO] [command_safety-2]: process has finished cleanly [pid 120393]
+1795707299.2591119 [INFO] [system_supervisor-1]: process has finished cleanly [pid 120392]
+1795707304.1431179 [ERROR] [spawner-8]: process[spawner-8] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1795707304.1443248 [INFO] [spawner-8]: sending signal 'SIGTERM' to process[spawner-8]
+1795707307.9743662 [INFO] [spawner-8]: process has finished cleanly [pid 120399]

@@ -1,0 +1,21 @@
+[INFO] [1795707068.175332170] [lifecycle_manager_navigation]: Creating
+[INFO] [1795707068.201123686] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1795707068.557786476] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1795707068.557829903] [lifecycle_manager_navigation]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1795707068.567367538] [lifecycle_manager_navigation]: [34m[1mConfiguring amcl[0m[0m
+[INFO] [1795707068.590487035] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1795707068.649672256] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1795707068.700043413] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1795707068.729710615] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1795707068.820846697] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1795707068.843869194] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1795707068.848911263] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1795707068.871463062] [lifecycle_manager_navigation]: [34m[1mActivating map_server[0m[0m
+[INFO] [1795707068.977843158] [lifecycle_manager_navigation]: Server map_server connected with bond.
+[INFO] [1795707068.977914514] [lifecycle_manager_navigation]: [34m[1mActivating amcl[0m[0m
+[INFO] [1795707069.096249919] [lifecycle_manager_navigation]: Server amcl connected with bond.
+[INFO] [1795707069.096336345] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1795707073.387404739] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795707073.387519741] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[ERROR] [1795707075.413697301] [lifecycle_manager_navigation]: Failed to change state for node: controller_server. Exception: controller_server/get_state service client: async_send_request failed.
+[ERROR] [1795707075.413769875] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.

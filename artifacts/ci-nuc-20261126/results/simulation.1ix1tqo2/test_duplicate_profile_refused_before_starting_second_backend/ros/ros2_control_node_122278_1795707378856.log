@@ -1,0 +1,91 @@
+[INFO] [1795707378.880040933] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1795707378.884227589] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1795707378.884308956] [controller_manager]: update rate is 100 Hz
+[INFO] [1795707378.884315722] [controller_manager]: Overruns handling is : enabled
+[INFO] [1795707378.884319474] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1795707378.884371264] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1795707379.044265175] [controller_manager]: Received robot description from topic.
+[INFO] [1795707379.044354848] [controller_manager]: Enforcing command limits is enabled...
+[INFO] [1795707379.047753084] [controller_manager]: Using JointLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707379.047788717] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_right_wheel_joint' in hardware 'DgbotMockSystem'
+[INFO] [1795707379.047806377] [controller_manager]: Using JointLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707379.047810266] [controller_manager]: Creating JointSaturationLimiter for joint 'rear_left_wheel_joint' in hardware 'DgbotMockSystem'
+[INFO] [1795707379.047816405] [controller_manager]: Using JointLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707379.047820233] [controller_manager]: Creating JointSaturationLimiter for joint 'front_right_wheel_joint' in hardware 'DgbotMockSystem'
+[INFO] [1795707379.047826616] [controller_manager]: Using JointLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem' : '  has position limits: false [nan, nan]
+  has velocity limits: true [12.5664]
+  has acceleration limits: false [nan]
+  has deceleration limits: false [nan]
+  has jerk limits: false [nan]
+  has effort limits: true [10.2]
+  angle wraparound: true'
+[INFO] [1795707379.047830308] [controller_manager]: Creating JointSaturationLimiter for joint 'front_left_wheel_joint' in hardware 'DgbotMockSystem'
+[INFO] [1795707379.049959308] [controller_manager]: Loading hardware 'DgbotMockSystem' 
+[INFO] [1795707379.050350050] [controller_manager]: Loaded hardware 'DgbotMockSystem' from plugin 'mock_components/GenericSystem'
+[INFO] [1795707379.050411384] [controller_manager]: Initialize hardware 'DgbotMockSystem' 
+[INFO] [1795707379.055342362] [controller_manager]: Successful initialization of hardware 'DgbotMockSystem'
+[INFO] [1795707379.055474301] [controller_manager]: Activating component 'DgbotMockSystem'.
+[INFO] [1795707379.055482868] [resource_manager]: 'configure' hardware 'DgbotMockSystem' 
+[INFO] [1795707379.055494225] [resource_manager]: Successful 'configure' of hardware 'DgbotMockSystem'
+[INFO] [1795707379.055499050] [resource_manager]: 'activate' hardware 'DgbotMockSystem' 
+[INFO] [1795707379.055504508] [resource_manager]: Successful 'activate' of hardware 'DgbotMockSystem'
+[INFO] [1795707379.055564537] [controller_manager]: Registering statistics for : DgbotMockSystem
+[INFO] [1795707379.055641838] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[INFO] [1795707379.415284188] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1795707379.415320929] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1795707379.417401609] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/launch_params_y69bcoyo --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml 
+[INFO] [1795707379.426564415] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1795707379.426677436] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1795707379.435627550] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1795707379.444715758] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707382.561439557] [controller_manager]: Loading controller : 'mecanum_drive_controller' of type 'mecanum_drive_controller/MecanumDriveController'
+[INFO] [1795707382.561466615] [controller_manager]: Loading controller 'mecanum_drive_controller'
+[INFO] [1795707382.563224808] [controller_manager]: Controller 'mecanum_drive_controller' node arguments: --ros-args --params-file /tmp/launch_params_y69bcoyo --params-file /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_hardware/share/dgbot_hardware/config/controllers.yaml --ros-args -r ~/reference:=cmd_vel/safe -r ~/odometry:=odom/raw -r ~/tf_odometry:=/tf -p enable_odom_tf:=true 
+[INFO] [1795707382.576467797] [controller_manager]: Configuring controller: 'mecanum_drive_controller'
+[INFO] [1795707382.580135192] [mecanum_drive_controller]: MecanumDriveController configured successfully
+[INFO] [1795707382.585810258] [controller_manager]: Activating controllers: [ mecanum_drive_controller ]
+[INFO] [1795707382.594756224] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707383.571325280] [controller_manager]: Deactivating controllers: [ mecanum_drive_controller ]
+[INFO] [1795707383.574662212] [controller_manager]: Requested controller switch from non-realtime loop
+[INFO] [1795707383.574739276] [controller_manager]: Deactivated controllers: [ mecanum_drive_controller ]
+[INFO] [1795707383.574747409] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707383.669781051] [controller_manager]: Deactivating controllers: [ joint_state_broadcaster ]
+[INFO] [1795707383.674678349] [controller_manager]: Requested controller switch from non-realtime loop
+[INFO] [1795707383.674766992] [controller_manager]: Deactivated controllers: [ joint_state_broadcaster ]
+[INFO] [1795707383.674792088] [controller_manager]: Successfully switched controllers!
+[INFO] [1795707383.770521636] [controller_manager]: Deactivating controllers: [ joint_state_broadcaster ]
+[WARN] [1795707383.770572040] [controller_manager]: Controller with name 'joint_state_broadcaster' can not be deactivated since it is not active.
+[WARN] [1795707383.770587720] [controller_manager]: Could not deactivate controller with name 'joint_state_broadcaster'. Check above warnings for more details. Check the state of the controllers and their required interfaces using `ros2 control list_controllers -v` CLI to get more information.
+[INFO] [1795707383.770606115] [controller_manager]: After checking the controllers, no controllers need to be activated or deactivated.
+[INFO] [1795707383.871594231] [controller_manager]: Deactivating controllers: [ joint_state_broadcaster ]
+[WARN] [1795707383.871638790] [controller_manager]: Controller with name 'joint_state_broadcaster' can not be deactivated since it is not active.
+[WARN] [1795707383.871649440] [controller_manager]: Could not deactivate controller with name 'joint_state_broadcaster'. Check above warnings for more details. Check the state of the controllers and their required interfaces using `ros2 control list_controllers -v` CLI to get more information.
+[INFO] [1795707383.871660758] [controller_manager]: After checking the controllers, no controllers need to be activated or deactivated.
+[INFO] [1795707384.692455543] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1795707384.692608875] [controller_manager]: Shutdown request received....
+[INFO] [1795707384.692666035] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1795707384.692701936] [controller_manager]: Shutting down controller 'mecanum_drive_controller'
+[INFO] [1795707384.692997429] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1795707384.693123304] [resource_manager]: 'deactivate' hardware 'DgbotMockSystem' 
+[INFO] [1795707384.693155042] [resource_manager]: Successful 'deactivate' of hardware 'DgbotMockSystem'
+[INFO] [1795707384.693163763] [resource_manager]: 'shutdown' hardware 'DgbotMockSystem' 
+[INFO] [1795707384.693174476] [resource_manager]: Successful 'shutdown' of hardware 'DgbotMockSystem'
+[INFO] [1795707384.693242335] [controller_manager]: Shutting down the controller manager.

@@ -1,0 +1,27 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_motion_expectations --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from MotionExpectations
+[ RUN      ] MotionExpectations.TranslationAndRotationHaveAnalyticEndpoints
+[       OK ] MotionExpectations.TranslationAndRotationHaveAnalyticEndpoints (0 ms)
+[ RUN      ] MotionExpectations.CombinedTwistFollowsArcNotStraightLine
+[       OK ] MotionExpectations.CombinedTwistFollowsArcNotStraightLine (0 ms)
+[ RUN      ] MotionExpectations.NegativeRotationAndSmallAnglesRemainStable
+[       OK ] MotionExpectations.NegativeRotationAndSmallAnglesRemainStable (0 ms)
+[ RUN      ] MotionExpectations.InvalidInputIsRejected
+[       OK ] MotionExpectations.InvalidInputIsRejected (0 ms)
+[ RUN      ] MotionExpectations.CombinedWheelSignsRespectGeometryAndReversal
+[       OK ] MotionExpectations.CombinedWheelSignsRespectGeometryAndReversal (0 ms)
+[----------] 5 tests from MotionExpectations (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_hardware/test_results/dgbot_hardware/test_motion_expectations.gtest.xml'

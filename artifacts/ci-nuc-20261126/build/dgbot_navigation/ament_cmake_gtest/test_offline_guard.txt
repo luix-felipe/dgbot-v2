@@ -1,0 +1,55 @@
+-- run_test.py: invoking following command in '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation':
+ - /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_offline_guard --gtest_output=xml:/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml
+
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 19 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 19 tests from OfflineGuard
+[ RUN      ] OfflineGuard.InvalidPolicyFailsBeforeAnyIO
+[       OK ] OfflineGuard.InvalidPolicyFailsBeforeAnyIO (0 ms)
+[ RUN      ] OfflineGuard.StartsDisarmedAndCannotEnableWithoutInputs
+[       OK ] OfflineGuard.StartsDisarmedAndCannotEnableWithoutInputs (0 ms)
+[ RUN      ] OfflineGuard.HealthyDataNeverAutoEnables
+[       OK ] OfflineGuard.HealthyDataNeverAutoEnables (0 ms)
+[ RUN      ] OfflineGuard.IdleAndWaitingAlwaysProduceZero
+[       OK ] OfflineGuard.IdleAndWaitingAlwaysProduceZero (0 ms)
+[ RUN      ] OfflineGuard.PreservesFreshIntentStampAndLateralVelocity
+[       OK ] OfflineGuard.PreservesFreshIntentStampAndLateralVelocity (0 ms)
+[ RUN      ] OfflineGuard.CoupledPlanarNormRejectsOversizedDiagonal
+[       OK ] OfflineGuard.CoupledPlanarNormRejectsOversizedDiagonal (0 ms)
+[ RUN      ] OfflineGuard.RejectsNanAndWrongFrame
+[       OK ] OfflineGuard.RejectsNanAndWrongFrame (0 ms)
+[ RUN      ] OfflineGuard.OldIntentCannotCrossArmOrGoalBoundary
+[       OK ] OfflineGuard.OldIntentCannotCrossArmOrGoalBoundary (0 ms)
+[ RUN      ] OfflineGuard.MissingNewIntentExpiresAfterGoalAcceptance
+[       OK ] OfflineGuard.MissingNewIntentExpiresAfterGoalAcceptance (0 ms)
+[ RUN      ] OfflineGuard.ExpiredIntentCannotBeRestampedByGuard
+[       OK ] OfflineGuard.ExpiredIntentCannotBeRestampedByGuard (0 ms)
+[ RUN      ] OfflineGuard.ClientDeathStopsEvenWithFreshNavIntentAndEvidence
+[       OK ] OfflineGuard.ClientDeathStopsEvenWithFreshNavIntentAndEvidence (0 ms)
+[ RUN      ] OfflineGuard.RepeatedLeaseSequenceCannotRefreshLiveness
+[       OK ] OfflineGuard.RepeatedLeaseSequenceCannotRefreshLiveness (0 ms)
+[ RUN      ] OfflineGuard.RepeatedAcquisitionFaultsImmediately
+[       OK ] OfflineGuard.RepeatedAcquisitionFaultsImmediately (0 ms)
+[ RUN      ] OfflineGuard.PublisherChangeCannotBeResetIntoHealthyState
+[       OK ] OfflineGuard.PublisherChangeCannotBeResetIntoHealthyState (0 ms)
+[ RUN      ] OfflineGuard.LostEvidenceDoesNotAutoResumeWhenCallbacksReturn
+[       OK ] OfflineGuard.LostEvidenceDoesNotAutoResumeWhenCallbacksReturn (0 ms)
+[ RUN      ] OfflineGuard.CompleteAndCancelDisarmWithoutInventingPhysicalStop
+[       OK ] OfflineGuard.CompleteAndCancelDisarmWithoutInventingPhysicalStop (0 ms)
+[ RUN      ] OfflineGuard.InvalidUuidOrUnexpectedGoalSwitchIsRejected
+[       OK ] OfflineGuard.InvalidUuidOrUnexpectedGoalSwitchIsRejected (0 ms)
+[ RUN      ] OfflineGuard.DisableAndEnableCannotReplayAnActiveGoal
+[       OK ] OfflineGuard.DisableAndEnableCannotReplayAnActiveGoal (0 ms)
+[ RUN      ] OfflineGuard.NewGoalClearsPreviousIntent
+[       OK ] OfflineGuard.NewGoalClearsPreviousIntent (0 ms)
+[----------] 19 tests from OfflineGuard (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 19 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml'
+-- run_test.py: verify result file '/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/build/dgbot_navigation/test_results/dgbot_navigation/test_offline_guard.gtest.xml'

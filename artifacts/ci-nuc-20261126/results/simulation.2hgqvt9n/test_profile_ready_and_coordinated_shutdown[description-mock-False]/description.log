@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/results/simulation.2hgqvt9n/test_profile_ready_and_coordinated_shutdown[description-mock-False]/ros/2026-11-26-11-50-04-222341-dgbot-NUC11TNHi7-130673
+[INFO] [launch]: Default logging verbosity is set to INFO
+DGBOT preflight: {"state": "clear", "requested_domain": 51, "actual_domain": 51, "nodes": ["_dgbot_bringup_preflight", "sprint11_probe"], "occupied": [], "topics": [], "services": []}
+[INFO] [launch.user]: DGBOT bringup: mode=description, backend=mock, profile=/home/dgbot/dgbot-v2/artifacts/ci-nuc-20261126/install/dgbot_bringup/share/dgbot_bringup/config/mock.yaml
+[INFO] [system_supervisor-1]: process started with pid [130712]
+[INFO] [robot_state_publisher-2]: process started with pid [130713]
+[INFO] [joint_state_publisher-3]: process started with pid [130714]
+[system_supervisor-1] [INFO] [1795708207.652959896] [system_supervisor]: STARTING mode=description backend=mock
+[robot_state_publisher-2] [INFO] [1795708207.653441138] [robot_state_publisher]: Robot initialized
+[joint_state_publisher-3] [INFO] [1795708207.942485740] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[joint_state_publisher-3] [INFO] [1795708208.207343401] [joint_state_publisher]: Got description, configuring robot
+[system_supervisor-1] [INFO] [1795708210.754197731] [system_supervisor]: STOPPED coordinated_shutdown_complete
+[INFO] [system_supervisor-1]: process has finished cleanly [pid 130712]
+[INFO] [launch]: process[system_supervisor-1] was required: shutting down launched system
+[INFO] [joint_state_publisher-3]: sending signal 'SIGINT' to process[joint_state_publisher-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[robot_state_publisher-2] [INFO] [1795708211.382034921] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 130713]
+[INFO] [joint_state_publisher-3]: process has finished cleanly [pid 130714]

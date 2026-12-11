@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "physical_release": false,
+  "correlation_only": true,
+  "capture_closed": true,
+  "truncated": false,
+  "streams": {
+    "imu": {
+      "count": 9031,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 745126216,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -19000000,
+      "max_stamp_age_ns": 10000000
+    },
+    "clock": {
+      "count": 177203,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 564409454,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 0
+    },
+    "scan": {
+      "count": 2713,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 329117516,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 2000000,
+      "max_stamp_age_ns": 35000000
+    },
+    "tf_local": {
+      "count": 5425,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 281225420,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": 0,
+      "max_stamp_age_ns": 24000000
+    },
+    "ekf_output": {
+      "count": 5425,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 281197403,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -19000000,
+      "max_stamp_age_ns": 21000000
+    },
+    "tf_global": {
+      "count": 3640,
+      "repeats": 928,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 275786503,
+      "max_progress_age_ns": 98204380,
+      "min_stamp_age_ns": -178000000,
+      "max_stamp_age_ns": -98000000
+    },
+    "wheel_odometry": {
+      "count": 17945,
+      "repeats": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "max_arrival_gap_ns": 267058748,
+      "max_progress_age_ns": 0,
+      "min_stamp_age_ns": -8000000,
+      "max_stamp_age_ns": 30000000
+    }
+  },
+  "readiness_losses": [],
+  "max_observer_gap_ns": 137026386,
+  "max_clock_progress_age_ns": 3958737157,
+  "dropped_correlation_windows": 0,
+  "analysis_truncated": false,
+  "warnings": [
+    "Observer scheduling/IO and DDS loss can affect measured arrival gaps"
+  ],
+  "source_mode": "sim",
+  "end_reason": "observer_stopped",
+  "records": 232654
+}

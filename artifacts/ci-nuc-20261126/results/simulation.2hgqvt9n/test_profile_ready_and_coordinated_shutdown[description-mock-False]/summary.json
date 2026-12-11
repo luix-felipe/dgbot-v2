@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "mode": "description",
+  "backend": "mock",
+  "ready": true,
+  "coordinated_shutdown": true,
+  "sole_safe_authority": true,
+  "no_orphan_gazebo": true,
+  "diagnostic_history": [
+    {
+      "mode": "description",
+      "backend": "mock",
+      "state": "ready",
+      "reason": "description_ready",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    },
+    {
+      "mode": "description",
+      "backend": "mock",
+      "state": "stopped",
+      "reason": "controllers_inactive_processes_may_exit",
+      "drive_state": "missing",
+      "broadcaster_state": "missing"
+    }
+  ]
+}
